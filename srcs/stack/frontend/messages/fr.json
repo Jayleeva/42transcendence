@@ -1,0 +1,45 @@
+{
+    "StudentCard": {
+        "editProfile": "Modifier le profil",
+        "addFriend": "Ajouter en ami",
+        "sendMessage": "Envoyer un message",
+        "friendCount": "{count, plural, one {# ami} other {# amis}}"
+    }
+}
+
+{
+    "PhotoGallery": {
+        "noPhoto": "Aucune photo pour le moment.",
+        "enlargePhoto": "Agrandir la photo {index}",
+        "photoAlt": "Photo {index} de {petName}",
+        "photoTitle": "Photo de {petName}",
+        "addPhoto": "Ajouter une photo",
+        "photoPreview": "Aperçu de la photo sélectionnée",
+        "chooseFile": "Choisir un fichier",
+        "noFileChosen": "Aucun fichier choisi",
+        "add": "Ajouter"
+    }
+}
+
+{
+    "PetCard": {
+        "race": "Race :",
+        "birthDate": "Date de naissance :",
+        "bio": "Bio :",
+        "ownerProfile": "Profil du propriétaire :",
+        "editProfile": "Modifier le profil"
+    }
+}
+
+{
+    "Footer": {
+        "privacyPolicy": "Politique de confidentialité",
+        "termsOfService": "Conditions générales d'utilisation"
+    }
+}
+
+{
+    "": {
+        "": ""
+    }
+}
