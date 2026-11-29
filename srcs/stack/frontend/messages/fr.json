@@ -1,45 +1,155 @@
 {
-    "StudentCard": {
-        "editProfile": "Modifier le profil",
-        "addFriend": "Ajouter en ami",
-        "sendMessage": "Envoyer un message",
-        "friendCount": "{count, plural, one {# ami} other {# amis}}"
-    }
-}
+    "App": {
+        "(App)": {
+            "Feed": {
+                "Page": {}
+            },
 
-{
-    "PhotoGallery": {
-        "noPhoto": "Aucune photo pour le moment.",
-        "enlargePhoto": "Agrandir la photo {index}",
-        "photoAlt": "Photo {index} de {petName}",
-        "photoTitle": "Photo de {petName}",
-        "addPhoto": "Ajouter une photo",
-        "photoPreview": "Aperçu de la photo sélectionnée",
-        "chooseFile": "Choisir un fichier",
-        "noFileChosen": "Aucun fichier choisi",
-        "add": "Ajouter"
-    }
-}
+            "Messages": {
+                "Layout": {},
+                "Page": {}
+            },
 
-{
-    "PetCard": {
-        "race": "Race :",
-        "birthDate": "Date de naissance :",
-        "bio": "Bio :",
-        "ownerProfile": "Profil du propriétaire :",
-        "editProfile": "Modifier le profil"
-    }
-}
+            "Pet": {
+                "[Id]": {
+                    "Edit": {
+                        "Page": {}
+                    },
+                    "Page": {}
+                },
+                "Create": {
+                    "Page": {}
+                }
+            },
 
-{
-    "Footer": {
-        "privacyPolicy": "Politique de confidentialité",
-        "termsOfService": "Conditions générales d'utilisation"
-    }
-}
+            "Profile-student": {
+                "Settings": {
+                    "Page": {}
+                },
+                "Page": {}
+            },
 
-{
-    "": {
-        "": ""
+            "Users": {
+                "[Id]": {
+                    "Page": {}
+                }
+            }
+        },
+
+        "Contact": {
+            "Page": {}
+        },
+
+        "Login": {
+            "Page": {}
+        },
+
+        "Notifications": {
+            "Page": {}
+        },
+
+        "Privacy": {
+            "Page": {}
+        },
+
+        "Register": {
+            "Page": {}
+        },
+
+        "Team": {
+            "Page": {}
+        },
+
+        "Terms": {
+            "Page": {}
+        },
+
+        "Layout": {},
+        "Not-found": {},
+        "Page": {}
+
+    },
+
+    "Components": {
+        "Features": {
+            "Form": {
+                "EditPasswordForm": {},
+                "Form": {},
+                "PrefilledForm": {}
+            },
+
+            "AddPetCard": {
+                "addPet": "Ajouter un animal"
+            },
+
+            "MessageInput": {
+                "yourMessage": "Votre message",
+                "textMessage": "Entrez un message ...",
+                "sendButton": "Envoyer le message"
+            },
+
+            "PetCard": {
+                "race": "Race :",
+                "birthDate": "Date de naissance :",
+                "bio": "Bio :",
+                "ownerProfile": "Profil du propriétaire :",
+                "editProfile": "Modifier le profil"
+            },
+
+            "PhotoGallery": {
+                "noPhoto": "Aucune photo pour le moment.",
+                "enlargePhoto": "Agrandir la photo {index}",
+                "photoAlt": "Photo {index} de {petName}",
+                "photoTitle": "Photo de {petName}",
+                "addPhoto": "Ajouter une photo",
+                "photoPreview": "Aperçu de la photo sélectionnée",
+                "chooseFile": "Choisir un fichier",
+                "noFileChosen": "Aucun fichier choisi",
+                "add": "Ajouter"
+            },
+
+             "StudentCard": {
+                "editProfile": "Modifier le profil",
+                "addFriend": "Ajouter en ami",
+                "sendMessage": "Envoyer un message",
+                "friendCount": "{count, plural, one {# ami} other {# amis}}"
+            }
+        },
+
+        "Layout": {
+            "Footer": {
+                "privacyPolicy": "Politique de confidentialité",
+                "termsOfService": "CGU",
+                "team": "Équipe",
+                "contact": "Contact"
+            },
+
+            "LanguageMenu": {
+                "chooseLanguage": "Choix de la langue"
+            },
+
+            "Navbar": {
+                "home": "Accueil",
+                "messages": "Messages",
+                "notifications": "Notifications",
+                "createPost": "Créer un post"
+            },
+
+            "UserMenu": {
+                "accountMenu": "Menu du compte",
+                "myProfile": "Mon profil",
+                "settings": "Paramètres",
+                "logout": "Déconnexion"
+            }
+        },
+
+        "Ui": {
+            "Avatar": {},
+            "BackButton": {},
+            "DeleteButton": {},
+            "MiniButton": {},
+            "Modal": {},
+            "SearchModal": {}
+        }
     }
 }

@@ -7,6 +7,7 @@ import { ChevronUp } from 'lucide-react';
 const languages = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
 ];
 
 export default function LanguageMenu() {
