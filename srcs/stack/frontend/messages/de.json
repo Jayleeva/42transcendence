@@ -1,0 +1,12 @@
+{
+    "Components": {
+        "Layout": {
+            "Footer": {
+                "privacyPolicy": "Datenschutzerklärung",
+                "termsOfService": "Nutzungsbedingungen",
+                "team": "Team",
+                "contact": "Kontakt"
+            }
+        }
+    }
+}
