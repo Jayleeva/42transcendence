@@ -31,14 +31,6 @@ export default function TestFriendsPage() {
         Mes amis
       </button>
 
-      <button
-        type="button"
-        onClick={() => setFriends(MOCK_FRIENDS)}
-        className="ml-4 rounded-lg border px-4 py-2"
-      >
-        Réinitialiser
-      </button>
-
       <FriendsModal
         open={open}
         onClose={() => setOpen(false)}

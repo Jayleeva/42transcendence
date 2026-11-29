@@ -23,6 +23,7 @@ type FriendsModalProps = {
 
 export default function FriendsModal({ open, onClose, friends, onRemove }: FriendsModalProps) {
   const [query, setQuery] = useState('');
+  const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
 
   // on clean d'abord puis on filtre
   const search = query.trim().toLowerCase();
@@ -33,39 +34,71 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
   // on vide la query avant de fermer 
   const handleClose = () => {
     setQuery('');
+    setConfirmingId(null);
     onClose();
+  };
+
+  // pour la conf de suppression 
+  const handleRemoveClick = (friend: Friend) => {
+    if (confirmingId === friend.id) {
+      onRemove(friend);
+      setConfirmingId(null);
+    } else {
+      setConfirmingId(friend.id);
+    }
   };
 
   return (
     <Modal open={open} onClose={handleClose} title="Mes amis">
       <SearchBar
         value={query}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setQuery(e.target.value)}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+          setQuery(e.target.value)
+        }
         placeholder="Rechercher un ami..."
         aria-label="Rechercher un ami"
       />
 
       <ul className="mt-4 max-h-80 overflow-y-auto">
         {filtered.length > 0 ? (
-          filtered.map((friend) => (
-            <li
-              key={friend.id}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"
-            >
-              <Avatar size="sm" src={friend.avatarUrl} alt={friend.username}>
-                {friend.username.charAt(0).toUpperCase()}
-              </Avatar>
-              <span className="flex-1 truncate font-medium">{friend.username}</span>
-              <button
-                type="button"
-                onClick={() => onRemove(friend)}
-                aria-label={`Supprimer ${friend.username} de mes amis`}
-                className="shrink-0 cursor-pointer rounded-full p-2 text-red-600 hover:bg-white"
+          filtered.map((friend) => {
+            const isConfirming = confirmingId === friend.id;
+
+            return (
+              <li
+                key={friend.id}
+                // Réinitialise la confirmation si la souris quitte la ligne
+                onMouseLeave={() => {
+                  if (isConfirming) setConfirmingId(null);
+                }}
+                className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"
               >
-                <UserMinus size={20} />
-              </button>
-            </li>
-          ))
+                <Avatar size="sm" src={friend.avatarUrl} alt={friend.username}>
+                  {friend.username.charAt(0).toUpperCase()}
+                </Avatar>
+                <span className="flex-1 truncate font-medium">
+                  {friend.username}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => handleRemoveClick(friend)}
+                  aria-label={
+                    isConfirming
+                      ? `Confirmer la suppression de ${friend.username}`
+                      : `Supprimer ${friend.username} de mes amis`
+                  }
+                  className={`shrink-0 cursor-pointer text-red-600 ${
+                    isConfirming
+                      ? 'rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white'
+                      : 'rounded-full p-2 hover:bg-white'
+                  }`}
+                >
+                  {isConfirming ? 'Supprimer ?' : <UserMinus size={20} />}
+                </button>
+              </li>
+            );
+          })
         ) : (
           <li className="px-3 py-2 text-sm text-slate-500">Aucun résultat</li>
         )}
