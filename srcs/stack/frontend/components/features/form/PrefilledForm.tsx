@@ -63,6 +63,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     const [tempFile, setTempFile] = useState<File | null>(null);
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
     const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
+    const [isConfirmingRemove, setIsConfirmingRemove] = useState(false);
 
     useEffect(() => {
         if (initialData != null) {
@@ -112,15 +113,31 @@ export default function PrefilledForm<T extends Record<string, any>>({
     setTempPreview(undefined);
     };
 
-    // La fonction pour gerer supp de pic 
+    // La fonction pour gerer supp de pic ( saans conf OK works)
+    // const handleRemovePhoto = () => {
+    // if (avatarUrl && avatarUrl.startsWith('blob:')) {
+    //     URL.revokeObjectURL(avatarUrl);
+    // }
+    // setAvatarUrl(undefined);
+    // setAvatarFile(null);
+    // setIsAvatarRemoved(true);
+    // };
+
+    // NEW VERSION avec confirmation de supp
     const handleRemovePhoto = () => {
+    if (!isConfirmingRemove) {
+        setIsConfirmingRemove(true);
+        return;
+    }
+
     if (avatarUrl && avatarUrl.startsWith('blob:')) {
         URL.revokeObjectURL(avatarUrl);
     }
     setAvatarUrl(undefined);
     setAvatarFile(null);
     setIsAvatarRemoved(true);
-};
+    setIsConfirmingRemove(false);
+    };
 
     const handleCloseModal = () => {
         if (tempPreview) URL.revokeObjectURL(tempPreview);
@@ -193,15 +210,21 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             Ajouter / modifier
                         </MiniButton>
 
-                        {avatarUrl && (
-                            <button
-                                type="button"
-                                onClick={handleRemovePhoto}
-                                className="cursor-pointer rounded-xl bg-red-700 px-4 py-1 text-xs font-normal text-white transition-colors hover:bg-red-800"
-                            >
-                                Supprimer la photo
-                            </button>
-                        )}
+                {avatarUrl && (
+                    <button
+                        type="button"
+                        onClick={handleRemovePhoto}
+                        onMouseLeave={() => setIsConfirmingRemove(false)}
+                        onBlur={() => setIsConfirmingRemove(false)}
+                        className={`cursor-pointer rounded-xl px-4 py-1 text-xs transition-colors ${
+                            isConfirmingRemove
+                                ? 'bg-red-800 font-semibold text-white'
+                                : 'bg-red-700 font-normal text-white hover:bg-red-800'
+                        }`}
+                    >
+                        {isConfirmingRemove ? 'Supprimer ?' : 'Supprimer'}
+                    </button>
+                )}
                     </div>
                 </section>
 

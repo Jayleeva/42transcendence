@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Plus } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 
@@ -15,10 +15,12 @@ type PhotoGalleryProps = {
   photos: Photo[];
   petName: string;
   isOwner?: boolean;
+  onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
+    const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
@@ -43,6 +45,24 @@ const handleCloseUpload = () => {
     setPreviewUrl(null);
 };
 
+// fermature de la modal de photo 
+const handleCloseSelected = () => {
+  setSelected(null);
+  setIsConfirmingDelete(false);
+};
+
+// Suppression en deux clics
+const handleDeleteClick = () => {
+  if (!selected) return;
+
+  if (!isConfirmingDelete) {
+    setIsConfirmingDelete(true);
+    return;
+  }
+
+  onDeletePhoto?.(selected);
+  handleCloseSelected();
+};
 
 if (photos.length === 0 && !isOwner) {
     return <p className="text-slate-500">Aucune photo pour le moment.</p>;
@@ -90,7 +110,7 @@ if (photos.length === 0 && !isOwner) {
         title={`Photo de ${petName}`}
         size="lg"
         >
-        {selected && (
+        {/* {selected && (
             // conteneur de 70% de l ecran
             <div className="relative h-[70vh] w-full">
             <Image
@@ -102,8 +122,43 @@ if (photos.length === 0 && !isOwner) {
             />
             </div>
         )}
-        </Modal>
+        </Modal> */}
 
+        {selected && (
+          <div className="flex flex-col gap-4">
+            <div className="relative h-[60vh] w-full">
+              <Image
+                src={selected.url}
+                alt={`Photo de ${petName}`}
+                fill
+                sizes="(min-width: 1024px) 800px, 100vw"
+                className="object-contain"
+              />
+            </div>
+
+            {isOwner && (
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={handleDeleteClick}
+                  onMouseLeave={() => setIsConfirmingDelete(false)}
+                  onBlur={() => setIsConfirmingDelete(false)}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
+                    isConfirmingDelete
+                      ? 'bg-red-800 font-semibold text-white'
+                      : 'bg-red-700 font-normal text-white hover:bg-red-700'
+                  }`}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>
+                    {isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </Modal>
 
         {/* upload d'une nouvelle photo */}
         <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
