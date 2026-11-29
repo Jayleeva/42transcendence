@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
-import { Users, Mail } from 'lucide-react';
+import { Users, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 
 
@@ -17,6 +17,7 @@ type StudentCardProps = {
   friends: Friend[];
   isOwner?: boolean;
   onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
+  onAddFriend?: (studentId: string | number) => void; // ca aussi pour le back
 };
 
 export default function StudentCard({ 
@@ -28,15 +29,28 @@ export default function StudentCard({
   friends = [],
   isOwner = false,
   onRemoveFriend, 
+  onAddFriend,
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<Friend[]>(friends);
+  // Nouvel état pour gérer l'affichage de la demande d'ami
+  const [isRequestSent, setIsRequestSent] = useState(false);
+
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
   
+  const pendingButtonStyle =
+    'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
+
   const handleRemove = (friendToRemove: Friend) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
     onRemoveFriend?.(friendToRemove); // Appelle de l'API ?? 
+  };
+
+  const handleAddFriend = () => {
+    if (isRequestSent) return;
+    setIsRequestSent(true);
+    onAddFriend?.(id); // appel API ici ?? 
   };
 
   return (
@@ -74,20 +88,35 @@ export default function StudentCard({
               Modifier le profil
             </Link>
           ) : (
-            <>
-              <Link href="/notifications" className={buttonStyle}>
-                <Users className="w-3.5 h-3.5" />
-                <span>Ajouter en ami</span>
-              </Link>
-              <Link href="/messages" className={buttonStyle}>
-                <Mail className="w-3.5 h-3.5" />
-                <span>Envoyer un message</span>
-              </Link>
-            </>
-          )}
+              <>
+                <button
+                  type="button"
+                  onClick={handleAddFriend}
+                  disabled={isRequestSent}
+                  className={isRequestSent ? pendingButtonStyle : buttonStyle}
+                >
+                  {isRequestSent ? (
+                    <>
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>Demande en attente</span>
+                    </>
+                  ) : (
+                    <>
+                      <Users className="w-3.5 h-3.5" />
+                      <span>Ajouter en ami</span>
+                    </>
+                  )}
+                </button>
+
+                <Link href="/messages" className={buttonStyle}>
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Envoyer un message</span>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
 
       <FriendsModal
         open={isFriendsOpen}
