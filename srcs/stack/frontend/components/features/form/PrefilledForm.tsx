@@ -61,7 +61,8 @@ export default function PrefilledForm<T extends Record<string, any>>({
     const [avatarUrl, setAvatarUrl] = useState<string | undefined>(initialData?.avatar);
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [tempFile, setTempFile] = useState<File | null>(null);
-    const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);
+    // un etat en plus pour check si avatar supp ou pas ?? check avec le back
+    const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
 
     useEffect(() => {
         if (initialData != null) {
@@ -86,16 +87,40 @@ export default function PrefilledForm<T extends Record<string, any>>({
         }
     };
 
+    //PREVIOUS VERSION 
+    // const handleConfirmPhoto = () => {
+    //     if (tempPreview && tempFile) {
+    //         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+    //         setAvatarUrl(tempPreview);
+    //         setAvatarFile(tempFile);
+    //     }
+    //     setIsModalOpen(false);
+    //     setTempFile(null);
+    //     setTempPreview(undefined);
+    // };
+
+    // TEST AVEC SUPP
     const handleConfirmPhoto = () => {
-        if (tempPreview && tempFile) {
-            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-            setAvatarUrl(tempPreview);
-            setAvatarFile(tempFile);
-        }
-        setIsModalOpen(false);
-        setTempFile(null);
-        setTempPreview(undefined);
+    if (tempPreview && tempFile) {
+        if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+        setAvatarUrl(tempPreview);
+        setAvatarFile(tempFile);
+        setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
+    }
+    setIsModalOpen(false);
+    setTempFile(null);
+    setTempPreview(undefined);
     };
+
+    // La fonction pour gerer supp de pic 
+    const handleRemovePhoto = () => {
+    if (avatarUrl && avatarUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(avatarUrl);
+    }
+    setAvatarUrl(undefined);
+    setAvatarFile(null);
+    setIsAvatarRemoved(true);
+};
 
     const handleCloseModal = () => {
         if (tempPreview) URL.revokeObjectURL(tempPreview);
@@ -122,6 +147,11 @@ export default function PrefilledForm<T extends Record<string, any>>({
         submittedFormData.forEach((value, key) => {
             data[key] = value === '' ? null : value;
         });
+
+        // Indique au back que la photo a été supprimée
+        if (isAvatarRemoved) {
+            data.avatar = null;
+        }
 
         // Note : Si votre API attend du JSON, avatarFile ne peut pas être envoyé tel quel.
         // Si votre API attend un FormData (multipart), passez `submittedFormData` au lieu de `JSON.stringify(data)`.
@@ -154,63 +184,81 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 <section className="flex flex-col items-start gap-4">
                     <h2 className="font-bold">Photo de profil</h2>
                     <Avatar src={avatarUrl} />
-                    <MiniButton
-                        type="button"
-                        variant="outline"
-                        onClick={() => setIsModalOpen(true)}
-                    >
-                        Ajouter / modifier
-                    </MiniButton>
+                    <div className="flex flex-col items-start gap-2">
+                        <MiniButton
+                            type="button"
+                            variant="outline"
+                            onClick={() => setIsModalOpen(true)}
+                        >
+                            Ajouter / modifier
+                        </MiniButton>
+
+                        {avatarUrl && (
+                            <button
+                                type="button"
+                                onClick={handleRemovePhoto}
+                                className="cursor-pointer rounded-xl bg-red-700 px-4 py-1 text-xs font-normal text-white transition-colors hover:bg-red-800"
+                            >
+                                Supprimer la photo
+                            </button>
+                        )}
+                    </div>
                 </section>
 
                 <h2 className="font-bold">Bio</h2>
-                <Textarea id="bio" name="bio" placeholder={bioPlaceholder} lastValue={savedData?.bio ?? initialData?.bio ?? null}/> 
+                <Textarea
+                    id="bio"
+                    name="bio"
+                    placeholder={bioPlaceholder}
+                    lastValue={savedData?.bio ?? initialData?.bio ?? null}
+                />
 
                 <h2 className="font-bold">Informations générales</h2>
                 <div className="flex flex-col gap-4">
                     {fields
-                    .filter((field) => field.name !== 'bio')
-                    .map((field) => (
-                        <div key={field.id}>
-                            {field.as === 'select' ? (
-                                <Select
-                                    id={field.id}
-                                    name={field.name}
-                                    label={field.label}
-                                    placeholder={field.placeholder ?? ''}
-                                    value={formData[field.name] ?? ''}
-                                    onChange={handleChange}
-                                    options={field.options ?? petTypes}
-                                />
-                            ) : field.as === 'textarea' ? (
-                                <Textarea
-                                    id={field.id}
-                                    name={field.name}
-                                    placeholder={field.placeholder ?? ''}
-                                    lastValue={formData[field.name] ?? ''}
-                                />
-                            ) : (
-                                <Input
-                                    id={field.id}
-                                    name={field.name}
-                                    type={field.type}
-                                    label={field.label}
-                                    value={formData[field.name] ?? ''}
-                                    disabled={field.disabled}
-                                    onChange={handleChange}
-                                />
-                            )}
-                        </div>
-                    ))}
+                        .filter((field) => field.name !== 'bio')
+                        .map((field) => (
+                            <div key={field.id}>
+                                {field.as === 'select' ? (
+                                    <Select
+                                        id={field.id}
+                                        name={field.name}
+                                        label={field.label}
+                                        placeholder={field.placeholder ?? ''}
+                                        value={formData[field.name] ?? ''}
+                                        onChange={handleChange}
+                                        options={field.options ?? petTypes}
+                                    />
+                                ) : field.as === 'textarea' ? (
+                                    <Textarea
+                                        id={field.id}
+                                        name={field.name}
+                                        placeholder={field.placeholder ?? ''}
+                                        lastValue={formData[field.name] ?? ''}
+                                    />
+                                ) : (
+                                    <Input
+                                        id={field.id}
+                                        name={field.name}
+                                        type={field.type}
+                                        label={field.label}
+                                        value={formData[field.name] ?? ''}
+                                        disabled={field.disabled}
+                                        onChange={handleChange}
+                                    />
+                                )}
+                            </div>
+                        ))}
                 </div>
+
                 <section className="flex flex-col items-start gap-4">
-                <MiniButton type={miniconf.type} variant={miniconf.variant}>
-                    {miniconf.name}
-                </MiniButton>
+                    <MiniButton type={miniconf.type} variant={miniconf.variant}>
+                        {miniconf.name}
+                    </MiniButton>
                 </section>
             </form>
 
-            {/* Modale placée en dehors du <form> comme indiqué dans votre commentaire */}
+            {/* Modale placée en dehors du <form> */}
             <Modal
                 open={isModalOpen}
                 onClose={handleCloseModal}
