@@ -151,5 +151,109 @@
             "Modal": {},
             "SearchModal": {}
         }
+    },
+
+    "Lib": {
+        "PetTypes": {
+            "DOG": "Chien",
+            "CAT": "Chat",
+            "BUNNY": "Lapin",
+            "BIRD": "Oiseau",
+            "HAMSTER": "Hamster",
+            "GINEAPIG": "Cochon d’Inde",
+            "MOUSE": "Souris",
+            "RAT": "Rat",
+            "FISH": "Poisson",
+            "LIZARD": "Lézard",
+            "SNAKE": "Serpent",
+            "TURTLE": "Tortue",
+            "OTHER": "Autre"
+        }
+    },
+
+    "Utils": {
+        "Types": {
+            "BasicProfileForm": {},
+            "DetailedProfileForm": {},
+            "EditPasswordForm": {},
+            "LoginForm": {},
+            "PetForm": {}
+        }
+    },
+
+    "Errors": {
+        "FIRSTNAME_INVALID_TYPE": "Type de prénom invalide",
+        "FIRSTNAME_REQUIRED": "Prénom obligatoire",
+        "FIRSTNAME_TOO_LONG": "Prénom trop long",
+
+        "LASTNAME_INVALID_TYPE": "Type de nom invalide",
+        "LASTNAME_REQUIRED": "Nom obligatoire",
+        "LASTNAME_TOO_LONG": "Nom trop long",
+        
+        "USERNAME_INVALID_TYPE": "Type de pseudo invalide",
+        "USERNAME_REQUIRED": "Pseudo obligatoire",
+        "USERNAME_INVALID_LENGTH": "Longueur du pseudo invalide",
+        "USERNAME_INVALID_FORMAT": "Format du pseudo invalide",
+
+        "EMAIL_REQUIRED": "Email obligatoire",
+        "EMAIL_INVALID_FORMAT": "Format d'email invalide",
+
+        "PASSWORD_INVALID_TYPE": "Type de mot de passe invalide",
+        "PASSWORD_REQUIRED": "Mot de passe obligatoire",
+        "PASSWORD_TOO_SHORT": "Mot de passe trop court",
+        "PASSWORD_TOO_LONG": "Mot de passe trop long",
+        "PASSWORD_NOT_SET": "Pas de mot de passe local (OAuth 42)",
+
+        "BIRTHDATE_REQUIRED": "Date de naissance requise",
+        "BIRTHDATE_INVALID_FORMAT": "Format de date de naissance invalide",
+        "BIRTHDATE_TOO_YOUNG": "Vous devez avoir au moins 18 ans",
+        "BIRTHDATE_IN_FUTURE": "La date de naissance ne peut pas être dans le futur",
+        "BIRTHDATE_ALREADY_SET": "Date de naissance déjà renseignée",
+        "INVALID_FILE_TYPE": "Format de fichier non autorisé",
+        "FILE_TOO_LARGE": "Fichier trop volumineux (10 Mo maximum)",
+        "FILE_REQUIRED": "Veuillez sélectionner un fichier",
+        
+        "INVALID_PET_TAG": "Cet animal ne peut pas être identifié dans la publication",
+        "INVALID_CREDENTIALS": "Email ou mot de passe incorrect",
+        "NOT_AUTHENTICATED": "Veuillez vous connecter",
+        "FORBIDDEN": "Action non autorisée",
+        
+        "USER_NOT_FOUND": "Utilisateur introuvable",
+        "POST_NOT_FOUND": "Publication introuvable",
+        "PET_NOT_FOUND": "Animal introuvable",
+        "COMMENT_NOT_FOUND": "Commentaire introuvable",
+        "CONVERSATION_NOT_FOUND": "Conversation introuvable",
+        "MESSAGE_NOT_FOUND": "Message introuvable",
+
+        "USERNAME_ALREADY_EXISTS": "Pseudo déjà utilisé",
+        "EMAIL_ALREADY_EXISTS": "Email déjà utilisé",
+        "ALREADY_LIKED": "Vous avez déjà aimé ce contenu",
+
+        "INTERNAL_SERVER_ERROR": "Une erreur est survenue. Veuillez réessayer.",
+        
+        "OAUTH_EMAIL_ALREADY_REGISTERED": "Votre adresse email 42 est déjà associée à un compte Lauzanimo",
+        "OAUTH_SESSION_CONFLICT": "Vous êtes déjà connecté à un autre compte Lauzanimo",
+        "OAUTH_ACCESS_DENIED": "Autorisation refusée",
+        "OAUTH_ACCOUNT_ALREADY_LINKED": "Ce compte 42 est déjà associé à un compte Lauzanimo",
+        
+        "PET_NAME_REQUIRED": "Nom de l'animal obligatoire",
+        "PET_NAME_TOO_LONG": "Le nom de l'animal ne doit pas dépasser 30 caractères",
+        "SPECIES_INVALID": "Espèce absente ou invalide",
+        "RACE_TOO_LONG": "La race ne doit pas dépasser 50 caractères",
+        "PET_NOT_OWNER": "Vous n'êtes pas le propriétaire de cet animal",
+        
+        "BIO_TOO_LONG": "La biographie ne doit pas dépasser 300 caractères",
+        
+        "SEARCH_TOO_LONG": "La recherche ne doit pas dépasser 50 caractères",
+        
+        "CANNOT_FRIEND_YOURSELF": "Vous ne pouvez pas vous ajouter vous-même en ami",
+        "FRIEND_REQUEST_FORBIDDEN": "Action non autorisée sur cette demande",
+        "FRIEND_REQUEST_NOT_FOUND": "Demande d'amitié introuvable",
+        "FRIENDSHIP_NOT_FOUND": "Relation d'amitié introuvable",
+        "ALREADY_FRIENDS": "Vous êtes déjà amis",
+        "FRIEND_REQUEST_ALREADY_EXISTS": "Une demande d'amitié est déjà en attente",
+        "FRIENDSHIP_ALREADY_EXISTS": "Une relation d'amitié existe déjà",
+        "FRIEND_REQUEST_NOT_PENDING": "Cette demande d'amitié n'est pas en attente",
+        "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée"
     }
 }
