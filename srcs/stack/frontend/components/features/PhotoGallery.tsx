@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, Heart } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 
@@ -16,11 +16,13 @@ type PhotoGalleryProps = {
   petName: string;
   isOwner?: boolean;
   onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
+  onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos, petName, isOwner = false, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+    const [likedIds, setLikedIds] = useState<(string | number)[]>([]);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
@@ -64,9 +66,25 @@ const handleDeleteClick = () => {
   handleCloseSelected();
 };
 
+// ici le j'aime pour les pic
+const handleToggleLike = () => {
+  if (!selected) return;
+
+  const alreadyLiked = likedIds.includes(selected.id);
+  if (alreadyLiked) {
+    setLikedIds((prev) => prev.filter((id) => id !== selected.id));
+  } else {
+    setLikedIds((prev) => [...prev, selected.id]);
+  }
+
+  onToggleLike?.(selected, !alreadyLiked);
+};
+
 if (photos.length === 0 && !isOwner) {
     return <p className="text-slate-500">Aucune photo pour le moment.</p>;
 }
+
+const isSelectedLiked = selected ? likedIds.includes(selected.id) : false;
 
   return (
     <>
@@ -110,19 +128,6 @@ if (photos.length === 0 && !isOwner) {
         title={`Photo de ${petName}`}
         size="lg"
         >
-        {/* {selected && (
-            // conteneur de 70% de l ecran
-            <div className="relative h-[70vh] w-full">
-            <Image
-                src={selected.url}
-                alt={`Photo de ${petName}`}
-                fill
-                sizes="(min-width: 1024px) 800px, 100vw"
-                className="object-contain"
-            />
-            </div>
-        )}
-        </Modal> */}
 
         {selected && (
           <div className="flex flex-col gap-4">
@@ -136,7 +141,7 @@ if (photos.length === 0 && !isOwner) {
               />
             </div>
 
-            {isOwner && (
+            {/* {isOwner && (
               <div className="flex justify-center">
                 <button
                   type="button"
@@ -156,6 +161,46 @@ if (photos.length === 0 && !isOwner) {
                 </button>
               </div>
             )}
+          </div>
+        )}
+      </Modal> */}
+
+      <div className="flex justify-center">
+              {isOwner ? (
+                <button
+                  type="button"
+                  onClick={handleDeleteClick}
+                  onMouseLeave={() => setIsConfirmingDelete(false)}
+                  onBlur={() => setIsConfirmingDelete(false)}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
+                    isConfirmingDelete
+                      ? 'bg-red-700 font-semibold text-white ring-2 ring-red-300'
+                      : 'bg-red-600 font-normal text-white hover:bg-red-700'
+                  }`}
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>
+                    {isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleToggleLike}
+                  aria-label={isSelectedLiked ? "Retirer le j'aime" : "J'aime"}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-medium text-white transition-all ${
+                    isSelectedLiked
+                      ? 'bg-pink-500 hover:bg-pink-600'
+                      : 'bg-brand hover:opacity-90'
+                  }`}
+                >
+                  <Heart
+                    className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`}
+                  />
+                  {!isSelectedLiked && <span>J&apos;aime</span>}
+                </button>
+              )}
+            </div>
           </div>
         )}
       </Modal>
