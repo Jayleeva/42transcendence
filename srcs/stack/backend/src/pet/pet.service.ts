@@ -165,6 +165,24 @@ export class PetService {
     return updated;
   }
 
+  async removeAvatar(userId: string, id: string): Promise<void> {
+    const pet = await this.assertOwner(userId, id);
+    if (!pet.avatar) return;
+
+    try {
+      await this.prisma.pet.update({ where: { id }, data: { avatar: null } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw petNotFound();
+      }
+      throw error;
+    }
+    await this.storage.remove(pet.avatar);
+  }
+
   async addPhoto(userId: string, id: string, buffer: Buffer) {
     await this.assertOwner(userId, id);
 

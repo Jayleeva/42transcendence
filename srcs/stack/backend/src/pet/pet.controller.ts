@@ -70,6 +70,15 @@ export class PetController {
     return this.petService.updateAvatar(userId, id, file.buffer);
   }
 
+  @Delete('pets/:id/avatar')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  removeAvatar(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+  ) {
+    return this.petService.removeAvatar(userId, id);
+  }
+
   @Post('pets/:id/photos')
   @UseFilters(new UploadExceptionFilter('photo'))
   @UseInterceptors(FileInterceptor('photo', imageUploadOptions('photo')))
