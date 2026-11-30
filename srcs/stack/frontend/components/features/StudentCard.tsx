@@ -9,6 +9,7 @@ import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { deleteReactDebugChannelForHtmlRequest } from 'next/dist/server/dev/debug-channel';
+import { FriendRequest } from '../ui/RequestsModal';
 
 
 type StudentCardProps = {
@@ -21,22 +22,6 @@ type StudentCardProps = {
   isOwner?: boolean;
   onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
 };
-
-type UserSummary = {
-  id: string;
-  username: string;
-  firstname: string;
-  lastname: string;
-  avatar: string | null;
-}
-
-type FriendRequest = {
-  id: string;
-  requester?: UserSummary;
-  receiver?: UserSummary;
-  status: string;
-  createdAt: Date;
-}
 
 export default function StudentCard({ 
   id, 

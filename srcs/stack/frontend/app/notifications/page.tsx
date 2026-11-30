@@ -1,8 +1,9 @@
 // a modif later juste pour test nav bar
-'use client';
 
-import { useState } from 'react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
+import RequestsModal, { FriendRequest } from '@/components/ui/RequestsModal';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotificationsClient from './NotificationsClient';
 
 // fake data juste poiur le testing 
 const MOCK_FRIENDS: Friend[] = [
@@ -13,14 +14,79 @@ const MOCK_FRIENDS: Friend[] = [
   { id: 5, username: 'Emma', avatarUrl: null },
 ];
 
-export default function TestFriendsPage() {
-  const [open, setOpen] = useState(false);
+export default async function TestFriendsPage() {
+  const [meRes, requestsRes] = await Promise.all([
+    callApiWithCookie('/api/users/me', 'GET'),
+    callApiWithCookie('/api/friend-requests', 'GET'),
+  ]);
+  const myId: string = meRes?.data?.id ?? '';
+
+  const allRequests: any[] = [
+    ...(requestsRes?.data?.sent ?? []),
+    ...(requestsRes?.data?.received ?? []),
+  ];
+
+  const initialRequests: FriendRequest[] = allRequests.filter(
+    (req) => req.status === 'PENDING'
+  );
+
+  const initialFriends: Friend[] = allRequests
+    .filter((req) => req.status === 'ACCEPTED')
+    .map((req) => {
+      const otherUser =
+        req.requester?.id === myId
+          ? req.receiver
+          : req.requester;
+
+      return {
+        id: otherUser?.id ?? req.id,
+        username: otherUser?.username ?? 'Utilisateur',
+        avatarUrl: otherUser?.avatar ?? otherUser?.avatarUrl ?? null,
+      };
+    });
+  
+  return (
+    <NotificationsClient
+      myId={myId}
+      initialFriends={initialFriends}
+      initialRequests={initialRequests}
+    />
+  );
+}
+/*  const [open, setOpen] = useState(false);
   const [friends, setFriends] = useState<Friend[]>(MOCK_FRIENDS);
 
   const handleRemove = (friend: Friend) => {
     setFriends((prev) => prev.filter((f) => f.id !== friend.id));
   };
 
+  const [openRequests, setOpenRequests] = useState(false);
+  const [requests, setRequests] = useState<FriendRequest[]>();
+
+  const handleRemoveRequests = (request: FriendRequest) => {
+    setFriends((prev) => prev.filter((f) => f.id !== request.id));
+  };
+
+  const me = await callApiWithCookie("/api/users/me", "GET");
+  const myId = me.data.id;
+  const allMyRequests = await callApiWithCookie("/api/friend-requests", "GET");
+
+  useEffect(() => {
+    const getNotif = async () => {
+  //    const myFriends = me.data.friends;
+       
+      const myPendingRequests = allMyRequests.data.filter((i:FriendRequest) => i.status === "PENDING");
+      const myFriends = allMyRequests.data.filter((i:FriendRequest) => i.status === "ACCEPTED");
+      if (myFriends !== undefined) {
+        setFriends(myFriends);
+      }
+      if (myPendingRequests !== undefined) {
+        setRequests(myPendingRequests);
+      }
+    };
+    getNotif();
+  }, [allMyRequests]);
+    
   return (
     <main className="p-8">
       <button
@@ -33,10 +99,10 @@ export default function TestFriendsPage() {
 
       <button
         type="button"
-        onClick={() => setFriends(MOCK_FRIENDS)}
-        className="ml-4 rounded-lg border px-4 py-2"
+        onClick={() => setOpenRequests(true)}
+        className="text-black underline"
       >
-        Réinitialiser
+        Mes demandes en attente
       </button>
 
       <FriendsModal
@@ -45,6 +111,14 @@ export default function TestFriendsPage() {
         friends={friends}
         onRemove={handleRemove}
       />
+      <RequestsModal
+        myId={myId}
+        open={openRequests}
+        onClose={() => setOpenRequests(false)}
+        requests={requests ?? []}
+        onRemove={handleRemoveRequests}
+      />
     </main>
   );
-}
+}*/
+
