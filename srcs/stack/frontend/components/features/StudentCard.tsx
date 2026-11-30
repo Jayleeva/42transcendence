@@ -34,6 +34,7 @@ export default function StudentCard({
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<Friend[]>(friends);
   const isFriend = isAlreadyFriend(isOwner, friends, id);
+  const [isPending, setIsPending] = useState(false); // = isAlreadyPending(isOwner, id);
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
   
@@ -45,10 +46,13 @@ export default function StudentCard({
   async function newFriendRequest(){
     const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
     console.log("request = ", request);
-    if (request.status === 201)
+    if (request.status === 201) {
       alert("Demande d'ami envoyée!");
-    else
+      setIsPending(true);
+    }
+    else {
       alert("Erreur");
+    }
   }
   async function newMessage(){
     /*const me = await callApiWithCookie("/api/users/me", "GET");
@@ -100,7 +104,7 @@ export default function StudentCard({
               </Link>
             ) : (
               <>
-              {!isFriend ? (
+              {!isFriend && !isPending ? (
                 <button onClick={newFriendRequest} className={buttonStyle}>
                   <Users className="w-3.5 h-3.5" />
                   <span>Ajouter en ami</span>
@@ -139,6 +143,21 @@ function isAlreadyFriend(isOwner: boolean, friends: Friend[], id: string | numbe
     return true;
 }
   
+
+/*async function isAlreadyPending(isOwner: boolean, id: string) {
+  function idMatches(friend: Friend) {
+    return friend.id === id;
+  }
+  if (isOwner)
+    return false;
+  const requests = await callApiWithCookie(`/api/friend-requests/${id}`, "GET");
+  const found = requests.data.find(idMatches)
+  console.log("found = ", found);
+  if (found === undefined)
+    return false;
+  else
+    return true;
+}*/
   /* 
 
 
