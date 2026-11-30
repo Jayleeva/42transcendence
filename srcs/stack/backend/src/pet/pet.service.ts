@@ -8,7 +8,11 @@ import { PrismaService } from '../prisma/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 import { UpdatePetDto } from './dto/update-pet.dto';
 import { CreatePetDto } from './dto/create-pet.dto';
-import { AVATAR_RESIZE, StorageService } from '../storage/storage.service';
+import {
+  PHOTO_RESIZE,
+  AVATAR_RESIZE,
+  StorageService,
+} from '../storage/storage.service';
 
 const petSelect = {
   id: true,
@@ -37,6 +41,16 @@ function petNotFound() {
   return new NotFoundException({
     statusCode: 404,
     errors: [{ field: 'id', code: 'PET_NOT_FOUND' }],
+  });
+}
+
+const MAX_PHOTOS = 30;
+const photoSelect = { id: true, image: true, createdAt: true } as const;
+
+function photoNotFound() {
+  return new NotFoundException({
+    statusCode: 404,
+    errors: [{ field: 'photoId', code: 'PHOTO_NOT_FOUND' }],
   });
 }
 
@@ -149,6 +163,83 @@ export class PetService {
     }
     await this.storage.remove(pet.avatar);
     return updated;
+  }
+
+  async addPhoto(userId: string, id: string, buffer: Buffer) {
+    await this.assertOwner(userId, id);
+
+    const count = await this.prisma.petPhoto.count({ where: { petId: id } });
+    if (count >= MAX_PHOTOS) {
+      throw new BadRequestException({
+        statusCode: 400,
+        errors: [{ field: 'photo', code: 'PHOTO_LIMIT_REACHED' }],
+      });
+    }
+    const image = await this.storage.saveImage(
+      buffer,
+      `users/${userId}/pets/${id}/photos`,
+      'photo',
+      PHOTO_RESIZE,
+    );
+    try {
+      return await this.prisma.petPhoto.create({
+        data: { image, petId: id },
+        select: photoSelect,
+      });
+    } catch (error) {
+      await this.storage.remove(image);
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2003'
+      ) {
+        throw petNotFound();
+      }
+      throw error;
+    }
+  }
+
+  async findPhotos(id: string) {
+    const pet = await this.prisma.pet.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!pet) {
+      throw petNotFound();
+    }
+    return this.prisma.petPhoto.findMany({
+      where: { petId: id },
+      select: photoSelect,
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  async removePhoto(
+    userId: string,
+    id: string,
+    photoId: string,
+  ): Promise<void> {
+    await this.assertOwner(userId, id);
+
+    const photo = await this.prisma.petPhoto.findFirst({
+      where: { id: photoId, petId: id },
+      select: { image: true },
+    });
+    if (!photo) {
+      throw photoNotFound();
+    }
+
+    try {
+      await this.prisma.petPhoto.delete({ where: { id: photoId } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw photoNotFound();
+      }
+      throw error;
+    }
+    await this.storage.remove(photo.image);
   }
 
   async remove(userId: string, id: string): Promise<void> {

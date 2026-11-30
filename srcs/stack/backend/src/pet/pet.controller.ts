@@ -17,7 +17,7 @@ import { PetService } from './pet.service';
 import { CreatePetDto } from './dto/create-pet.dto';
 import { SessionGuard } from '../auth/guards/session.guard';
 import { CurrentUserId } from '../auth/decorators/current-user-id.decorator';
-import { parseId } from '../common/pipes/parse-id.pipe';
+import { parseId, parsePhotoId } from '../common/pipes/parse-id.pipe';
 import { UpdatePetDto } from './dto/update-pet.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { fileRequired, imageUploadOptions } from '../upload/upload.options';
@@ -68,6 +68,33 @@ export class PetController {
   ) {
     if (!file) throw fileRequired('avatar');
     return this.petService.updateAvatar(userId, id, file.buffer);
+  }
+
+  @Post('pets/:id/photos')
+  @UseFilters(new UploadExceptionFilter('photo'))
+  @UseInterceptors(FileInterceptor('photo', imageUploadOptions('photo')))
+  addPhoto(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @UploadedFile() file: Express.Multer.File | undefined,
+  ) {
+    if (!file) throw fileRequired('photo');
+    return this.petService.addPhoto(userId, id, file.buffer);
+  }
+
+  @Get('pets/:id/photos')
+  findPhotos(@Param('id', parseId) id: string) {
+    return this.petService.findPhotos(id);
+  }
+
+  @Delete('pets/:id/photos/:photoId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  removePhoto(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Param('photoId', parsePhotoId) photoId: string,
+  ) {
+    return this.petService.removePhoto(userId, id, photoId);
   }
 
   @Delete('pets/:id')
