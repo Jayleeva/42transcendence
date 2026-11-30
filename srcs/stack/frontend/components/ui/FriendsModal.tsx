@@ -90,7 +90,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
                   }
                   className={`shrink-0 cursor-pointer text-red-600 ${
                     isConfirming
-                      ? 'rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white'
+                      ? 'rounded-full bg-red-700 px-3 py-1 text-xs font-semibold text-white'
                       : 'rounded-full p-2 hover:bg-white'
                   }`}
                 >

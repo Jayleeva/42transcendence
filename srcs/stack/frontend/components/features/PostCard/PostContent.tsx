@@ -11,7 +11,7 @@ export default function PostContent({ post }: { post: Post }) {
       )}
 
       {post.imageUrl && post.imageWidth && post.imageHeight && (
-        <div className="bg-gray-100">
+        <div className="bg-slate-200">
           <Image
             src={post.imageUrl}
             alt={post.text?.slice(0, 80) || 'Photo du post'}
@@ -25,3 +25,10 @@ export default function PostContent({ post }: { post: Post }) {
     </div>
   );
 }
+
+{/* 
+    Pour accessibilite :
+    On garde que les 80 premier char de la description du post
+    sinon on met juste photo du post pour pas laisser vide     
+*/}
+
