@@ -6,9 +6,9 @@ import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 
 // fake data juste poiur le testing 
 const MOCK_FRIENDS: Friend[] = [
-  { id: 1, username: 'Alice', avatarUrl: null },
-  { id: 2, username: 'Bob', avatarUrl: null },
-  { id: 3, username: 'Charlotte', avatarUrl: null },
+  { id: 1, username: 'Charlotte', avatarUrl: null },
+  { id: 2, username: 'Alice', avatarUrl: null },
+  { id: 3, username: 'Bob', avatarUrl: null },
   { id: 4, username: 'Dylan', avatarUrl: null },
   { id: 5, username: 'Emma', avatarUrl: null },
 ];
