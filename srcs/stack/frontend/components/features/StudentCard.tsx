@@ -64,8 +64,6 @@ export default function StudentCard({
   <div className="flex-1 min-w-0 flex flex-col gap-2">
     <h2 className="text-xl font-bold text-slate-800">{username}</h2>
 
-    {/* <p className="text-sm font-medium text-slate-500">👥 {nfriends} amis </p> */}
-
     <p className="text-sm font-medium text-slate-500">
             <Users className="inline-block w-4 h-4 text-brand align-text-bottom mr-1" />
             <button

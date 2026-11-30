@@ -100,7 +100,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     //     setTempPreview(undefined);
     // };
 
-    // TEST AVEC SUPP
+    // TEST AVEC SUPP OK works
     const handleConfirmPhoto = () => {
     if (tempPreview && tempFile) {
         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
@@ -113,6 +113,17 @@ export default function PrefilledForm<T extends Record<string, any>>({
     setTempPreview(undefined);
     };
 
+    {/* 
+        Explication :
+        Qd on selectionne une photo, pas encore envoyee sur le serveur
+        pour la previsualiser, on cree un URL temporaire avec URL.createObjectURL(file)
+        c'est une adresse locale temporaire
+        ex : blob:http://localhost:3000/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
+        verifie start with blob (blob = Binary Large Object)
+        on utilise URL.revokeObjectURL(url) pour liberer la memoire quand on change de photo ou ferme la modal
+        Si l'utilisateur change 10 fois de photo de profil d'affilée, le navigateur garderait les 10 images en mémoire    
+    */}
+
     // La fonction pour gerer supp de pic ( saans conf OK works)
     // const handleRemovePhoto = () => {
     // if (avatarUrl && avatarUrl.startsWith('blob:')) {
@@ -123,7 +134,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     // setIsAvatarRemoved(true);
     // };
 
-    // NEW VERSION avec confirmation de supp
+    // NEW VERSION avec confirmation de supp OK works
     const handleRemovePhoto = () => {
     if (!isConfirmingRemove) {
         setIsConfirmingRemove(true);

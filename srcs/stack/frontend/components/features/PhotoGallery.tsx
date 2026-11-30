@@ -80,6 +80,22 @@ const handleToggleLike = () => {
   onToggleLike?.(selected, !alreadyLiked);
 };
 
+{/* 
+    Explication :
+    Lorsque l'utilisateur clique sur le bouton "J'aime", on vérifie si la photo est déjà aimée.
+    On check si l'ID de la photot est deja ds le tableau likedIds.
+    Si oui, on la retire du tableau, on creer une new liste qui contient tout sauf la photo selectionnee.
+    Si non, on l'ajoute à la fin de la liste existante
+    On appelle ensuite la fonction onToggleLike passée en props pour mettre à jour le backend.
+
+    Comme ontogglelike est optionnel on utilise le chainage optionnnel (?.) pour l'appeler seulement si elle est définie.
+    si pas fourni elle vaut undefined
+    basically :
+    Est-ce que onToggleLike existe (est différent de null et undefined) ?
+    Oui : il exécute la fonction normalement.
+Non : il s'arrête proprement, ne fait rien et ne déclenche aucune erreur
+*/}
+
 if (photos.length === 0 && !isOwner) {
     return <p className="text-slate-500">Aucune photo pour le moment.</p>;
 }
@@ -197,7 +213,7 @@ const isSelectedLiked = selected ? likedIds.includes(selected.id) : false;
                   <Heart
                     className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`}
                   />
-                  {!isSelectedLiked && <span>J&apos;aime</span>}
+                  {!isSelectedLiked && <span>J'aime</span>}
                 </button>
               )}
             </div>
