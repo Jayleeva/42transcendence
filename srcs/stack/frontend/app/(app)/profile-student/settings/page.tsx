@@ -17,7 +17,7 @@ export const metadata={
 export default async function Page() {
   const userData = await callApiWithCookie('/api/users/me', 'GET');
 
-  if (!userData) {
+  if (!userData.ok) {
     redirect('/login');
   }
 
@@ -30,7 +30,7 @@ export default async function Page() {
           Modifier le profil
         </h1>
 
-        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields} miniconf={detailedProfileConf} endpoint={"/api/users/me"} initialData={userData} />
+        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields} miniconf={detailedProfileConf} endpoint={"/api/users/me"} initialData={userData.data} />
 
         {/* FORMULAIRE 3 : Changement de mot de passe*/}
         <section className="flex flex-col gap-4">

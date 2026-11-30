@@ -40,8 +40,8 @@ export default function SearchModal() {
         const data = await callApiWithCookie('/api/users', 'GET');
 
         // 3. On vérifie que "data" est bien un tableau avant de faire .filter()
-        if (Array.isArray(data)) {
-          const filtered = data.filter((r: any) =>
+        if (Array.isArray(data.data)) {
+          const filtered = data.data.filter((r: any) =>
             r.username?.toLowerCase().includes(cleanSearch)
           );
           setResults(filtered);

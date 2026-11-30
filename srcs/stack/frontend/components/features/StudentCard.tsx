@@ -11,7 +11,7 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
 
 type StudentCardProps = {
-  id: string | number;
+  id: string;
   username: string;
   photoUrl?: string | null;
   bio?: string | null;
@@ -33,6 +33,7 @@ export default function StudentCard({
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<Friend[]>(friends);
+  const isFriend = isAlreadyFriend(isOwner, friends, id);
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
   
@@ -41,11 +42,16 @@ export default function StudentCard({
     onRemoveFriend?.(friendToRemove); // Appelle de l'API ?? 
   };
 
-  function newFriendRequest(){
-
+  async function newFriendRequest(){
+    const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
+    console.log("request = ", request);
+    if (request.status === 201)
+      alert("Demande d'ami envoyée!");
+    else
+      alert("Erreur");
   }
   async function newMessage(){
-    const me = await callApiWithCookie("/api/users/me", "GET");
+    /*const me = await callApiWithCookie("/api/users/me", "GET");
     const myConvs = await callApiWithCookie("/api/conversations/", "GET");
     let path; 
     if ((const oldConv = ) !== null) { // si deja conversation avec cette personne
@@ -54,9 +60,9 @@ export default function StudentCard({
     else {
       const data = {id, me.id};
       const newConv = await callApiWithCookie("/api/conversations/", "POST", JSON.stringify(data));
-      path = `/messages/${oldConv.id}`;
+      path = `/messages/${newConv.id}`;
     }
-    redirect(path);
+    redirect(path);*/
   }
   return (
   <>
@@ -94,14 +100,17 @@ export default function StudentCard({
               </Link>
             ) : (
               <>
+              {!isFriend ? (
                 <button onClick={newFriendRequest} className={buttonStyle}>
                   <Users className="w-3.5 h-3.5" />
                   <span>Ajouter en ami</span>
                 </button>
+              ) : (
                 <button onClick={newMessage} className={buttonStyle}>
                   <Mail className="w-3.5 h-3.5" />
                   <span>Envoyer un message</span>
                 </button>
+              )}
               </>
             )}
           </div>
@@ -116,7 +125,24 @@ export default function StudentCard({
   </>);
 }  
 
-{/* 
+function isAlreadyFriend(isOwner: boolean, friends: Friend[], id: string | number) {
+  function idMatches(friend: Friend) {
+    return friend.id === id;
+  }
+  if (isOwner)
+    return false;
+  const found = friends.find(idMatches)
+  console.log("found = ", found);
+  if (found === undefined)
+    return false;
+  else
+    return true;
+}
+  
+  /* 
+
+
+
   changer les 2 href avec le chemin correct pour les actions
   add friends ? comment on fait ( pour l'instant je renvoie sur les notif pour pas d'erreur 404)
   mais pour les friend changer avec un boutton on click pour appel API ? 
@@ -125,4 +151,4 @@ export default function StudentCard({
   Envoyer un message : pour l'instant renvoie sur le lien de la messagerie 
   Mais pareil, creer une action qui creer une conv avec le user et renvoie sur cette page ? 
   verif aussi la logique de pouvoir envoyer un mess seulement si on est deja friends
-*/}
+*/

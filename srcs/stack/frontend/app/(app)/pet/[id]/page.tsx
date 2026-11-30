@@ -38,20 +38,20 @@ export default async function Page({
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-    <h1 className="font-display text-6xl font-bold text-center">{petData?.name} </h1>
+    <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
       <PetCard 
-        id={petData?.id} 
-        type={petData?.type} 
-        race={petData?.race} 
-        photoUrl={petData?.photoUrl} 
-        birthDate={petData?.birthDate} 
-        bio={petData?.bio} 
-        isOwner={petData?.isOwner}
-        ownerID={petData?.owner.id}
-        ownerUsername={petData?.owner.username} >
+        id={petData.data?.id} 
+        type={petData.data?.type} 
+        race={petData.data?.race} 
+        photoUrl={petData.data?.photoUrl} 
+        birthDate={petData.data?.birthDate} 
+        bio={petData.data?.bio} 
+        isOwner={petData.data?.isOwner}
+        ownerID={petData.data?.owner.id}
+        ownerUsername={petData.data?.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery photos={photos} petName={petData?.name} isOwner={petData?.isOwner} />
+    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );
