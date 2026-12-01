@@ -53,6 +53,3 @@ export default async function Page({
     </main>
   );
 }
-
-// attention changer le titre pour {pet.name} ??? 
-// codé en dur ici mais a connecter avec le back 
