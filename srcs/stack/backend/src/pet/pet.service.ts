@@ -44,7 +44,7 @@ function petNotFound() {
   });
 }
 
-const MAX_PHOTOS = 30;
+const MAX_PHOTOS = 28;
 const photoSelect = { id: true, image: true, createdAt: true } as const;
 
 function photoNotFound() {
