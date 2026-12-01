@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
-import { Users, Mail } from 'lucide-react';
+import { Users, UserMinus, Mail } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
@@ -27,11 +27,11 @@ export default function StudentCard({
   isOwner,
   onRemoveFriend, 
   }: StudentCardProps) {
-  //const friends = await getFriends(isOwner, id);
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<Friend[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
+  const [isReceiver, setIsReceiver] = useState(false); 
   const [requestId, setRequestId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -42,15 +42,21 @@ export default function StudentCard({
     getFriends_();
 
     const checkPendingStatus = async () => {
-      const reqStatus = await findPendingRequest(id);
-      console.log("isalreadypending = ", reqStatus);
-      if (reqStatus === undefined) {
+      const req = await findPendingRequest(id);
+      console.log("isalreadypending = ", req);
+      if (req === undefined) {
         setIsPending(false);
         setRequestId(null);
       }
       else {
         setIsPending(true);
-        setRequestId(reqStatus.id);
+        setRequestId(req.id);
+        if (req.receiver.id === id) {
+          setIsReceiver(true);
+        }
+        else {
+          setIsReceiver(false);
+        }
       }
       const already = friendList.some((f: Friend) => f.id === id);
       setIsFriend(already);
@@ -162,8 +168,12 @@ export default function StudentCard({
                 </button>
               ) : isPending ? (
                 <button onClick={() => deleteRequest(requestId)} className={redButtonStyle}>
-                  <Users className="w-3.5 h-3.5" />
-                  <span>Annuler ou refuser la demande d'ami</span>
+                  <UserMinus className="w-3.5 h-3.5" />
+                  {isReceiver ? (
+                    <span>Annuler la demande d'ami</span>
+                  ) : (
+                    <span>Refuser la demande d'ami</span>
+                  )}
                 </button>
               ) : (
                 <>

@@ -3,6 +3,7 @@ import Modal from '@/components/ui/Modal';
 import { useState } from 'react';
 import { UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
+import { request } from 'http';
 
 type UserSummary = {
   id: string;
@@ -36,7 +37,7 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
   const handleClose = () => {
     onClose();
   };
-
+  
   const onAcceptRequest = (request: FriendRequest) => {
     console.log("Demande acceptée!");
     onRemoveRequest(request);
@@ -51,7 +52,7 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
     <Modal open={open} onClose={handleClose} title="Mes demandes en attente">
       <ul className="mt-4 max-h-80 overflow-y-auto">
         {requests.length > 0 ? (
-          requests.map((request) => (
+          requests.map((request:FriendRequest) => (
             <li
               key={request.id}
               className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"

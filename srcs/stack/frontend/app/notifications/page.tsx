@@ -12,14 +12,14 @@ export default async function TestFriendsPage() {
   ]);
   const myId: string = meRes?.data?.id ?? '';
 
+  const initialRequests: FriendRequest[] = requestsRes?.data?.received
+    .filter((req:FriendRequest) => req.status === 'PENDING');
+
   const allRequests: any[] = [
     ...(requestsRes?.data?.sent ?? []),
     ...(requestsRes?.data?.received ?? []),
   ];
   console.log("allrequests = ", allRequests);
-
-  const initialRequests: FriendRequest[] = allRequests
-    .filter((req) => req.status === 'PENDING');
 
   const initialFriends: Friend[] = allRequests
     .filter((req) => req.status === 'ACCEPTED')
