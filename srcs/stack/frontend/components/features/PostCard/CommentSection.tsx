@@ -41,6 +41,8 @@ export default function CommentSection({ comments, onAdd }: CommentSectionProps)
               username={c.username}
               avatarUrl={c.avatarUrl}
               text={c.text}
+              isOwnComment={true}
+            //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
             />
           ))}
         </ul>
