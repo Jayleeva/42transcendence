@@ -1,4 +1,140 @@
 {
+    "App": {
+        "Privacy": {
+            "Page": {
+                "title": "Privacy Policy",
+                "lastUpdate": "Last updated: 24 October 2026",
+                "Introduction": {
+                    "paragraph1": "Lauzanimo is a social network developed as part of a student project by a team of five developers from 42.",
+                    "paragraph2": "This Privacy Policy explains what personal data may be collected when you use Lauzanimo, why it is used and what rights you have regarding this data."
+                },
+                "DataController": {
+                    "title": "1. Data Controller",
+                    "paragraph1": "Lauzanimo is a student project developed by a team of five students from 42.",
+                    "paragraph2": "As part of the project, personal data is processed solely to enable the operation and testing of the social network.",
+                    "paragraph3": "For any questions regarding the protection of your data or the exercise of your rights, you can contact the project team using the contact method provided on the Lauzanimo website."
+                },
+                "Eligibility": {
+                    "title": "2. Who can use Lauzanimo?",
+                    "paragraph1": "Lauzanimo is primarily intended for current and former students of 42, regardless of their campus.",
+                    "paragraph2": "Technically, registration is also available to anyone with a valid email address. The use of Lauzanimo is therefore not technically restricted to current or former students of 42.",
+                    "paragraph3": "As Lauzanimo is a student project, the service is currently publicly accessible on the Internet."
+                },
+                "PersonalData": {
+                    "title": "3. Personal Data Collected",
+                    "paragraph1": "Depending on the features used, Lauzanimo may collect or process the following data, among others:",
+                    "items": {
+                        "fullName": "first and last name;",
+                        "email": "email address;",
+                        "username": "username;",
+                        "profilePicture": "profile picture;",
+                        "petInformation": "information about pets, such as their name, age, species or breed;",
+                        "userContent": "photos and other content published by the user;",
+                        "postsAndComments": "posts and comments;",
+                        "interactions": "likes and other interactions;",
+                        "friendsAndFollowers": "list of friends or followed accounts;",
+                        "privateMessages": "private messages sent to other users;",
+                        "notifications": "notifications related to the use of the service."
+                    },
+                    "paragraph2": "Some data may be necessary for the operation of the account, while other data is voluntarily provided by the user."
+                },
+                "AccountCreation": {
+                    "title": "4. Account Creation",
+                    "paragraph1": "A Lauzanimo account can be created:",
+                    "items": {
+                        "emailAndPassword": "using an email address and a password;",
+                        "authentication42": "or, when this feature is available, using the 42 authentication system."
+                    },
+                    "paragraph2": "When the user chooses external authentication, certain information necessary for account creation and identification may be transmitted to Lauzanimo by the relevant authentication service."
+                },
+                "DataUsage": {
+                    "title": "5. Use of Data",
+                    "paragraph1": "The collected data is primarily used to:",
+                    "items": {
+                        "accountManagement": "create and manage user accounts;",
+                        "authentication": "allow users to log in;",
+                        "profileDisplay": "display the user profile;",
+                        "contentPublishing": "enable the publication and display of content;",
+                        "userInteractions": "enable interactions between users;",
+                        "privateMessages": "enable the sending and receiving of private messages;",
+                        "notifications": "send notifications related to account activity;",
+                        "security": "ensure the security and proper functioning of the service;",
+                        "abusePrevention": "detect and prevent misuse of the service;",
+                        "maintenance": "maintain and improve the project."
+                    },
+                    "paragraph2": "Data is not used for personalised advertising purposes, and Lauzanimo does not sell its users' personal data."
+                },
+                "PublishedContent": {
+                    "title": "6. Published Content",
+                    "paragraph1": "Lauzanimo allows users to publish content including text, photos and information about their pets.",
+                    "paragraph2": "Content published in public areas of the social network may be viewed by other Lauzanimo users.",
+                    "paragraph3": "Users should therefore avoid publishing personal information that they do not wish to make accessible to other users.",
+                    "paragraph4": "Private messages exchanged between users are intended for the participants in the conversation and are not publicly displayed on the user's profile."
+                },
+                "PetData": {
+                    "title": "7. Pet Data",
+                    "paragraph1": "Lauzanimo allows users to share information about their pets, such as their name, age, species, breed or photo.",
+                    "paragraph2": "This information may indirectly be considered personal data when it allows a person to be identified or characterised.",
+                    "paragraph3": "Users remain responsible for the information they choose to publish about their pets and must ensure that they have the necessary rights to the photos or other content they upload."
+                },
+                "DataRetention": {
+                    "title": "8. Data Retention",
+                    "paragraph1": "Data is retained for as long as necessary for the operation of the account and the service.",
+                    "paragraph2": "When a user deletes their account, Lauzanimo aims to delete or anonymise the personal data associated with the account, except for data that may need to be retained for legal, security or evidentiary purposes.",
+                    "paragraph3": "The exact technical procedures for deletion may depend on the infrastructure used by Lauzanimo."
+                },
+                "Hosting": {
+                    "title": "9. Hosting and Technical Service Providers",
+                    "paragraph1": "Lauzanimo uses hosting and infrastructure services necessary for its operation.",
+                    "paragraph2": "As part of the project, data is hosted on infrastructure used by 42 and/or a hosting provider such as Infomaniak.",
+                    "paragraph3": "Data may therefore be processed by technical service providers acting on behalf of the project, solely to the extent necessary for the operation, maintenance or security of the service.",
+                    "paragraph4": "Information regarding the infrastructure and service providers used may be clarified or updated once the final project architecture has been established."
+                },
+                "Security": {
+                    "title": "10. Security",
+                    "paragraph1": "The Lauzanimo team implements reasonable technical and organisational measures to protect personal data against unauthorised access, loss, alteration or disclosure.",
+                    "paragraph2": "However, no service accessible on the Internet can guarantee absolute security.",
+                    "paragraph3": "Users must also protect their login credentials and must not disclose their password to third parties."
+                },
+                "DataSharing": {
+                    "title": "11. Data Sharing",
+                    "paragraph1": "Lauzanimo does not sell its users' personal data.",
+                    "paragraph2": "Data may be accessible to other users when necessary for the operation of the social network, particularly information and content voluntarily published on a profile or in public areas.",
+                    "paragraph3": "Certain data may also be processed by technical service providers necessary for hosting, authentication or the operation of the service.",
+                    "paragraph4": "No data is intended to be disclosed for commercial or advertising purposes."
+                },
+                "Cookies": {
+                    "title": "12. Cookies and Similar Technologies",
+                    "paragraph1": "Lauzanimo may use cookies or similar technologies necessary for the operation of the website, particularly to maintain a user session or ensure the security of the service.",
+                    "paragraph2": "If cookies that are not necessary for the operation of the service are added in the future, appropriate information will be provided regarding their use and consent will be obtained where required."
+                },
+                "UserRights": {
+                    "title": "13. Your Rights",
+                    "paragraph1": "In accordance with applicable Swiss data protection legislation, you have certain rights regarding your personal data, subject to the conditions provided by law.",
+                    "paragraph2": "In particular, you may request:",
+                    "items": {
+                        "information": "information about the personal data concerning you that is being processed;",
+                        "access": "access to your data;",
+                        "rectification": "the correction of inaccurate or incomplete data;",
+                        "deletion": "the deletion of your data when the legal conditions are met;",
+                        "restrictionAndObjection": "the restriction of or objection to certain processing activities, where these rights are applicable."
+                    },
+                    "paragraph3": "You may also withdraw your consent when the processing is based on it.",
+                    "paragraph4": "To exercise your rights or ask a question regarding your data, you can contact the Lauzanimo team using the contact method provided on the website."
+                },
+                "PolicyChanges": {
+                    "title": "14. Changes to This Policy",
+                    "paragraph1": "This Privacy Policy may be amended to reflect changes to Lauzanimo, its features or applicable legislation.",
+                    "paragraph2": "The version published on the website is the version currently in force."
+                },
+                "Contact": {
+                    "title": "15. Contact",
+                    "paragraph1": "For any questions regarding this Privacy Policy or the processing of your personal data, you can contact the Lauzanimo development team using the contact method provided on the website."
+                }
+            }
+        }
+    },
+
     "Components": {
         "Layout": {
             "Footer": {
