@@ -9,6 +9,7 @@ import {
   Param,
   ParseUUIDPipe,
   BadRequestException,
+  Query,
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { MessagingService } from './messaging.service';
@@ -16,6 +17,7 @@ import { SessionGuard } from '../auth/guards/session.guard';
 import { CurrentUserId } from '../auth/decorators/current-user-id.decorator';
 import { CreateConversationDto } from './dto/create-conversation.dto';
 import { CreateMessageDto } from './dto/create-message.dto';
+import { PaginationDto } from './dto/pagination.dto';
 
 @Controller('conversations')
 export class MessagingController {
@@ -81,8 +83,13 @@ export class MessagingController {
       }),
     )
     conversationId: string,
+    @Query() pagination: PaginationDto,
   ) {
-    return this.messagingService.getMessages(userId, conversationId);
+    return this.messagingService.getMessages(
+      userId,
+      conversationId,
+      pagination.cursor,
+    );
   }
 
   @Post(':id/messages')
