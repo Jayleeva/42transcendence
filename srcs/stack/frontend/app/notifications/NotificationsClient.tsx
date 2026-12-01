@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import RequestsModal, { FriendRequest } from '@/components/ui/RequestsModal';
+import { redirect } from 'next/dist/server/api-utils';
 
 type NotificationsClientProps = {
   myId: string;
@@ -15,6 +16,7 @@ export default function NotificationsClient({
   initialFriends,
   initialRequests,
 }: NotificationsClientProps) {
+
   const [open, setOpen] = useState(false);
   const [friends, setFriends] = useState<Friend[]>(initialFriends);
 
@@ -58,7 +60,7 @@ export default function NotificationsClient({
         open={openRequests}
         onClose={() => setOpenRequests(false)}
         requests={requests}
-        onRemove={handleRemoveRequests}
+        onRemoveRequest={handleRemoveRequests}
       />
     </main>
   );

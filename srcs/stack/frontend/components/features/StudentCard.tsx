@@ -8,18 +8,14 @@ import { Users, Mail } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { deleteReactDebugChannelForHtmlRequest } from 'next/dist/server/dev/debug-channel';
 import { FriendRequest } from '../ui/RequestsModal';
-
 
 type StudentCardProps = {
   id: string;
   username: string;
   photoUrl?: string | null;
   bio?: string | null;
-  nfriends: number | 0; // check si on remplace nfriend par le tableau below
-  friends: Friend[];
-  isOwner?: boolean;
+  isOwner: boolean;
   onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
 };
 
@@ -28,18 +24,23 @@ export default function StudentCard({
   username, 
   photoUrl, 
   bio, 
-  nfriends,
-  friends = [],
   isOwner,
   onRemoveFriend, 
   }: StudentCardProps) {
+  //const friends = await getFriends(isOwner, id);
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
-  const [friendList, setFriendList] = useState<Friend[]>(friends);
+  const [friendList, setFriendList] = useState<Friend[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [requestId, setRequestId] = useState<string | null>(null);
 
   useEffect(() => {
+    const getFriends_ = async () => {
+      const friends = await getFriends(isOwner, id);
+      setFriendList(friends);
+    };
+    getFriends_();
+
     const checkPendingStatus = async () => {
       const reqStatus = await findPendingRequest(id);
       console.log("isalreadypending = ", reqStatus);
@@ -51,7 +52,7 @@ export default function StudentCard({
         setIsPending(true);
         setRequestId(reqStatus.id);
       }
-      const already = friends.some((f: Friend) => f.id === id);
+      const already = friendList.some((f: Friend) => f.id === id);
       setIsFriend(already);
     };
 
@@ -205,6 +206,21 @@ async function findPendingRequest(id: string): Promise<FriendRequest | undefined
         request.requester?.id === id) &&
       request.status === 'PENDING'
   );
+}
+
+async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
+  const url = isOwner ? "/api/friend-requests/" : `/api/friend-requests/${id}`;
+  const requestsRes = await callApiWithCookie(url, 'GET');
+
+  const allRequests: any[] = [
+    ...(requestsRes?.data?.sent ?? []),
+    ...(requestsRes?.data?.received ?? []),
+  ];
+
+  const friendsList: Friend[] = allRequests
+    .filter((req) => req.status === 'ACCEPTED');
+
+    return friendsList;
 }
   /* 
 
