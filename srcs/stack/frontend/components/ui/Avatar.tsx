@@ -18,6 +18,9 @@ type AvatarProps = {
 export default function Avatar({ src, alt, size = 'lg', children }: AvatarProps) {
   const s = AVATAR_SIZES[size];
 
+  // modif pour initale 
+  const Initial = alt?.trim().charAt(0).toUpperCase();
+
   return (
     <div className={`relative ${s.box} shrink-0 overflow-hidden rounded-full bg-gray-200`}>
       {src ? (
@@ -30,7 +33,7 @@ export default function Avatar({ src, alt, size = 'lg', children }: AvatarProps)
         />
       ) : (
         <div className={`flex h-full w-full items-center justify-center text-gray-500 ${s.text}`}>
-          {children || '?'}
+          {children || Initial || '?'}
         </div>
       )}
     </div>
