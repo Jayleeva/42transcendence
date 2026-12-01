@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Heart, MessageCircle } from 'lucide-react';
+import { Heart, MessageCircle, PawPrint } from 'lucide-react';
 
 type PostActionsProps = {
   likes: number;
@@ -26,7 +26,7 @@ export default function PostActions({
         aria-label={liked ? 'Retirer le like' : 'Aimer'}
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-pink-500"
       >
-        <Heart
+        <PawPrint
           size={20}
           className={liked ? 'fill-pink-500 text-pink-500' : ''}
         />

@@ -16,9 +16,11 @@ export default function ConversationItem({ id, username, photoUrl, time }: Conve
       href={`/messages/${id}`}
       className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-brand"
     >
-      <Avatar src={photoUrl} alt={username} size="sm">
-        {username.charAt(0).toUpperCase()}
-      </Avatar>
+      <div className="rounded-full ring-2 ring-green-500 ring-offset-2">
+        <Avatar src={photoUrl} alt={username} size="sm">
+          {username.charAt(0).toUpperCase()}
+        </Avatar>
+      </div>
       <span className="flex-1 truncate font-medium">{username}</span>
       {time && <span className="shrink-0 text-xs text-slate-500">{time}</span>}
     </Link>

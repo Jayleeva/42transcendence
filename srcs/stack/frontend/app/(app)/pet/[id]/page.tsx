@@ -14,10 +14,10 @@ export const metadata={
 
 // hard code a remplacer par le back end
 const photos = [
-  { id: 1, url: '/images-test/milo-couch.jpg' },
-  { id: 2, url: '/images-test/milo-beach.jpg' },
-  { id: 3, url: '/images-test/milo-sunset.jpg' },
-  { id: 4, url: '/images-test/milo-mountain.jpg' },
+  { id: 1, url: '/images-test/milo-couch.jpg', likes: 5, isLiked: true },
+  { id: 2, url: '/images-test/milo-beach.jpg', likes: 3, isLiked: false },
+  { id: 3, url: '/images-test/milo-sunset.jpg', likes: 10, isLiked: true },
+  { id: 4, url: '/images-test/milo-mountain.jpg', likes: 7, isLiked: false },
 ];
 
 export default async function Page({

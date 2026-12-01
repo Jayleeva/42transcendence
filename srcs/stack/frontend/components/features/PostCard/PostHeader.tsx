@@ -18,7 +18,7 @@ export default function PostHeader({ author, createdAt }: PostHeaderProps) {
         {author.username.charAt(0).toUpperCase()}
       </Avatar>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium">{author.username}</p>
+        <p className="truncate font-bold">{author.username}</p>
         <p className="text-xs text-slate-500">{date}</p>
       </div>
     </header>

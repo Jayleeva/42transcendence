@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Plus, Trash2, Heart } from 'lucide-react';
+import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 
 export type Photo = {
   id: string | number;
   url: string;
+  likes?: number;     // nombre total de likes, vient du backend
+  isLiked?: boolean;  // si c'est deja like ou pas
 };
 
 type PhotoGalleryProps = {
@@ -22,10 +24,18 @@ type PhotoGalleryProps = {
 export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
-    const [likedIds, setLikedIds] = useState<(string | number)[]>([]);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+
+    // pour le compteru de like
+    const [likeState, setLikeState] = useState<
+      Record<string | number, { liked: boolean; count: number }>
+    >({});
+
+    // état courant d'une photo 
+    const getLike = (photo: Photo) =>
+      likeState[photo.id] ?? { liked: photo.isLiked ?? false, count: photo.likes ?? 0 };
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -66,41 +76,30 @@ const handleDeleteClick = () => {
   handleCloseSelected();
 };
 
-// ici le j'aime pour les pic
-const handleToggleLike = () => {
-  if (!selected) return;
 
-  const alreadyLiked = likedIds.includes(selected.id);
-  if (alreadyLiked) {
-    setLikedIds((prev) => prev.filter((id) => id !== selected.id));
-  } else {
-    setLikedIds((prev) => [...prev, selected.id]);
-  }
 
-  onToggleLike?.(selected, !alreadyLiked);
-};
+  // NOUVELLE VERSION POUR CONPTEUR DE LIKE
+  const handleToggleLike = () => {
+    if (!selected) return;
 
-{/* 
-    Explication :
-    Lorsque l'utilisateur clique sur le bouton "J'aime", on vérifie si la photo est déjà aimée.
-    On check si l'ID de la photot est deja ds le tableau likedIds.
-    Si oui, on la retire du tableau, on creer une new liste qui contient tout sauf la photo selectionnee.
-    Si non, on l'ajoute à la fin de la liste existante
-    On appelle ensuite la fonction onToggleLike passée en props pour mettre à jour le backend.
+    const { liked, count } = getLike(selected);
 
-    Comme ontogglelike est optionnel on utilise le chainage optionnnel (?.) pour l'appeler seulement si elle est définie.
-    si pas fourni elle vaut undefined
-    basically :
-    Est-ce que onToggleLike existe (est différent de null et undefined) ?
-    Oui : il exécute la fonction normalement.
-Non : il s'arrête proprement, ne fait rien et ne déclenche aucune erreur
-*/}
+    setLikeState((prev) => ({
+      ...prev,
+      [selected.id]: { liked: !liked, count: count + (liked ? -1 : 1) },
+    }));
+
+    onToggleLike?.(selected, !liked); // appel API here
+  };
 
 if (photos.length === 0 && !isOwner) {
     return <p className="text-slate-500">Aucune photo pour le moment.</p>;
 }
 
-const isSelectedLiked = selected ? likedIds.includes(selected.id) : false;
+
+const { liked: isSelectedLiked, count: likeCount } = selected
+  ? getLike(selected)
+  : { liked: false, count: 0 };
 
   return (
     <>
@@ -137,89 +136,68 @@ const isSelectedLiked = selected ? likedIds.includes(selected.id) : false;
         )}
       </div>
 
+
         {/* photo agrandie */}
         <Modal
-        open={selected !== null}
-        onClose={() => setSelected(null)}
-        title={`Photo de ${petName}`}
-        size="lg"
+          open={selected !== null}
+          onClose={handleCloseSelected}
+          title={`Photo de ${petName}`}
+          size="lg"
         >
-
-        {selected && (
-          <div className="flex flex-col gap-4">
-            <div className="relative h-[60vh] w-full">
-              <Image
-                src={selected.url}
-                alt={`Photo de ${petName}`}
-                fill
-                sizes="(min-width: 1024px) 800px, 100vw"
-                className="object-contain"
-              />
-            </div>
-
-            {/* {isOwner && (
-              <div className="flex justify-center">
-                <button
-                  type="button"
-                  onClick={handleDeleteClick}
-                  onMouseLeave={() => setIsConfirmingDelete(false)}
-                  onBlur={() => setIsConfirmingDelete(false)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
-                    isConfirmingDelete
-                      ? 'bg-red-800 font-semibold text-white'
-                      : 'bg-red-700 font-normal text-white hover:bg-red-700'
-                  }`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  <span>
-                    {isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}
-                  </span>
-                </button>
+          {selected && (
+            <div className="flex flex-col gap-4">
+              <div className="relative h-[60vh] w-full">
+                <Image
+                  src={selected.url}
+                  alt={`Photo de ${petName}`}
+                  fill
+                  sizes="(min-width: 1024px) 800px, 100vw"
+                  className="object-contain"
+                />
               </div>
-            )}
-          </div>
-        )}
-      </Modal> */}
 
-      <div className="flex justify-center">
-              {isOwner ? (
-                <button
-                  type="button"
-                  onClick={handleDeleteClick}
-                  onMouseLeave={() => setIsConfirmingDelete(false)}
-                  onBlur={() => setIsConfirmingDelete(false)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
-                    isConfirmingDelete
-                      ? 'bg-red-800 font-semibold text-white'
-                      : 'bg-red-700 font-normal text-white hover:bg-red-800'
-                  }`}
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                  <span>
-                    {isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}
+              <div className="flex flex-col items-center justify-center gap-3">
+                {/* modif like visible pour tout le monde, propriétaire also */}
+                <div className="inline-flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleLike}
+                    aria-label={isSelectedLiked ? "Retirer le j'aime" : "J'aime"}
+                    aria-pressed={isSelectedLiked}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-medium text-white transition-all ${
+                      isSelectedLiked ? 'bg-pink-500 hover:bg-pink-600' : 'bg-brand hover:opacity-90'
+                    }`}
+                  >
+                    <PawPrint className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`} />
+                    {!isSelectedLiked && <span>J'aime</span>}
+                  </button>
+
+                  <span className="text-sm text-slate-600" aria-label={`${likeCount} j'aime`}>
+                    {likeCount}
                   </span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleToggleLike}
-                  aria-label={isSelectedLiked ? "Retirer le j'aime" : "J'aime"}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-medium text-white transition-all ${
-                    isSelectedLiked
-                      ? 'bg-pink-500 hover:bg-pink-600'
-                      : 'bg-brand hover:opacity-90'
-                  }`}
-                >
-                  <Heart
-                    className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`}
-                  />
-                  {!isSelectedLiked && <span>J'aime</span>}
-                </button>
-              )}
+                </div>
+
+                {/* Supprimer : uniquement pour le propriétaire */}
+                {isOwner && (
+                  <button
+                    type="button"
+                    onClick={handleDeleteClick}
+                    onMouseLeave={() => setIsConfirmingDelete(false)}
+                    onBlur={() => setIsConfirmingDelete(false)}
+                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
+                      isConfirmingDelete
+                        ? 'bg-red-800 font-semibold text-white'
+                        : 'bg-red-700 font-normal text-white hover:bg-red-800'
+                    }`}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>{isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}</span>
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        )}
-      </Modal>
+          )}
+        </Modal>
 
         {/* upload d'une nouvelle photo */}
         <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
