@@ -92,8 +92,11 @@ export class PetController {
   }
 
   @Get('pets/:id/photos')
-  findPhotos(@Param('id', parseId) id: string) {
-    return this.petService.findPhotos(id);
+  findPhotos(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+  ) {
+    return this.petService.findPhotos(userId, id);
   }
 
   @Delete('pets/:id/photos/:photoId')
@@ -104,6 +107,25 @@ export class PetController {
     @Param('photoId', parsePhotoId) photoId: string,
   ) {
     return this.petService.removePhoto(userId, id, photoId);
+  }
+
+  @Post('pets/:id/photos/:photoId/like')
+  @HttpCode(HttpStatus.OK)
+  likePhoto(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Param('photoId', parsePhotoId) photoId: string,
+  ) {
+    return this.petService.likePhoto(userId, id, photoId);
+  }
+
+  @Delete('pets/:id/photos/:photoId/like')
+  unlikePhoto(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Param('photoId', parsePhotoId) photoId: string,
+  ) {
+    return this.petService.unlikePhoto(userId, id, photoId);
   }
 
   @Delete('pets/:id')

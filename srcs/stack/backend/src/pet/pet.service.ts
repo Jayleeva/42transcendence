@@ -216,7 +216,7 @@ export class PetService {
     }
   }
 
-  async findPhotos(id: string) {
+  async findPhotos(userId: string, id: string) {
     const pet = await this.prisma.pet.findUnique({
       where: { id },
       select: { id: true },
@@ -224,11 +224,21 @@ export class PetService {
     if (!pet) {
       throw petNotFound();
     }
-    return this.prisma.petPhoto.findMany({
+    const photos = await this.prisma.petPhoto.findMany({
       where: { petId: id },
-      select: photoSelect,
+      select: {
+        ...photoSelect,
+        _count: { select: { likes: true } },
+        likes: { where: { authorId: userId }, select: { id: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
+
+    return photos.map(({ _count, likes, ...photo }) => ({
+      ...photo,
+      likeCount: _count.likes,
+      likedByMe: likes.length > 0,
+    }));
   }
 
   async removePhoto(
@@ -245,7 +255,6 @@ export class PetService {
     if (!photo) {
       throw photoNotFound();
     }
-
     try {
       await this.prisma.petPhoto.delete({ where: { id: photoId } });
     } catch (error) {
@@ -258,6 +267,31 @@ export class PetService {
       throw error;
     }
     await this.storage.remove(photo.image);
+  }
+
+  async likePhoto(userId: string, id: string, photoId: string) {
+    await this.assertPhotoOfPet(id, photoId);
+    await this.prisma.petPhotoLike.upsert({
+      where: { authorId_petPhotoId: { authorId: userId, petPhotoId: photoId } },
+      create: { authorId: userId, petPhotoId: photoId },
+      update: {},
+    });
+    return this.likeState(photoId, true);
+  }
+
+  async unlikePhoto(userId: string, id: string, photoId: string) {
+    await this.assertPhotoOfPet(id, photoId);
+    await this.prisma.petPhotoLike.deleteMany({
+      where: { authorId: userId, petPhotoId: photoId },
+    });
+    return this.likeState(photoId, false);
+  }
+
+  private async likeState(photoId: string, liked: boolean) {
+    const likeCount = await this.prisma.petPhotoLike.count({
+      where: { petPhotoId: photoId },
+    });
+    return { liked, likeCount };
   }
 
   async remove(userId: string, id: string): Promise<void> {
@@ -293,5 +327,19 @@ export class PetService {
       });
     }
     return pet;
+  }
+
+  private async assertPhotoOfPet(id: string, photoId: string) {
+    const photo = await this.prisma.petPhoto.findFirst({
+      where: { id: photoId, petId: id },
+      select: { id: true },
+    });
+    if (!photo) {
+      const pet = await this.prisma.pet.findUnique({
+        where: { id },
+        select: { id: true },
+      });
+      throw pet ? photoNotFound() : petNotFound();
+    }
   }
 }
