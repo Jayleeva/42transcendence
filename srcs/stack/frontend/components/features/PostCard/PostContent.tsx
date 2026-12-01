@@ -32,3 +32,15 @@ export default function PostContent({ post }: { post: Post }) {
     sinon on met juste photo du post pour pas laisser vide     
 */}
 
+{/* 
+    Pour les images :
+    object-contain pour que l'image s'adapte à son conteneur sans déformer.
+    (donc elle va retrecir proportionnelement et ca va laisser le background)
+    On limite la hauteur maximale à 600px.
+    On centre l'image horizontalement avec mx-auto
+    size : Si l'écran fait moins de 640px de large (un smartphone), 
+    l'image prendra 100% de la largeur de l'écran (100vw = 100% viewport width).
+    576px correspond a la largeur max sur les grands ecrans (taille max du post)
+    max-h-[600px] : Limite la hauteur maximale à 600 pixels
+*/}
+

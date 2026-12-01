@@ -19,7 +19,7 @@ type PhotoGalleryProps = {
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = false, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [likedIds, setLikedIds] = useState<(string | number)[]>([]);
@@ -190,8 +190,8 @@ const isSelectedLiked = selected ? likedIds.includes(selected.id) : false;
                   onBlur={() => setIsConfirmingDelete(false)}
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs transition-colors ${
                     isConfirmingDelete
-                      ? 'bg-red-700 font-semibold text-white ring-2 ring-red-300'
-                      : 'bg-red-600 font-normal text-white hover:bg-red-700'
+                      ? 'bg-red-800 font-semibold text-white'
+                      : 'bg-red-700 font-normal text-white hover:bg-red-800'
                   }`}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
