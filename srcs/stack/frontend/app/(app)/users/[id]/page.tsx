@@ -22,23 +22,23 @@ export default async function Page({
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': userId } = await params;
   
-
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const isOwner = meData.data.id === userId ? true : false;
   // 2. On injecte userId directement dans l'URL de l'API
   const userData = await callApiWithCookie(`/api/users/${userId}`, 'GET');
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
   
-  console.log("recieved userdata recieved userdata for searched profile = " + JSON.stringify(userData));
+  console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
   if (!userData) {
     return (NotFound());
   }
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={userData.id} username={userData.username } photoUrl={userData.avatarUrl} bio={userData.bio} friends={userData.friends} nfriends={await getNfriends()} /> 
+      <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={isOwner}/> 
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <MiniPetCard id={1} name={'Mochi'} />
-        {petsData.map((i:any) => (
+        {petsData.data.map((i:any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} />
           </div>

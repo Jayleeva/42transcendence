@@ -2,76 +2,79 @@
 
 import { cookies } from 'next/headers';
 
-export async function callApiWithCookie(path: string, _method: string, arg?: string) {
+export async function callApiWithCookie(path: string, _method: string, arg?: unknown) {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get('transcendence.sid')?.value;
     const fullUrl = path.startsWith('http') ? path : `http://backend:8000${path}`;
 
-    // 1. Préparation des headers (on ajoute le Cookie uniquement s'il existe déjà)
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       'X-Forwarded-Proto': 'https',
-      'Cookie': `transcendence.sid=${token}`,
+      ...(token && {
+        'Cookie': `transcendence.sid=${encodeURIComponent(token)}`,
+      }),
     };
 
-    // 2. Appel vers le backend Docker
-    const response = await fetch(fullUrl , {
+    let bodyContent: string | undefined = undefined;
+    if (_method !== 'GET' && _method !== 'HEAD' && arg !== undefined) {
+      bodyContent = typeof arg === 'string' ? arg : JSON.stringify(arg);
+    }
+
+    const response = await fetch(fullUrl, {
       method: _method,
       headers,
-      // On n'envoie un body que si ce n'est pas un GET ou un HEAD
-      body: _method !== 'GET' && _method !== 'HEAD' ? arg : undefined,
+      body: bodyContent,
       cache: 'no-store',
     });
 
-    if (!response.ok) {
-      const textError = await response.text();
-      console.log(`[callApiWithCookie] Erreur ${response.status} :`, textError);
-      return null;
-    }
-
-    // 3. Si le backend renvoie un cookie de session (ex: lors du /login), on le sauvegarde dans le navigateur !
+    // Gestion du cookie de session
     const setCookieHeader = response.headers.get('set-cookie');
-    console.log("[DEBUG COOKIE] En-tête brut reçu du backend :", setCookieHeader);
-
     if (setCookieHeader) {
       const match = setCookieHeader.match(/transcendence\.sid=([^;]+)/);
-      console.log("[DEBUG COOKIE] Résultat du match :", match ? match : "Aucun match");
-
       if (match && match[1]) {
-        cookieStore.set('transcendence.sid', match[1], { // 👈 Sans decodeURIComponent pour garder la valeur exacte
+        cookieStore.set('transcendence.sid', decodeURIComponent(match[1]), {
           httpOnly: true,
           path: '/',
           sameSite: 'lax',
-          //secure: true,
+          secure: true,
         });
-        console.log("[DEBUG COOKIE] Cookie enregistré avec succès dans cookieStore !");
       }
     }
 
-   // 4. Gestion des réponses vides
-    if (response.status === 204) {
-      return { success: true };
+    // Lecture du corps de la réponse (même en cas d'erreur 400/500)
+    let data = null;
+    if (response.status !== 204) {
+      const text = await response.text();
+      if (text) {
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = { message: text };
+        }
+      }
     }
 
-    const text = await response.text();
-    if (!text) {
-      return { success: true };
+    if (!response.ok) {
+      console.log(`[callApiWithCookie] Erreur ${response.status} :`, data);
     }
 
-    try {
-      // On essaie de parser en JSON si le backend renvoie du JSON
-      return JSON.parse(text);
-    } catch {
-      // Si le backend renvoie du texte brut (ex: "OK"), on le retourne sans planter
-      return { message: text };
-    }
+    // On renvoie un objet simple (sérialisable) imitant l'objet Response
+    return {
+      ok: response.ok,
+      status: response.status,
+      data,
+    };
 
   } catch (error: any) {
-    console.log("[CRITICAL CATCH] La fonction a planté !");
-    console.log("-> Nom de l'erreur :", error?.name);
-    console.log("-> Message :", error?.message);
-    console.log("-> Stack trace :", error?.stack);
-    return null;
+    if (error?.digest === 'DYNAMIC_SERVER_USAGE') {
+      throw error; // 👈 On relance l'erreur pour que Next.js passe la route en dynamique
+    }
+    console.log("[CRITICAL CATCH] La fonction a planté !", error?.message);
+    return {
+      ok: false,
+      status: 500,
+      data: null,
+    };
   }
 }

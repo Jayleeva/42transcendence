@@ -189,18 +189,12 @@ export default function PrefilledForm<T extends Record<string, any>>({
             JSON.stringify(data)
         );
 
-        if (response !== null && !response?.error) {
+        if (response.ok) {
             alert("Action confirmée!");
-            setSavedData(response);
-            setFormData(buildState<T>(fields, response));
+            setSavedData(response.data);
+            setFormData(buildState<T>(fields, response.data));
         } else {
-            const details =
-                response?.error?.errors
-                    ?.map((e: any) => `${e.field} : ${e.code}`)
-                    .join('\n') ||
-                response?.error?.message ||
-                "Erreur inconnue";
-            alert(`Erreur :\n${details}`);
+            alert("Erreur");
         }
     }
     const bioField = fields.find((field) => field.id === "bio");

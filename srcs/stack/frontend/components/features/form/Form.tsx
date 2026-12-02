@@ -36,7 +36,7 @@ export default function Form({fields, conf}: FormProps)
         const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
 
         console.log(response);
-        if (response !== null) {
+        if (response.ok) {
             alert("Action confirmée!");
             if (conf.redirect) {
                 /*if (conf.redirect.includes(":id")) {
@@ -46,11 +46,7 @@ export default function Form({fields, conf}: FormProps)
                     redirect(conf.redirect);
             }
         } else {
-        // Affiche les erreurs précises du backend NestJS ou un message par défaut
-        const details = response?.error?.errors
-            ?.map((e: any) => `${e.field} : ${e.code}`)
-            .join('\n') || response?.error?.message || "Erreur inconnue";
-        alert(`Erreur :\n${details}`);
+        alert("Erreur");
         }
     };
     

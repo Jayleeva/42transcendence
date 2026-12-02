@@ -2,7 +2,7 @@
 
 import BackButton from '@/components/ui/BackButton';
 import PrefilledForm from '@/components/features/form/PrefilledForm';
-import { petEditFormConf, petEditFormFields } from '@/utils/types/PetForm';
+import { petEditFormConf, petFormFields } from '@/utils/types/PetForm';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
@@ -23,8 +23,8 @@ export default async function Page({
   
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(url, 'GET');
-  console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  if (!petData) {
+  console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
+  if (!petData.data) {
     return (NotFound());
   }
   
@@ -36,7 +36,7 @@ export default async function Page({
           Modifier un animal
         </h1>
 
-        <PrefilledForm<PetProfileFormState> fields={petEditFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData} />
+        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData.data} />
         
         <DeleteButton path={url}/>
       </div>

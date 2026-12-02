@@ -16,16 +16,15 @@ export default async function Page() {
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
   console.log("recieved userdata = " + JSON.stringify(userData));
-  if (!userData) {
+  if (!userData.ok) {
     redirect('/login');
   }
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={userData.id} username={userData.username } photoUrl={userData.avatarUrl} bio={userData.bio} friends={userData.friends} nfriends={await getNfriends()}/> 
+      <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={true}/> 
 
       <div className="flex flex-wrap gap-2 w-full">
-        <MiniPetCard id={1} name="Milo" />
-        {petsData.map((i:any) => (
+        {petsData.data.map((i:any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} />
           </div>

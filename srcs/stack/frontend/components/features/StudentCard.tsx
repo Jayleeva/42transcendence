@@ -1,21 +1,21 @@
 // Student Card
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
-import { Users, Mail, Clock } from 'lucide-react';
+import { Users, UserMinus, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
-
+import { redirect } from 'next/navigation';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { FriendRequest } from '../ui/RequestsModal';
 
 type StudentCardProps = {
-  id: string | number;
+  id: string;
   username: string;
   photoUrl?: string | null;
   bio?: string | null;
-  nfriends: number | 0; // check si on remplace nfriend par le tableau below
-  friends: Friend[];
-  isOwner?: boolean;
+  isOwner: boolean;
   onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
   onAddFriend?: (studentId: string | number) => void; // ca aussi pour le back
 };
@@ -25,16 +25,47 @@ export default function StudentCard({
   username, 
   photoUrl, 
   bio, 
-  nfriends,
-  friends = [],
-  isOwner = false,
+  isOwner,
   onRemoveFriend, 
   onAddFriend,
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
-  const [friendList, setFriendList] = useState<Friend[]>(friends);
-  // Nouvel état pour gérer l'affichage de la demande d'ami
-  const [isRequestSent, setIsRequestSent] = useState(false);
+  const [friendList, setFriendList] = useState<Friend[]>([]);
+  const [isFriend, setIsFriend] = useState<boolean>(false);
+  const [isPending, setIsPending] = useState<boolean>(false);
+  const [isReceiver, setIsReceiver] = useState(false); 
+  const [requestId, setRequestId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const getFriends_ = async () => {
+      const friends = await getFriends(isOwner, id);
+      setFriendList(friends);
+    };
+    getFriends_();
+
+    const checkPendingStatus = async () => {
+      const req = await findPendingRequest(id);
+      console.log("isalreadypending = ", req);
+      if (req === undefined) {
+        setIsPending(false);
+        setRequestId(null);
+      }
+      else {
+        setIsPending(true);
+        setRequestId(req.id);
+        if (req.receiver.id === id) {
+          setIsReceiver(true);
+        }
+        else {
+          setIsReceiver(false);
+        }
+      }
+      const already = friendList.some((f: Friend) => f.id === id);
+      setIsFriend(already);
+    };
+
+    checkPendingStatus();
+  }, [id]);
 
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
@@ -44,89 +75,168 @@ export default function StudentCard({
 
   const handleRemove = (friendToRemove: Friend) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
-    onRemoveFriend?.(friendToRemove); // Appelle de l'API ?? 
+    onRemoveFriend?.(friendToRemove);
   };
 
-  const handleAddFriend = () => {
-    if (isRequestSent) return;
-    setIsRequestSent(true);
-    onAddFriend?.(id); // appel API ici ?? 
-  };
+  async function newFriendRequest(){
+    const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
+    console.log("request = ", request);
+    if (request.ok) {
+      setIsPending(true);
+      setRequestId(request.data.id);
+      alert("Demande d'ami envoyée!");
+    }
+    else {
+      alert("Erreur");
+    }
+  }
+
+  async function deleteRequest(requestId:string | null) {
+    if (!requestId) return;
+    const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
+    if (cancel.ok) {
+      setIsPending(false);
+      setRequestId(null);
+      alert("Demande d'ami annulée ou refusée!");
+    }
+    else
+      alert("Erreur");
+  }
+
+  async function deleteFriend(id: string) {
+    const cancel = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
+    if (cancel.ok) {
+      alert("Retiré des amis!");
+      setIsFriend(false);
+    }
+    else
+      alert("Erreur");
+  }
+
+  async function newMessage(){
+    /*const me = await callApiWithCookie("/api/users/me", "GET");
+    const myConvs = await callApiWithCookie("/api/conversations/", "GET");
+    let path; 
+    if ((const oldConv = ) !== null) { // si deja conversation avec cette personne
+      path = `/messages/${oldConv.id}`;
+    }
+    else {
+      const data = {id, me.id};
+      const newConv = await callApiWithCookie("/api/conversations/", "POST", JSON.stringify(data));
+      path = `/messages/${newConv.id}`;
+    }
+    redirect(path);*/
+  }
 
   return (
-<>
-<div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
-  
-  <div className="w-1/4 flex justify-center shrink-0">
-   <Avatar src={photoUrl ?? undefined} alt={username} />
-  </div>
+  <>
+  <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
+    
+    <div className="w-1/4 flex justify-center shrink-0">
+    <Avatar src={photoUrl ?? undefined} alt={username} />
+    </div>
 
   <div className="flex-1 min-w-0 flex flex-col gap-2">
     <h2 className="text-xl font-bold text-slate-800">{username}</h2>
 
-    <p className="text-sm font-medium text-slate-500">
-            <Users className="inline-block w-4 h-4 text-brand align-text-bottom mr-1" />
-            <button
-              type="button"
-              onClick={() => setIsFriendsOpen(true)}
-              className="underline cursor-pointer hover:text-slate-700 transition-colors"
-            >
-              {friendList.length} {friendList.length > 1 ? 'amis' : 'ami'}
-            </button>
-    </p>
+      <p className="text-sm font-medium text-slate-500">
+              <Users className="inline-block w-4 h-4 text-brand align-text-bottom mr-1" />
+              <button
+                type="button"
+                onClick={() => setIsFriendsOpen(true)}
+                className="underline cursor-pointer hover:text-slate-700 transition-colors"
+              >
+                {friendList.length} {friendList.length > 1 ? 'amis' : 'ami'}
+              </button>
+      </p>
 
-    <p className="text-sm text-slate-600 break-words whitespace-pre-wrap">
-      {bio}
-    </p>
-    
-    {/* Le conditionnel est ici */ }
-    <div className="mt-2 flex flex-wrap items-center gap-2">
-          {isOwner ? (
-            <Link href="/profile-student/settings" className={buttonStyle}>
-              Modifier le profil
-            </Link>
-          ) : (
+      <p className="text-sm text-slate-600 break-words whitespace-pre-wrap">
+        {bio}
+      </p>
+      
+      {/* Le conditionnel est ici */ }
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+            {isOwner ? (
+              <Link href="/profile-student/settings" className={buttonStyle}>
+                Modifier le profil
+              </Link>
+            ) : (
               <>
-                <button
-                  type="button"
-                  onClick={handleAddFriend}
-                  disabled={isRequestSent}
-                  className={isRequestSent ? pendingButtonStyle : buttonStyle}
-                >
-                  {isRequestSent ? (
-                    <>
-                      <Clock className="w-3.5 h-3.5" />
-                      <span>Demande en attente</span>
-                    </>
+              {!isFriend && !isPending ? (
+                <button onClick={newFriendRequest} className={buttonStyle}>
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Ajouter en ami</span>
+                </button>
+              ) : isPending ? (
+                <button onClick={() => deleteRequest(requestId)} className={redButtonStyle}>
+                  <UserMinus className="w-3.5 h-3.5" />
+                  {isReceiver ? (
+                    <span>Annuler la demande d'ami</span>
                   ) : (
-                    <>
-                      <Users className="w-3.5 h-3.5" />
-                      <span>Ajouter en ami</span>
-                    </>
+                    <span>Refuser la demande d'ami</span>
                   )}
                 </button>
-
-                <Link href="/messages" className={buttonStyle}>
+              ) : (
+                <>
+                <button onClick={newMessage} className={buttonStyle}>
                   <Mail className="w-3.5 h-3.5" />
                   <span>Envoyer un message</span>
-                </Link>
+                </button>
+                <button onClick={() => deleteFriend(id)} className={redButtonStyle}>
+                  <Users className="w-3.5 h-3.5" />
+                  <span>Retirer des amis</span>
+                </button>
+                </>
+              )}
               </>
             )}
           </div>
         </div>
       </div>
+        <FriendsModal
+          open={isOwner ? isFriendsOpen : false}
+          onClose={() => setIsFriendsOpen(false)}
+          friends={friendList}
+          onRemove={handleRemove}
+        />
+  </>);
+} 
 
-      <FriendsModal
-        open={isFriendsOpen}
-        onClose={() => setIsFriendsOpen(false)}
-        friends={friendList}
-        onRemove={handleRemove}
-      />
-    </>
+async function findPendingRequest(id: string): Promise<FriendRequest | undefined> {
+  const requests = await callApiWithCookie('/api/friend-requests', 'GET');
+  if (!requests?.ok) return undefined;
+
+  const requestsArray: FriendRequest[] = [
+    ...(requests?.data?.sent ?? []),
+    ...(requests?.data?.received ?? []),
+  ];
+
+  return requestsArray.find(
+    (request) =>
+      (request.receiver?.id === id ||
+        request.requester?.id === id) &&
+      request.status === 'PENDING'
   );
-}  
+}
 
-{/* 
+async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
+  const url = isOwner ? "/api/friend-requests/" : `/api/friend-requests/${id}`;
+  const requestsRes = await callApiWithCookie(url, 'GET');
+
+  const allRequests: any[] = [
+    ...(requestsRes?.data?.sent ?? []),
+    ...(requestsRes?.data?.received ?? []),
+  ];
+
+  const friendsList: Friend[] = allRequests
+    .filter((req) => req.status === 'ACCEPTED');
+
+    return friendsList;
+}
+  /* 
+
+
+
   changer les 2 href avec le chemin correct pour les actions
   add friends ? comment on fait ( pour l'instant je renvoie sur les notif pour pas d'erreur 404)
   mais pour les friend changer avec un boutton on click pour appel API ? 
@@ -135,4 +245,4 @@ export default function StudentCard({
   Envoyer un message : pour l'instant renvoie sur le lien de la messagerie 
   Mais pareil, creer une action qui creer une conv avec le user et renvoie sur cette page ? 
   verif aussi la logique de pouvoir envoyer un mess seulement si on est deja friends
-*/}
+*/
