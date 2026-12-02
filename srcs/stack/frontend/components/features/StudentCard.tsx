@@ -8,6 +8,7 @@ import { Users, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { FriendRequest } from '../ui/RequestsModal';
 
 type StudentCardProps = {
   id: string;
@@ -90,21 +91,26 @@ export default function StudentCard({
     }
   }
 
-  async function deleteRequest(requestId:string | null) {
+  async function manageRequest(isReceiver:boolean, requestId:string | null) {
     if (!requestId) return;
-    const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
-    if (cancel.ok) {
-      setIsPending(false);
-      setRequestId(null);
-      alert("Demande d'ami annulée ou refusée!");
+    if (isReceiver) {
+      // ouvre les notifs
     }
-    else
-      alert("Erreur");
+    else {
+      const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
+      if (cancel.ok) {
+        setIsPending(false);
+        setRequestId(null);
+        alert("Demande d'ami annulée!");
+      }
+      else
+        alert("Erreur");
+    }
   }
 
   async function deleteFriend(id: string) {
-    const cancel = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
-    if (cancel.ok) {
+    const deleteF = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
+    if (deleteF.ok) {
       alert("Retiré des amis!");
       setIsFriend(false);
     }
@@ -167,13 +173,10 @@ export default function StudentCard({
                   <span>Ajouter en ami</span>
                 </button>
               ) : isPending ? (
-                <button onClick={() => deleteRequest(requestId)} className={pendingButtonStyle}>
+                <button 
+                  onClick={() => manageRequest(isReceiver, requestId)} className={pendingButtonStyle}>
                   <Clock className="w-3.5 h-3.5" />
-                  {isReceiver ? (
-                    <span>Annuler la demande d'ami</span>
-                  ) : (
-                    <span>Refuser la demande d'ami</span>
-                  )}
+                    <span>Gerer la demande d'ami</span>
                 </button>
               ) : (
                 <>
