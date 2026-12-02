@@ -218,8 +218,7 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
   return requestsArray.find(
     (request) =>
       (request.receiver?.id === id ||
-        request.requester?.id === id)&&
-      request.status === 'PENDING'
+        request.requester?.id === id)
   );
 }
 
