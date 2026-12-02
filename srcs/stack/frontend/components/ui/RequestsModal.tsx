@@ -41,14 +41,14 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
   
   const onAcceptRequest = async (request: FriendRequest) => {
     console.log("Demande acceptée!");
-    const acceptR = await callApiWithCookie(`/api/friend-request/${request.id}`, "PATCH", "ACCEPTED");
+    const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH", {status:"ACCEPTED"});
     if (acceptR.ok)
       onRemoveRequest(request);
   };
 
   const onRefuseRequest = async (request: FriendRequest) => {
     console.log("Demande refusée!");
-    const refuseR = await callApiWithCookie(`/api/friend-request/${request.id}`, "DELETE");
+    const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
     if (refuseR.ok)
       onRemoveRequest(request);
   };
