@@ -6,10 +6,8 @@ import { UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
 import { request } from 'http';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { Friend } from './FriendsModal';
-import { FaBullseye } from 'react-icons/fa';
 
-type UserSummary = {
+export type UserSummary = {
   id: string;
   username: string;
   firstname: string;

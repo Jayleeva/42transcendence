@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
-import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest } from '../ui/NotificationsModal';
+import { FriendRequest, UserSummary } from '../ui/NotificationsModal';
+import FriendsModal from '../ui/FriendsModal';
 
 type StudentCardProps = {
   id: string;
@@ -16,7 +16,7 @@ type StudentCardProps = {
   photoUrl?: string | null;
   bio?: string | null;
   isOwner: boolean;
-  onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
+  onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
 };
 
 export default function StudentCard({ 
@@ -28,7 +28,7 @@ export default function StudentCard({
   onRemoveFriend, 
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
-  const [friendList, setFriendList] = useState<Friend[]>([]);
+  const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [isReceiver, setIsReceiver] = useState(false); 
@@ -59,7 +59,7 @@ export default function StudentCard({
           setIsReceiver(false);
         }
       }
-      const already = friendList.some((f: Friend) => f.id === id);
+      const already = friendList.some((f: UserSummary) => f.id === id);
       setIsFriend(already);
     };
 
@@ -85,7 +85,7 @@ export default function StudentCard({
   const pendingButtonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
 
-  const handleRemove = (friendToRemove: Friend) => {
+  const handleRemove = (friendToRemove: UserSummary) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
     onRemoveFriend?.(friendToRemove);
   };
@@ -234,7 +234,7 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
   );
 }
 
-async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
+async function getFriends(isOwner:boolean, id:string): Promise<UserSummary[]>{
   if (isOwner) {
     const requestsRes = await callApiWithCookie("/api/friend-requests/", 'GET');
 
@@ -243,14 +243,15 @@ async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
       ...(requestsRes?.data?.received ?? []),
     ];
 
-    const friendsList: Friend[] = allRequests
+    const friendsList: UserSummary[] = allRequests
       .filter((req) => req.status === 'ACCEPTED');
 
-    console.log("friendslist = ", friendsList);
+    console.log("myfriendslist = ", friendsList);
     return friendsList;
   }
   else {
     const friendsList = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+    console.log("friendslist = ", friendsList.data);
     return friendsList.data;
   }
 }
