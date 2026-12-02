@@ -235,7 +235,7 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
 }
 
 async function getFriends(isOwner:boolean, id:string): Promise<UserSummary[]>{
-  if (isOwner) {
+  /*if (isOwner) {
     const requestsRes = await callApiWithCookie("/api/friend-requests/", 'GET');
 
     const allRequests: any[] = [
@@ -249,11 +249,12 @@ async function getFriends(isOwner:boolean, id:string): Promise<UserSummary[]>{
     console.log("myfriendslist = ", friendsList);
     return friendsList;
   }
-  else {
+  else {*/
+    void(isOwner);
     const friendsList = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
     console.log("friendslist = ", friendsList.data);
     return friendsList.data;
-  }
+  //}
 }
   /* 
 
