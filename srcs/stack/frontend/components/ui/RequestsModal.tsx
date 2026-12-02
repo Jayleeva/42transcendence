@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
 import { request } from 'http';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
 type UserSummary = {
   id: string;
@@ -38,14 +39,18 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
     onClose();
   };
   
-  const onAcceptRequest = (request: FriendRequest) => {
+  const onAcceptRequest = async (request: FriendRequest) => {
     console.log("Demande acceptée!");
-    onRemoveRequest(request);
+    const acceptR = await callApiWithCookie(`/api/friend-request/${request.id}`, "PATCH", "ACCEPTED");
+    if (acceptR.ok)
+      onRemoveRequest(request);
   };
 
-  const onRefuseRequest = (request: FriendRequest) => {
+  const onRefuseRequest = async (request: FriendRequest) => {
     console.log("Demande refusée!");
-    onRemoveRequest(request);
+    const refuseR = await callApiWithCookie(`/api/friend-request/${request.id}`, "DELETE");
+    if (refuseR.ok)
+      onRemoveRequest(request);
   };
 
   return (
