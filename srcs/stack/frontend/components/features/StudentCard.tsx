@@ -8,7 +8,6 @@ import { Users, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest } from '../ui/RequestsModal';
 
 type StudentCardProps = {
   id: string;

@@ -5,6 +5,7 @@ import { Bell, CirclePlus, House, Mail, Search } from 'lucide-react';
 import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
 import NotificationsClient from "../ui/NotificationsClient";
+import NotificationsModal from "../ui/NotificationsModal";
 
 // tableau pour creer les boutons
 // url de dest, texte descrip, l'icone ( importé de lucide-react )
@@ -24,6 +25,7 @@ export default function Navbar() {
         </Link>
       ))}
       {/* <NotificationsClient /> */}
+    <NotificationsModal/>
     <SearchModal />
     <UserMenu />
     </nav>

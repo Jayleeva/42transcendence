@@ -1,10 +1,12 @@
 'use client';
 import Modal from '@/components/ui/Modal';
-import { useState } from 'react';
+import { Bell } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
 import { request } from 'http';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { Friend } from './FriendsModal';
 
 type UserSummary = {
   id: string;
@@ -22,23 +24,34 @@ export type FriendRequest = {
   createdAt: Date;
 }
 
-/*type CompleteFriendRequest = { FriendRequest
-  otherUser: UserSummary;
-}*/
 
-type RequestsModalProps = {
-  myId: string;
-  open: boolean;
-  onClose: () => void; // fonction pour fermer modal
-  requests: FriendRequest[]; // le tableau qui va contenir toutes les demandes
-  onRemoveRequest: (request: FriendRequest) => void; // fonction pour supprimer une demande
-};
-
-export default function RequestsModal({ myId, open, onClose, requests, onRemoveRequest }: RequestsModalProps) {
-  const handleClose = () => {
-    onClose();
+export default async function NotificationsModal() {
+  const [isOpen, setIsOpen] = useState<boolean>(true); 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const open = () => { 
+    dialogRef.current?.showModal();
+    setIsOpen(true)};
+  const close = () => {
+    dialogRef.current?.close();
+    setIsOpen(false);
   };
   
+ // const [openRequests, setOpenRequests] = useState(false);
+  const [requests, setRequests] = useState<FriendRequest[]>([]);
+
+  useEffect( () => {
+    const getRequests = async () => {
+        const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
+        const initialRequests = requestsRes?.data?.received
+        .filter((req:FriendRequest) => req.status === 'PENDING');
+        setRequests(initialRequests);
+    }; getRequests();
+  }, []);
+
+  const onRemoveRequest = (request: FriendRequest) => {
+    setRequests((prev) => prev.filter((r) => r.id !== request.id));
+  };
+
   const onAcceptRequest = async (request: FriendRequest) => {
     console.log("Demande acceptée!");
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH", {status:"ACCEPTED"});
@@ -54,7 +67,30 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title="Mes demandes en attente">
+    <>
+      {/* Bouton déclencheur */}
+      <button
+        type="button"
+        onClick={open}
+        aria-label="Notifications"
+        className="cursor-pointer hover:opacity-70"
+      >
+        <Bell size={32} />
+      </button>
+    
+      {/* Fenêtre modal pop-up */}
+      <dialog
+        ref={dialogRef}
+        aria-label="Notifications"
+        onClose={close}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) close();
+        }}
+        className="mx-auto mt-24 w-[calc(100%-2rem)] max-w-lg rounded-2xl bg-white text-black shadow-xl backdrop:bg-black/50"
+      >
+      </dialog>
+
+    <Modal open={isOpen} onClose={close} title="Mes demandes en attente">
       <ul className="mt-4 max-h-80 overflow-y-auto">
         {requests.length > 0 ? (
           requests.map((request:FriendRequest) => (
@@ -89,5 +125,6 @@ export default function RequestsModal({ myId, open, onClose, requests, onRemoveR
         )}
       </ul>
     </Modal>
+    </>
   );
 }
