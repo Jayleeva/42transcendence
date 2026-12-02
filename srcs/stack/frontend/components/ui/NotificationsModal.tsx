@@ -53,7 +53,7 @@ export default function NotificationsModal() {
 
   const onAcceptRequest = async (request: FriendRequest) => {
     console.log("Demande acceptée!");
-    const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH", {status:"ACCEPTED"});
+    const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
     if (acceptR.ok)
       onRemoveRequest(request);
   };
