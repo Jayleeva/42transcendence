@@ -124,7 +124,7 @@ const { liked: isSelectedLiked, count: likeCount } = selected
           </button>
         ))}
 
-        {isOwner && (
+        {isOwner && photos.length < 28 && (
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
