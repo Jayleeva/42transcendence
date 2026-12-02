@@ -27,7 +27,7 @@ export type FriendRequest = {
 
 
 export default function NotificationsModal() {
-  const [isOpen, setIsOpen] = useState<boolean>(FaBullseye); 
+  const [isOpen, setIsOpen] = useState<boolean>(false); 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = () => { 
     dialogRef.current?.showModal();
