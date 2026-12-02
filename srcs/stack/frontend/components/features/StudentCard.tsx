@@ -36,11 +36,12 @@ export default function StudentCard({
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    const getFriends_ = async () => {
-      const friends = await getFriends(isOwner, id);
-      setFriendList(friends);
+    const getFriends = async () => {
+      const friends = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+      console.log("friendslist = ", friends.data);
+      setFriendList(friends.data);
     };
-    getFriends_();
+    getFriends();
 
     const checkPendingStatus = async () => {
       const req = await getPendingRequest(id);
@@ -65,18 +66,6 @@ export default function StudentCard({
 
     checkPendingStatus();
 
-    const handleFocus = () => {
-      if (document.visibilityState === "visible") {
-        getFriends_();
-      }
-    };
-    window.addEventListener("focus", handleFocus);
-    document.addEventListener("visibilitychange", handleFocus);
-
-    return () => {
-      window.removeEventListener("focus", handleFocus);
-      document.removeEventListener("visibilitychange", handleFocus);
-    }
   }, [isOwner, id, refreshKey]);
 
   const buttonStyle =
@@ -229,33 +218,11 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
   return requestsArray.find(
     (request) =>
       (request.receiver?.id === id ||
-        request.requester?.id === id) &&
+        request.requester?.id === id)&&
       request.status === 'PENDING'
   );
 }
 
-async function getFriends(isOwner:boolean, id:string): Promise<UserSummary[]>{
-  /*if (isOwner) {
-    const requestsRes = await callApiWithCookie("/api/friend-requests/", 'GET');
-
-    const allRequests: any[] = [
-      ...(requestsRes?.data?.sent ?? []),
-      ...(requestsRes?.data?.received ?? []),
-    ];
-
-    const friendsList: UserSummary[] = allRequests
-      .filter((req) => req.status === 'ACCEPTED');
-
-    console.log("myfriendslist = ", friendsList);
-    return friendsList;
-  }
-  else {*/
-    void(isOwner);
-    const friendsList = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
-    console.log("friendslist = ", friendsList.data);
-    return friendsList.data;
-  //}
-}
   /* 
 
 
