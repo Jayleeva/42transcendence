@@ -3,7 +3,7 @@ import Modal from '@/components/ui/Modal';
 import { useState } from 'react';
 import { UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
-import { request } from 'http';
+//import { request } from 'http';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
 type UserSummary = {
