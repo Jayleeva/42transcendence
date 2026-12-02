@@ -39,13 +39,19 @@ export default function StudentCard({
     const getFriends = async () => {
       const friends = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
       console.log("friendslist = ", friends.data);
-      setFriendList(friends.data);
+      if (!isOwner) {
+        setFriendList(friends.data);
+        const already = friends.data.some((f: UserSummary) => f.id === id);
+        setIsFriend(already);
+        /*if friends.data.find(id);
+          setIsFriend(true)*/
+      }
     };
     getFriends();
 
     const checkPendingStatus = async () => {
       const req = await getPendingRequest(id);
-      console.log("isalreadypending = ", req);
+      console.log("pending req = ", req);
       if (req === undefined) {
         setIsPending(false);
         setRequestId(null);
@@ -60,10 +66,7 @@ export default function StudentCard({
           setIsReceiver(false);
         }
       }
-      const already = friendList.some((f: UserSummary) => f.id === id);
-      setIsFriend(already);
     };
-
     checkPendingStatus();
 
   }, [isOwner, id, refreshKey]);
@@ -215,11 +218,18 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
     ...(requests?.data?.received ?? []),
   ];
 
-  return requestsArray.find(
+  const res = requestsArray.length == 0 ? undefined : (requestsArray.find(
+    (request) =>
+      (request.receiver?.id === id ||
+        request.requester?.id === id))
+      );
+
+  return res;
+  /*return requestsArray.find(
     (request) =>
       (request.receiver?.id === id ||
         request.requester?.id === id)
-  );
+  );*/
 }
 
   /* 
