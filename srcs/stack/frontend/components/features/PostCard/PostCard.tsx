@@ -19,11 +19,13 @@ export type Post = {
   comments: { id: string | number; username: string; text: string }[];
 };
 
-export default function PostCard({ post }: { post: Post }) {
+export default function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
+
   const [showComments, setShowComments] = useState(false);
 
   return (
-    <article className="w-full max-w-xl rounded-2xl bg-white text-black shadow-md">
+    <article 
+    className={`w-full max-w-xl rounded-2xl bg-white text-black shadow-md ${bordered ? 'border border-slate-200' : ''}`}>
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostContent post={post} />
       <PostActions

@@ -74,7 +74,7 @@ export default function NotificationsModal() {
         <div className="flex flex-col">
           {/* En-tête avec bouton fermer */}
           <div className="flex items-center justify-between px-5 pt-4 pb-2">
-            <h2 className="text-lg font-semibold text-brand">Notifications</h2>
+            <h2 className="text-3xl font-semibold font-display text-brand">Notifications</h2>
             <button
               type="button"
               onClick={close}
