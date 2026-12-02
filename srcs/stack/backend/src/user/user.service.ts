@@ -230,6 +230,22 @@ export class UserService {
     return updated;
   }
 
+  async removeAvatar(id: string): Promise<void> {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+      select: { avatar: true },
+    });
+    if (!user) {
+      throw new NotFoundException({
+        statusCode: 404,
+        errors: [{ field: 'id', code: 'USER_NOT_FOUND' }],
+      });
+    }
+    if (!user.avatar) return;
+    await this.prisma.user.update({ where: { id }, data: { avatar: null } });
+    await this.storage.remove(user.avatar);
+  }
+
   async deleteAccount(id: string) {
     try {
       await this.prisma.$transaction([

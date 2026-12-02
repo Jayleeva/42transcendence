@@ -66,6 +66,12 @@ export class UserController {
     return this.userService.updateAvatar(userId, file.buffer);
   }
 
+  @Delete('me/avatar')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  removeAvatar(@CurrentUserId() userId: string) {
+    return this.userService.removeAvatar(userId);
+  }
+
   @Delete('me')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteMe(
