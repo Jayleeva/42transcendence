@@ -52,14 +52,14 @@ export default function NotificationsModal() {
   };
 
   const onAcceptRequest = async (request: FriendRequest) => {
-    console.log("Demande acceptée!");
+    console.log("Demande acceptée! request id = ", request.id);
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
     if (acceptR.ok)
       onRemoveRequest(request);
   };
 
   const onRefuseRequest = async (request: FriendRequest) => {
-    console.log("Demande refusée!");
+    console.log("Demande refusée! request id = ", request.id);
     const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
     if (refuseR.ok)
       onRemoveRequest(request);
