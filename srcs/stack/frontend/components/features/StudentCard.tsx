@@ -33,6 +33,7 @@ export default function StudentCard({
   const [isPending, setIsPending] = useState<boolean>(false);
   const [isReceiver, setIsReceiver] = useState(false); 
   const [requestId, setRequestId] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     const getFriends_ = async () => {
@@ -42,7 +43,7 @@ export default function StudentCard({
     getFriends_();
 
     const checkPendingStatus = async () => {
-      const req = await findPendingRequest(id);
+      const req = await getPendingRequest(id);
       console.log("isalreadypending = ", req);
       if (req === undefined) {
         setIsPending(false);
@@ -63,7 +64,20 @@ export default function StudentCard({
     };
 
     checkPendingStatus();
-  }, [id]);
+
+    const handleFocus = () => {
+      if (document.visibilityState === "visible") {
+        getFriends_();
+      }
+    };
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleFocus);
+
+    return () => {
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleFocus);
+    }
+  }, [isOwner, id, refreshKey]);
 
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
@@ -111,6 +125,7 @@ export default function StudentCard({
     if (deleteF.ok) {
       alert("Retiré des amis!");
       setIsFriend(false);
+      setRefreshKey((prev) => prev - 1);
     }
     else
       alert("Erreur");
@@ -202,7 +217,7 @@ export default function StudentCard({
   </>);
 } 
 
-async function findPendingRequest(id: string): Promise<FriendRequest | undefined> {
+async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
   if (!requests?.ok) return undefined;
 
@@ -231,6 +246,7 @@ async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
     const friendsList: Friend[] = allRequests
       .filter((req) => req.status === 'ACCEPTED');
 
+    console.log("friendslist = ", friendsList);
     return friendsList;
   }
   else {
