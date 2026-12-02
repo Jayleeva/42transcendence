@@ -7,6 +7,7 @@ import Avatar from './Avatar';
 import { request } from 'http';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { Friend } from './FriendsModal';
+import { FaBullseye } from 'react-icons/fa';
 
 type UserSummary = {
   id: string;
@@ -25,8 +26,8 @@ export type FriendRequest = {
 }
 
 
-export default async function NotificationsModal() {
-  const [isOpen, setIsOpen] = useState<boolean>(true); 
+export default function NotificationsModal() {
+  const [isOpen, setIsOpen] = useState<boolean>(FaBullseye); 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = () => { 
     dialogRef.current?.showModal();
