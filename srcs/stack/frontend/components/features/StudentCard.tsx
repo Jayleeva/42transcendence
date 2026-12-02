@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
-import { Users, UserMinus, Mail, Clock } from 'lucide-react';
+import { Users, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
@@ -168,8 +168,8 @@ export default function StudentCard({
                   <span>Ajouter en ami</span>
                 </button>
               ) : isPending ? (
-                <button onClick={() => deleteRequest(requestId)} className={redButtonStyle}>
-                  <UserMinus className="w-3.5 h-3.5" />
+                <button onClick={() => deleteRequest(requestId)} className={pendingButtonStyle}>
+                  <Clock className="w-3.5 h-3.5" />
                   {isReceiver ? (
                     <span>Annuler la demande d'ami</span>
                   ) : (
@@ -182,7 +182,7 @@ export default function StudentCard({
                   <Mail className="w-3.5 h-3.5" />
                   <span>Envoyer un message</span>
                 </button>
-                <button onClick={() => deleteFriend(id)} className={redButtonStyle}>
+                <button onClick={() => deleteFriend(id)} className={pendingButtonStyle}>
                   <Users className="w-3.5 h-3.5" />
                   <span>Retirer des amis</span>
                 </button>
