@@ -8,7 +8,7 @@ import { Users, Mail, Clock } from 'lucide-react';
 import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest } from '../ui/RequestsModal';
+import { FriendRequest } from '../ui/NotificationsModal';
 
 type StudentCardProps = {
   id: string;
@@ -17,7 +17,6 @@ type StudentCardProps = {
   bio?: string | null;
   isOwner: boolean;
   onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
-  onAddFriend?: (studentId: string | number) => void; // ca aussi pour le back
 };
 
 export default function StudentCard({ 
@@ -27,7 +26,6 @@ export default function StudentCard({
   bio, 
   isOwner,
   onRemoveFriend, 
-  onAddFriend,
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<Friend[]>([]);
@@ -222,18 +220,23 @@ async function findPendingRequest(id: string): Promise<FriendRequest | undefined
 }
 
 async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
-  const url = isOwner ? "/api/friend-requests/" : `/api/friend-requests/${id}`;
-  const requestsRes = await callApiWithCookie(url, 'GET');
+  if (isOwner) {
+    const requestsRes = await callApiWithCookie("/api/friend-requests/", 'GET');
 
-  const allRequests: any[] = [
-    ...(requestsRes?.data?.sent ?? []),
-    ...(requestsRes?.data?.received ?? []),
-  ];
+    const allRequests: any[] = [
+      ...(requestsRes?.data?.sent ?? []),
+      ...(requestsRes?.data?.received ?? []),
+    ];
 
-  const friendsList: Friend[] = allRequests
-    .filter((req) => req.status === 'ACCEPTED');
+    const friendsList: Friend[] = allRequests
+      .filter((req) => req.status === 'ACCEPTED');
 
     return friendsList;
+  }
+  else {
+    const friendsList = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+    return friendsList.data;
+  }
 }
   /* 
 

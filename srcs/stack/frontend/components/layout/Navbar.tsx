@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Bell, CirclePlus, House, Mail, Search } from 'lucide-react';
 import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
-import NotificationsClient from "../ui/NotificationsClient";
 import NotificationsModal from "../ui/NotificationsModal";
 
 // tableau pour creer les boutons
