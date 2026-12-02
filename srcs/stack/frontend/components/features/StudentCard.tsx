@@ -208,7 +208,7 @@ export default function StudentCard({
 
 async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
-  if (!requests?.ok) return undefined;
+  console.log("requests = ", requests);
 
   const requestsArray: FriendRequest[] = [
     ...(requests?.data?.sent ?? []),
