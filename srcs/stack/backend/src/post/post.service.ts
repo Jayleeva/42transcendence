@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
@@ -31,6 +35,13 @@ function postEmpty() {
   return new BadRequestException({
     statusCode: 400,
     errors: [{ field: 'content', code: 'POST_EMPTY' }],
+  });
+}
+
+function postNotFound() {
+  return new NotFoundException({
+    statusCode: 404,
+    errors: [{ field: 'id', code: 'POST_NOT_FOUND' }],
   });
 }
 
@@ -69,5 +80,16 @@ export class PostService {
       }
       throw error;
     }
+  }
+
+  async findOne(userId: string, id: string) {
+    const post = await this.prisma.post.findUnique({
+      where: { id },
+      select: postSelect(userId),
+    });
+    if (!post) {
+      throw postNotFound();
+    }
+    return toPost(post);
   }
 }
