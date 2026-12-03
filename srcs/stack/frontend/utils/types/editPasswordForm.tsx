@@ -24,12 +24,3 @@
       as:'input',
     }
   ];
-
-export const editPasswordFormConf = 
-  {
-    type:"submit",
-    variant:"outline",
-    name:"Valider les modifications",
-    call:"PATCH",
-    endpoint:"/api/auth/password",
-  } as const;

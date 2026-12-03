@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotFound from '@/app/not-found';
+import { redirect } from 'next/navigation';
 
 interface Notification {
   id: number;
@@ -48,6 +50,8 @@ export default function NotificationsModal() {
   useEffect( () => {
     const getRequests = async () => {
         const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
+        if (requestsRes.status === 401)
+          redirect('/login');
         setRequests(requestsRes?.data?.received);
     }; getRequests();
   }, []);
@@ -64,6 +68,15 @@ export default function NotificationsModal() {
       alert("Demande d'ami acceptée!");
     }
     else {
+      if (acceptR.status === 401)
+          redirect('/login');
+      if (acceptR.status === 404) //, 404, 403, 409)
+        return (NotFound());
+      if (acceptR.status === 400)
+        return (NotFound()); // remplacer par Bad request
+      // 403 ?
+      //if (refuseR.status === 409)
+      // modifiée ou supprimée entre temps OU n'est pas en attente OU  échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
       alert(JSON.stringify(acceptR.data.errors));
     }
   };
@@ -76,6 +89,15 @@ export default function NotificationsModal() {
       alert("Demande d'ami refusée!");
     }
     else {
+      if (refuseR.status === 401)
+          redirect('/login');
+      if (refuseR.status === 404)
+        return (NotFound());
+      if (refuseR.status === 400)
+        return (NotFound()); // remplacer par Bad request
+      //if 403 ?
+      //if (refuseR.status === 409)
+      // modifiée ou supprimée entre temps OU n'est pas en attente
       alert(JSON.stringify(refuseR.data.errors));
     }
   };

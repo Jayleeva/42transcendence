@@ -1,9 +1,11 @@
 "use client"
 
+import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
-import { editPasswordFormConf, editPasswordFormFields } from "@/utils/types/editPasswordForm";
+import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
+import { redirect } from "next/navigation";
 
 export default function EditPasswordForm()
 {
@@ -16,13 +18,17 @@ export default function EditPasswordForm()
 
         if (data.confPassword === data.newPassword) {
             delete data.confPassword;
-            const response = await callApiWithCookie(editPasswordFormConf.endpoint, editPasswordFormConf.call, JSON.stringify(data));
+            const response = await callApiWithCookie("api/auth/password", "PATCH", JSON.stringify(data));
 
             console.log(response);
             if (response.ok) {
                 alert("Mot de passe modifié!");
             }
             else {
+                if (response.status === 401)
+                    redirect('/login');
+                if (response.status === 400)
+                    return (NotFound()); // mettre Bad Request
                 alert(JSON.stringify(response.data.errors));
             }
         }
@@ -39,8 +45,8 @@ export default function EditPasswordForm()
             ))}
         </div>
         <div className="flex flex-col items-start gap-4">
-        <MiniButton type={editPasswordFormConf.type} variant={editPasswordFormConf.variant}>
-            {editPasswordFormConf.name}
+        <MiniButton type="submit" variant="outline">
+            "Valider les modifications"
         </MiniButton>
         </div>
         </form>

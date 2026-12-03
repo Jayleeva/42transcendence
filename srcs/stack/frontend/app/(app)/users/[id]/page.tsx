@@ -23,17 +23,15 @@ export default async function Page({
   const { 'id': userId } = await params;
   
   const meData = await callApiWithCookie('/api/users/me', 'GET');
-  if (meData.status === 401) {
-    redirect('/login');
-  }
-  // 2. On injecte userId directement dans l'URL de l'API
   const userData = await callApiWithCookie(`/api/users/${userId}`, 'GET');
+  const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
   console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
-  if (userData.status === 404) {
+
+  if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
+        redirect('/login');
+  if (userData.status === 404 || petsData.status === 404) {
     return (NotFound());
   }
-
-  const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">

@@ -6,6 +6,7 @@ import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
 
 export const metadata={
     title:'Profil',
@@ -31,6 +32,8 @@ export default async function Page({
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
+  if (petData.status === 401)
+        redirect('/login');
   if (petData.status === 404) {
     return (NotFound());
   }

@@ -1,6 +1,8 @@
 "use server"
 
+import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
+import NotFound from '@/app/not-found';
 
 export async function callApiWithCookie(path: string, _method: string, arg?: unknown) {
   try {

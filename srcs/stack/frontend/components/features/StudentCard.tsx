@@ -5,10 +5,11 @@ import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest, UserSummary } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
+import NotFound from '@/app/not-found';
 
 type StudentCardProps = {
   id: string;
@@ -41,6 +42,14 @@ export default function StudentCard({
     const getFriendshipData = async () => {
       // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+      if (friendsRes.status === 401)
+        redirect('/login');
+      if (friendsRes.status === 404) {
+        return (NotFound());
+      }
+      /*if (friendsRes.status === 400) {  // pourquoi 400?
+        return (NotFound());
+      }*/
       const friends: UserSummary[] = friendsRes?.data ?? [];
       setFriendList(friends);
 
@@ -84,12 +93,17 @@ export default function StudentCard({
   async function newFriendRequest(){
     const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
     console.log("request = ", request);
+    if (request.status === 401)
+      redirect('/login');
     if (request.ok) {
       setIsPending(true);
       setRequestId(request.data.id);
       alert("Demande d'ami envoyée!");
     }
     else {
+      if (request.status === 404 || request.status === 400)
+        return (NotFound());
+      // if 409 : message is already friend
       alert(JSON.stringify(request.data.errors));
     }
   }
@@ -97,7 +111,6 @@ export default function StudentCard({
   async function manageRequest(isReceiver:boolean, requestId:string | null) {
     if (!requestId) return;
     if (isReceiver) {
-      // ouvre les notifs
     }
     else {
       const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
@@ -107,6 +120,12 @@ export default function StudentCard({
         alert("Demande d'ami annulée!");
       }
       else {
+        if (cancel.status === 401)
+          redirect('/login');
+        if (cancel.status === 404 || cancel.status === 400)
+          return (NotFound());
+        // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
+        // if 403 ? 
         alert(JSON.stringify(cancel.data.errors));
     }
     }
@@ -120,21 +139,35 @@ export default function StudentCard({
       alert("Retiré des amis!");
     }
     else {
+        if (deleteF.status === 401)
+          redirect('/login');
+        if (deleteF.status === 404 || deleteF.status === 400)
+          return (NotFound());
+      // if 409 ?
+      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?) 
       alert(JSON.stringify(deleteF.data.errors));
     }
   }
 
   async function newMessage(){
-    /*const me = await callApiWithCookie("/api/users/me", "GET");
-    const myConvs = await callApiWithCookie("/api/conversations/", "GET");
-    let path; 
-    if ((const oldConv = ) !== null) { // si deja conversation avec cette personne
-      path = `/messages/${oldConv.id}`;
+    /*const myConvs = await callApiWithCookie("/api/conversations/", "GET");
+  
+    let path;
+    const existingConvId = myConvs.data.find(id).id;
+    if (existingConvId) { // si deja conversation avec cette personne
+      path = `/messages/${existingConvId}`;
     }
     else {
-      const data = {id, me.id};
+      const data = {id, myId};
       const newConv = await callApiWithCookie("/api/conversations/", "POST", JSON.stringify(data));
-      path = `/messages/${newConv.id}`;
+      if (newConv.status === 401)
+        redirect('/login');
+      // if 404 : devrait juste en recréer du coup non?
+      if (newConv.status === 400 )
+        return (NotFound()); // ou autre chose pour signaler que l'id est pas valable? "Bad request"?
+      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
+      // if 409 : échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
+      path = `/messages/${newConv.data.id}`;
     }
     redirect(path);*/
   }
@@ -213,7 +246,9 @@ export default function StudentCard({
 async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
   console.log("requests = ", requests);
-
+  if (requests.status === 401)
+        redirect('/login');
+      
   const requestsArray: FriendRequest[] = [
     ...(requests?.data?.sent ?? []),
     ...(requests?.data?.received ?? []),
@@ -226,12 +261,8 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
       );
 
   return res;
-  /*return requestsArray.find(
-    (request) =>
-      (request.receiver?.id === id ||
-        request.requester?.id === id)
-  );*/
 }
+
 
   /* 
 
