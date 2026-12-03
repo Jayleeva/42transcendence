@@ -59,7 +59,6 @@ export async function callApiWithCookie(path: string, _method: string, arg?: unk
       console.log(`[callApiWithCookie] Erreur ${response.status} :`, data);
     }
 
-    // On renvoie un objet simple (sérialisable) imitant l'objet Response
     return {
       ok: response.ok,
       status: response.status,

@@ -94,7 +94,7 @@ export default function StudentCard({
       alert("Demande d'ami envoyée!");
     }
     else {
-      alert("Erreur");
+      alert(JSON.stringify(request.data.errors));
     }
   }
 
@@ -110,20 +110,22 @@ export default function StudentCard({
         setRequestId(null);
         alert("Demande d'ami annulée!");
       }
-      else
-        alert("Erreur");
+      else {
+        alert(JSON.stringify(cancel.data.errors));
+    }
     }
   }
 
   async function deleteFriend(id: string) {
     const deleteF = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
     if (deleteF.ok) {
-      alert("Retiré des amis!");
       setIsFriend(false);
       window.dispatchEvent(new CustomEvent('friend-removed'));
+      alert("Retiré des amis!");
     }
-    else
-      alert("Erreur");
+    else {
+      alert(JSON.stringify(deleteF.data.errors));
+    }
   }
 
   async function newMessage(){

@@ -17,10 +17,9 @@ export const metadata={
 export default async function Page() {
   const userData = await callApiWithCookie('/api/users/me', 'GET');
 
-  if (!userData.ok) {
+  if (userData.status === 401) {
     redirect('/login');
   }
-
 
   return (
     <main className="flex flex-1 flex-col px-4 pt-4 pb-20">

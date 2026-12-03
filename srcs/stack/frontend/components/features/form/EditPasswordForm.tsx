@@ -20,10 +20,10 @@ export default function EditPasswordForm()
 
             console.log(response);
             if (response.ok) {
-                alert("Action confirmée!");
-            } else {
-            // Affiche les erreurs précises du backend NestJS ou un message par défaut
-            alert("Erreur");
+                alert("Mot de passe modifié!");
+            }
+            else {
+                alert(JSON.stringify(response.data.errors));
             }
         }
         else

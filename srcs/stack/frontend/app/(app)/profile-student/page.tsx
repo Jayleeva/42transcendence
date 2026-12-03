@@ -44,7 +44,7 @@ export default async function Page() {
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
   console.log("recieved userdata = " + JSON.stringify(userData));
-  if (!userData.ok) {
+  if (userData.status === 401) {
     redirect('/login');
   }
   return (

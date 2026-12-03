@@ -57,19 +57,27 @@ export default function NotificationsModal() {
   };
 
   const acceptRequest = async (request: FriendRequest) => {
-    console.log("Demande acceptée! request id = ", request.id);
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
     if (acceptR.ok) {
       window.dispatchEvent(new CustomEvent('friend-added'));
       onRemoveRequest(request);
+      alert("Demande d'ami acceptée!");
+    }
+    else {
+      alert(JSON.stringify(acceptR.data.errors));
     }
   };
 
   const refuseRequest = async (request: FriendRequest) => {
-    console.log("Demande refusée! request id = ", request.id);
+    console.log("Demande d'ami refusée!", request.id);
     const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
-    if (refuseR.ok)
+    if (refuseR.ok) {
       onRemoveRequest(request);
+      alert("Demande d'ami refusée!");
+    }
+    else {
+      alert(JSON.stringify(refuseR.data.errors));
+    }
   };
   
   return (

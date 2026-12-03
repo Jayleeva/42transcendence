@@ -13,10 +13,11 @@ export default async function DeleteButton({ path }: { path: string }) {
 
     console.log(response);
     if (response.ok) {
-        alert("Action confirmée!");
+        alert("Suppression effectuée!");
         redirect('/login');
-    } else {
-        alert("Erreur");
+    }
+    else {
+      alert(JSON.stringify(response.data.errors));
     }
   }
     return (

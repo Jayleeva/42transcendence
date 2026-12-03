@@ -37,7 +37,7 @@ export default function Form({fields, conf}: FormProps)
 
         console.log(response);
         if (response.ok) {
-            alert("Action confirmée!");
+            alert("Données enregistrées!");
             if (conf.redirect) {
                 /*if (conf.redirect.includes(":id")) {
                     redirect();
@@ -45,8 +45,9 @@ export default function Form({fields, conf}: FormProps)
                 else*/
                     redirect(conf.redirect);
             }
-        } else {
-        alert("Erreur");
+        }
+        else {
+            alert(JSON.stringify(response.data.errors));
         }
     };
     
