@@ -5,10 +5,11 @@
                 "title": "Kontakt",
                 "description": "Haben Sie Fragen? Sie können uns unter folgender Adresse kontaktieren:",
                 "country": "Schweiz",
+                "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2744.776562648884!2d6.591994399999999!3d46.5323231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c313bc50f881d%3A0x3391ff3a058119b7!2s42%20Lausanne!5e0!3m2!1sfr!2sch!4v1777026935914!5m2!1sde!2sch",
                 "mapTitle": "Karte mit dem Standort des Campus"
             }
         },
-        
+
         "Privacy": {
             "Page": {
                 "title": "Datenschutzerklärung",

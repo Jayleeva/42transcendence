@@ -41,6 +41,7 @@
                 "title": "Contact",
                 "description": "Des questions ? Vous pouvez nous contacter à l'adresse suivante :",
                 "country": "Suisse",
+                "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2744.776562648884!2d6.591994399999999!3d46.5323231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c313bc50f881d%3A0x3391ff3a058119b7!2s42%20Lausanne!5e0!3m2!1sfr!2sch!4v1777026935914!5m2!1sfr!2sch", 
                 "mapTitle": "Carte indiquant l'emplacement du campus"
             }
         },
@@ -556,6 +557,9 @@
         "FRIEND_REQUEST_ALREADY_EXISTS": "Une demande d'amitié est déjà en attente",
         "FRIENDSHIP_ALREADY_EXISTS": "Une relation d'amitié existe déjà",
         "FRIEND_REQUEST_NOT_PENDING": "Cette demande d'amitié n'est pas en attente",
-        "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée"
+        "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée",
+
+        "PHOTO_LIMIT_REACHED": "La limite de 28 photos a été atteinte.",
+        "PHOTO_NOT_FOUND": "La photo n'existe pas."
     }
 }
