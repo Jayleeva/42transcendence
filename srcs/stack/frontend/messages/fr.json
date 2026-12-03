@@ -37,7 +37,12 @@
         },
 
         "Contact": {
-            "Page": {}
+            "Page": {
+                "title": "Contact",
+                "description": "Des questions ? Vous pouvez nous contacter à l'adresse suivante :",
+                "country": "Suisse",
+                "mapTitle": "Carte indiquant l'emplacement du campus"
+            }
         },
 
         "Login": {
@@ -191,7 +196,174 @@
         },
 
         "Terms": {
-            "Page": {}
+            "Page": {
+                "title": "Conditions générales d'utilisation",
+                "metadataTitle": "CGU",
+                "lastUpdate": "Dernière mise à jour : 24 octobre 2026",
+                "Introduction": {
+                    "paragraph1": "Bienvenue sur Lauzanimo.",
+                    "paragraph2": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42. Il permet notamment aux utilisateurs de créer un profil, de présenter leurs animaux de compagnie, de publier du contenu et d'interagir avec d'autres utilisateurs.",
+                    "paragraph3": "En créant un compte ou en utilisant Lauzanimo, vous acceptez les présentes Conditions générales d'utilisation."
+                },
+                "ServicePurpose": {
+                    "title": "1. Objet du service",
+                    "paragraph1": "Lauzanimo est une plateforme sociale destinée principalement aux étudiants et anciens étudiants de 42 ainsi qu'à leur communauté.",
+                    "paragraph2": "Le service permet notamment de :",
+                    "items": {
+                        "createProfile": "créer un profil utilisateur ;",
+                        "presentPets": "présenter un ou plusieurs animaux de compagnie ;",
+                        "publishContent": "publier des textes et des photos ;",
+                        "viewPosts": "consulter les publications d'autres utilisateurs ;",
+                        "userInteractions": "interagir avec d'autres utilisateurs ;",
+                        "privateMessages": "envoyer et recevoir des messages privés ;",
+                        "followUsers": "suivre ou ajouter d'autres utilisateurs."
+                    },
+                    "paragraph3": "Lauzanimo est un projet étudiant et peut évoluer, être modifié ou être interrompu."
+                },
+                "AccountCreation": {
+                    "title": "2. Création d'un compte",
+                    "paragraph1": "L'utilisateur peut créer un compte à l'aide d'une adresse e-mail et d'un mot de passe ou, lorsque cette fonctionnalité est disponible, via le système d'authentification de 42.",
+                    "paragraph2": "L'utilisateur s'engage à fournir des informations exactes et à maintenir ses informations de compte à jour.",
+                    "paragraph3": "Chaque utilisateur est responsable de la confidentialité de ses identifiants et de toute activité effectuée depuis son compte.",
+                    "paragraph4": "L'utilisateur doit informer l'équipe de Lauzanimo s'il constate une utilisation non autorisée de son compte."
+                },
+                "AcceptableUse": {
+                    "title": "3. Utilisation acceptable",
+                    "paragraph1": "Lauzanimo est destiné à permettre aux utilisateurs de partager et d'échanger dans un environnement respectueux.",
+                    "paragraph2": "Il est interdit notamment de :",
+                    "items": {
+                        "illegalContent": "publier du contenu illégal ;",
+                        "harassment": "publier du contenu menaçant, violent ou destiné à harceler une personne ;",
+                        "identityTheft": "utiliser Lauzanimo pour usurper l'identité d'une autre personne ;",
+                        "falseInformation": "publier volontairement de fausses informations dans le but de nuire à autrui ;",
+                        "spam": "diffuser du spam ou des contenus promotionnels non sollicités ;",
+                        "dataAbuse": "utiliser le service pour tenter d'obtenir les données personnelles d'autres utilisateurs de manière abusive ;",
+                        "securityBypass": "tenter de contourner les mesures de sécurité du service ;",
+                        "maliciousSoftware": "introduire des logiciels malveillants ou du code destiné à compromettre le service ;",
+                        "unauthorizedAccess": "utiliser le compte d'une autre personne sans son autorisation ;",
+                        "illegalUse": "utiliser Lauzanimo à des fins contraires à la loi applicable."
+                    },
+                    "paragraph3": "Cette liste n'est pas exhaustive. Tout comportement susceptible de compromettre la sécurité du service ou les droits des autres utilisateurs peut faire l'objet d'une intervention de l'équipe."
+                },
+                "UserContent": {
+                    "title": "4. Publications et contenus des utilisateurs",
+                    "paragraph1": "Les utilisateurs restent responsables des contenus qu'ils publient sur Lauzanimo.",
+                    "paragraph2": "Cela comprend notamment :",
+                    "items": {
+                        "posts": "les publications ;",
+                        "comments": "les commentaires ;",
+                        "photos": "les photos ;",
+                        "petInformation": "les informations concernant leurs animaux ;",
+                        "messages": "les messages envoyés à d'autres utilisateurs."
+                    },
+                    "paragraph3": "L'utilisateur doit disposer des droits nécessaires pour publier les contenus qu'il met en ligne.",
+                    "paragraph4": "En particulier, l'utilisateur ne doit pas publier une photographie, une vidéo ou un autre contenu appartenant à un tiers lorsqu'il ne dispose pas des droits ou de l'autorisation nécessaires."
+                },
+                "PublicContent": {
+                    "title": "5. Contenus accessibles publiquement",
+                    "paragraph1": "Les publications et autres contenus placés dans les espaces publics de Lauzanimo peuvent être consultés par les autres utilisateurs du service.",
+                    "paragraph2": "L'utilisateur doit donc tenir compte du caractère potentiellement visible de ces contenus avant de les publier.",
+                    "paragraph3": "Les messages privés sont destinés aux participants de la conversation et ne constituent pas des publications publiques."
+                },
+                "IntellectualProperty": {
+                    "title": "6. Propriété intellectuelle",
+                    "paragraph1": "Le logiciel, l'interface, le nom Lauzanimo, les éléments graphiques et les autres éléments développés spécifiquement pour la plateforme restent la propriété de leurs titulaires respectifs.",
+                    "paragraph2": "Les contenus publiés par les utilisateurs restent leur propriété ou celle de leurs titulaires respectifs.",
+                    "paragraph3": "En publiant du contenu sur Lauzanimo, l'utilisateur accorde à la plateforme une licence limitée, non exclusive et nécessaire au fonctionnement du service pour héberger, stocker, reproduire techniquement et afficher ce contenu aux autres utilisateurs conformément aux fonctionnalités de Lauzanimo.",
+                    "paragraph4": "Cette licence prend fin lorsque le contenu est supprimé, sous réserve des copies techniques ou obligations légales éventuelles."
+                },
+                "Moderation": {
+                    "title": "7. Modération",
+                    "paragraph1": "Afin de préserver le bon fonctionnement du service, l'équipe de Lauzanimo peut examiner les contenus signalés ou manifestement contraires aux présentes conditions.",
+                    "paragraph2": "L'équipe peut notamment :",
+                    "items": {
+                        "removeContent": "supprimer ou masquer un contenu ;",
+                        "restrictFeatures": "limiter certaines fonctionnalités ;",
+                        "suspendAccount": "suspendre un compte ;",
+                        "deleteAccount": "supprimer un compte dans les cas graves ou répétés."
+                    },
+                    "paragraph3": "Ces mesures peuvent notamment être prises en cas de contenu illégal, de harcèlement, d'abus, de fraude, de tentative de compromission du service ou de violation répétée des présentes conditions.",
+                    "paragraph4": "Dans la mesure du possible, l'utilisateur pourra être informé de la raison d'une mesure prise à l'encontre de son compte."
+                },
+                "Reporting": {
+                    "title": "8. Signalement",
+                    "paragraph1": "Les utilisateurs sont encouragés à signaler à l'équipe de Lauzanimo tout contenu ou comportement qui leur semble contraire aux présentes conditions ou à la loi.",
+                    "paragraph2": "L'équipe pourra examiner le signalement et prendre les mesures qu'elle estime appropriées."
+                },
+                "PrivateMessages": {
+                    "title": "9. Messages privés",
+                    "paragraph1": "Lauzanimo permet aux utilisateurs d'échanger des messages privés.",
+                    "paragraph2": "Ces messages ne sont pas destinés à être publiés publiquement.",
+                    "paragraph3": "Les utilisateurs doivent néanmoins respecter les mêmes règles générales de comportement dans leurs conversations privées. L'utilisation de la messagerie pour harceler, menacer, escroquer ou porter atteinte aux droits d'une autre personne est interdite."
+                },
+                "ServiceAvailability": {
+                    "title": "10. Disponibilité du service",
+                    "paragraph1": "Lauzanimo est un projet étudiant et est fourni dans ce contexte.",
+                    "paragraph2": "L'équipe fait son possible pour maintenir le service disponible et fonctionnel, mais ne garantit pas une disponibilité permanente ou sans interruption.",
+                    "paragraph3": "Le service peut notamment être temporairement indisponible en raison :",
+                    "items": {
+                        "maintenance": "de travaux de maintenance ;",
+                        "technicalIssues": "de problèmes techniques ;",
+                        "infrastructureFailure": "d'une panne d'infrastructure ;",
+                        "update": "d'une mise à jour ;",
+                        "securityIssue": "d'un problème de sécurité ;",
+                        "externalCircumstances": "de circonstances indépendantes de la volonté de l'équipe."
+                    },
+                    "paragraph4": "L'équipe peut également modifier, suspendre ou arrêter certaines fonctionnalités du service."
+                },
+                "LiabilityLimitation": {
+                    "title": "11. Limitation de responsabilité",
+                    "paragraph1": "Lauzanimo étant un projet étudiant, le service est fourni dans la mesure des capacités techniques et des ressources disponibles pour le projet.",
+                    "paragraph2": "L'équipe ne peut garantir que le service sera exempt de toute erreur, interruption ou vulnérabilité.",
+                    "paragraph3": "L'équipe ne peut notamment pas être tenue responsable des contenus publiés par les utilisateurs, des interactions entre utilisateurs ou des conséquences résultant de la publication volontaire d'informations personnelles par un utilisateur, dans la mesure permise par la loi applicable.",
+                    "paragraph4": "Cette limitation ne s'applique pas lorsque la responsabilité ne peut légalement pas être exclue ou limitée."
+                },
+                "AccountSecurity": {
+                    "title": "12. Sécurité du compte",
+                    "paragraph1": "L'utilisateur est responsable de la sécurité de son compte et doit conserver ses identifiants confidentiels.",
+                    "paragraph2": "Il est interdit de tenter d'accéder au compte d'un autre utilisateur ou aux données auxquelles l'utilisateur n'est pas autorisé à accéder.",
+                    "paragraph3": "Toute vulnérabilité ou faille de sécurité découverte dans Lauzanimo devrait être signalée à l'équipe plutôt que d'être exploitée."
+                },
+                "AccountDeletion": {
+                    "title": "13. Suppression du compte",
+                    "paragraph1": "L'utilisateur peut demander la suppression de son compte.",
+                    "paragraph2": "Les modalités techniques de suppression pourront évoluer en fonction de l'implémentation du projet.",
+                    "paragraph3": "La suppression du compte a vocation à entraîner la suppression ou l'anonymisation des données personnelles associées au compte, sous réserve des données qui doivent être conservées pour des raisons légales, de sécurité ou de preuve.",
+                    "paragraph4": "La suppression définitive des contenus associés à un compte peut également dépendre de l'architecture technique du service."
+                },
+                "FraudulentAccounts": {
+                    "title": "14. Comptes et contenus frauduleux",
+                    "paragraph1": "L'équipe peut prendre des mesures contre les comptes créés dans le but d'abuser du service, de tromper d'autres utilisateurs, de contourner une suspension ou de compromettre la sécurité de Lauzanimo.",
+                    "paragraph2": "Un utilisateur ne doit pas créer intentionnellement plusieurs comptes dans le but de contourner les règles ou les mesures de modération."
+                },
+                "ServiceEvolution": {
+                    "title": "15. Évolution du service",
+                    "paragraph1": "Lauzanimo étant un projet en développement, ses fonctionnalités peuvent évoluer.",
+                    "paragraph2": "L'équipe peut ajouter, modifier ou supprimer certaines fonctionnalités.",
+                    "paragraph3": "Les présentes conditions pourront être mises à jour afin de refléter ces changements."
+                },
+                "ServiceTermination": {
+                    "title": "16. Fin du service",
+                    "paragraph1": "Lauzanimo étant un projet étudiant, son fonctionnement n'est pas garanti indéfiniment.",
+                    "paragraph2": "Le projet peut être suspendu ou arrêté à tout moment, notamment à la fin du projet académique ou en cas de contraintes techniques.",
+                    "paragraph3": "En cas d'arrêt du service, l'équipe prendra, dans la mesure du possible, les mesures appropriées concernant les données personnelles conformément à la politique de confidentialité et à la législation applicable."
+                },
+                "TermsChanges": {
+                    "title": "17. Modification des conditions",
+                    "paragraph1": "Les présentes Conditions générales d'utilisation peuvent être modifiées lorsque cela est nécessaire, notamment en cas d'évolution du service ou de la législation.",
+                    "paragraph2": "La version publiée sur Lauzanimo constitue la version applicable.",
+                    "paragraph3": "En continuant à utiliser le service après une modification substantielle des conditions, l'utilisateur accepte les nouvelles conditions, dans la mesure permise par la législation applicable."
+                },
+                "ApplicableLaw": {
+                    "title": "18. Droit applicable",
+                    "paragraph1": "Les présentes conditions sont régies par le droit suisse, sous réserve des dispositions impératives qui pourraient être applicables à l'utilisateur.",
+                    "paragraph2": "Tout litige relatif à l'utilisation de Lauzanimo sera soumis aux autorités compétentes conformément aux règles suisses applicables en matière de compétence."
+                },
+                "Contact": {
+                    "title": "19. Contact",
+                    "paragraph1": "Pour toute question concernant ces conditions ou le fonctionnement de Lauzanimo, l'utilisateur peut contacter l'équipe du projet via le moyen de contact indiqué sur le site."
+                }
+            }
         },
 
         "Layout": {},

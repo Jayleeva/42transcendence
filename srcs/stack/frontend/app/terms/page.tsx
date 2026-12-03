@@ -1,501 +1,399 @@
-// terns and condition page
-import BackButton from '@/components/ui/BackButton';
+// terms and condition page
 
-export const metadata={
-    title:'CGU',
-};
+import BackButton from '@/components/ui/BackButton';
+import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+
+export async function generateMetadata() {
+  const t = await getTranslations('App.Terms.Page');
+  return {
+    title: t('metadataTitle'),
+  };
+}
 
 export default function TermsPage() {
+  const t = useTranslations('App.Terms.Page');
   return (
     <main className="w-full px-6 pt-10 pb-24 text-left text-sm leading-relaxed">
       <div className="w-full max-w-4xl">
         <BackButton />
         <h1 className="mb-2 text-3xl font-bold pt-8">
-          Conditions générales d'utilisation
+          {t('title')}
         </h1>
 
         <p className="mb-8">
-          <strong>Dernière mise à jour : 24 octobre 2026</strong>
+          <strong>{t('lastUpdate')}</strong>
         </p>
 
         <p className="mb-4">
-          Bienvenue sur Lauzanimo.
+          {t('Introduction.paragraph1')}
         </p>
 
         <p className="mb-8">
-          Lauzanimo est un réseau social développé dans le cadre d'un projet
-          étudiant par une équipe de cinq développeurs de 42. Il permet
-          notamment aux utilisateurs de créer un profil, de présenter leurs
-          animaux de compagnie, de publier du contenu et d'interagir avec
-          d'autres utilisateurs.
+          {t('Introduction.paragraph2')}
         </p>
 
         <p className="mb-8">
-          En créant un compte ou en utilisant Lauzanimo, vous acceptez les
-          présentes Conditions générales d'utilisation.
+          {t('Introduction.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          1. Objet du service
+          {t('ServicePurpose.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo est une plateforme sociale destinée principalement aux
-          étudiants et anciens étudiants de 42 ainsi qu'à leur communauté.
+          {t('ServicePurpose.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Le service permet notamment de :
+          {t('ServicePurpose.paragraph2')}
         </p>
 
         <ul className="mb-6 list-disc space-y-2 pl-6">
-          <li>créer un profil utilisateur ;</li>
-          <li>présenter un ou plusieurs animaux de compagnie ;</li>
-          <li>publier des textes et des photos ;</li>
-          <li>consulter les publications d'autres utilisateurs ;</li>
-          <li>interagir avec d'autres utilisateurs ;</li>
-          <li>envoyer et recevoir des messages privés ;</li>
-          <li>suivre ou ajouter d'autres utilisateurs.</li>
+          <li>{t('ServicePurpose.items.createProfile')}</li>
+          <li>{t('ServicePurpose.items.presentPets')}</li>
+          <li>{t('ServicePurpose.items.publishContent')}</li>
+          <li>{t('ServicePurpose.items.viewPosts')}</li>
+          <li>{t('ServicePurpose.items.userInteractions')}</li>
+          <li>{t('ServicePurpose.items.privateMessages')}</li>
+          <li>{t('ServicePurpose.items.followUsers')}</li>
         </ul>
 
         <p className="mb-8">
-          Lauzanimo est un projet étudiant et peut évoluer, être modifié ou
-          être interrompu.
+          {t('ServicePurpose.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          2. Création d'un compte
+          {t('AccountCreation.title')}
         </h2>
 
         <p className="mb-4">
-          L'utilisateur peut créer un compte à l'aide d'une adresse e-mail et
-          d'un mot de passe ou, lorsque cette fonctionnalité est disponible,
-          via le système d'authentification de 42.
+          {t('AccountCreation.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'utilisateur s'engage à fournir des informations exactes et à
-          maintenir ses informations de compte à jour.
+          {t('AccountCreation.paragraph2')}
         </p>
 
         <p className="mb-4">
-          Chaque utilisateur est responsable de la confidentialité de ses
-          identifiants et de toute activité effectuée depuis son compte.
+          {t('AccountCreation.paragraph3')}
         </p>
 
         <p className="mb-8">
-          L'utilisateur doit informer l'équipe de Lauzanimo s'il constate une
-          utilisation non autorisée de son compte.
+          {t('AccountCreation.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          3. Utilisation acceptable
+          {t('AcceptableUse.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo est destiné à permettre aux utilisateurs de partager et
-          d'échanger dans un environnement respectueux.
+          {t('AcceptableUse.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Il est interdit notamment de :
+          {t('AcceptableUse.paragraph2')}
         </p>
 
         <ul className="mb-6 list-disc space-y-2 pl-6">
-          <li>publier du contenu illégal ;</li>
-          <li>
-            publier du contenu menaçant, violent ou destiné à harceler une
-            personne ;
-          </li>
-          <li>
-            utiliser Lauzanimo pour usurper l'identité d'une autre personne ;
-          </li>
-          <li>
-            publier volontairement de fausses informations dans le but de nuire
-            à autrui ;
-          </li>
-          <li>
-            diffuser du spam ou des contenus promotionnels non sollicités ;
-          </li>
-          <li>
-            utiliser le service pour tenter d'obtenir les données personnelles
-            d'autres utilisateurs de manière abusive ;
-          </li>
-          <li>
-            tenter de contourner les mesures de sécurité du service ;
-          </li>
-          <li>
-            introduire des logiciels malveillants ou du code destiné à
-            compromettre le service ;
-          </li>
-          <li>
-            utiliser le compte d'une autre personne sans son autorisation ;
-          </li>
-          <li>
-            utiliser Lauzanimo à des fins contraires à la loi applicable.
-          </li>
+          <li>{t('AcceptableUse.items.illegalContent')}</li>
+          <li>{t('AcceptableUse.items.harassment')}</li>
+          <li>{t('AcceptableUse.items.identityTheft')}</li>
+          <li>{t('AcceptableUse.items.falseInformation')}</li>
+          <li>{t('AcceptableUse.items.spam')}</li>
+          <li>{t('AcceptableUse.items.dataAbuse')}</li>
+          <li>{t('AcceptableUse.items.securityBypass')}</li>
+          <li>{t('AcceptableUse.items.maliciousSoftware')}</li>
+          <li>{t('AcceptableUse.items.unauthorizedAccess')}</li>
+          <li>{t('AcceptableUse.items.illegalUse')}</li>
         </ul>
 
         <p className="mb-8">
-          Cette liste n'est pas exhaustive. Tout comportement susceptible de
-          compromettre la sécurité du service ou les droits des autres
-          utilisateurs peut faire l'objet d'une intervention de l'équipe.
+          {t('AcceptableUse.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          4. Publications et contenus des utilisateurs
+          {t('UserContent.title')}
         </h2>
 
         <p className="mb-4">
-          Les utilisateurs restent responsables des contenus qu'ils publient
-          sur Lauzanimo.
+          {t('UserContent.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Cela comprend notamment :
+          {t('UserContent.paragraph2')}
         </p>
 
         <ul className="mb-6 list-disc space-y-2 pl-6">
-          <li>les publications ;</li>
-          <li>les commentaires ;</li>
-          <li>les photos ;</li>
-          <li>les informations concernant leurs animaux ;</li>
-          <li>les messages envoyés à d'autres utilisateurs.</li>
+          <li>{t('UserContent.items.posts')}</li>
+          <li>{t('UserContent.items.comments')}</li>
+          <li>{t('UserContent.items.photos')}</li>
+          <li>{t('UserContent.items.petInformation')}</li>
+          <li>{t('UserContent.items.messages')}</li>
         </ul>
 
         <p className="mb-4">
-          L'utilisateur doit disposer des droits nécessaires pour publier les
-          contenus qu'il met en ligne.
+          {t('UserContent.paragraph3')}
         </p>
 
         <p className="mb-8">
-          En particulier, l'utilisateur ne doit pas publier une photographie,
-          une vidéo ou un autre contenu appartenant à un tiers lorsqu'il ne
-          dispose pas des droits ou de l'autorisation nécessaires.
+          {t('UserContent.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          5. Contenus accessibles publiquement
+          {t('PublicContent.title')}
         </h2>
 
         <p className="mb-4">
-          Les publications et autres contenus placés dans les espaces publics
-          de Lauzanimo peuvent être consultés par les autres utilisateurs du
-          service.
+          {t('PublicContent.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'utilisateur doit donc tenir compte du caractère potentiellement
-          visible de ces contenus avant de les publier.
+          {t('PublicContent.paragraph2')}
         </p>
 
         <p className="mb-8">
-          Les messages privés sont destinés aux participants de la conversation
-          et ne constituent pas des publications publiques.
+          {t('PublicContent.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          6. Propriété intellectuelle
+          {t('IntellectualProperty.title')}
         </h2>
 
         <p className="mb-4">
-          Le logiciel, l'interface, le nom Lauzanimo, les éléments graphiques
-          et les autres éléments développés spécifiquement pour la plateforme
-          restent la propriété de leurs titulaires respectifs.
+          {t('IntellectualProperty.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Les contenus publiés par les utilisateurs restent leur propriété ou
-          celle de leurs titulaires respectifs.
+          {t('IntellectualProperty.paragraph2')}
         </p>
 
         <p className="mb-8">
-          En publiant du contenu sur Lauzanimo, l'utilisateur accorde à la
-          plateforme une licence limitée, non exclusive et nécessaire au
-          fonctionnement du service pour héberger, stocker, reproduire
-          techniquement et afficher ce contenu aux autres utilisateurs
-          conformément aux fonctionnalités de Lauzanimo.
+          {t('IntellectualProperty.paragraph3')}
         </p>
 
         <p className="mb-8">
-          Cette licence prend fin lorsque le contenu est supprimé, sous réserve
-          des copies techniques ou obligations légales éventuelles.
+          {t('IntellectualProperty.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          7. Modération
+          {t('Moderation.title')}
         </h2>
 
         <p className="mb-4">
-          Afin de préserver le bon fonctionnement du service, l'équipe de
-          Lauzanimo peut examiner les contenus signalés ou manifestement
-          contraires aux présentes conditions.
+          {t('Moderation.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'équipe peut notamment :
+          {t('Moderation.paragraph2')}
         </p>
 
         <ul className="mb-6 list-disc space-y-2 pl-6">
-          <li>supprimer ou masquer un contenu ;</li>
-          <li>limiter certaines fonctionnalités ;</li>
-          <li>suspendre un compte ;</li>
-          <li>supprimer un compte dans les cas graves ou répétés.</li>
+          <li>{t('Moderation.items.removeContent')}</li>
+          <li>{t('Moderation.items.restrictFeatures')}</li>
+          <li>{t('Moderation.items.suspendAccount')}</li>
+          <li>{t('Moderation.items.deleteAccount')}</li>
         </ul>
 
         <p className="mb-8">
-          Ces mesures peuvent notamment être prises en cas de contenu
-          illégal, de harcèlement, d'abus, de fraude, de tentative de
-          compromission du service ou de violation répétée des présentes
-          conditions.
+          {t('Moderation.paragraph3')}
         </p>
 
         <p className="mb-8">
-          Dans la mesure du possible, l'utilisateur pourra être informé de la
-          raison d'une mesure prise à l'encontre de son compte.
+          {t('Moderation.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          8. Signalement
+          {t('Reporting.title')}
         </h2>
 
         <p className="mb-4">
-          Les utilisateurs sont encouragés à signaler à l'équipe de Lauzanimo
-          tout contenu ou comportement qui leur semble contraire aux présentes
-          conditions ou à la loi.
+          {t('Reporting.paragraph1')}
         </p>
 
         <p className="mb-8">
-          L'équipe pourra examiner le signalement et prendre les mesures
-          qu'elle estime appropriées.
+          {t('Reporting.paragraph2')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          9. Messages privés
+          {t('PrivateMessages.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo permet aux utilisateurs d'échanger des messages privés.
+          {t('PrivateMessages.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Ces messages ne sont pas destinés à être publiés publiquement.
+          {t('PrivateMessages.paragraph2')}
         </p>
 
         <p className="mb-8">
-          Les utilisateurs doivent néanmoins respecter les mêmes règles
-          générales de comportement dans leurs conversations privées.
-          L'utilisation de la messagerie pour harceler, menacer, escroquer ou
-          porter atteinte aux droits d'une autre personne est interdite.
+          {t('PrivateMessages.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          10. Disponibilité du service
+          {t('ServiceAvailability.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo est un projet étudiant et est fourni dans ce contexte.
+          {t('ServiceAvailability.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'équipe fait son possible pour maintenir le service disponible et
-          fonctionnel, mais ne garantit pas une disponibilité permanente ou
-          sans interruption.
+          {t('ServiceAvailability.paragraph2')}
         </p>
 
         <p className="mb-4">
-          Le service peut notamment être temporairement indisponible en raison :
+          {t('ServiceAvailability.paragraph3')}
         </p>
 
         <ul className="mb-6 list-disc space-y-2 pl-6">
-          <li>de travaux de maintenance ;</li>
-          <li>de problèmes techniques ;</li>
-          <li>d'une panne d'infrastructure ;</li>
-          <li>d'une mise à jour ;</li>
-          <li>d'un problème de sécurité ;</li>
-          <li>
-            de circonstances indépendantes de la volonté de l'équipe.
-          </li>
+          <li>{t('ServiceAvailability.items.maintenance')}</li>
+          <li>{t('ServiceAvailability.items.technicalIssues')}</li>
+          <li>{t('ServiceAvailability.items.infrastructureFailure')}</li>
+          <li>{t('ServiceAvailability.items.update')}</li>
+          <li>{t('ServiceAvailability.items.securityIssue')}</li>
+          <li>{t('ServiceAvailability.items.externalCircumstances')}</li>
         </ul>
 
         <p className="mb-8">
-          L'équipe peut également modifier, suspendre ou arrêter certaines
-          fonctionnalités du service.
+          {t('ServiceAvailability.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          11. Limitation de responsabilité
+          {t('LiabilityLimitation.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo étant un projet étudiant, le service est fourni dans la
-          mesure des capacités techniques et des ressources disponibles pour
-          le projet.
+          {t('LiabilityLimitation.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'équipe ne peut garantir que le service sera exempt de toute erreur,
-          interruption ou vulnérabilité.
+          {t('LiabilityLimitation.paragraph2')}
         </p>
 
         <p className="mb-8">
-          L'équipe ne peut notamment pas être tenue responsable des contenus
-          publiés par les utilisateurs, des interactions entre utilisateurs ou
-          des conséquences résultant de la publication volontaire
-          d'informations personnelles par un utilisateur, dans la mesure
-          permise par la loi applicable.
+          {t('LiabilityLimitation.paragraph3')}
         </p>
 
         <p className="mb-8">
-          Cette limitation ne s'applique pas lorsque la responsabilité ne peut
-          légalement pas être exclue ou limitée.
+          {t('LiabilityLimitation.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          12. Sécurité du compte
+          {t('AccountSecurity.title')}
         </h2>
 
         <p className="mb-4">
-          L'utilisateur est responsable de la sécurité de son compte et doit
-          conserver ses identifiants confidentiels.
+          {t('AccountSecurity.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Il est interdit de tenter d'accéder au compte d'un autre utilisateur
-          ou aux données auxquelles l'utilisateur n'est pas autorisé à accéder.
+          {t('AccountSecurity.paragraph2')}
         </p>
 
         <p className="mb-8">
-          Toute vulnérabilité ou faille de sécurité découverte dans Lauzanimo
-          devrait être signalée à l'équipe plutôt que d'être exploitée.
+          {t('AccountSecurity.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          13. Suppression du compte
+          {t('AccountDeletion.title')}
         </h2>
 
         <p className="mb-4">
-          L'utilisateur peut demander la suppression de son compte.
+          {t('AccountDeletion.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Les modalités techniques de suppression pourront évoluer en fonction
-          de l'implémentation du projet.
+          {t('AccountDeletion.paragraph2')}
         </p>
 
         <p className="mb-8">
-          La suppression du compte a vocation à entraîner la suppression ou
-          l'anonymisation des données personnelles associées au compte, sous
-          réserve des données qui doivent être conservées pour des raisons
-          légales, de sécurité ou de preuve.
+          {t('AccountDeletion.paragraph3')}
         </p>
 
         <p className="mb-8">
-          La suppression définitive des contenus associés à un compte peut
-          également dépendre de l'architecture technique du service.
+          {t('AccountDeletion.paragraph4')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          14. Comptes et contenus frauduleux
+          {t('FraudulentAccounts.title')}
         </h2>
 
         <p className="mb-4">
-          L'équipe peut prendre des mesures contre les comptes créés dans le
-          but d'abuser du service, de tromper d'autres utilisateurs, de
-          contourner une suspension ou de compromettre la sécurité de
-          Lauzanimo.
+          {t('FraudulentAccounts.paragraph1')}
         </p>
 
         <p className="mb-8">
-          Un utilisateur ne doit pas créer intentionnellement plusieurs
-          comptes dans le but de contourner les règles ou les mesures de
-          modération.
+          {t('FraudulentAccounts.paragraph2')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          15. Évolution du service
+          {t('ServiceEvolution.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo étant un projet en développement, ses fonctionnalités
-          peuvent évoluer.
+          {t('ServiceEvolution.paragraph1')}
         </p>
 
         <p className="mb-4">
-          L'équipe peut ajouter, modifier ou supprimer certaines
-          fonctionnalités.
+          {t('ServiceEvolution.paragraph2')}
         </p>
 
         <p className="mb-8">
-          Les présentes conditions pourront être mises à jour afin de refléter
-          ces changements.
+          {t('ServiceEvolution.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          16. Fin du service
+          {t('ServiceTermination.title')}
         </h2>
 
         <p className="mb-4">
-          Lauzanimo étant un projet étudiant, son fonctionnement n'est pas
-          garanti indéfiniment.
+          {t('ServiceTermination.paragraph1')}
         </p>
 
         <p className="mb-4">
-          Le projet peut être suspendu ou arrêté à tout moment, notamment à la
-          fin du projet académique ou en cas de contraintes techniques.
+          {t('ServiceTermination.paragraph2')}
         </p>
 
         <p className="mb-8">
-          En cas d'arrêt du service, l'équipe prendra, dans la mesure du
-          possible, les mesures appropriées concernant les données personnelles
-          conformément à la politique de confidentialité et à la législation
-          applicable.
+          {t('ServiceTermination.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          17. Modification des conditions
+          {t('TermsChanges.title')}
         </h2>
 
         <p className="mb-4">
-          Les présentes Conditions générales d'utilisation peuvent être
-          modifiées lorsque cela est nécessaire, notamment en cas d'évolution
-          du service ou de la législation.
+          {t('TermsChanges.paragraph1')}
         </p>
 
         <p className="mb-4">
-          La version publiée sur Lauzanimo constitue la version applicable.
+          {t('TermsChanges.paragraph2')}
         </p>
 
         <p className="mb-8">
-          En continuant à utiliser le service après une modification
-          substantielle des conditions, l'utilisateur accepte les nouvelles
-          conditions, dans la mesure permise par la législation applicable.
+          {t('TermsChanges.paragraph3')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          18. Droit applicable
+          {t('ApplicableLaw.title')}
         </h2>
 
         <p className="mb-4">
-          Les présentes conditions sont régies par le droit suisse, sous
-          réserve des dispositions impératives qui pourraient être applicables
-          à l'utilisateur.
+          {t('ApplicableLaw.paragraph1')}
         </p>
 
         <p className="mb-8">
-          Tout litige relatif à l'utilisation de Lauzanimo sera soumis aux
-          autorités compétentes conformément aux règles suisses applicables en
-          matière de compétence.
+          {t('ApplicableLaw.paragraph2')}
         </p>
 
         <h2 className="mb-3 mt-8 text-2xl font-bold">
-          19. Contact
+          {t('Contact.title')}
         </h2>
 
         <p>
-          Pour toute question concernant ces conditions ou le fonctionnement de
-          Lauzanimo, l'utilisateur peut contacter l'équipe du projet via le
-          moyen de contact indiqué sur le site.
+          {t('Contact.paragraph1')}
         </p>
       </div>
     </main>

@@ -2,10 +2,14 @@
 
 import BackButton from '@/components/ui/BackButton';
 import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata = {
-  title: 'Politique de confidentialité',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.Privacy.Page');
+  return {
+    title: t('title'),
+  };
+}
 
 export default function PrivacyPolicyPage() {
   const t = useTranslations('App.Privacy.Page');
