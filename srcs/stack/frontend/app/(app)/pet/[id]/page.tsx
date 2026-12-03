@@ -31,9 +31,9 @@ export default async function Page({
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  /*if (!petData) {
+  if (petData.status === 404) {
     return (NotFound());
-  }*/
+  }
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">

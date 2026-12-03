@@ -40,16 +40,20 @@ export const metadata={
 };
 
 export default async function Page() {
-  const userData = await callApiWithCookie('/api/users/me', 'GET');
+  const meData = await callApiWithCookie('/api/users/me', 'GET');
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
-  console.log("recieved userdata = " + JSON.stringify(userData));
-  if (userData.status === 401) {
+  console.log("recieved medata = " + JSON.stringify(meData));
+  if (meData.status === 401) {
     redirect('/login');
+  }
+  if (petsData.status === 401) {
+    console.log("pets 401!!");
+ //   redirect('/login');
   }
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={true}/> 
+      <StudentCard id={meData.data.id} username={meData.data.username } photoUrl={meData.data.avatarUrl} bio={meData.data.bio} myId={meData.data.id}/> 
       
       <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
       <div className="flex flex-wrap gap-2 w-full">

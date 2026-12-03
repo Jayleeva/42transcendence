@@ -37,7 +37,7 @@ export default async function Page() {
           <EditPasswordForm />
         </section>
 
-        <DeleteButton path='/api/users/me'/>
+        <DeleteButton endpoint='/api/users/me' url='/login'/>
         </div>
     </main>
   );

@@ -15,7 +15,7 @@ type StudentCardProps = {
   username: string;
   photoUrl?: string | null;
   bio?: string | null;
-  isOwner: boolean;
+  myId: string;
   onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
 };
 
@@ -23,8 +23,8 @@ export default function StudentCard({
   id, 
   username, 
   photoUrl, 
-  bio, 
-  isOwner,
+  bio,
+  myId,
   onRemoveFriend, 
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
@@ -35,6 +35,8 @@ export default function StudentCard({
   const [requestId, setRequestId] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
+  const isOwner = myId === id ? true : false;
+
   useEffect(() => {
     const getFriendshipData = async () => {
       // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
@@ -44,14 +46,9 @@ export default function StudentCard({
 
       // 2. Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
       if (!isOwner) {
-        const meRes = await callApiWithCookie('/api/users/me', 'GET');
-        const myId = meRes?.data?.id;
-
-        // Vérifie si MON id est dans la liste d'amis de ce profil
         const alreadyFriend = friends.some((f) => f.id === myId);
         setIsFriend(alreadyFriend);
 
-        // Vérifie s'il y a une demande en attente
         const req = await getPendingRequest(id);
         if (!req) {
           setIsPending(false);
@@ -67,7 +64,6 @@ export default function StudentCard({
     // Relance toute la synchronisation quand une demande est acceptée dans la modale
     window.addEventListener('friend-added', getFriendshipData);
     window.addEventListener('friend-removed', getFriendshipData);
-
     return () => {
       window.removeEventListener('friend-added', getFriendshipData);
       window.removeEventListener('friend-removed', getFriendshipData);
