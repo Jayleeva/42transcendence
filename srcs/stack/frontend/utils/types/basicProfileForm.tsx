@@ -55,5 +55,4 @@
     name:"S'enregistrer",
     call:"POST",
     endpoint:"/api/auth/register",
-    redirect:"/login"
   } as const;

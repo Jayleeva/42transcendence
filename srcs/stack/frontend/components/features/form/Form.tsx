@@ -14,16 +14,17 @@ type ButtonProps = {
     name: string;
     call: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
     endpoint: string;
-    redirect: string;
 }
 
 interface FormProps {
     fields: FieldProps[];
     conf: ButtonProps;
+    url?: string;
+    toSave: boolean;
 }
 
 
-export default function Form({fields, conf}: FormProps)
+export default function Form({fields, conf, url, toSave}: FormProps)
 {
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
@@ -37,13 +38,10 @@ export default function Form({fields, conf}: FormProps)
 
         console.log(response);
         if (response.ok) {
-            alert("Données enregistrées!");
-            if (conf.redirect) {
-                /*if (conf.redirect.includes(":id")) {
-                    redirect();
-                }
-                else*/
-                    redirect(conf.redirect);
+            if (toSave)
+                alert("Données enregistrées!");
+            if (url) {
+                redirect(url);
             }
         }
         else {

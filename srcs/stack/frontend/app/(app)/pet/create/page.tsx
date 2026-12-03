@@ -17,7 +17,7 @@ export default function Page() {
           Ajouter un animal
         </h1>
 
-        <Form fields={petFormFields} conf={petCreateFormConf} />
+        <Form fields={petFormFields} conf={petCreateFormConf} toSave={true} url="/profile-student"/>
       </div>
     </main>
   );

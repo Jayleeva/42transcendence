@@ -29,7 +29,7 @@ export default async function Page() {
           Modifier le profil
         </h1>
 
-        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields} miniconf={detailedProfileConf} endpoint={"/api/users/me"} initialData={userData.data} />
+        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields} miniconf={detailedProfileConf} endpoint={"/api/users/me"} url={"/profile-student"} initialData={userData.data} />
 
         {/* FORMULAIRE 3 : Changement de mot de passe*/}
         <section className="flex flex-col gap-4">

@@ -10,7 +10,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
-
+import { redirect } from 'next/navigation';
 
 type MiniButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -23,6 +23,7 @@ interface FormProps<T extends Record<string, any>> {
     fields: FieldProps[];
     miniconf: MiniButtonProps;
     endpoint: string;
+    url?: string;
     initialData?: Partial<T> | null;
 }
 
@@ -47,6 +48,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     fields,
     miniconf,
     endpoint,
+    url,
     initialData,
 }: FormProps<T>) {
     // --- États du formulaire ---
@@ -87,18 +89,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setTempPreview(undefined);
         }
     };
-
-    //PREVIOUS VERSION 
-    // const handleConfirmPhoto = () => {
-    //     if (tempPreview && tempFile) {
-    //         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-    //         setAvatarUrl(tempPreview);
-    //         setAvatarFile(tempFile);
-    //     }
-    //     setIsModalOpen(false);
-    //     setTempFile(null);
-    //     setTempPreview(undefined);
-    // };
 
     // TEST AVEC SUPP OK works
     const handleConfirmPhoto = () => {
@@ -193,6 +183,9 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setSavedData(response.data);
             setFormData(buildState<T>(fields, response.data));
             alert("Données enregistrées!");
+            if (url) {
+                redirect(url);
+            }
         }
         else {
             alert(JSON.stringify(response.data.errors));

@@ -23,5 +23,4 @@
     name:"Se connecter",
     call:"POST",
     endpoint:"/api/auth/login",
-    redirect:"/feed"
   } as const;

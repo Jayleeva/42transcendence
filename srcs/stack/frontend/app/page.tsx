@@ -59,7 +59,7 @@ export default function Page() {
               <hr className="flex-1 border-slate-300" />
             </div>
 
-            <Form fields={loginFormInputs} conf={loginFormConf} />
+            <Form fields={loginFormInputs} conf={loginFormConf} toSave={false} url="/feed" />
 
             <p className="text-center text-sm">
               Pas de compte ?{' '}

@@ -54,7 +54,6 @@ import { FieldProps } from "./FieldProps";
     name:"Enregistrer",
     call:"POST",
     endpoint:"/api/pets",
-    redirect:"/profile-student",
   } as const;
 
 

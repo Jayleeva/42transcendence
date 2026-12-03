@@ -20,7 +20,8 @@ export default async function Page({
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   const url = `/api/pets/${petId}`;
-  
+  const redirUrl = `/pet/${petId}`;
+
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(url, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
@@ -36,7 +37,7 @@ export default async function Page({
           Modifier un animal
         </h1>
 
-        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData.data} />
+        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} url={redirUrl} initialData={petData.data} />
         
         <DeleteButton path={url}/>
       </div>
