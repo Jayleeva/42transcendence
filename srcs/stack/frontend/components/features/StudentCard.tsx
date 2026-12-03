@@ -7,7 +7,7 @@ import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest, UserSummary } from '../ui/NotificationsModal';
+import { FriendRequest, UserSummary } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 
 type StudentCardProps = {
@@ -62,13 +62,12 @@ export default function StudentCard({
           setIsReceiver(req.receiver.id === id);
         }
       }
-    };
-
-    getFriendshipData();
+    }; getFriendshipData();
 
     // Relance toute la synchronisation quand une demande est acceptée dans la modale
     window.addEventListener('friend-added', getFriendshipData);
     window.addEventListener('friend-removed', getFriendshipData);
+
     return () => {
       window.removeEventListener('friend-added', getFriendshipData);
       window.removeEventListener('friend-removed', getFriendshipData);

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
 interface Notification {
   id: number;
@@ -10,15 +11,28 @@ interface Notification {
   isRead?: boolean;
 }
 
-interface FriendRequest {
-  id: number;
-  name: string;
-  mutualFriends: number;
+export type UserSummary = {
+  id: string;
+  username: string;
+  firstname: string;
+  lastname: string;
+  avatar: string | null;
 }
+
+export type FriendRequest = {
+  id: string;
+  requester: UserSummary;
+  receiver: UserSummary;
+  status: string;
+  createdAt: Date;
+}
+
 
 export default function NotificationsModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  
+  const open = () => dialogRef.current?.showModal();
+  const close = () => dialogRef.current?.close();
+
   // État pour gérer l'onglet actif (notif ou amis)
   const [activeTab, setActiveTab] = useState<'notifications' | 'requests'>('notifications');
   
@@ -28,22 +42,36 @@ export default function NotificationsModal() {
     { id: 2, text: 'Marjo a commenté votre publication.', time: 'Il y a 1 h' },
   ];
 
-  // friend requests en dur pour tests
-  const friendRequests = [
-    { id: 101, name: 'Marie Martin', mutualFriends: 3 },
-    { id: 102, name: 'David Dupont', mutualFriends: 1 },
-  ];
+  const [requests, setRequests] = useState<FriendRequest[]>([]);
+  const totalCount = notifications.length + (requests?.length ?? 0);
 
-//   // TEST Pour no friend et no notif
-//   const notifications: Notification[] = [];
-//   const friendRequests: FriendRequest[] = [];
+  useEffect( () => {
+    const getRequests = async () => {
+        const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
+        setRequests(requestsRes?.data?.received);
+    }; getRequests();
+  }, []);
+  
+  const onRemoveRequest = (request: FriendRequest) => {
+    setRequests((prev) => prev.filter((r) => r.id !== request.id));
+  };
 
+  const acceptRequest = async (request: FriendRequest) => {
+    console.log("Demande acceptée! request id = ", request.id);
+    const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
+    if (acceptR.ok) {
+      window.dispatchEvent(new CustomEvent('friend-added'));
+      onRemoveRequest(request);
+    }
+  };
 
-  const open = () => dialogRef.current?.showModal();
-  const close = () => dialogRef.current?.close();
-
-  const totalCount = notifications.length + friendRequests.length;
-
+  const refuseRequest = async (request: FriendRequest) => {
+    console.log("Demande refusée! request id = ", request.id);
+    const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
+    if (refuseR.ok)
+      onRemoveRequest(request);
+  };
+  
   return (
     <>
       {/* Bouton déclencheur + badge sur l icone avec nbr total de notif */}
@@ -117,9 +145,9 @@ export default function NotificationsModal() {
               }`}
             >
               <span>Demandes en attente</span>
-              {friendRequests.length > 0 && (
+              {requests.length > 0 && (
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-800">
-                  {friendRequests.length}
+                  {requests.length}
                 </span>
               )}
             </button>
@@ -142,30 +170,29 @@ export default function NotificationsModal() {
               </div>
             ) : (
               <div className="space-y-3">
-                {friendRequests.length === 0 ? (
+                {requests.length === 0 ? (
                   <p className="text-center text-sm text-gray-500">Aucune demande en attente.</p>
                 ) : (
-                  friendRequests.map((req) => (
+                  requests.map((req) => (
                     <div
                       key={req.id}
                       className="flex items-center justify-between rounded-lg border border-gray-100 p-3"
                     >
                       <div>
-                        <p className="font-medium text-gray-900">{req.name}</p>
-                        <p className="text-xs text-gray-500">
-                          {req.mutualFriends} ami(s) en commun
-                        </p>
+                        <p className="font-medium text-gray-900">{req.requester.username}</p>
                       </div>
                       <div className="flex gap-2">
                         <button
                           type="button"
                           className="flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white hover:bg-brand/80"
+                          onClick={() => acceptRequest(req)}
                         >
                           <UserCheck size={14} /> Accepter
                         </button>
                         <button
                           type="button"
                           className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-200"
+                          onClick={() => refuseRequest(req)}
                         >
                           <UserX size={14} /> Refuser
                         </button>
