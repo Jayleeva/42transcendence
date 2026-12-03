@@ -8,6 +8,12 @@ import { invalidFileType } from '../upload/upload.options';
 const ALLOWED_FORMATS = ['jpeg', 'png', 'webp', 'tiff', 'heif'];
 const PUBLIC_PREFIX = '/uploads/';
 export const AVATAR_RESIZE = { width: 512, height: 512, fit: 'cover' } as const;
+export const PHOTO_RESIZE = {
+  width: 1080,
+  height: 1080,
+  fit: 'inside',
+  withoutEnlargement: true,
+} as const;
 
 @Injectable()
 export class StorageService {
