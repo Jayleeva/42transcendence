@@ -36,39 +36,43 @@ export default function StudentCard({
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    const getFriends = async () => {
-      const friends = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
-      console.log("friendslist = ", friends.data);
+    const getFriendshipData = async () => {
+      // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
+      const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+      const friends: UserSummary[] = friendsRes?.data ?? [];
+      setFriendList(friends);
+
+      // 2. Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
       if (!isOwner) {
-        setFriendList(friends.data);
-        const already = friends.data.some((f: UserSummary) => f.id === id);
-        setIsFriend(already);
-        /*if friends.data.find(id);
-          setIsFriend(true)*/
-      }
-    };
-    getFriends();
+        const meRes = await callApiWithCookie('/api/users/me', 'GET');
+        const myId = meRes?.data?.id;
 
-    const checkPendingStatus = async () => {
-      const req = await getPendingRequest(id);
-      console.log("pending req = ", req);
-      if (req === undefined) {
-        setIsPending(false);
-        setRequestId(null);
-      }
-      else {
-        setIsPending(true);
-        setRequestId(req.id);
-        if (req.receiver.id === id) {
-          setIsReceiver(true);
-        }
-        else {
-          setIsReceiver(false);
+        // Vérifie si MON id est dans la liste d'amis de ce profil
+        const alreadyFriend = friends.some((f) => f.id === myId);
+        setIsFriend(alreadyFriend);
+
+        // Vérifie s'il y a une demande en attente
+        const req = await getPendingRequest(id);
+        if (!req) {
+          setIsPending(false);
+          setRequestId(null);
+        } else {
+          setIsPending(true);
+          setRequestId(req.id);
+          setIsReceiver(req.receiver.id === id);
         }
       }
     };
-    checkPendingStatus();
 
+    getFriendshipData();
+
+    // Relance toute la synchronisation quand une demande est acceptée dans la modale
+    window.addEventListener('friend-added', getFriendshipData);
+    window.addEventListener('friend-removed', getFriendshipData);
+    return () => {
+      window.removeEventListener('friend-added', getFriendshipData);
+      window.removeEventListener('friend-removed', getFriendshipData);
+    } 
   }, [isOwner, id, refreshKey]);
 
   const buttonStyle =
@@ -77,7 +81,7 @@ export default function StudentCard({
   const pendingButtonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
 
-  const handleRemove = (friendToRemove: UserSummary) => {
+  const handleRemove = async (friendToRemove: UserSummary) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
     onRemoveFriend?.(friendToRemove);
   };
@@ -117,7 +121,7 @@ export default function StudentCard({
     if (deleteF.ok) {
       alert("Retiré des amis!");
       setIsFriend(false);
-      setRefreshKey((prev) => prev - 1);
+      window.dispatchEvent(new CustomEvent('friend-removed'));
     }
     else
       alert("Erreur");

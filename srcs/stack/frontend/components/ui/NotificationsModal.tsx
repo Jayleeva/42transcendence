@@ -1,8 +1,7 @@
 'use client';
 import Modal from '@/components/ui/Modal';
-import { Bell } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { UserMinus, UserPlus } from 'lucide-react';
+import { Bell, UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar';
 import { request } from 'http';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
@@ -41,9 +40,7 @@ export default function NotificationsModal() {
   useEffect( () => {
     const getRequests = async () => {
         const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
-        const initialRequests = requestsRes?.data?.received
-        .filter((req:FriendRequest) => req.status === 'PENDING');
-        setRequests(initialRequests);
+        setRequests(requestsRes?.data?.received);
     }; getRequests();
   }, []);
 
@@ -54,8 +51,10 @@ export default function NotificationsModal() {
   const onAcceptRequest = async (request: FriendRequest) => {
     console.log("Demande acceptée! request id = ", request.id);
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
-    if (acceptR.ok)
+    if (acceptR.ok) {
+      window.dispatchEvent(new CustomEvent('friend-added'));
       onRemoveRequest(request);
+    }
   };
 
   const onRefuseRequest = async (request: FriendRequest) => {
