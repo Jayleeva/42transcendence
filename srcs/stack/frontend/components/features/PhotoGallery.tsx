@@ -64,17 +64,18 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
         if (response.status === 413) {
               // format pas autorise
-        }   
-      else {
-        setSelectedFileName(file.name);
-        setPreviewUrl(URL.createObjectURL(file));
         }
+        return ;
+      }
+      setSelectedFileName(file.name);
+      setPreviewUrl(URL.createObjectURL(file));
+      
     } else {
         setSelectedFileName(null);
         setPreviewUrl(null);
     }
   };
-}
+
 
 const handleCloseUpload = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
