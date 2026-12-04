@@ -147,23 +147,43 @@ export default function PrefilledForm<T extends Record<string, any>>({
     */}
 
     // NEW VERSION avec confirmation de supp OK works
-    const handleRemovePhoto = async () => {
-    if (!isConfirmingRemove) {
-        setIsConfirmingRemove(true);
-        return;
-    }
+    const handleRemoveAvatar = async () => {
+        if (!isConfirmingRemove) {
+            setIsConfirmingRemove(true);
+            return;
+        }
 
-    if (avatarUrl && avatarUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(avatarUrl);
+        if (avatarUrl && avatarUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(avatarUrl);
+            setAvatarUrl(undefined);
+            setAvatarFile(null);
+            setIsAvatarRemoved(false);
+            setIsConfirmingRemove(false);
+            return;
+        }
+
+        if (avatarUrl) {
+            const formData = new FormData();
+            formData.append("avatar", avatarUrl);
+            const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
+            if (!response.ok) {
+                if (response.status === 401) {
+                    redirect('/login');
+                }
+                if (response.status === 404) { // comment ca?
+                    return (NotFound());
+                }
+                alert(JSON.stringify(response.data?.errors || "Erreur lors de la suppression"));
+                setIsConfirmingRemove(false);
+                return;
+            }
+        }
         setAvatarUrl(undefined);
+        setAvatarFile(null);
         setIsAvatarRemoved(false);
-    }
-    else 
-        setIsAvatarRemoved(true);
-    setAvatarFile(null);
-    setIsConfirmingRemove(false);
+        setIsConfirmingRemove(false);
     };
-
+    
     const handleCloseModal = () => {
         if (tempPreview) URL.revokeObjectURL(tempPreview);
         setIsModalOpen(false);
@@ -193,21 +213,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
         // Indique au back que la photo a été supprimée
         if (isAvatarRemoved && avatarUrl) {
             data.avatar = null;
-            const formData = new FormData();
-            formData.append("avatar", avatarUrl);
-            const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
-            if (response.ok) {
-                setAvatarUrl(undefined);
-                setAvatarFile(null);
-            }
-            else {
-                if (response.status === 401) {
-                    redirect('/login');
-                }
-                if (response.status === 404) { // comment ca?
-                    return (NotFound());
-                }
-            }
         }
 
         // Note : Si votre API attend du JSON, avatarFile ne peut pas être envoyé tel quel.
@@ -257,7 +262,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 {avatarUrl && (
                     <button
                         type="button"
-                        onClick={handleRemovePhoto}
+                        onClick={handleRemoveAvatar}
                         onMouseLeave={() => setIsConfirmingRemove(false)}
                         onBlur={() => setIsConfirmingRemove(false)}
                         className={`cursor-pointer rounded-xl px-4 py-1 text-xs transition-colors ${
