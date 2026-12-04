@@ -12,6 +12,7 @@ import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
+import { getFullAvatarUrl } from '@/utils/functions/getFullAvatarUrl';
 
 type MiniButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -45,13 +46,6 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
-const API_BASE_URL = "http://localhost:8000";
-
-function getFullAvatarUrl(url?: string): string | undefined {
-    if (!url) return undefined;
-    if (url.startsWith('blob:')) return url;
-    return url.replace(/^https?:\/\/[^/]+/, '');
-}
 
 export default function PrefilledForm<T extends Record<string, any>>({
     fields,

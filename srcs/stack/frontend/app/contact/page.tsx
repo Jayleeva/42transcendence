@@ -1,12 +1,5 @@
 // contact page
 
-import StudentCard from '@/components/features/StudentCard';
-import PetCard from '@/components/features/PetCard';
-import Avatar from '@/components/ui/Avatar';
-import MiniButton from '@/components/ui/MiniButton';
-import ChatBubble from '@/components/features/ChatBubble';
-import MessageInput from '@/components/features/MessageInput';
-import SearchBar from '@/components/ui/SearchBar';
 import BackButton from '@/components/ui/BackButton';
 import Image from 'next/image';
 

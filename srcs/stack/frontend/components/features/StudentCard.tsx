@@ -14,7 +14,7 @@ import NotFound from '@/app/not-found';
 type StudentCardProps = {
   id: string;
   username: string;
-  photoUrl?: string | null;
+  avatarUrl?: string | null;
   bio?: string | null;
   myId: string;
   onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
@@ -23,7 +23,7 @@ type StudentCardProps = {
 export default function StudentCard({ 
   id, 
   username, 
-  photoUrl, 
+  avatarUrl, 
   bio,
   myId,
   onRemoveFriend, 
@@ -184,7 +184,7 @@ export default function StudentCard({
   <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
     
     <div className="w-1/4 flex justify-center shrink-0">
-    <Avatar src={photoUrl ?? undefined} alt={username} />
+    <Avatar src={avatarUrl ?? undefined} alt={username} />
     </div>
 
   <div className="flex-1 min-w-0 flex flex-col gap-2">
