@@ -99,7 +99,9 @@ export default function PrefilledForm<T extends Record<string, any>>({
         setAvatarUrl(tempPreview);
         setAvatarFile(tempFile);
         setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
-        const response = await callApiWithCookie(avatarEndpoint, "POST", {avatar:tempFile});
+        const formData = new FormData();
+        formData.append("avatar", tempFile);
+        const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
         if (!response.ok) {
             alert(JSON.stringify(response.data.errors));
             if (response.status === 401) {
