@@ -117,6 +117,7 @@ const handleDeleteClick = async () => {
     }   
     //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
   }
+  setPhotoList((prev) => prev.filter((p) => p.id !== selected.id));
   onDeletePhoto?.(selected);
   handleCloseSelected();
 };
@@ -145,7 +146,7 @@ const handleDeleteClick = async () => {
     {/* 2 colonne sur mobile, 4 sur ecran*/}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* chaque photo est dans un bouton carre*/}
-        {photos.map((photo, i) => {
+        {photoList.map((photo, i) => {
           photo.url = getImageFullUrl(photo.src);
           if (!photo.url) return null;
           return (
@@ -171,7 +172,7 @@ const handleDeleteClick = async () => {
           )}
         )}
 
-        {isOwner && photos.length < 28 && (
+        {isOwner && photoList.length < 28 && (
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
