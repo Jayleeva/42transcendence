@@ -45,6 +45,17 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://backend:8000";
+
+function getFullAvatarUrl(path?: string): string | undefined {
+    if (!path) return undefined;
+    if (path.startsWith('http') || path.startsWith('blob:')) return path;
+    // Évite les doubles slashs si API_BASE_URL finit par '/' et path commence par '/'
+    const cleanBase = API_BASE_URL.replace(/\/$/, '');
+    const cleanPath = path.startsWith('/') ? path : `/${path}`;
+    return `${cleanBase}${cleanPath}`;
+}
+
 export default function PrefilledForm<T extends Record<string, any>>({
     fields,
     miniconf,
@@ -61,7 +72,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     // --- États de la modale & avatar (déplacés ici) ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState<string | undefined>(initialData?.avatar);
+    const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() => getFullAvatarUrl(initialData?.avatar));
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [tempFile, setTempFile] = useState<File | null>(null);
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
@@ -74,7 +85,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setSavedData(initialData);
             setFormData(buildState<T>(fields, initialData));
             console.log("formdata = ", JSON.stringify(formData));
-            if (initialData.avatar) setAvatarUrl(initialData.avatar);
+            if (initialData.avatar) setAvatarUrl(getFullAvatarUrl(initialData.avatar));
         }
     }, [initialData, fields]);
 
@@ -117,6 +128,16 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 // 415 n'est pas dans le catalogue
             }
         }
+        const serverAvatarPath = response.data?.avatar || response.data?.url;
+        if (serverAvatarPath) {
+            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+            URL.revokeObjectURL(tempPreview);
+            setAvatarUrl(getFullAvatarUrl(serverAvatarPath));
+        } else {
+            // Sinon on garde la prévisualisation locale (sans la révoquer tout de suite !)
+            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+            setAvatarUrl(tempPreview);
+        }
 
     }
     setIsModalOpen(false);
@@ -136,7 +157,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     */}
 
     // NEW VERSION avec confirmation de supp OK works
-    const handleRemovePhoto = () => {
+    const handleRemovePhoto = async () => {
     if (!isConfirmingRemove) {
         setIsConfirmingRemove(true);
         return;
@@ -145,6 +166,13 @@ export default function PrefilledForm<T extends Record<string, any>>({
     if (avatarUrl && avatarUrl.startsWith('blob:')) {
         URL.revokeObjectURL(avatarUrl);
     }
+    const response = await callApiWithCookie(avatarEndpoint, "DELETE", {avatar: avatarFile});
+    if (response.status === 401) {
+        redirect('/login');
+    }
+    if (response.status === 404) { // comment ca?
+        return (NotFound());
+     }
     setAvatarUrl(undefined);
     setAvatarFile(null);
     setIsAvatarRemoved(true);
@@ -180,13 +208,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
         // Indique au back que la photo a été supprimée
         if (isAvatarRemoved) {
             data.avatar = null;
-            const response = await callApiWithCookie(avatarEndpoint, "DELETE", {url: data.avatar});
-            if (response.status === 401) {
-                redirect('/login');
-            }
-            if (response.status === 404) { // comment ca?
-                return (NotFound());
-            }
         }
 
         // Note : Si votre API attend du JSON, avatarFile ne peut pas être envoyé tel quel.
@@ -194,7 +215,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         const response = await callApiWithCookie(
             endpoint,
             miniconf.call,
-            JSON.stringify(data)
+            submittedFormData
         );
 
         if (response.ok) {
