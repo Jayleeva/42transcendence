@@ -45,7 +45,7 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://backend:8000";
+const API_BASE_URL = "http://backend:8000";
 
 function getFullAvatarUrl(path?: string): string | undefined {
     if (!path) return undefined;
@@ -138,7 +138,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
             if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
             setAvatarUrl(tempPreview);
         }
-
     }
     setIsModalOpen(false);
     setTempFile(null);
