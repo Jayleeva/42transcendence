@@ -12,7 +12,7 @@ import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
-import { getFullAvatarUrl } from '@/utils/functions/getFullAvatarUrl';
+import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
 
 type MiniButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -63,7 +63,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     // --- États de la modale & avatar (déplacés ici) ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState<string | undefined >(() => getFullAvatarUrl(initialData?.avatar));
+    const [avatarUrl, setAvatarUrl] = useState<string | undefined >(() => getImageFullUrl(initialData?.avatar));
     const [avatarFile, setAvatarFile] = useState<File | null >(null);
     const [tempFile, setTempFile] = useState<File | null>(null);
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
@@ -76,7 +76,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setSavedData(initialData);
             setFormData(buildState<T>(fields, initialData));
             console.log("formdata = ", JSON.stringify(formData));
-            if (initialData.avatar) setAvatarUrl(getFullAvatarUrl(initialData.avatar));
+            if (initialData.avatar) setAvatarUrl(getImageFullUrl(initialData.avatar));
         }
     }, [initialData, fields]);
 
@@ -123,7 +123,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         if (serverAvatarPath) {
             if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
             URL.revokeObjectURL(tempPreview);
-            setAvatarUrl(getFullAvatarUrl(serverAvatarPath));
+            setAvatarUrl(getImageFullUrl(serverAvatarPath));
         } else {
             // Sinon on garde la prévisualisation locale (sans la révoquer tout de suite !)
             if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);

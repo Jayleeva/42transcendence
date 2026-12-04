@@ -6,7 +6,7 @@ import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getFullAvatarUrl } from '@/utils/functions/getFullAvatarUrl';
+import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
 import { redirect } from 'next/navigation';
 
 export const metadata={
@@ -45,7 +45,7 @@ export default async function Page({
         id={petData.data?.id} 
         type={petData.data?.type} 
         race={petData.data?.race} 
-        avatarUrl={getFullAvatarUrl(petData.data?.avatar)} 
+        avatarUrl={getImageFullUrl(petData.data?.avatar)} 
         birthDate={petData.data?.birthDate} 
         bio={petData.data?.bio} 
         isOwner={petData.data?.isOwner}
