@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'http',
-        hostname: 'backend',
+        hostname: 'localhost',
         port: '8000',
         pathname: '/uploads/**',
       },

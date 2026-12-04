@@ -45,18 +45,18 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "http://localhost:8000";
 
 function getFullAvatarUrl(url?: string): string | undefined {
     if (!url) return undefined;
     if (url.startsWith('blob:')) return url;
-    // Remplace le nom interne Docker "backend:8000" par "localhost:3000" accessible depuis le navigateur
+    // Remplace le nom interne Docker "backend:8000" par "localhost:8000" accessible depuis le navigateur
     if (url.startsWith('http://backend:8000')) {
-        return url.replace('http://backend:8000', 'http://localhost:3000');
+        return url.replace('http://backend:8000', 'http://localhost:8000');
     }
-    // Si c'est un chemin relatif (/uploads/...), on ajoute localhost:3000
+    // Si c'est un chemin relatif (/uploads/...), on ajoute localhost:8000
     if (url.startsWith('/')) {
-        return `http://localhost:3000${url}`;
+        return `http://localhost:8000${url}`;
     }
     return url;
 }
@@ -154,7 +154,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         Qd on selectionne une photo, pas encore envoyee sur le serveur
         pour la previsualiser, on cree un URL temporaire avec URL.createObjectURL(file)
         c'est une adresse locale temporaire
-        ex : blob:http://localhost:3000/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
+        ex : blob:http://localhost:8000/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
         verifie start with blob (blob = Binary Large Object)
         on utilise URL.revokeObjectURL(url) pour liberer la memoire quand on change de photo ou ferme la modal
         Si l'utilisateur change 10 fois de photo de profil d'affilée, le navigateur garderait les 10 images en mémoire    
