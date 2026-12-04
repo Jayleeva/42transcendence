@@ -47,13 +47,18 @@ function buildState<T extends Record<string, any>>(
 
 const API_BASE_URL = "http://backend:8000";
 
-function getFullAvatarUrl(path?: string): string | undefined {
-    if (!path) return undefined;
-    if (path.startsWith('http') || path.startsWith('blob:')) return path;
-    // Évite les doubles slashs si API_BASE_URL finit par '/' et path commence par '/'
-    const cleanBase = API_BASE_URL.replace(/\/$/, '');
-    const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    return `${cleanBase}${cleanPath}`;
+function getFullAvatarUrl(url?: string): string | undefined {
+    if (!url) return undefined;
+    if (url.startsWith('blob:')) return url;
+    // Remplace le nom interne Docker "backend:8000" par "localhost:8000" accessible depuis le navigateur
+    if (url.startsWith('http://backend:8000')) {
+        return url.replace('http://backend:8000', 'http://localhost:8000');
+    }
+    // Si c'est un chemin relatif (/uploads/...), on ajoute localhost:8000
+    if (url.startsWith('/')) {
+        return `http://localhost:8000${url}`;
+    }
+    return url;
 }
 
 export default function PrefilledForm<T extends Record<string, any>>({
