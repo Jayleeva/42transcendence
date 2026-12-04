@@ -2,11 +2,13 @@ import {
   BadRequestException,
   Injectable,
   NotFoundException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PHOTO_RESIZE, StorageService } from '../storage/storage.service';
+import { Prisma } from '../generated/prisma/client';
 
 function postSelect(userId: string) {
   return {
@@ -42,6 +44,13 @@ function postNotFound() {
   return new NotFoundException({
     statusCode: 404,
     errors: [{ field: 'id', code: 'POST_NOT_FOUND' }],
+  });
+}
+
+function postNotOwner() {
+  return new ForbiddenException({
+    statusCode: 403,
+    errors: [{ field: 'id', code: 'POST_NOT_OWNER' }],
   });
 }
 
@@ -91,5 +100,35 @@ export class PostService {
       throw postNotFound();
     }
     return toPost(post);
+  }
+
+  async remove(userId: string, id: string): Promise<void> {
+    await this.assertAuthor(userId, id);
+
+    try {
+      await this.prisma.post.delete({ where: { id } });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2025'
+      ) {
+        throw postNotFound();
+      }
+      throw error;
+    }
+    await this.storage.removeDir(`users/${userId}/posts/${id}`);
+  }
+
+  private async assertAuthor(userId: string, postId: string) {
+    const post = await this.prisma.post.findUnique({
+      where: { id: postId },
+      select: { authorId: true },
+    });
+    if (!post) {
+      throw postNotFound();
+    }
+    if (post.authorId !== userId) {
+      throw postNotOwner();
+    }
   }
 }

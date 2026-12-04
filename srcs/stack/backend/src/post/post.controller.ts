@@ -8,6 +8,9 @@ import {
   UseInterceptors,
   Get,
   Param,
+  Delete,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { SessionGuard } from '../auth/guards/session.guard';
@@ -37,5 +40,11 @@ export class PostController {
   @Get('posts/:id')
   findOne(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
     return this.postService.findOne(userId, id);
+  }
+
+  @Delete('posts/:id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
+    return this.postService.remove(userId, id);
   }
 }
