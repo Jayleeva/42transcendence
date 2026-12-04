@@ -52,7 +52,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     if (file) {
       const formData = new FormData();
       formData.append("photo", file);
-      const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", file);
+      const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
       if (!response.ok) {
         alert(JSON.stringify(response.data.errors));
         if (response.status === 404) {
