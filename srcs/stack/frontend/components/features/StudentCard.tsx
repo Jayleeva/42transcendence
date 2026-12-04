@@ -47,9 +47,9 @@ export default function StudentCard({
       if (friendsRes.status === 404) {
         return (NotFound());
       }
-      /*if (friendsRes.status === 400) {  // pourquoi 400?
-        return (NotFound());
-      }*/
+      if (friendsRes.status === 400) {
+        return (NotFound()); // remplacer par Bad request
+      }
       const friends: UserSummary[] = friendsRes?.data ?? [];
       setFriendList(friends);
 
@@ -101,8 +101,10 @@ export default function StudentCard({
       alert("Demande d'ami envoyée!");
     }
     else {
-      if (request.status === 404 || request.status === 400)
+      if (request.status === 404)
         return (NotFound());
+      if (request.status === 400)
+        return (NotFound()); // remplacer par Bad request
       // if 409 : message is already friend
       alert(JSON.stringify(request.data.errors));
     }
@@ -122,8 +124,10 @@ export default function StudentCard({
       else {
         if (cancel.status === 401)
           redirect('/login');
-        if (cancel.status === 404 || cancel.status === 400)
+        if (cancel.status === 404)
           return (NotFound());
+        if (cancel.status === 400)
+          return (NotFound()); // remplacer par Bad request
         // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
         // if 403 ? 
         alert(JSON.stringify(cancel.data.errors));
@@ -141,8 +145,10 @@ export default function StudentCard({
     else {
         if (deleteF.status === 401)
           redirect('/login');
-        if (deleteF.status === 404 || deleteF.status === 400)
+        if (deleteF.status === 404)
           return (NotFound());
+        if (deleteF.status === 400)
+          return (NotFound()); // remplacer par Bad request
       // if 409 ?
       // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?) 
       alert(JSON.stringify(deleteF.data.errors));

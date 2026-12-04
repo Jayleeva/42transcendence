@@ -42,7 +42,7 @@ export default function UserMenu() {
       if (response.status === 401)
         alert(JSON.stringify(response.data.errors));
       if (response.status === 500)
-        return (NotFound()); // mettre "Internal Server Error"
+        return (NotFound()); // remplacer par "Internal Server Error"
     } 
   };
 

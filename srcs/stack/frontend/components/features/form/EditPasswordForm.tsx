@@ -28,7 +28,7 @@ export default function EditPasswordForm()
                 if (response.status === 401)
                     redirect('/login');
                 if (response.status === 400)
-                    return (NotFound()); // mettre Bad Request
+                    return (NotFound()); // remplacer par Bad Request
                 alert(JSON.stringify(response.data.errors));
             }
         }
