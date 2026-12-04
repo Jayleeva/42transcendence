@@ -63,8 +63,8 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     // --- États de la modale & avatar (déplacés ici) ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() => getFullAvatarUrl(initialData?.avatar));
-    const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [avatarUrl, setAvatarUrl] = useState<string | undefined >(() => getFullAvatarUrl(initialData?.avatar));
+    const [avatarFile, setAvatarFile] = useState<File | null >(null);
     const [tempFile, setTempFile] = useState<File | null>(null);
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
     const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
@@ -155,17 +155,12 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     if (avatarUrl && avatarUrl.startsWith('blob:')) {
         URL.revokeObjectURL(avatarUrl);
+        setAvatarUrl(undefined);
+        setIsAvatarRemoved(false);
     }
-    const response = await callApiWithCookie(avatarEndpoint, "DELETE", {avatar: avatarFile});
-    if (response.status === 401) {
-        redirect('/login');
-    }
-    if (response.status === 404) { // comment ca?
-        return (NotFound());
-     }
-    setAvatarUrl(undefined);
+    else 
+        setIsAvatarRemoved(true);
     setAvatarFile(null);
-    setIsAvatarRemoved(true);
     setIsConfirmingRemove(false);
     };
 
@@ -196,8 +191,23 @@ export default function PrefilledForm<T extends Record<string, any>>({
         });
 
         // Indique au back que la photo a été supprimée
-        if (isAvatarRemoved) {
+        if (isAvatarRemoved && avatarUrl) {
             data.avatar = null;
+            const formData = new FormData();
+            formData.append("avatar", avatarUrl);
+            const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
+            if (response.ok) {
+                setAvatarUrl(undefined);
+                setAvatarFile(null);
+            }
+            else {
+                if (response.status === 401) {
+                    redirect('/login');
+                }
+                if (response.status === 404) { // comment ca?
+                    return (NotFound());
+                }
+            }
         }
 
         // Note : Si votre API attend du JSON, avatarFile ne peut pas être envoyé tel quel.
