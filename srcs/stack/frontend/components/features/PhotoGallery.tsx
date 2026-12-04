@@ -34,6 +34,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
     const [photoList, setPhotoList] = useState<Photo[]>(photos);
 
@@ -54,22 +55,24 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     if (previewUrl) URL.revokeObjectURL(previewUrl); // Libère la mémoire précédente
 
     if (file) {
-      const formData = new FormData();
-      formData.append("photo", file);
-      const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
-      if (response.ok) {
-        console.log("response.data = ", response.data);
-        const newPhoto: Photo = {
-          id: response.data.id,
-          src: response.data.image,
-          url: getImageFullUrl(response.data.image),
-          likes: 0,
-          isLiked: false,
-        };
+        setSelectedFile(file);
         setSelectedFileName(file.name);
         setPreviewUrl(URL.createObjectURL(file));
-        setPhotoList((prev) => [...prev, newPhoto]);
       } else {
+        setSelectedFile(null);
+        setSelectedFileName(null);
+        setPreviewUrl(null);
+    }
+  };
+
+  const handleUploadSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!selectedFile) return;
+
+    const formData = new FormData();
+    formData.append("photo", selectedFile);
+    const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
+    if (!response.ok) {
         alert(JSON.stringify(response.data.errors));
         if (response.status === 404) {
             return (NotFound());
@@ -81,13 +84,19 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         if (response.status === 413) {
               // format pas autorise
         }
-      }
-    } else {
-        setSelectedFileName(null);
-        setPreviewUrl(null);
     }
-  };
 
+    console.log("response.data = ", response.data);
+    const newPhoto: Photo = {
+        id: response.data.id,
+        src: response.data.image,
+        url: getImageFullUrl(response.data.image),
+        likes: 0,
+        isLiked: false,
+    };
+      
+    setPhotoList((prev) => [...prev, newPhoto]);
+  };
 
 const handleCloseUpload = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -255,7 +264,7 @@ const handleDeleteClick = async () => {
 
         {/* upload d'une nouvelle photo */}
         <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
-            <form className="flex items-center flex-col gap-4">
+            <form className="flex items-center flex-col gap-4" onSubmit={handleUploadSubmit}>
                 {/* Miniature affichée uniquement quand une image est choisie */}
                 {previewUrl && (
                 <div className="flex justify-center">
