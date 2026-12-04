@@ -14,6 +14,7 @@ import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
 import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
 
+
 type MiniButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
     variant: 'primary' | 'outline';

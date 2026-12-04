@@ -13,15 +13,6 @@ export const metadata={
     title:'Profil',
 };
 
-
-// hard code a remplacer par le back end
-const photos = [
-  { id: 1, url: '/images-test/milo-couch.jpg', likes: 5, isLiked: true },
-  { id: 2, url: '/images-test/milo-beach.jpg', likes: 3, isLiked: false },
-  { id: 3, url: '/images-test/milo-sunset.jpg', likes: 10, isLiked: true },
-  { id: 4, url: '/images-test/milo-mountain.jpg', likes: 7, isLiked: false },
-];
-
 export default async function Page({
   params,
   }: {
@@ -38,6 +29,12 @@ export default async function Page({
     return (NotFound());
   }
 
+  const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
+  if (photosData.status === 404)
+    return (NotFound());
+  if (photosData.status === 400)
+    return (NotFound()); // remplacer par Bad request
+
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
     <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
@@ -53,7 +50,7 @@ export default async function Page({
         ownerUsername={petData.data?.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
+    <PhotoGallery photos={photosData.data} petName={petData.data?.name} petId={petData.data?.id} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );

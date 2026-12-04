@@ -6,6 +6,9 @@ import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
+import NotFound from '@/app/not-found';
 
 
 export type Photo = {
@@ -19,13 +22,14 @@ export type Photo = {
 
 type PhotoGalleryProps = {
   photos: Photo[];
+  petId: string;
   petName: string;
   isOwner?: boolean;
   onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({ photos, petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -41,18 +45,34 @@ export default function PhotoGallery({ photos, petName, isOwner = true, onDelete
     const getLike = (photo: Photo) =>
       likeState[photo.id] ?? { liked: photo.isLiked ?? false, count: photo.likes ?? 0 };
 
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (previewUrl) URL.revokeObjectURL(previewUrl); // Libère la mémoire précédente
 
     if (file) {
+      const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", file);
+      if (!response.ok) {
+        alert(JSON.stringify(response.data.errors));
+        if (response.status === 404) {
+            return (NotFound());
+        }
+        if (response.status === 400) {
+            return (NotFound()); // remplacer par Bad request ? "file required" ? 
+        }   
+        //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+        if (response.status === 413) {
+              // format pas autorise
+        }   
+      else {
         setSelectedFileName(file.name);
         setPreviewUrl(URL.createObjectURL(file));
+        }
     } else {
         setSelectedFileName(null);
         setPreviewUrl(null);
     }
-};
+  };
+}
 
 const handleCloseUpload = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -68,7 +88,7 @@ const handleCloseSelected = () => {
 };
 
 // Suppression en deux clics
-const handleDeleteClick = () => {
+const handleDeleteClick = async () => {
   if (!selected) return;
 
   if (!isConfirmingDelete) {
@@ -76,6 +96,17 @@ const handleDeleteClick = () => {
     return;
   }
 
+  const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}`, "DELETE");
+  if (!response.ok) {
+    alert(JSON.stringify(response.data.errors));
+    if (response.status === 404) {
+      return (NotFound());
+    }
+    if (response.status === 400) {
+      return (NotFound()); // remplacer par Bad request ? "file required" ? 
+    }   
+    //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+  }
   onDeletePhoto?.(selected);
   handleCloseSelected();
 };
@@ -106,8 +137,8 @@ const handleDeleteClick = () => {
         {/* chaque photo est dans un bouton carre*/}
         {photos.map((photo, i) => {
           photo.url = getImageFullUrl(photo.src);
-          if (photo.url)
-            return (
+          if (!photo.url) return null;
+          return (
             <div key={photo.id}>
               <button
                 key={photo.id}
@@ -256,4 +287,3 @@ const handleDeleteClick = () => {
     </>
   );
 }
-
