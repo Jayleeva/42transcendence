@@ -67,6 +67,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
     const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
     const [isConfirmingRemove, setIsConfirmingRemove] = useState(false);
+    const avatarEndpoint = endpoint + "/avatar";
 
     useEffect(() => {
         if (initialData != null) {
@@ -98,7 +99,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         setAvatarUrl(tempPreview);
         setAvatarFile(tempFile);
         setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
-        const response = await callApiWithCookie("/api/users/me/avatar", "POST", {avatar:tempFile});
+        const response = await callApiWithCookie(avatarEndpoint, "POST", {avatar:tempFile});
         if (!response.ok) {
             alert(JSON.stringify(response.data.errors));
             if (response.status === 401) {
@@ -177,7 +178,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         // Indique au back que la photo a été supprimée
         if (isAvatarRemoved) {
             data.avatar = null;
-            const response = await callApiWithCookie("/api/users/me/avatar", "DELETE", {url: data.avatar});
+            const response = await callApiWithCookie(avatarEndpoint, "DELETE", {url: data.avatar});
             if (response.status === 401) {
                 redirect('/login');
             }
