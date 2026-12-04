@@ -58,12 +58,17 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
       formData.append("photo", file);
       const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
       if (response.ok) {
+        console.log("response.data = ", response.data);
+        const newPhoto: Photo = {
+          id: response.data.id,
+          src: response.data.image,
+          url: getImageFullUrl(response.data.image),
+          likes: 0,
+          isLiked: false,
+        };
         setSelectedFileName(file.name);
         setPreviewUrl(URL.createObjectURL(file));
-        const newPhoto: Photo = response.data?.photo ?? response.data;
-        if (newPhoto?.id) {
-          setPhotoList((prev) => [...prev, newPhoto]);
-        }
+        setPhotoList((prev) => [...prev, newPhoto]);
       } else {
         alert(JSON.stringify(response.data.errors));
         if (response.status === 404) {
