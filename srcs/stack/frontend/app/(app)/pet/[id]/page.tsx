@@ -45,7 +45,7 @@ export default async function Page({
         id={petData.data?.id} 
         type={petData.data?.type} 
         race={petData.data?.race} 
-        avatarUrl={getFullAvatarUrl(petData.data?.avatarUrl)} 
+        avatarUrl={getFullAvatarUrl(petData.data?.avatar)} 
         birthDate={petData.data?.birthDate} 
         bio={petData.data?.bio} 
         isOwner={petData.data?.isOwner}

@@ -51,13 +51,13 @@ export default async function Page() {
   
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getFullAvatarUrl(meData.data.avatarUrl)} bio={meData.data.bio} myId={meData.data.id}/> 
+      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getFullAvatarUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 
       
       <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
       <div className="flex flex-wrap gap-2 w-full">
         {petsData.data.map((i:any) => (
           <div key={i.id}>
-            <MiniPetCard id={i.id} name={i.name} avatarUrl={getFullAvatarUrl(i.avatarUrl)}/>
+            <MiniPetCard id={i.id} name={i.name} avatarUrl={getFullAvatarUrl(i.avatar)}/>
           </div>
         ))}
       <AddPetCard />
