@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
@@ -35,7 +35,11 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+    const [photoList, setPhotoList] = useState<Photo[]>(photos);
 
+    useEffect(() => {
+      setPhotoList(photos);
+    }, [photos]);
     // pour le compteru de like
     const [likeState, setLikeState] = useState<
       Record<string | number, { liked: boolean; count: number }>
@@ -53,7 +57,14 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
       const formData = new FormData();
       formData.append("photo", file);
       const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
-      if (!response.ok) {
+      if (response.ok) {
+        setSelectedFileName(file.name);
+        setPreviewUrl(URL.createObjectURL(file));
+        const newPhoto: Photo = response.data?.photo ?? response.data;
+        if (newPhoto?.id) {
+          setPhotoList((prev) => [...prev, newPhoto]);
+        }
+      } else {
         alert(JSON.stringify(response.data.errors));
         if (response.status === 404) {
             return (NotFound());
@@ -65,11 +76,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         if (response.status === 413) {
               // format pas autorise
         }
-        return ;
       }
-      setSelectedFileName(file.name);
-      setPreviewUrl(URL.createObjectURL(file));
-      
     } else {
         setSelectedFileName(null);
         setPreviewUrl(null);
