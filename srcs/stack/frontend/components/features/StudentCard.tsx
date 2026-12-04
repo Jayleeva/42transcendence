@@ -101,12 +101,13 @@ export default function StudentCard({
       alert("Demande d'ami envoyée!");
     }
     else {
+      alert(JSON.stringify(request.data.errors));
       if (request.status === 404)
         return (NotFound());
       if (request.status === 400)
         return (NotFound()); // remplacer par Bad request
       // if 409 : message is already friend
-      alert(JSON.stringify(request.data.errors));
+      
     }
   }
 
@@ -122,6 +123,7 @@ export default function StudentCard({
         alert("Demande d'ami annulée!");
       }
       else {
+        alert(JSON.stringify(cancel.data.errors));
         if (cancel.status === 401)
           redirect('/login');
         if (cancel.status === 404)
@@ -130,7 +132,6 @@ export default function StudentCard({
           return (NotFound()); // remplacer par Bad request
         // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
         // if 403 ? 
-        alert(JSON.stringify(cancel.data.errors));
     }
     }
   }
@@ -143,15 +144,15 @@ export default function StudentCard({
       alert("Retiré des amis!");
     }
     else {
-        if (deleteF.status === 401)
-          redirect('/login');
-        if (deleteF.status === 404)
-          return (NotFound());
-        if (deleteF.status === 400)
-          return (NotFound()); // remplacer par Bad request
-      // if 409 ?
-      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?) 
       alert(JSON.stringify(deleteF.data.errors));
+      if (deleteF.status === 401)
+        redirect('/login');
+      if (deleteF.status === 404)
+        return (NotFound());
+      if (deleteF.status === 400)
+        return (NotFound()); // remplacer par Bad request
+    // if 409 ?
+    // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)  
     }
   }
 

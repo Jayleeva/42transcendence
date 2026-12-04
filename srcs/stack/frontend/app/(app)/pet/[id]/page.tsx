@@ -26,10 +26,9 @@ export default async function Page({
   }: {
   params: Promise<{ 'id': string }>;
   }) {
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   
-  // 2. On injecte userId directement dans l'URL de l'API
+
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
   if (petData.status === 401)

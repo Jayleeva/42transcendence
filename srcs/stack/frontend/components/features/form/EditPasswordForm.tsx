@@ -25,11 +25,11 @@ export default function EditPasswordForm()
                 alert("Mot de passe modifié!");
             }
             else {
+                alert(JSON.stringify(response.data.errors));
                 if (response.status === 401)
                     redirect('/login');
                 if (response.status === 400)
                     return (NotFound()); // remplacer par Bad Request
-                alert(JSON.stringify(response.data.errors));
             }
         }
         else

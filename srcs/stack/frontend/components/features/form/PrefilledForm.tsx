@@ -5,12 +5,13 @@ import Avatar from "@/components/ui/Avatar";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import Select from "@/components/ui/Select";
-import Modal from "@/components/ui/Modal"; // <-- Import ajouté
+import Modal from "@/components/ui/Modal";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
 import { redirect } from 'next/navigation';
+import NotFound from '@/app/not-found';
 
 type MiniButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -91,12 +92,29 @@ export default function PrefilledForm<T extends Record<string, any>>({
     };
 
     // TEST AVEC SUPP OK works
-    const handleConfirmPhoto = () => {
+    const handleConfirmPhoto = async () => {
     if (tempPreview && tempFile) {
         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
         setAvatarUrl(tempPreview);
         setAvatarFile(tempFile);
         setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
+        const response = await callApiWithCookie("/api/users/me/avatar", "POST", {url: avatarUrl});
+        if (!response.ok) {
+            alert(JSON.stringify(response.data.errors));
+            if (response.status === 401) {
+                redirect('/login');
+            }
+            if (response.status === 400) {
+                return (NotFound()); // remplacer par Bad request
+            }   
+            if (response.status === 413) {
+                // format pas autorise
+            }   
+            if (response.status === 415) {
+                // 415 n'est pas dans le catalogue
+            }
+        }
+
     }
     setIsModalOpen(false);
     setTempFile(null);
@@ -113,16 +131,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
         on utilise URL.revokeObjectURL(url) pour liberer la memoire quand on change de photo ou ferme la modal
         Si l'utilisateur change 10 fois de photo de profil d'affilée, le navigateur garderait les 10 images en mémoire    
     */}
-
-    // La fonction pour gerer supp de pic ( saans conf OK works)
-    // const handleRemovePhoto = () => {
-    // if (avatarUrl && avatarUrl.startsWith('blob:')) {
-    //     URL.revokeObjectURL(avatarUrl);
-    // }
-    // setAvatarUrl(undefined);
-    // setAvatarFile(null);
-    // setIsAvatarRemoved(true);
-    // };
 
     // NEW VERSION avec confirmation de supp OK works
     const handleRemovePhoto = () => {
@@ -169,6 +177,13 @@ export default function PrefilledForm<T extends Record<string, any>>({
         // Indique au back que la photo a été supprimée
         if (isAvatarRemoved) {
             data.avatar = null;
+            const response = await callApiWithCookie("/api/users/me/avatar", "DELETE", {url: data.avatar});
+            if (response.status === 401) {
+                redirect('/login');
+            }
+            if (response.status === 404) { // comment ca?
+                return (NotFound());
+            }
         }
 
         // Note : Si votre API attend du JSON, avatarFile ne peut pas être envoyé tel quel.
@@ -188,12 +203,13 @@ export default function PrefilledForm<T extends Record<string, any>>({
             }
         }
         else {
+            alert(JSON.stringify(response.data.errors));
             /*if (!toSave && response.status === 401)
                 reprendre chaque erreur et afficher dans le front
             if (response.status === 400 || response.status === 409) {
                 reprendre chaque erreur et afficher dans le front
             }*/
-            alert(JSON.stringify(response.data.errors));
+            
         }
     }
     const bioField = fields.find((field) => field.id === "bio");

@@ -23,6 +23,7 @@ export default async function DeleteButton( {endpoint, url } : DeleteProps) {
         redirect(url);
     }
     else {
+      alert(JSON.stringify(response.data.errors));
       if (response.status === 401)
         redirect('/login');
       if (response.status === 404)
@@ -30,7 +31,6 @@ export default async function DeleteButton( {endpoint, url } : DeleteProps) {
       // if 403 pas owner (du coup bouton n'est pas dispo. Nécessaire?) 
       //if (response.status === 409)
         // reprendre chaque erreur et afficher dans le front
-      alert(JSON.stringify(response.data.errors));
     }
   }
     return (

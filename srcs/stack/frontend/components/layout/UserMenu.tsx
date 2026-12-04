@@ -39,8 +39,9 @@ export default function UserMenu() {
       redirect('/');
     }
     else {
+      alert(JSON.stringify(response.data.errors));
       if (response.status === 401)
-        alert(JSON.stringify(response.data.errors));
+        redirect('/login');
       if (response.status === 500)
         return (NotFound()); // remplacer par "Internal Server Error"
     } 

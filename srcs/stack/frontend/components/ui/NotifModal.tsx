@@ -68,6 +68,7 @@ export default function NotificationsModal() {
       alert("Demande d'ami acceptée!");
     }
     else {
+      alert(JSON.stringify(acceptR.data.errors));
       if (acceptR.status === 401)
           redirect('/login');
       if (acceptR.status === 404) //, 404, 403, 409)
@@ -77,7 +78,7 @@ export default function NotificationsModal() {
       // 403 ?
       //if (refuseR.status === 409)
       // modifiée ou supprimée entre temps OU n'est pas en attente OU  échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
-      alert(JSON.stringify(acceptR.data.errors));
+      
     }
   };
 
@@ -89,6 +90,7 @@ export default function NotificationsModal() {
       alert("Demande d'ami refusée!");
     }
     else {
+      alert(JSON.stringify(refuseR.data.errors));
       if (refuseR.status === 401)
           redirect('/login');
       if (refuseR.status === 404)
@@ -98,7 +100,6 @@ export default function NotificationsModal() {
       //if 403 ?
       //if (refuseR.status === 409)
       // modifiée ou supprimée entre temps OU n'est pas en attente
-      alert(JSON.stringify(refuseR.data.errors));
     }
   };
   
