@@ -155,14 +155,13 @@ const handleDeleteClick = async () => {
           photo.url = getImageFullUrl(photo.src);
           if (!photo.url) return null;
           return (
-            <div key={photo.id}>
               <button
                 key={photo.id}
                 type="button"
                 onClick={() => setSelected(photo)}
                 aria-label={`Agrandir la photo ${i + 1}`}
                 className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
-              ></button>
+              >
 
               <Image
                 src={photo.url}
@@ -173,7 +172,7 @@ const handleDeleteClick = async () => {
                 unoptimized
                 loading="eager"
               />
-            </div>
+              </button>
           )}
         )}
 
