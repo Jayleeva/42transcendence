@@ -5,10 +5,14 @@ import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
+import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+
 
 export type Photo = {
   id: string | number;
-  url: string;
+  url: string | undefined;
+  src?: string | null;
+  alt?: string;
   likes?: number;     // nombre total de likes, vient du backend
   isLiked?: boolean;  // si c'est deja like ou pas
 };
@@ -76,8 +80,6 @@ const handleDeleteClick = () => {
   handleCloseSelected();
 };
 
-
-
   // NOUVELLE VERSION POUR CONPTEUR DE LIKE
   const handleToggleLike = () => {
     if (!selected) return;
@@ -92,37 +94,41 @@ const handleDeleteClick = () => {
     onToggleLike?.(selected, !liked); // appel API here
   };
 
-if (photos.length === 0 && !isOwner) {
-    return <p className="text-slate-500">Aucune photo pour le moment.</p>;
-}
+  const { liked: isSelectedLiked, count: likeCount } = selected
+    ? getLike(selected)
+    : { liked: false, count: 0 };
 
-
-const { liked: isSelectedLiked, count: likeCount } = selected
-  ? getLike(selected)
-  : { liked: false, count: 0 };
 
   return (
     <>
     {/* 2 colonne sur mobile, 4 sur ecran*/}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* chaque photo est dans un bouton carre*/}
-        {photos.map((photo, i) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => setSelected(photo)}
-            aria-label={`Agrandir la photo ${i + 1}`}
-            className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            <Image
-              src={photo.url}
-              alt={`Photo ${i + 1} de ${petName}`}
-              fill
-              sizes="(min-width: 640px) 160px, 50vw"
-              className="object-cover"
-            />
-          </button>
-        ))}
+        {photos.map((photo, i) => {
+          photo.url = getImageFullUrl(photo.src);
+          if (photo.url)
+            return (
+            <div key={photo.id}>
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setSelected(photo)}
+                aria-label={`Agrandir la photo ${i + 1}`}
+                className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
+              ></button>
+
+              <Image
+                src={photo.url}
+                alt={`Photo ${i + 1} de ${petName}`}
+                fill
+                sizes="(min-width: 640px) 160px, 50vw"
+                className="object-cover"
+                unoptimized
+                loading="eager"
+              />
+            </div>
+          )}
+        )}
 
         {isOwner && photos.length < 28 && (
           <button
@@ -147,6 +153,7 @@ const { liked: isSelectedLiked, count: likeCount } = selected
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
+                { selected.url && ( 
                 <Image
                   src={selected.url}
                   alt={`Photo de ${petName}`}
@@ -154,6 +161,7 @@ const { liked: isSelectedLiked, count: likeCount } = selected
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="object-contain"
                 />
+                )}
               </div>
 
               <div className="flex flex-col items-center justify-center gap-3">
