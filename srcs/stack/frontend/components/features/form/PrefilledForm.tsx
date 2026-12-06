@@ -10,6 +10,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
+import { useTranslations } from 'next-intl';
 
 
 type MiniButtonProps = {
@@ -49,6 +50,8 @@ export default function PrefilledForm<T extends Record<string, any>>({
     endpoint,
     initialData,
 }: FormProps<T>) {
+    const t = useTranslations('Components.Features.Form.PrefilledForm');
+
     // --- États du formulaire ---
     const [formData, setFormData] = useState<T>(() =>
         buildState<T>(fields, initialData)
@@ -190,7 +193,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         );
 
         if (response.ok) {
-            alert("Action confirmée!");
+            alert(t('success'));
             setSavedData(response.data);
             setFormData(buildState<T>(fields, response.data));
         } else {
@@ -204,7 +207,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         <>
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
                 <section className="flex flex-col items-start gap-4">
-                    <h2 className="font-bold">Photo de profil</h2>
+                    <h2 className="font-bold">{t('profilePhoto')}</h2>
                     <Avatar src={avatarUrl} />
                     <div className="flex flex-col items-start gap-2">
                         <MiniButton
@@ -212,7 +215,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             variant="outline"
                             onClick={() => setIsModalOpen(true)}
                         >
-                            Ajouter / modifier
+                            {t('addOrEdit')}
                         </MiniButton>
 
                 {avatarUrl && (
@@ -227,13 +230,13 @@ export default function PrefilledForm<T extends Record<string, any>>({
                                 : 'bg-red-700 font-normal text-white hover:bg-red-800'
                         }`}
                     >
-                        {isConfirmingRemove ? 'Supprimer ?' : 'Supprimer'}
+                        {isConfirmingRemove ? t('confirmDelete') : t('delete')}
                     </button>
                 )}
                     </div>
                 </section>
 
-                <h2 className="font-bold">Bio</h2>
+                <h2 className="font-bold">{t('bio')}</h2>
                 <Textarea
                     id="bio"
                     name="bio"
@@ -241,7 +244,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                     lastValue={savedData?.bio ?? initialData?.bio ?? null}
                 />
 
-                <h2 className="font-bold">Informations générales</h2>
+                <h2 className="font-bold">{t('generalInformation')}</h2>
                 <div className="flex flex-col gap-4">
                     {fields
                         .filter((field) => field.name !== 'bio')
@@ -290,7 +293,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             <Modal
                 open={isModalOpen}
                 onClose={handleCloseModal}
-                title="Modifier la photo de profil"
+                title={t('editProfilePhoto')}
                 size="md"
             >
                 <div className="flex flex-col gap-6">
@@ -298,7 +301,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                         <Avatar src={tempPreview || avatarUrl} />
 
                         <label className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
-                            Choisir un fichier
+                            {t('chooseFile')}
                             <input
                                 id="user-photo-upload"
                                 type="file"
@@ -308,7 +311,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             />
                         </label>
                         <span className="truncate text-sm italic text-slate-500">
-                            {tempFile ? tempFile.name : 'Aucun fichier choisi'}
+                            {tempFile ? tempFile.name : t('noFileChosen')}
                         </span>
                     </div>
 
@@ -319,7 +322,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             variant="outline"
                             disabled={!tempFile}
                         >
-                            Appliquer la photo
+                            {t('applyPhoto')}
                         </MiniButton>
                     </div>
                 </div>

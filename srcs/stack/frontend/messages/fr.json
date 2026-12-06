@@ -50,10 +50,6 @@
             "Page": {}
         },
 
-        "Notifications": {
-            "Page": {}
-        },
-
         "Privacy": {
             "Page": {
                 "title": "Politique de confidentialité",
@@ -384,10 +380,30 @@
     "Components": {
         "Features": {
             "Form": {
-                "EditPasswordForm": {},
-                "Form": {},
-                "PrefilledForm": {}
+                "EditPasswordForm": {
+                    "success": "Action confirmée !",
+                    "error": "Erreur",
+                    "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe."
+                },
+                "Form": {
+                    "success": "Action confirmée !"
+                },
+                "PrefilledForm": {
+                    "success": "Action confirmée !",
+                    "profilePhoto": "Photo de profil",
+                    "addOrEdit": "Ajouter / modifier",
+                    "confirmDelete": "Supprimer ?",
+                    "delete": "Supprimer",
+                    "bio": "Bio",
+                    "generalInformation": "Informations générales",
+                    "editProfilePhoto": "Modifier la photo de profil",
+                    "chooseFile": "Choisir un fichier",
+                    "noFileChosen": "Aucun fichier choisi",
+                    "applyPhoto": "Appliquer la photo"
+                }
             },
+
+            "PostCard": {},
 
             "AddPetCard": {
                 "addPet": "Ajouter un animal"
@@ -416,14 +432,23 @@
                 "photoPreview": "Aperçu de la photo sélectionnée",
                 "chooseFile": "Choisir un fichier",
                 "noFileChosen": "Aucun fichier choisi",
-                "add": "Ajouter"
+                "add": "Ajouter",
+                "like": "J'aime",
+                "confirmDelete": "Supprimer ?",
+                "deletePhoto": "Supprimer la photo"
             },
 
-             "StudentCard": {
+            "StudentCard": {
                 "editProfile": "Modifier le profil",
                 "addFriend": "Ajouter en ami",
                 "sendMessage": "Envoyer un message",
-                "friendCount": "{count, plural, one {# ami} other {# amis}}"
+                "friendCount": "{count, plural, one {# ami} other {# amis}}",
+                "manageFriendRequest": "Gerer la demande d'ami",
+                "removeFriend": "Retirer des amis",
+                "friendRequestSent": "Demande d'ami envoyée!",
+                "friendRequestCancelled": "Demande d'ami annulée!",
+                "friendRemoved": "Retiré des amis!",
+                "error": "Erreur"
             }
         },
 
@@ -441,9 +466,7 @@
 
             "Navbar": {
                 "home": "Accueil",
-                "messages": "Messages",
-                "notifications": "Notifications",
-                "createPost": "Créer un post"
+                "messages": "Messages"
             },
 
             "UserMenu": {
@@ -457,7 +480,10 @@
         "Ui": {
             "Avatar": {},
             "BackButton": {},
-            "DeleteButton": {},
+            "DeleteButton": {
+                    "success": "Action confirmée !",
+                    "delete": "Supprimer"
+            },
             "MiniButton": {},
             "Modal": {},
             "SearchModal": {}

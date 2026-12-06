@@ -4,9 +4,12 @@ import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { editPasswordFormConf, editPasswordFormFields } from "@/utils/types/editPasswordForm";
+import { useTranslations } from 'next-intl';
 
 export default function EditPasswordForm()
 {
+    const t = useTranslations('Components.Features.Form.EditPasswordForm');
+
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 
@@ -20,14 +23,14 @@ export default function EditPasswordForm()
 
             console.log(response);
             if (response.ok) {
-                alert("Action confirmée!");
+                alert(t('success'));
             } else {
             // Affiche les erreurs précises du backend NestJS ou un message par défaut
-            alert("Erreur");
+            alert(t('error'));
             }
         }
         else
-            alert("Confirmation doesn't match new password");
+            alert(t('passwordMismatch'));
     };
     return (
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>

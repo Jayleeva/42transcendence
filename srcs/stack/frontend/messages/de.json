@@ -253,7 +253,7 @@
                     "items": {
                         "maintenance": "Wartungsarbeiten;",
                         "technicalIssues": "technische Probleme;",
-                        "infrastruc­tureFailure": "Ausfall der Infrastruktur;",
+                        "infrastructureFailure": "Ausfall der Infrastruktur;",
                         "update": "eine Aktualisierung;",
                         "securityIssue": "ein Sicherheitsproblem;",
                         "externalCircumstances": "Umstände, die ausserhalb der Kontrolle des Teams liegen."
