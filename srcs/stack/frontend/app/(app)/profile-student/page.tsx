@@ -51,7 +51,7 @@ export default async function Page() {
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={true}/> 
       
-      <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
+      <h1 className="font-display text-3xl font-bold pt-4">Animaux</h1>
       <div className="flex flex-wrap gap-2 w-full">
         {petsData.data.map((i:any) => (
           <div key={i.id}>
