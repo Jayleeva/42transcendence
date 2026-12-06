@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Bell, CirclePlus, House, Mail, Search } from 'lucide-react';
 import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
-import NotificationsClient from "../ui/NotificationsClient";
 import NotifModal from "../ui/NotifModal";
 import CreatePostModal from "../ui/CreatePostModal";
 

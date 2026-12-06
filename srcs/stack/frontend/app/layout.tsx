@@ -1,11 +1,12 @@
 // la structure globale ( police, onglet etc ...)
 
-
 import '@/app/globals.css';
 import Footer from '@/components/layout/Footer';
 import { dongle } from '@/lib/fonts';
 
 import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale } from 'next-intl/server';
 
 export const metadata = {
   title: {
@@ -15,17 +16,21 @@ export const metadata = {
   description: 'Le réseau social des animaux de compagnie des étudiants de 42',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
+
   return (
-    <html lang="fr" className={dongle.variable}>
+    <html lang={locale} className={dongle.variable}>
       <body>
-        {children}
+        <NextIntlClientProvider>
+          {children}
+          <Footer />
+        </NextIntlClientProvider>
       </body>
-      <Footer />
     </html>
   );
 }

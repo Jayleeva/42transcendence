@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
-import FriendsModal, { Friend } from '@/components/ui/FriendsModal';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest } from '../ui/RequestsModal';
+import { FriendRequest, UserSummary } from '../ui/NotifModal';
+import FriendsModal from '../ui/FriendsModal';
 
 type StudentCardProps = {
   id: string;
@@ -16,8 +16,7 @@ type StudentCardProps = {
   photoUrl?: string | null;
   bio?: string | null;
   isOwner: boolean;
-  onRemoveFriend?: (friend: Friend) => void; // synchronisation avec le back ? a check
-  onAddFriend?: (studentId: string | number) => void; // ca aussi pour le back
+  onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
 };
 
 export default function StudentCard({ 
@@ -27,45 +26,53 @@ export default function StudentCard({
   bio, 
   isOwner,
   onRemoveFriend, 
-  onAddFriend,
   }: StudentCardProps) {
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
-  const [friendList, setFriendList] = useState<Friend[]>([]);
+  const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
   const [isReceiver, setIsReceiver] = useState(false); 
   const [requestId, setRequestId] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    const getFriends_ = async () => {
-      const friends = await getFriends(isOwner, id);
+    const getFriendshipData = async () => {
+      // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
+      const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
+      const friends: UserSummary[] = friendsRes?.data ?? [];
       setFriendList(friends);
-    };
-    getFriends_();
 
-    const checkPendingStatus = async () => {
-      const req = await findPendingRequest(id);
-      console.log("isalreadypending = ", req);
-      if (req === undefined) {
-        setIsPending(false);
-        setRequestId(null);
-      }
-      else {
-        setIsPending(true);
-        setRequestId(req.id);
-        if (req.receiver.id === id) {
-          setIsReceiver(true);
-        }
-        else {
-          setIsReceiver(false);
-        }
-      }
-      const already = friendList.some((f: Friend) => f.id === id);
-      setIsFriend(already);
-    };
+      // 2. Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
+      if (!isOwner) {
+        const meRes = await callApiWithCookie('/api/users/me', 'GET');
+        const myId = meRes?.data?.id;
 
-    checkPendingStatus();
-  }, [id]);
+        // Vérifie si MON id est dans la liste d'amis de ce profil
+        const alreadyFriend = friends.some((f) => f.id === myId);
+        setIsFriend(alreadyFriend);
+
+        // Vérifie s'il y a une demande en attente
+        const req = await getPendingRequest(id);
+        if (!req) {
+          setIsPending(false);
+          setRequestId(null);
+        } else {
+          setIsPending(true);
+          setRequestId(req.id);
+          setIsReceiver(req.receiver.id === id);
+        }
+      }
+    }; getFriendshipData();
+
+    // Relance toute la synchronisation quand une demande est acceptée dans la modale
+    window.addEventListener('friend-added', getFriendshipData);
+    window.addEventListener('friend-removed', getFriendshipData);
+
+    return () => {
+      window.removeEventListener('friend-added', getFriendshipData);
+      window.removeEventListener('friend-removed', getFriendshipData);
+    } 
+  }, [isOwner, id, refreshKey]);
 
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
@@ -73,7 +80,7 @@ export default function StudentCard({
   const pendingButtonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
 
-  const handleRemove = (friendToRemove: Friend) => {
+  const handleRemove = async (friendToRemove: UserSummary) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
     onRemoveFriend?.(friendToRemove);
   };
@@ -91,23 +98,29 @@ export default function StudentCard({
     }
   }
 
-  async function deleteRequest(requestId:string | null) {
+  async function manageRequest(isReceiver:boolean, requestId:string | null) {
     if (!requestId) return;
-    const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
-    if (cancel.ok) {
-      setIsPending(false);
-      setRequestId(null);
-      alert("Demande d'ami annulée ou refusée!");
+    if (isReceiver) {
+      // ouvre les notifs
     }
-    else
-      alert("Erreur");
+    else {
+      const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
+      if (cancel.ok) {
+        setIsPending(false);
+        setRequestId(null);
+        alert("Demande d'ami annulée!");
+      }
+      else
+        alert("Erreur");
+    }
   }
 
   async function deleteFriend(id: string) {
-    const cancel = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
-    if (cancel.ok) {
+    const deleteF = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
+    if (deleteF.ok) {
       alert("Retiré des amis!");
       setIsFriend(false);
+      window.dispatchEvent(new CustomEvent('friend-removed'));
     }
     else
       alert("Erreur");
@@ -168,13 +181,10 @@ export default function StudentCard({
                   <span>Ajouter en ami</span>
                 </button>
               ) : isPending ? (
-                <button onClick={() => deleteRequest(requestId)} className={pendingButtonStyle}>
+                <button 
+                  onClick={() => manageRequest(isReceiver, requestId)} className={pendingButtonStyle}>
                   <Clock className="w-3.5 h-3.5" />
-                  {isReceiver ? (
-                    <span>Annuler la demande d'ami</span>
-                  ) : (
-                    <span>Refuser la demande d'ami</span>
-                  )}
+                    <span>Gerer la demande d'ami</span>
                 </button>
               ) : (
                 <>
@@ -202,37 +212,29 @@ export default function StudentCard({
   </>);
 } 
 
-async function findPendingRequest(id: string): Promise<FriendRequest | undefined> {
+async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
-  if (!requests?.ok) return undefined;
+  console.log("requests = ", requests);
 
   const requestsArray: FriendRequest[] = [
     ...(requests?.data?.sent ?? []),
     ...(requests?.data?.received ?? []),
   ];
 
-  return requestsArray.find(
+  const res = requestsArray.length == 0 ? undefined : (requestsArray.find(
     (request) =>
       (request.receiver?.id === id ||
-        request.requester?.id === id) &&
-      request.status === 'PENDING'
-  );
+        request.requester?.id === id))
+      );
+
+  return res;
+  /*return requestsArray.find(
+    (request) =>
+      (request.receiver?.id === id ||
+        request.requester?.id === id)
+  );*/
 }
 
-async function getFriends(isOwner:boolean, id:string): Promise<Friend[]>{
-  const url = isOwner ? "/api/friend-requests/" : `/api/friend-requests/${id}`;
-  const requestsRes = await callApiWithCookie(url, 'GET');
-
-  const allRequests: any[] = [
-    ...(requestsRes?.data?.sent ?? []),
-    ...(requestsRes?.data?.received ?? []),
-  ];
-
-  const friendsList: Friend[] = allRequests
-    .filter((req) => req.status === 'ACCEPTED');
-
-    return friendsList;
-}
   /* 
 
 

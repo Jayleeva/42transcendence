@@ -5,20 +5,15 @@ import { UserMinus } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
+import { UserSummary } from './NotifModal';
 
-// structure d'un ami
-export type Friend = {
-  id: string | number;
-  username: string;
-  avatarUrl?: string | null;
-};
 
 // les props pour le composant 
 type FriendsModalProps = {
   open: boolean;
   onClose: () => void; // fonction pour fermer modal
-  friends: Friend[]; // le tableau qui va contenir tous les amis
-  onRemove: (friend: Friend) => void; // fonction pour retirer un friend
+  friends: UserSummary[]; // le tableau qui va contenir tous les amis
+  onRemove: (friend: UserSummary) => void; // fonction pour retirer un friend
 };
 
 export default function FriendsModal({ open, onClose, friends, onRemove }: FriendsModalProps) {
@@ -39,7 +34,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
   };
 
   // pour la conf de suppression 
-  const handleRemoveClick = (friend: Friend) => {
+  const handleRemoveClick = (friend: UserSummary) => {
     if (confirmingId === friend.id) {
       onRemove(friend);
       setConfirmingId(null);
@@ -73,7 +68,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
                 }}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"
               >
-                <Avatar size="sm" src={friend.avatarUrl} alt={friend.username}>
+                <Avatar size="sm" src={friend.avatar} alt={friend.username}>
                   {friend.username.charAt(0).toUpperCase()}
                 </Avatar>
                 <span className="flex-1 truncate font-medium">

@@ -2,17 +2,31 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronUp } from 'lucide-react';
+import { useLocale } from 'next-intl';
+import { useRouter } from 'next/navigation';
 
-// check comment faire pour la trad du site 
 const languages = [
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'de', label: 'Deutsch', flag: '🇩🇪' },
 ];
 
 export default function LanguageMenu() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState(languages[0]);
   const ref = useRef<HTMLDivElement>(null);
+
+  const locale = useLocale();
+  const router = useRouter();
+
+  const current = languages.find((lang) => lang.code === locale) ?? languages[0];
+
+  // Enregistre la langue sélectionnée dans un cookie
+  // et actualise les traductions
+  const changeLanguage = (code: string) => {
+    document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; SameSite=Lax; Secure`;
+    setOpen(false);
+    router.refresh();
+  };
 
   // ferme le menu si on clique ailleurs ou si on appuie sur Échap
   useEffect(() => {
@@ -50,14 +64,11 @@ export default function LanguageMenu() {
 
       {open && (
         <ul className="absolute bottom-full left-1/2 z-50 mb-3 w-35 -translate-x-1/2 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-black shadow-lg">
-        {languages.map((lang) => (
+          {languages.map((lang) => (
             <li key={lang.code}>
               <button
                 type="button"
-                onClick={() => {
-                  setCurrent(lang);
-                  setOpen(false);
-                }}
+                onClick={() => changeLanguage(lang.code)}
                 className={itemClass}
               >
                 {lang.flag} {lang.label}
