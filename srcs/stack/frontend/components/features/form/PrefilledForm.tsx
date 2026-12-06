@@ -276,6 +276,12 @@ export default function PrefilledForm<T extends Record<string, any>>({
                                         value={formData[field.name] ?? ''}
                                         disabled={field.disabled}
                                         onChange={handleChange}
+                                        onDateChange={(value) =>
+                                            setFormData((prev) => ({
+                                                ...prev,
+                                                [field.name]: value,
+                                            }))
+                                        }
                                     />
                                 )}
                             </div>

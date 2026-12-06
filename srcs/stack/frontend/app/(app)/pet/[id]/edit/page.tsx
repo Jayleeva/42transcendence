@@ -7,37 +7,51 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata={
-    title:'Modifier un animal',
-};
+export async function generateMetadata() {
+    const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
+
+    return {
+        title: t('title'),
+    };
+}
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
+  const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
+  const tForm = await getTranslations('Utils.Types.PetForm');
+  const tPetTypes = await getTranslations('Lib.PetTypes');
+
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   const url = `/api/pets/${petId}`;
-  
+
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(url, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
   if (!petData.data) {
     return (NotFound());
   }
-  
+
   return (
     <main className="flex flex-1 flex-col px-4 pt-4 pb-12">
         <BackButton />
        <div className="mx-auto flex w-full max-w-md flex-col gap-8 pt-4">
         <h1 className="font-display text-5xl font-bold text-center">
-          Modifier un animal
+          {t('title')}
         </h1>
 
-        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData.data} />
-        
+        <PrefilledForm<PetProfileFormState>
+          fields={petFormFields(tForm, tPetTypes)}
+          miniconf={petEditFormConf(tForm)}
+          endpoint={url}
+          initialData={petData.data}
+          />
+
         <DeleteButton path={url}/>
       </div>
     </main>

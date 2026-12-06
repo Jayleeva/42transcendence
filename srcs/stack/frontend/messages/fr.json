@@ -2,7 +2,9 @@
     "App": {
         "(App)": {
             "Feed": {
-                "Page": {}
+                "Page": {
+                    "title": "Fil d’actualité"
+                }
             },
 
             "Messages": {
@@ -13,12 +15,20 @@
             "Pet": {
                 "[Id]": {
                     "Edit": {
-                        "Page": {}
+                        "Page": {
+                            "title": "Modifier un animal"
+                        }
                     },
-                    "Page": {}
+                    "Page": {
+                        "title": "Profil",
+                        "photoGallery": "Galerie photo"
+                    }
                 },
                 "Create": {
-                    "Page": {}
+                    "Page": {
+                        "metadataTitle": "Créer un animal",
+                        "title": "Ajouter un animal"
+                    }
                 }
             },
 
@@ -480,6 +490,11 @@
         "Ui": {
             "Avatar": {},
             "BackButton": {},
+            "DatePicker": {
+                "clear": "Effacer",
+                "today": "Aujourd'hui",
+                "selectDate": "Sélectionnez une date"
+            },
             "DeleteButton": {
                     "success": "Action confirmée !",
                     "delete": "Supprimer"
@@ -514,7 +529,17 @@
             "DetailedProfileForm": {},
             "EditPasswordForm": {},
             "LoginForm": {},
-            "PetForm": {}
+            "PetForm": {
+                "name": "Nom",
+                "species": "Espèce",
+                "speciesPlaceholder": "Sélectionnez une espèce",
+                "race": "Race",
+                "birthDate": "Date de naissance",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de votre animal...",
+                "save": "Enregistrer",
+                "saveChanges": "Valider les modifications"
+            }
         }
     },
 

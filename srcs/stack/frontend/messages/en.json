@@ -324,6 +324,14 @@
                 "team": "Team",
                 "contact": "Contact"
             }
+        },
+
+        "Ui": {
+            "DatePicker": {
+                "clear": "Clear",
+                "today": "Today",
+                "selectDate": "Select a date"
+            }
         }
     }
 }
