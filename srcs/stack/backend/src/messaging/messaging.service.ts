@@ -285,21 +285,48 @@ export class MessagingService {
     };
   }
 
-  async getMessages(userId: string, conversationId: string) {
+  async getMessages(userId: string, conversationId: string, cursor?: string) {
     // Check conversation existence and user permissions
     const conversation = await this.checkConversationAccess(
       userId,
       conversationId,
     );
 
-    // Retrieve messages in chronological order
+    const pageSize = 50;
+
+    // Check if the cursor belongs to the conversation
+    if (cursor) {
+      const cursorMessage = await this.prisma.message.findFirst({
+        where: {
+          id: cursor,
+          conversationId,
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (!cursorMessage) {
+        throw new BadRequestException({
+          statusCode: 400,
+          errors: [{ field: 'cursor', code: 'CURSOR_INVALID' }],
+        });
+      }
+    }
+
+    // Retrieve the latest messages using cursor-based pagination
     const messages = await this.prisma.message.findMany({
       where: {
         conversationId,
       },
-      orderBy: {
-        createdAt: 'asc',
-      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: pageSize + 1,
+      ...(cursor
+        ? {
+            cursor: { id: cursor },
+            skip: 1,
+          }
+        : {}),
       select: {
         id: true,
         content: true,
@@ -308,16 +335,27 @@ export class MessagingService {
       },
     });
 
+    // Check if more messages are available
+    const hasMore = messages.length > pageSize;
+
+    // Keep only the requested page
+    const page = messages.slice(0, pageSize);
+
+    // Determine the cursor for the next page
+    const nextCursor = hasMore ? page[page.length - 1].id : null;
+
     // Format conversation history for the frontend
     return {
       conversationId: conversation.id,
       members: conversation.members.map((member) => member.userId),
-      messages: messages.map((message) => ({
+      messages: page.reverse().map((message) => ({
         id: message.id,
         content: message.content,
         sender: message.senderId,
         time: message.createdAt,
       })),
+      nextCursor,
+      hasMore,
     };
   }
 

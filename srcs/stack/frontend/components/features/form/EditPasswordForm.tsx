@@ -19,14 +19,11 @@ export default function EditPasswordForm()
             const response = await callApiWithCookie(editPasswordFormConf.endpoint, editPasswordFormConf.call, JSON.stringify(data));
 
             console.log(response);
-            if (response !== null) {
+            if (response.ok) {
                 alert("Action confirmée!");
             } else {
             // Affiche les erreurs précises du backend NestJS ou un message par défaut
-            const details = response?.error?.errors
-                ?.map((e: any) => `${e.field} : ${e.code}`)
-                .join('\n') || response?.error?.message || "Erreur inconnue";
-            alert(`Erreur :\n${details}`);
+            alert("Erreur");
             }
         }
         else

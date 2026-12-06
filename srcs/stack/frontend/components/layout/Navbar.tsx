@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Bell, CirclePlus, House, Mail, Search } from 'lucide-react';
 import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
+import NotifModal from "../ui/NotifModal";
+import CreatePostModal from "../ui/CreatePostModal";
 
 // tableau pour creer les boutons
 // url de dest, texte descrip, l'icone ( importé de lucide-react )
@@ -11,8 +13,6 @@ import SearchModal from "@/components/ui/SearchModal";
 const links = [
   { href: '/feed', label: 'Accueil', Icon: House },
   { href: '/messages', label: 'Messages', Icon: Mail },
-  { href: '/notifications', label: 'Notifications', Icon: Bell },
-  { href: '/post/create', label: 'Créer un post', Icon: CirclePlus },
 ];
 
 export default function Navbar() {
@@ -23,6 +23,8 @@ export default function Navbar() {
           <Icon size={32} />
         </Link>
       ))}
+    <CreatePostModal />
+    <NotifModal />
     <SearchModal />
     <UserMenu />
     </nav>

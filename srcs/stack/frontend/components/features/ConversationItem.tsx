@@ -8,19 +8,47 @@ type ConversationItemProps = {
   username: string;
   photoUrl?: string | null;
   time?: string;
+  isOnline?: boolean;
+  hasUnreadMessages?: boolean;
 };
 
-export default function ConversationItem({ id, username, photoUrl, time }: ConversationItemProps) {
+export default function ConversationItem({ id, username, photoUrl, time, isOnline = false, hasUnreadMessages = false }: ConversationItemProps) {
   return (
     <Link
       href={`/messages/${id}`}
-      className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-brand"
+      className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-brand/10 focus-visible:outline-2 focus-visible:outline-brand ${
+        hasUnreadMessages ? "bg-brand/20" : ""
+      }`}
     >
-      <Avatar src={photoUrl} alt={username} size="sm">
-        {username.charAt(0).toUpperCase()}
-      </Avatar>
-      <span className="flex-1 truncate font-medium">{username}</span>
-      {time && <span className="shrink-0 text-xs text-slate-500">{time}</span>}
+      <div
+        className={`rounded-full transition-shadow ${
+          isOnline
+            ? "ring-2 ring-green-500 ring-offset-2"
+            : ""
+        }`}
+      >
+        <Avatar src={photoUrl} alt={username} size="sm">
+          {username.charAt(0).toUpperCase()}
+        </Avatar>
+      </div>
+
+      <span
+        className={`flex-1 truncate ${
+          hasUnreadMessages ? "font-bold text-slate-900" : "font-medium"
+        }`}
+      >
+        {username}
+      </span>
+
+      {time && (
+        <span
+          className={`shrink-0 text-xs ${
+            hasUnreadMessages ? "font-semibold text-slate-900" : "text-slate-500"
+          }`}
+        >
+          {time}
+        </span>
+      )}
     </Link>
   );
 }

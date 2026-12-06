@@ -12,15 +12,11 @@ export default async function DeleteButton({ path }: { path: string }) {
     const response = await callApiWithCookie(path, 'DELETE');
 
     console.log(response);
-    if (response !== null) {
+    if (response.ok) {
         alert("Action confirmée!");
         redirect('/login');
     } else {
-    // Affiche les erreurs précises du backend NestJS ou un message par défaut
-    const details = response?.error?.errors
-        ?.map((e: any) => `${e.field} : ${e.code}`)
-        .join('\n') || response?.error?.message || "Erreur inconnue";
-    alert(`Erreur :\n${details}`);
+        alert("Erreur");
     }
   }
     return (

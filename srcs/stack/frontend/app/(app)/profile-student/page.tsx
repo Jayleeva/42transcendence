@@ -3,9 +3,37 @@
 import AddPetCard from "@/components/features/AddPetCard";
 import MiniPetCard from "@/components/features/MiniPetCard";
 import StudentCard from "@/components/features/StudentCard";
+import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getNfriends } from "@/utils/functions/getNfriends";
+
+
+// a supprimer apres, juste pour le visu de la page
+const MOCK_POSTS: Post[] = [
+  {
+    id: 1,
+    author: { username: "Marjo" },
+    createdAt: "2026-11-20",
+    text: "Texte seul, sans image.",
+    likes: 3,
+    comments: [],
+  },
+  {
+    id: 2,
+    author: { username: "Melo" },
+    createdAt: "2026-11-22",
+    text: "Image horizontale",
+    imageUrl: "/images-test/milo-horizontal.jpg",
+    imageWidth: 1600,
+    imageHeight: 900,
+    likes: 12,
+    comments: [
+      { id: 1, username: "user1", text: "Trop mignon" },
+      { id: 2, username: "user2", text: "😍" },
+    ],
+  },
+];
 
 export const metadata={
     title:'Profil',
@@ -16,22 +44,30 @@ export default async function Page() {
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
   console.log("recieved userdata = " + JSON.stringify(userData));
-  if (!userData) {
+  if (!userData.ok) {
     redirect('/login');
   }
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={userData.id} username={userData.username } photoUrl={userData.avatarUrl} bio={userData.bio} nfriends={await getNfriends()}/> 
-
+      <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={true}/> 
+      
+      <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
       <div className="flex flex-wrap gap-2 w-full">
-        {petsData.map((i:any) => (
+        {petsData.data.map((i:any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} />
           </div>
         ))}
       <AddPetCard />
       </div>
-      <h2 className="font-display text-3xl font-bold pt-4">Derniers posts :</h2>
+      
+      <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
+      {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
+      <div className="flex flex-col gap-6 w-full">
+        {MOCK_POSTS.map((post) => (
+          <PostCard key={post.id} post={post} bordered={true} />
+        ))}
+      </div>
     </main>
   );
 }

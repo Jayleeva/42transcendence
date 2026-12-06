@@ -23,8 +23,8 @@ export default async function Page({
   
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(url, 'GET');
-  console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  if (!petData) {
+  console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
+  if (!petData.data) {
     return (NotFound());
   }
   
@@ -36,7 +36,7 @@ export default async function Page({
           Modifier un animal
         </h1>
 
-        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData} />
+        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={url} initialData={petData.data} />
         
         <DeleteButton path={url}/>
       </div>

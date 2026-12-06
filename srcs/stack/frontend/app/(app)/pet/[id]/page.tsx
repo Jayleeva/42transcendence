@@ -4,7 +4,6 @@
 
 import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
-//import PetList from '@/components/features/PetList';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
@@ -15,10 +14,10 @@ export const metadata={
 
 // hard code a remplacer par le back end
 const photos = [
-  { id: 1, url: '/images-test/milo-couch.jpg' },
-  { id: 2, url: '/images-test/milo-beach.jpg' },
-  { id: 3, url: '/images-test/milo-sunset.jpg' },
-  { id: 4, url: '/images-test/milo-mountain.jpg' },
+  { id: 1, url: '/images-test/milo-couch.jpg', likes: 5, isLiked: true },
+  { id: 2, url: '/images-test/milo-beach.jpg', likes: 3, isLiked: false },
+  { id: 3, url: '/images-test/milo-sunset.jpg', likes: 10, isLiked: true },
+  { id: 4, url: '/images-test/milo-mountain.jpg', likes: 7, isLiked: false },
 ];
 
 export default async function Page({
@@ -38,24 +37,21 @@ export default async function Page({
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-    <h1 className="font-display text-6xl font-bold text-center">{petData?.name} </h1>
+    <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
       <PetCard 
-        id={petData?.id} 
-        type={petData?.type} 
-        race={petData?.race} 
-        photoUrl={petData?.photoUrl} 
-        birthDate={petData?.birthDate} 
-        bio={petData?.bio} 
-        isOwner={petData?.isOwner}
-        ownerID={petData?.owner.id}
-        ownerUsername={petData?.owner.username} >
+        id={petData.data?.id} 
+        type={petData.data?.type} 
+        race={petData.data?.race} 
+        photoUrl={petData.data?.photoUrl} 
+        birthDate={petData.data?.birthDate} 
+        bio={petData.data?.bio} 
+        isOwner={petData.data?.isOwner}
+        ownerID={petData.data?.owner.id}
+        ownerUsername={petData.data?.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery photos={photos} petName={petData?.name} isOwner={petData?.isOwner} />
+    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );
 }
-
-// attention changer le titre pour {pet.name} ??? 
-// codé en dur ici mais a connecter avec le back 

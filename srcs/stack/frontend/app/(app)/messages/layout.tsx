@@ -5,11 +5,11 @@ import ConversationItem from '@/components/features/ConversationItem';
 
 // truc codés en dur à remplacer par le backend i dont know hooowww
 const conversations = [
-  { id: 1, username: 'Melo', time: '12:30' },
-  { id: 2, username: 'Marjo', time: '11:02' },
-  { id: 3, username: 'Cynthia', time: 'Hier' },
-  { id: 4, username: 'Lisa', time: 'Hier' },
-  { id: 5, username: 'Mathieu', time: 'Hier' },
+  { id: 1, username: 'Melo', time: '12:30', isOnline: true, hasUnreadMessages: true },
+  { id: 2, username: 'Marjo', time: '11:02', isOnline: false, hasUnreadMessages: false },
+  { id: 3, username: 'Cynthia', time: 'Hier', isOnline: true, hasUnreadMessages: false },
+  { id: 4, username: 'Lisa', time: 'Hier', isOnline: false, hasUnreadMessages: true },
+  { id: 5, username: 'Mathieu', time: 'Hier', isOnline: true, hasUnreadMessages: true },
 ];
 
 export default function MessagesLayout({ children }: { children: React.ReactNode }) {
@@ -21,7 +21,7 @@ export default function MessagesLayout({ children }: { children: React.ReactNode
 
         <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
           {conversations.map((c) => (
-            <ConversationItem key={c.id} id={c.id} username={c.username} time={c.time} />
+            <ConversationItem key={c.id} id={c.id} username={c.username} time={c.time} isOnline={c.isOnline} hasUnreadMessages={c.hasUnreadMessages} />
           ))}
         </nav>
       </aside>
