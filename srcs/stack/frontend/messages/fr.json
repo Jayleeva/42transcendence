@@ -193,7 +193,15 @@
         },
 
         "Team": {
-            "Page": {}
+            "Page": {
+                "title": "",
+                "Introduction": "",
+                "cyglardo": "",
+                "llabatut": "",
+                "mlaffita": "",
+                "mrosset": "",
+                "mtaramar": ""
+            }
         },
 
         "Terms": {
