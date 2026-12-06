@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { useTranslations } from 'next-intl';
 
 interface Notification {
   id: number;
@@ -27,15 +28,15 @@ export type FriendRequest = {
   createdAt: Date;
 }
 
-
 export default function NotificationsModal() {
+  const t = useTranslations('Components.Ui.NotifModal');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = () => dialogRef.current?.showModal();
   const close = () => dialogRef.current?.close();
 
   // État pour gérer l'onglet actif (notif ou amis)
   const [activeTab, setActiveTab] = useState<'notifications' | 'requests'>('notifications');
-  
+
   // Code en dur pour tests 
   const notifications = [
     { id: 1, text: 'Melo a aimé votre photo.', time: 'Il y a 5 min' },
@@ -51,7 +52,7 @@ export default function NotificationsModal() {
         setRequests(requestsRes?.data?.received);
     }; getRequests();
   }, []);
-  
+
   const onRemoveRequest = (request: FriendRequest) => {
     setRequests((prev) => prev.filter((r) => r.id !== request.id));
   };
@@ -71,7 +72,7 @@ export default function NotificationsModal() {
     if (refuseR.ok)
       onRemoveRequest(request);
   };
-  
+
   return (
     <>
       {/* Bouton déclencheur + badge sur l icone avec nbr total de notif */}
@@ -102,7 +103,7 @@ export default function NotificationsModal() {
         <div className="flex flex-col">
           {/* En-tête avec bouton fermer */}
           <div className="flex items-center justify-between px-5 pt-4 pb-2">
-            <h2 className="text-3xl font-semibold font-display text-brand">Notifications</h2>
+            <h2 className="text-3xl font-semibold font-display text-brand">{t('notifications')}</h2>
             <button
               type="button"
               onClick={close}
@@ -126,7 +127,7 @@ export default function NotificationsModal() {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              <span>Notifications</span>
+              <span>{t('notifications')}</span>
               {notifications.length > 0 && (
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-800">
                   {notifications.length}
@@ -144,7 +145,7 @@ export default function NotificationsModal() {
                   : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}
             >
-              <span>Demandes en attente</span>
+              <span>{t('pendingRequests')}</span>
               {requests.length > 0 && (
                 <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-800">
                   {requests.length}
@@ -158,7 +159,7 @@ export default function NotificationsModal() {
             {activeTab === 'notifications' ? (
               <div className="space-y-3">
                 {notifications.length === 0 ? (
-                  <p className="text-center text-sm text-gray-500">Aucune notification.</p>
+                  <p className="text-center text-sm text-gray-500">{t('noNotifications')}</p>
                 ) : (
                   notifications.map((notif) => (
                     <div key={notif.id} className="rounded-lg bg-gray-50 p-3 text-sm">
@@ -171,7 +172,7 @@ export default function NotificationsModal() {
             ) : (
               <div className="space-y-3">
                 {requests.length === 0 ? (
-                  <p className="text-center text-sm text-gray-500">Aucune demande en attente.</p>
+                  <p className="text-center text-sm text-gray-500">{t('noPendingRequests')}</p>
                 ) : (
                   requests.map((req) => (
                     <div
@@ -187,14 +188,14 @@ export default function NotificationsModal() {
                           className="flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-white hover:bg-brand/80"
                           onClick={() => acceptRequest(req)}
                         >
-                          <UserCheck size={14} /> Accepter
+                          <UserCheck size={14} /> {t('accept')}
                         </button>
                         <button
                           type="button"
                           className="flex items-center gap-1 rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-200"
                           onClick={() => refuseRequest(req)}
                         >
-                          <UserX size={14} /> Refuser
+                          <UserX size={14} /> {t('refuse')}
                         </button>
                       </div>
                     </div>

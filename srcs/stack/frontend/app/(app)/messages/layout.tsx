@@ -2,6 +2,7 @@
 
 import SearchBar from '@/components/ui/SearchBar';
 import ConversationItem from '@/components/features/ConversationItem';
+import { useTranslations } from 'next-intl';
 
 // truc codés en dur à remplacer par le backend i dont know hooowww
 const conversations = [
@@ -13,11 +14,13 @@ const conversations = [
 ];
 
 export default function MessagesLayout({ children }: { children: React.ReactNode }) {
+  const t = useTranslations('App.(App).Messages.Layout');
+
   return (
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
       {/* COLONNE GAUCHE : 1/3 */}
       <aside className="flex min-h-0 flex-col gap-4">
-        <SearchBar placeholder="Rechercher quelqu’un..." aria-label="Rechercher une personne" />
+        <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
 
         <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
           {conversations.map((c) => (

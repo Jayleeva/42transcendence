@@ -9,6 +9,9 @@ import { useTranslations } from 'next-intl';
 export default function EditPasswordForm()
 {
     const t = useTranslations('Components.Features.Form.EditPasswordForm');
+    const tForm = useTranslations('Utils.Types.EditPasswordForm');
+    const fields = editPasswordFormFields(tForm);
+    const conf = editPasswordFormConf(tForm);
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
@@ -19,7 +22,7 @@ export default function EditPasswordForm()
 
         if (data.confPassword === data.newPassword) {
             delete data.confPassword;
-            const response = await callApiWithCookie(editPasswordFormConf.endpoint, editPasswordFormConf.call, JSON.stringify(data));
+            const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
 
             console.log(response);
             if (response.ok) {
@@ -35,16 +38,16 @@ export default function EditPasswordForm()
     return (
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
-            {editPasswordFormFields.map((field:any) => (
+            {fields.map((field:any) => (
                 <div key={field.id}>
                 <Input id={field.id} name={field.name} type={field.type} label={field.label}/>
                 </div>
             ))}
         </div>
         <div className="flex flex-col items-start gap-4">
-        <MiniButton type={editPasswordFormConf.type} variant={editPasswordFormConf.variant}>
-            {editPasswordFormConf.name}
-        </MiniButton>
+            <MiniButton type={conf.type} variant={conf.variant}>
+                {conf.name}
+            </MiniButton>
         </div>
         </form>
     );

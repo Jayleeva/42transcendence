@@ -8,8 +8,18 @@
             },
 
             "Messages": {
-                "Layout": {},
-                "Page": {}
+                "[Stud-Id]": {
+                    "Page": {
+                        "metadataTitle": "Messagerie"
+                    }
+                },
+                "Layout": {
+                    "searchUser": "Rechercher quelqu’un..."
+                },
+                "Page": {
+                    "metadataTitle": "Messagerie",
+                    "selectUser": "Sélectionnez un utilisateur pour commencer une conversation"
+                }
             },
 
             "Pet": {
@@ -32,16 +42,26 @@
                 }
             },
 
-            "Profile-student": {
+            "ProfileStudent": {
                 "Settings": {
-                    "Page": {}
+                    "Page": {
+                        "metadataTitle": "Paramètres",
+                        "title": "Modifier le profil",
+                        "changePassword": "Changer de mot de passe"
+                    }
                 },
-                "Page": {}
+                "Page": {
+                    "title": "Profil",
+                    "pets": "Animaux",
+                    "latestPosts": "Derniers posts"
+                }
             },
 
             "Users": {
                 "[Id]": {
-                    "Page": {}
+                    "Page": {
+                        "title": "Profil"
+                    }
                 }
             }
         },
@@ -57,7 +77,14 @@
         },
 
         "Login": {
-            "Page": {}
+            "Page": {
+                "metadataTitle": "Se connecter",
+                "title": "Connectez-vous",
+                "loginWith42": "Se connecter avec votre login 42",
+                "or": "ou",
+                "noAccount": "Pas de compte ?",
+                "createAccount": "Créez-en un ici"
+            }
         },
 
         "Privacy": {
@@ -195,7 +222,11 @@
         },
 
         "Register": {
-            "Page": {}
+            "Page": {
+                "metadataTitle": "Créer un compte",
+                "title": "Créez un compte",
+                "alreadyHaveAccount": "J'ai déjà un compte"
+            }
         },
 
         "Team": {
@@ -381,10 +412,22 @@
             }
         },
 
-        "Layout": {},
-        "Not-found": {},
-        "Page": {}
-
+        "Layout": {
+            "description": "Le réseau social des animaux de compagnie des étudiants de 42"
+        },
+        "NotFound": {
+            "title": "La page que vous cherchez n’existe pas...",
+            "description": "Vérifiez l’URL ou retournez à la page <link>d’accueil</link>."
+        },
+        "Page": {
+            "description": "<bold>Lauzanimo</bold> est un réseau social de présentation des animaux de compagnie des étudiants de l’école 42.",
+            "invitation": "Connectez-vous pour partager vos animaux de compagnie et découvrir ceux des autres étudiants !",
+            "title": "Connectez-vous ou créez un compte",
+            "loginWith42": "Se connecter avec votre login 42",
+            "or": "ou",
+            "noAccount": "Pas de compte ?",
+            "createAccount": "Créez-en un ici"
+        }
     },
 
     "Components": {
@@ -413,7 +456,15 @@
                 }
             },
 
-            "PostCard": {},
+            "PostCard": {
+                "CommentSection": {
+                    "noComments": "Aucun commentaire pour le moment.",
+                    "writeComment": "Écrire un commentaire..."
+                },
+                "PostActions": {
+                    "commentCount": "{count, plural, one {# commentaire} other {# commentaires}}"
+                }
+            },
 
             "AddPetCard": {
                 "addPet": "Ajouter un animal"
@@ -469,16 +520,13 @@
                 "team": "Équipe",
                 "contact": "Contact"
             },
-
             "LanguageMenu": {
                 "chooseLanguage": "Choix de la langue"
             },
-
             "Navbar": {
                 "home": "Accueil",
                 "messages": "Messages"
             },
-
             "UserMenu": {
                 "accountMenu": "Menu du compte",
                 "myProfile": "Mon profil",
@@ -488,8 +536,17 @@
         },
 
         "Ui": {
-            "Avatar": {},
-            "BackButton": {},
+            "BackButton": {
+                "back": "Retour"
+            },
+            "CreatePostModal": {
+                "title": "Créer un post",
+                "placeholder": "Ecrivez quelque chose...",
+                "changePhoto": "Changer la photo",
+                "addPhoto": "Ajouter une photo",
+                "publishing": "Publication...",
+                "publish": "Publier"
+            },
             "DatePicker": {
                 "clear": "Effacer",
                 "today": "Aujourd'hui",
@@ -499,9 +556,27 @@
                     "success": "Action confirmée !",
                     "delete": "Supprimer"
             },
-            "MiniButton": {},
-            "Modal": {},
-            "SearchModal": {}
+            "FriendsModal": {
+                "title": "Mes amis",
+                "searchFriend": "Rechercher un ami...",
+                "confirmDelete": "Supprimer ?",
+                "noResults": "Aucun résultat"
+            },
+            "NotifModal": {
+                "notifications": "Notifications",
+                "pendingRequests": "Demandes en attente",
+                "noNotifications": "Aucune notification.",
+                "noPendingRequests": "Aucune demande en attente.",
+                "accept": "Accepter",
+                "refuse": "Refuser"
+            },
+            "SearchModal": {
+                "searchUser": "Rechercher un utilisateur...",
+                "loading": "Chargement...",
+                "user": "Utilisateur",
+                "pet": "Animal",
+                "noResults": "Aucun résultat"
+            }
         }
     },
 
@@ -525,10 +600,36 @@
 
     "Utils": {
         "Types": {
-            "BasicProfileForm": {},
-            "DetailedProfileForm": {},
-            "EditPasswordForm": {},
-            "LoginForm": {},
+            "BasicProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "password": "Mot de passe",
+                "register": "S'enregistrer"
+            },
+            "DetailedProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de vous...",
+                "saveChanges": "Valider les modifications"
+            },
+            "EditPasswordForm": {
+                "currentPassword": "Ancien mot de passe",
+                "newPassword": "Nouveau mot de passe",
+                "confPassword": "Confirmer le nouveau mot de passe",
+                "saveChanges": "Valider les modifications"
+            },
+            "LoginForm": {
+                "email": "Email",
+                "password": "Mot de passe",
+                "login": "Se connecter"
+            },
             "PetForm": {
                 "name": "Nom",
                 "species": "Espèce",

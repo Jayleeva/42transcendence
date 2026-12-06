@@ -3,10 +3,15 @@
 import Avatar from '@/components/ui/Avatar';
 import ChatBubble from '@/components/features/ChatBubble';
 import MessageInput from '@/components/features/MessageInput';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata={
-    title:'Messagerie',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.(App).Messages.[Stud-Id].Page');
+
+  return {
+    title: t('metadataTitle'),
+  };
+}
 
 export default function Page() {
   return (
@@ -25,4 +30,3 @@ export default function Page() {
     </>
   );
 }
-

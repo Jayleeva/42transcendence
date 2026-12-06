@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Heart, MessageCircle, PawPrint } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 type PostActionsProps = {
   likes: number;
@@ -14,6 +15,7 @@ export default function PostActions({
   commentsCount,
   onToggleComments,
 }: PostActionsProps) {
+  const t = useTranslations('Components.Features.PostCard.PostActions');
   const [liked, setLiked] = useState(false); // appel API ici ?? 
   const likeCount = likes + (liked ? 1 : 0);
 
@@ -39,7 +41,7 @@ export default function PostActions({
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-slate-900"
       >
         <MessageCircle size={20} />
-        {commentsCount} {commentsCount > 1 ? 'commentaires' : 'commentaire'}
+        {t('commentCount', { count: commentsCount })}
       </button>
     </div>
   );

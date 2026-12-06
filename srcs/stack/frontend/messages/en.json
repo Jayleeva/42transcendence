@@ -323,6 +323,9 @@
                 "termsOfService": "Terms of Use",
                 "team": "Team",
                 "contact": "Contact"
+            },
+            "LanguageMenu": {
+                "chooseLanguage": "Choose language"
             }
         },
 
