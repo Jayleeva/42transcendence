@@ -17,8 +17,8 @@ export type Photo = {
   url: string | undefined;
   src?: string | null;
   alt?: string;
-  likes?: number;     // nombre total de likes, vient du backend
-  isLiked?: boolean;  // si c'est deja like ou pas
+  likeCount?: number;     // nombre total de likes, vient du backend
+  likedByMe?: boolean;  // si c'est deja like ou pas
 };
 
 type PhotoGalleryProps = {
@@ -49,7 +49,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
 
     // état courant d'une photo 
     const getLike = (photo: Photo) =>
-      likeState[photo.id] ?? { liked: photo.isLiked ?? false, count: photo.likes ?? 0 };
+      likeState[photo.id] ?? { liked: photo.likedByMe ?? false, count: photo.likeCount ?? 0 };
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -92,8 +92,8 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         id: response.data.id,
         src: response.data.image,
         url: getImageFullUrl(response.data.image),
-        likes: 0,
-        isLiked: false,
+        likeCount: 0,
+        likedByMe: false,
     };
       
     setPhotoList((prev) => [...prev, newPhoto]);

@@ -31,6 +31,7 @@ export default async function Page({
   }
 
   const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
+  console.log("photosData = ", JSON.stringify(photosData));
   if (photosData.status === 404)
     return (NotFound());
   if (photosData.status === 400)
