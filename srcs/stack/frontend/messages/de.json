@@ -144,6 +144,22 @@
             }
         },
 
+        "Team": {
+            "Page": {
+                "title": "Das Team von Lauzanimo ",
+                "metadataTitle": "Team",
+                "Introduction": "Lauzanimo ist ein soziales Netzwerk, das im Rahmen eines Studentenprojekts von einem fünfköpfigen Entwicklerteam der Schule 42 entwickelt wurde: Cynthia, Lisa, Melody, Marjorie und Mathieu.",
+                "members": "Teammitglieder",
+                "role": "Funktion",
+                "description": "Beschreibung",
+                "cyglardo": "",
+                "llabatut": "",
+                "mlaffita": "",
+                "mrosset": "",
+                "mtaramar": ""
+            }
+    },
+
         "Terms": {
             "Page": {
                 "metadataTitle": "AGB",

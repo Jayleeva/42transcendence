@@ -144,6 +144,22 @@
             }
         },
 
+        "Team": {
+            "Page": {
+                "title": "Lauzanimo's Team",
+                "metadataTitle": "Team",
+                "Introduction": "Lauzanimo is a social network developed as part of a student project by a team of five developers from 42: Cynthia, Lisa, Melody, Marjorie and Mathieu.",
+                "members": "Members",
+                "role": "Role",
+                "description": "Description",
+                "cyglardo": "",
+                "llabatut": "",
+                "mlaffita": "",
+                "mrosset": "",
+                "mtaramar": ""
+            }
+    },
+
         "Terms": {
             "Page": {
                 "metadataTitle": "Terms of Use",

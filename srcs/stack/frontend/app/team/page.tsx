@@ -18,7 +18,7 @@ export default function Page() {
       <BackButton />
 
       <h1 className="font-display text-8xl font-bold text-brand text-center">
-        L'équipe de Lauzanimo 
+        {t('title')}
       </h1>
 
       <br />
@@ -26,7 +26,7 @@ export default function Page() {
       <br />
 
       <div className="text-center text-lg"> 
-        <p> Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42 : Cynthia, Lisa, Melody, Marjorie et Mathieu.</p>
+        <p> {t('Introduction')}</p>
         </div>
 
 {/* Tableau de l'équipe */}
@@ -34,9 +34,9 @@ export default function Page() {
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="border-b border-brand/20 bg-brand/10 text-sm uppercase tracking-wider text-brand">
-              <th className="py-4 px-6 font-semibold">Membre</th>
-              <th className="py-4 px-6 font-semibold">Rôle</th>
-              <th className="py-4 px-6 font-semibold">Description</th>
+              <th className="py-4 px-6 font-semibold">{t('members')}</th>
+              <th className="py-4 px-6 font-semibold">{t('role')}</th>
+              <th className="py-4 px-6 font-semibold">{t('description')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200 bg-white">

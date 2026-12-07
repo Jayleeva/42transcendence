@@ -194,9 +194,12 @@
 
         "Team": {
             "Page": {
-                "title": "",
+                "title": "L'équipe de Lauzanimo",
                 "metadataTitle": "Equipe",
-                "Introduction": "",
+                "Introduction": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42 : Cynthia, Lisa, Melody, Marjorie et Mathieu.",
+                "members": "Membres",
+                "role": "Role",
+                "description": "Description",
                 "cyglardo": "",
                 "llabatut": "",
                 "mlaffita": "",
