@@ -21,32 +21,34 @@ export default async function Page({
   }) {
   const { 'id': petId } = await params;
   
-
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  if (meData.status === 401)
+        redirect('/login');
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
   if (petData.status === 401)
-        redirect('/login');
+    redirect('/login');
   if (petData.status === 404) {
     return (NotFound());
   }
+  const isOwner = petData.data.owner.id === meData.data.id ? true : false;
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-    <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
+    <h1 className="font-display text-6xl font-bold text-center">{petData.data.name} </h1>
       <PetCard 
-        id={petData.data?.id} 
-        type={petData.data?.type} 
-        race={petData.data?.race} 
-        avatarUrl={getImageUrl(petData.data?.avatar)} 
-        birthDate={petData.data?.birthDate} 
-        bio={petData.data?.bio} 
-        isOwner={petData.data?.isOwner}
-        ownerID={petData.data?.owner.id}
-        ownerUsername={petData.data?.owner.username} >
+        id={petData.data.id} 
+        type={petData.data.type} 
+        race={petData.data.race} 
+        avatarUrl={getImageUrl(petData.data.avatar)} 
+        birthDate={petData.data.birthDate} 
+        bio={petData.data.bio} 
+        isOwner={isOwner}
+        ownerID={petData.data.owner.id}
+        ownerUsername={petData.data.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery petName={petData.data?.name} petId={petData.data?.id} isOwner={petData.data?.isOwner} />
-    {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
+    <PhotoGallery petName={petData.data.name} petId={petData.data.id} isOwner={isOwner} />
     </main>
   );
 }

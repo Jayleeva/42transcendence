@@ -11,9 +11,9 @@ type PetCardProps = {
   birthDate?: string | null;
   avatarUrl?: string | null;
   bio?: string | null;
-  isOwner?: boolean;
-  ownerID?: string | null;
-  ownerUsername?: string | null;
+  isOwner: boolean;
+  ownerID: string | null;
+  ownerUsername: string | null;
 };
 
 export default function PetCard({
@@ -30,6 +30,7 @@ export default function PetCard({
   const typeLabel = getPetTypeLabel(type);
   const date = birthDate?.split('T')[0];
   const ownerProfileLink = `/users/${ownerID}`;
+  console.log("isOwner = ", isOwner);
   return (
  <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
   <div className="w-1/4 flex justify-center shrink-0">
