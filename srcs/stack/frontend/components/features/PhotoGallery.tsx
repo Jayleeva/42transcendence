@@ -156,7 +156,7 @@ const handleDeleteClick = async () => {
 };
 
   // NOUVELLE VERSION POUR CONPTEUR DE LIKE
-  const handleToggleLike = () => {
+  const handleToggleLike = async () => {
     if (!selected) return;
 
     const { liked, count } = getLike(selected);
@@ -166,7 +166,18 @@ const handleDeleteClick = async () => {
       [selected.id]: { liked: !liked, count: count + (liked ? -1 : 1) },
     }));
 
-    onToggleLike?.(selected, !liked); // appel API here
+    const method = liked ? "DELETE" : "POST"; 
+    const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
+    if (!response.ok) {
+      if (response.status === 401)
+        redirect('/login');
+      if (response.status === 404) {
+        return (NotFound());
+      }
+      if (response.status === 400)
+        return (BadRequest());
+    }
+    onToggleLike?.(selected, !liked); 
   };
 
   const { liked: isSelectedLiked, count: likeCount } = selected
