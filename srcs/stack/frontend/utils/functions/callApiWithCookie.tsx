@@ -1,15 +1,19 @@
 "use server"
 
+import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
+import NotFound from '@/app/not-found';
 
 export async function callApiWithCookie(path: string, _method: string, arg?: unknown) {
+  const isFormData = arg instanceof FormData;
+
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get('transcendence.sid')?.value;
     const fullUrl = path.startsWith('http') ? path : `http://backend:8000${path}`;
 
     const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
       'X-Forwarded-Proto': 'https',
       ...(token && {
         'Cookie': `transcendence.sid=${encodeURIComponent(token)}`,
@@ -24,7 +28,7 @@ export async function callApiWithCookie(path: string, _method: string, arg?: unk
     const response = await fetch(fullUrl, {
       method: _method,
       headers,
-      body: bodyContent,
+      body: isFormData ? arg : bodyContent,
       cache: 'no-store',
     });
 
@@ -59,7 +63,6 @@ export async function callApiWithCookie(path: string, _method: string, arg?: unk
       console.log(`[callApiWithCookie] Erreur ${response.status} :`, data);
     }
 
-    // On renvoie un objet simple (sérialisable) imitant l'objet Response
     return {
       ok: response.ok,
       status: response.status,

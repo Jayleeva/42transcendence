@@ -5,11 +5,15 @@ import Avatar from "@/components/ui/Avatar";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import Select from "@/components/ui/Select";
-import Modal from "@/components/ui/Modal"; // <-- Import ajouté
+import Modal from "@/components/ui/Modal";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
+import { redirect } from 'next/navigation';
+import NotFound from '@/app/not-found';
+import { getImageUrl } from '@/utils/functions/getImageFullUrl';
+import BadRequest from '@/app/bad-request';
 
 
 type MiniButtonProps = {
@@ -23,6 +27,7 @@ interface FormProps<T extends Record<string, any>> {
     fields: FieldProps[];
     miniconf: MiniButtonProps;
     endpoint: string;
+    url?: string;
     initialData?: Partial<T> | null;
 }
 
@@ -43,10 +48,12 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
+
 export default function PrefilledForm<T extends Record<string, any>>({
     fields,
     miniconf,
     endpoint,
+    url,
     initialData,
 }: FormProps<T>) {
     // --- États du formulaire ---
@@ -58,19 +65,20 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     // --- États de la modale & avatar (déplacés ici) ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState<string | undefined>(initialData?.avatar);
-    const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [avatarUrl, setAvatarUrl] = useState<string | undefined >(() => getImageUrl(initialData?.avatar));
+    const [avatarFile, setAvatarFile] = useState<File | null >(null);
     const [tempFile, setTempFile] = useState<File | null>(null);
     // un etat en plus pour check si avatar supp ou pas ?? check avec le back
     const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
     const [isConfirmingRemove, setIsConfirmingRemove] = useState(false);
+    const avatarEndpoint = endpoint + "/avatar";
 
     useEffect(() => {
         if (initialData != null) {
             setSavedData(initialData);
             setFormData(buildState<T>(fields, initialData));
             console.log("formdata = ", JSON.stringify(formData));
-            if (initialData.avatar) setAvatarUrl(initialData.avatar);
+            if (initialData.avatar) setAvatarUrl(getImageUrl(initialData.avatar));
         }
     }, [initialData, fields]);
 
@@ -88,25 +96,41 @@ export default function PrefilledForm<T extends Record<string, any>>({
         }
     };
 
-    //PREVIOUS VERSION 
-    // const handleConfirmPhoto = () => {
-    //     if (tempPreview && tempFile) {
-    //         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-    //         setAvatarUrl(tempPreview);
-    //         setAvatarFile(tempFile);
-    //     }
-    //     setIsModalOpen(false);
-    //     setTempFile(null);
-    //     setTempPreview(undefined);
-    // };
-
     // TEST AVEC SUPP OK works
-    const handleConfirmPhoto = () => {
+    const handleConfirmPhoto = async () => {
     if (tempPreview && tempFile) {
         if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
         setAvatarUrl(tempPreview);
         setAvatarFile(tempFile);
         setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
+        const formData = new FormData();
+        formData.append("avatar", tempFile);
+        const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
+        if (!response.ok) {
+            alert(JSON.stringify(response.data.errors));
+            if (response.status === 401) {
+                redirect('/login');
+            }
+            if (response.status === 400) {
+                return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+            }   
+            if (response.status === 413) {
+                // format pas autorise
+            }   
+            if (response.status === 415) {
+                // 415 n'est pas dans le catalogue
+            }
+        }
+        const serverAvatarPath = response.data?.avatar || response.data?.url;
+        if (serverAvatarPath) {
+            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+            URL.revokeObjectURL(tempPreview);
+            setAvatarUrl(getImageUrl(serverAvatarPath));
+        } else {
+            // Sinon on garde la prévisualisation locale (sans la révoquer tout de suite !)
+            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
+            setAvatarUrl(tempPreview);
+        }
     }
     setIsModalOpen(false);
     setTempFile(null);
@@ -118,38 +142,50 @@ export default function PrefilledForm<T extends Record<string, any>>({
         Qd on selectionne une photo, pas encore envoyee sur le serveur
         pour la previsualiser, on cree un URL temporaire avec URL.createObjectURL(file)
         c'est une adresse locale temporaire
-        ex : blob:http://localhost:3000/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
+        ex : blob:http://localhost:8000/1a2b3c4d-5e6f-7g8h-9i0j-k1l2m3n4o5p6
         verifie start with blob (blob = Binary Large Object)
         on utilise URL.revokeObjectURL(url) pour liberer la memoire quand on change de photo ou ferme la modal
         Si l'utilisateur change 10 fois de photo de profil d'affilée, le navigateur garderait les 10 images en mémoire    
     */}
 
-    // La fonction pour gerer supp de pic ( saans conf OK works)
-    // const handleRemovePhoto = () => {
-    // if (avatarUrl && avatarUrl.startsWith('blob:')) {
-    //     URL.revokeObjectURL(avatarUrl);
-    // }
-    // setAvatarUrl(undefined);
-    // setAvatarFile(null);
-    // setIsAvatarRemoved(true);
-    // };
-
     // NEW VERSION avec confirmation de supp OK works
-    const handleRemovePhoto = () => {
-    if (!isConfirmingRemove) {
-        setIsConfirmingRemove(true);
-        return;
-    }
+    const handleRemoveAvatar = async () => {
+        if (!isConfirmingRemove) {
+            setIsConfirmingRemove(true);
+            return;
+        }
 
-    if (avatarUrl && avatarUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(avatarUrl);
-    }
-    setAvatarUrl(undefined);
-    setAvatarFile(null);
-    setIsAvatarRemoved(true);
-    setIsConfirmingRemove(false);
+        if (avatarUrl && avatarUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(avatarUrl);
+            setAvatarUrl(undefined);
+            setAvatarFile(null);
+            setIsAvatarRemoved(false);
+            setIsConfirmingRemove(false);
+            return;
+        }
+
+        if (avatarUrl) {
+            const formData = new FormData();
+            formData.append("avatar", avatarUrl);
+            const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
+            if (!response.ok) {
+                if (response.status === 401) {
+                    redirect('/login');
+                }
+                if (response.status === 404) { // comment ca?
+                    return (NotFound());
+                }
+                alert(JSON.stringify(response.data?.errors || "Erreur lors de la suppression"));
+                setIsConfirmingRemove(false);
+                return;
+            }
+        }
+        setAvatarUrl(undefined);
+        setAvatarFile(null);
+        setIsAvatarRemoved(false);
+        setIsConfirmingRemove(false);
     };
-
+    
     const handleCloseModal = () => {
         if (tempPreview) URL.revokeObjectURL(tempPreview);
         setIsModalOpen(false);
@@ -177,7 +213,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         });
 
         // Indique au back que la photo a été supprimée
-        if (isAvatarRemoved) {
+        if (isAvatarRemoved && avatarUrl) {
             data.avatar = null;
         }
 
@@ -186,15 +222,25 @@ export default function PrefilledForm<T extends Record<string, any>>({
         const response = await callApiWithCookie(
             endpoint,
             miniconf.call,
-            JSON.stringify(data)
+            submittedFormData
         );
 
         if (response.ok) {
-            alert("Action confirmée!");
             setSavedData(response.data);
             setFormData(buildState<T>(fields, response.data));
-        } else {
-            alert("Erreur");
+            alert("Données enregistrées!");
+            if (url) {
+                redirect(url);
+            }
+        }
+        else {
+            alert(JSON.stringify(response.data.errors));
+            /*if (!toSave && response.status === 401)
+                reprendre chaque erreur et afficher dans le front
+            if (response.status === 400 || response.status === 409) {
+                reprendre chaque erreur et afficher dans le front
+            }*/
+            
         }
     }
     const bioField = fields.find((field) => field.id === "bio");
@@ -218,7 +264,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 {avatarUrl && (
                     <button
                         type="button"
-                        onClick={handleRemovePhoto}
+                        onClick={handleRemoveAvatar}
                         onMouseLeave={() => setIsConfirmingRemove(false)}
                         onBlur={() => setIsConfirmingRemove(false)}
                         className={`cursor-pointer rounded-xl px-4 py-1 text-xs transition-colors ${

@@ -2,38 +2,33 @@
 // ici on mettra une condition ds le code pour differencier si c'est le pet de l'user ou pas 
 // ( pour pouvoir modifier ou pas les infos du pet )
 
+import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { getImageUrl } from '@/utils/functions/getImageFullUrl';
+import { redirect } from 'next/navigation';
 
 export const metadata={
     title:'Profil',
 };
-
-
-// hard code a remplacer par le back end
-const photos = [
-  { id: 1, url: '/images-test/milo-couch.jpg', likes: 5, isLiked: true },
-  { id: 2, url: '/images-test/milo-beach.jpg', likes: 3, isLiked: false },
-  { id: 3, url: '/images-test/milo-sunset.jpg', likes: 10, isLiked: true },
-  { id: 4, url: '/images-test/milo-mountain.jpg', likes: 7, isLiked: false },
-];
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   
-  // 2. On injecte userId directement dans l'URL de l'API
+
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  /*if (!petData) {
+  if (petData.status === 401)
+        redirect('/login');
+  if (petData.status === 404) {
     return (NotFound());
-  }*/
+  }
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
@@ -42,7 +37,7 @@ export default async function Page({
         id={petData.data?.id} 
         type={petData.data?.type} 
         race={petData.data?.race} 
-        photoUrl={petData.data?.photoUrl} 
+        avatarUrl={getImageUrl(petData.data?.avatar)} 
         birthDate={petData.data?.birthDate} 
         bio={petData.data?.bio} 
         isOwner={petData.data?.isOwner}
@@ -50,7 +45,7 @@ export default async function Page({
         ownerUsername={petData.data?.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
+    <PhotoGallery petName={petData.data?.name} petId={petData.data?.id} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );

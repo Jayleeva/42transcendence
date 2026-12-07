@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CircleUserRound } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotFound from '@/app/not-found';
 
 export default function UserMenu() {
   const [open, setOpen] = useState(false);
@@ -33,16 +34,17 @@ export default function UserMenu() {
     setOpen(false);
     const response = await callApiWithCookie('/api/auth/logout', 'POST');
     console.log(response);
-    if (response.status === 204)
+    if (response.ok) {
       cookieStore.delete({name:'transcendence.sid', path: '/'});
       redirect('/');
-    /*if (!response.success) {
-    // Affiche les erreurs précises du backend NestJS ou un message par défaut
-    const details = response?.error?.errors
-        ?.map((e: any) => `${e.field} : ${e.code}`)
-        .join('\n') || response?.error?.message || "Erreur inconnue";
-    alert(`Erreur :\n${details}`);
-    }*/
+    }
+    else {
+      alert(JSON.stringify(response.data.errors));
+      if (response.status === 401)
+        redirect('/login');
+      if (response.status === 500)
+        return (NotFound()); // remplacer par "Internal Server Error"
+    } 
   };
 
   const itemClass = 'block w-full px-4 py-2 text-left text-sm hover:bg-brand/10';

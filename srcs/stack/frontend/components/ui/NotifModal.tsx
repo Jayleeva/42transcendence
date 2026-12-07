@@ -3,6 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotFound from '@/app/not-found';
+import { redirect } from 'next/navigation';
+import BadRequest from '@/app/bad-request';
 
 interface Notification {
   id: number;
@@ -48,6 +51,8 @@ export default function NotificationsModal() {
   useEffect( () => {
     const getRequests = async () => {
         const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
+        if (requestsRes.status === 401)
+          redirect('/login');
         setRequests(requestsRes?.data?.received);
     }; getRequests();
   }, []);
@@ -57,19 +62,46 @@ export default function NotificationsModal() {
   };
 
   const acceptRequest = async (request: FriendRequest) => {
-    console.log("Demande acceptée! request id = ", request.id);
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "PATCH");
     if (acceptR.ok) {
       window.dispatchEvent(new CustomEvent('friend-added'));
       onRemoveRequest(request);
+      alert("Demande d'ami acceptée!");
+    }
+    else {
+      alert(JSON.stringify(acceptR.data.errors));
+      if (acceptR.status === 401)
+          redirect('/login');
+      if (acceptR.status === 404) //, 404, 403, 409)
+        return (NotFound());
+      if (acceptR.status === 400)
+        return (BadRequest()); // remplacer par Bad request
+      // 403 ?
+      //if (refuseR.status === 409)
+      // modifiée ou supprimée entre temps OU n'est pas en attente OU  échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
+      
     }
   };
 
   const refuseRequest = async (request: FriendRequest) => {
-    console.log("Demande refusée! request id = ", request.id);
+    console.log("Demande d'ami refusée!", request.id);
     const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
-    if (refuseR.ok)
+    if (refuseR.ok) {
       onRemoveRequest(request);
+      alert("Demande d'ami refusée!");
+    }
+    else {
+      alert(JSON.stringify(refuseR.data.errors));
+      if (refuseR.status === 401)
+          redirect('/login');
+      if (refuseR.status === 404)
+        return (NotFound());
+      if (refuseR.status === 400)
+        return (BadRequest()); // remplacer par Bad request
+      //if 403 ?
+      //if (refuseR.status === 409)
+      // modifiée ou supprimée entre temps OU n'est pas en attente
+    }
   };
   
   return (

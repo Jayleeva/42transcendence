@@ -1,33 +1,60 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
+import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
+import NotFound from '@/app/not-found';
+import BadRequest from '@/app/bad-request';
+
 
 export type Photo = {
   id: string | number;
-  url: string;
-  likes?: number;     // nombre total de likes, vient du backend
-  isLiked?: boolean;  // si c'est deja like ou pas
+  src: string | undefined; 
+  image: string | undefined;
+  createdAt: Date;
+  likeCount?: number;     // nombre total de likes, vient du backend
+  likedByMe?: boolean;  // si c'est deja like ou pas
 };
 
 type PhotoGalleryProps = {
-  photos: Photo[];
+  petId: string;
   petName: string;
   isOwner?: boolean;
   onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({ petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
+    const [photoList, setPhotoList] = useState<Photo[]>([]);
 
+    useEffect(() => {
+    const getPhotoList = async () => {
+      const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
+      
+      if (photosData.status === 404)
+        return (NotFound());
+      if (photosData.status === 400)
+        return (BadRequest());
+      const formattedPhotos = photosData.data.map((photo: any) => ({
+      ...photo,
+      src: photo.image,
+      image: getImageFullUrl(photo.image),
+      }));
+      console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
+      setPhotoList(formattedPhotos);
+    }; getPhotoList();
+  }, [petId]);
     // pour le compteru de like
     const [likeState, setLikeState] = useState<
       Record<string | number, { liked: boolean; count: number }>
@@ -35,26 +62,66 @@ export default function PhotoGallery({ photos, petName, isOwner = true, onDelete
 
     // état courant d'une photo 
     const getLike = (photo: Photo) =>
-      likeState[photo.id] ?? { liked: photo.isLiked ?? false, count: photo.likes ?? 0 };
+      likeState[photo.id] ?? { liked: photo.likedByMe ?? false, count: photo.likeCount ?? 0 };
 
-    const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (previewUrl) URL.revokeObjectURL(previewUrl); // Libère la mémoire précédente
 
     if (file) {
+        setSelectedFile(file);
         setSelectedFileName(file.name);
         setPreviewUrl(URL.createObjectURL(file));
-    } else {
+      } else {
+        setSelectedFile(null);
         setSelectedFileName(null);
         setPreviewUrl(null);
     }
-};
+    };
+
+  const handleUploadSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!selectedFile) return;
+
+    const formData = new FormData();
+    formData.append("photo", selectedFile);
+    const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
+    if (!response.ok) {
+        alert(JSON.stringify(response.data.errors));
+        if (response.status === 404) {
+            return (NotFound());
+        }
+        if (response.status === 400) {
+            return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+        }   
+        //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+        if (response.status === 413) {
+              // format pas autorise
+        }
+        return;
+    }
+
+    console.log("response.data = ", response.data);
+    const newPhoto: Photo = {
+        id: response.data.id,
+        src: response.data.image,
+        image: getImageFullUrl(response.data.image),
+        createdAt: response.data.createdAt,
+        likeCount: 0,
+        likedByMe: false,
+    };
+    console.log("full url image = ", newPhoto.image);
+      
+    setPhotoList((prev) => [...prev, newPhoto]);
+    handleCloseUpload();
+  };
 
 const handleCloseUpload = () => {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setUploadOpen(false);
     setSelectedFileName(null);
     setPreviewUrl(null);
+    setSelectedFile(null);
 };
 
 // fermature de la modal de photo 
@@ -64,7 +131,7 @@ const handleCloseSelected = () => {
 };
 
 // Suppression en deux clics
-const handleDeleteClick = () => {
+const handleDeleteClick = async () => {
   if (!selected) return;
 
   if (!isConfirmingDelete) {
@@ -72,11 +139,21 @@ const handleDeleteClick = () => {
     return;
   }
 
+  const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}`, "DELETE");
+  if (!response.ok) {
+    alert(JSON.stringify(response.data.errors));
+    if (response.status === 404) {
+      return (NotFound());
+    }
+    if (response.status === 400) {
+      return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+    }   
+    //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+  }
+  setPhotoList((prev) => prev.filter((p) => p.id !== selected.id));
   onDeletePhoto?.(selected);
   handleCloseSelected();
 };
-
-
 
   // NOUVELLE VERSION POUR CONPTEUR DE LIKE
   const handleToggleLike = () => {
@@ -92,39 +169,40 @@ const handleDeleteClick = () => {
     onToggleLike?.(selected, !liked); // appel API here
   };
 
-if (photos.length === 0 && !isOwner) {
-    return <p className="text-slate-500">Aucune photo pour le moment.</p>;
-}
+  const { liked: isSelectedLiked, count: likeCount } = selected
+    ? getLike(selected)
+    : { liked: false, count: 0 };
 
-
-const { liked: isSelectedLiked, count: likeCount } = selected
-  ? getLike(selected)
-  : { liked: false, count: 0 };
 
   return (
     <>
     {/* 2 colonne sur mobile, 4 sur ecran*/}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* chaque photo est dans un bouton carre*/}
-        {photos.map((photo, i) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => setSelected(photo)}
-            aria-label={`Agrandir la photo ${i + 1}`}
-            className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            <Image
-              src={photo.url}
-              alt={`Photo ${i + 1} de ${petName}`}
-              fill
-              sizes="(min-width: 640px) 160px, 50vw"
-              className="object-cover"
-            />
-          </button>
-        ))}
+        {photoList.map((photo, i) => {
+          if (!photo.src) return null;
+          return (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setSelected(photo)}
+                aria-label={`Agrandir la photo ${i + 1}`}
+                className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
+              >
+              <Image
+                src={photo.src}
+                alt={`Photo ${i + 1} de ${petName}`}
+                fill
+                sizes="(min-width: 640px) 160px, 50vw"
+                className="object-cover"
+                unoptimized
+                loading="eager"
+              />
+              </button>
+          )}
+        )}
 
-        {isOwner && photos.length < 28 && (
+        {isOwner && photoList.length < 28 && (
           <button
             type="button"
             onClick={() => setUploadOpen(true)}
@@ -147,13 +225,15 @@ const { liked: isSelectedLiked, count: likeCount } = selected
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
+                { selected.src && ( 
                 <Image
-                  src={selected.url}
+                  src={selected.src}
                   alt={`Photo de ${petName}`}
                   fill
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="object-contain"
                 />
+                )}
               </div>
 
               <div className="flex flex-col items-center justify-center gap-3">
@@ -201,7 +281,7 @@ const { liked: isSelectedLiked, count: likeCount } = selected
 
         {/* upload d'une nouvelle photo */}
         <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
-            <form className="flex items-center flex-col gap-4">
+            <form className="flex items-center flex-col gap-4" onSubmit={handleUploadSubmit}>
                 {/* Miniature affichée uniquement quand une image est choisie */}
                 {previewUrl && (
                 <div className="flex justify-center">
@@ -248,4 +328,3 @@ const { liked: isSelectedLiked, count: likeCount } = selected
     </>
   );
 }
-

@@ -11,6 +11,24 @@ const nextConfig: NextConfig = {
       allowedOrigins: ["localhost:3000", "192.168.4.233:3000", "lauzanimo.ch:8443"],
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '8000',
+        pathname: '/uploads/**',
+      },
+    ],
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/uploads/:path*',
+        destination: 'http://backend:8000/uploads/:path*', 
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

@@ -8,16 +8,16 @@ import Avatar from '@/components/ui/Avatar';
 type PetCardProps = {
   id: string | number;
   name: string;
-  photoUrl?: string | null;
+  avatarUrl?: string | null;
 };
 
-export default function MiniPetCard({ id, name, photoUrl }: PetCardProps) {
+export default function MiniPetCard({ id, name, avatarUrl }: PetCardProps) {
   return (
     <Link
       href={`/pet/${id}`}
       className="flex aspect-[2/3] w-40 flex-col items-center justify-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:bg-brand/10"
     >
-      <Avatar src={photoUrl ?? undefined} alt={name} />
+      <Avatar src={avatarUrl ?? undefined} alt={name} />
       <span className="w-full line-clamp-2 break-words text-center font-semibold">
         {name}
       </span>

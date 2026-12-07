@@ -4,19 +4,33 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
 import { redirect } from "next/navigation";
 import { pathToFileURL } from "url";
+import NotFound from "@/app/not-found";
+
+interface DeleteProps {
+  endpoint: string;
+  url: string;
+}
 
 
-export default async function DeleteButton({ path }: { path: string }) {
+export default async function DeleteButton( {endpoint, url } : DeleteProps) {
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    const response = await callApiWithCookie(path, 'DELETE');
+    const response = await callApiWithCookie(endpoint, 'DELETE');
 
     console.log(response);
     if (response.ok) {
-        alert("Action confirmée!");
+        alert("Suppression effectuée!");
+        redirect(url);
+    }
+    else {
+      alert(JSON.stringify(response.data.errors));
+      if (response.status === 401)
         redirect('/login');
-    } else {
-        alert("Erreur");
+      if (response.status === 404)
+        return (NotFound());
+      // if 403 pas owner (du coup bouton n'est pas dispo. Nécessaire?) 
+      //if (response.status === 409)
+        // reprendre chaque erreur et afficher dans le front
     }
   }
     return (
