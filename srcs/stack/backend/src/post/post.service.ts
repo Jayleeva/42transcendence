@@ -10,6 +10,8 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { PHOTO_RESIZE, StorageService } from '../storage/storage.service';
 import { Prisma } from '../generated/prisma/client';
 
+const PAGE_SIZE = 20;
+
 function postSelect(userId: string) {
   return {
     id: true,
@@ -51,6 +53,20 @@ function postNotOwner() {
   return new ForbiddenException({
     statusCode: 403,
     errors: [{ field: 'id', code: 'POST_NOT_OWNER' }],
+  });
+}
+
+function userNotFound() {
+  return new NotFoundException({
+    statusCode: 404,
+    errors: [{ field: 'id', code: 'USER_NOT_FOUND' }],
+  });
+}
+
+function cursorInvalid() {
+  return new BadRequestException({
+    statusCode: 400,
+    errors: [{ field: 'cursor', code: 'CURSOR_INVALID' }],
   });
 }
 
@@ -102,6 +118,17 @@ export class PostService {
     return toPost(post);
   }
 
+  async findByAuthor(userId: string, authorId: string, cursor?: string) {
+    const author = await this.prisma.user.findUnique({
+      where: { id: authorId },
+      select: { id: true },
+    });
+    if (!author) {
+      throw userNotFound();
+    }
+    return this.findPage(userId, { authorId }, cursor);
+  }
+
   async remove(userId: string, id: string): Promise<void> {
     await this.assertAuthor(userId, id);
 
@@ -130,5 +157,36 @@ export class PostService {
     if (post.authorId !== userId) {
       throw postNotOwner();
     }
+  }
+
+  private async findPage(
+    userId: string,
+    where: Prisma.PostWhereInput,
+    cursor?: string,
+  ) {
+    if (cursor) {
+      const cursorPost = await this.prisma.post.findFirst({
+        where: { ...where, id: cursor },
+        select: { id: true },
+      });
+      if (!cursorPost) {
+        throw cursorInvalid();
+      }
+    }
+    const posts = await this.prisma.post.findMany({
+      where,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      take: PAGE_SIZE + 1,
+      cursor: cursor ? { id: cursor } : undefined,
+      skip: cursor ? 1 : 0,
+      select: postSelect(userId),
+    });
+    const hasMore = posts.length > PAGE_SIZE;
+    const page = posts.slice(0, PAGE_SIZE);
+    return {
+      posts: page.map((post) => toPost(post)),
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+      hasMore,
+    };
   }
 }

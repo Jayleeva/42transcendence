@@ -11,6 +11,7 @@ import {
   Delete,
   HttpCode,
   HttpStatus,
+  Query,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { SessionGuard } from '../auth/guards/session.guard';
@@ -20,6 +21,7 @@ import { PostService } from './post.service';
 import { imageUploadOptions } from '../upload/upload.options';
 import { UploadExceptionFilter } from '../upload/upload-exception.filter';
 import { parseId } from '../common/pipes/parse-id.pipe';
+import { PostCursorDto } from './dto/post-cursor.dto';
 
 @UseGuards(SessionGuard)
 @Controller()
@@ -40,6 +42,15 @@ export class PostController {
   @Get('posts/:id')
   findOne(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
     return this.postService.findOne(userId, id);
+  }
+
+  @Get('users/:id/posts')
+  findByAuthor(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Query() query: PostCursorDto,
+  ) {
+    return this.postService.findByAuthor(userId, id, query.cursor);
   }
 
   @Delete('posts/:id')
