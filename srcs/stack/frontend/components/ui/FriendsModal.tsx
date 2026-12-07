@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { UserMinus } from 'lucide-react';
+import Link from 'next/link';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
@@ -69,6 +70,11 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                 }}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"
               >
+                <Link 
+                    href={`/users/${friend.id}`}
+                    onClick={handleClose}
+                    className="group flex min-w-0 flex-1 items-center gap-3"
+                >
                 <div 
                 className={`rounded-full transition-shadow ${
                 isOnline
@@ -81,9 +87,10 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                 </Avatar>
                 </div>
 
-                <span className="flex-1 truncate font-medium">
+                <span className="flex-1 truncate font-medium group-hover:underline">
                   {friend.username}
                 </span>
+                </Link>
 
                 <button
                   type="button"
