@@ -10,6 +10,7 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest, UserSummary } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import NotFound from '@/app/not-found';
+import BadRequest from '@/app/bad-request';
 
 type StudentCardProps = {
   id: string;
@@ -48,7 +49,7 @@ export default function StudentCard({
         return (NotFound());
       }
       if (friendsRes.status === 400) {
-        return (NotFound()); // remplacer par Bad request
+        return (BadRequest()); // remplacer par Bad request
       }
       const friends: UserSummary[] = friendsRes?.data ?? [];
       setFriendList(friends);
@@ -105,7 +106,7 @@ export default function StudentCard({
       if (request.status === 404)
         return (NotFound());
       if (request.status === 400)
-        return (NotFound()); // remplacer par Bad request
+        return (BadRequest()); // remplacer par Bad request
       // if 409 : message is already friend
       
     }
@@ -129,7 +130,7 @@ export default function StudentCard({
         if (cancel.status === 404)
           return (NotFound());
         if (cancel.status === 400)
-          return (NotFound()); // remplacer par Bad request
+          return (BadRequest()); // remplacer par Bad request
         // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
         // if 403 ? 
     }
@@ -150,7 +151,7 @@ export default function StudentCard({
       if (deleteF.status === 404)
         return (NotFound());
       if (deleteF.status === 400)
-        return (NotFound()); // remplacer par Bad request
+        return (BadRequest()); // remplacer par Bad request
     // if 409 ?
     // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)  
     }
@@ -171,7 +172,7 @@ export default function StudentCard({
         redirect('/login');
       // if 404 : devrait juste en recréer du coup non?
       if (newConv.status === 400 )
-        return (NotFound()); // ou autre chose pour signaler que l'id est pas valable? "Bad request"?
+        return (BadRequest()); // ou autre chose pour signaler que l'id est pas valable? "Bad request"?
       // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
       // if 409 : échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
       path = `/messages/${newConv.data.id}`;

@@ -2,6 +2,7 @@
 // ici on mettra une condition ds le code pour differencier si c'est le pet de l'user ou pas 
 // ( pour pouvoir modifier ou pas les infos du pet )
 
+import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
@@ -33,7 +34,7 @@ export default async function Page({
   if (photosData.status === 404)
     return (NotFound());
   if (photosData.status === 400)
-    return (NotFound()); // remplacer par Bad request
+    return (BadRequest()); // remplacer par Bad request
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">

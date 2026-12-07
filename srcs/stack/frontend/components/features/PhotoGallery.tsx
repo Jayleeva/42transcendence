@@ -9,6 +9,7 @@ import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
+import BadRequest from '@/app/bad-request';
 
 
 export type Photo = {
@@ -78,7 +79,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
             return (NotFound());
         }
         if (response.status === 400) {
-            return (NotFound()); // remplacer par Bad request ? "file required" ? 
+            return (BadRequest()); // remplacer par Bad request ? "file required" ? 
         }   
         //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
         if (response.status === 413) {
@@ -96,6 +97,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     };
       
     setPhotoList((prev) => [...prev, newPhoto]);
+    handleCloseUpload();
   };
 
 const handleCloseUpload = () => {
@@ -127,7 +129,7 @@ const handleDeleteClick = async () => {
       return (NotFound());
     }
     if (response.status === 400) {
-      return (NotFound()); // remplacer par Bad request ? "file required" ? 
+      return (BadRequest()); // remplacer par Bad request ? "file required" ? 
     }   
     //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
   }

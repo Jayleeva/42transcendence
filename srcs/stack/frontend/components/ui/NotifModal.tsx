@@ -5,6 +5,7 @@ import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { redirect } from 'next/navigation';
+import BadRequest from '@/app/bad-request';
 
 interface Notification {
   id: number;
@@ -74,7 +75,7 @@ export default function NotificationsModal() {
       if (acceptR.status === 404) //, 404, 403, 409)
         return (NotFound());
       if (acceptR.status === 400)
-        return (NotFound()); // remplacer par Bad request
+        return (BadRequest()); // remplacer par Bad request
       // 403 ?
       //if (refuseR.status === 409)
       // modifiée ou supprimée entre temps OU n'est pas en attente OU  échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
@@ -96,7 +97,7 @@ export default function NotificationsModal() {
       if (refuseR.status === 404)
         return (NotFound());
       if (refuseR.status === 400)
-        return (NotFound()); // remplacer par Bad request
+        return (BadRequest()); // remplacer par Bad request
       //if 403 ?
       //if (refuseR.status === 409)
       // modifiée ou supprimée entre temps OU n'est pas en attente

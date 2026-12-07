@@ -13,6 +13,7 @@ import Textarea from '@/components/ui/Textarea';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
 import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+import BadRequest from '@/app/bad-request';
 
 
 type MiniButtonProps = {
@@ -111,7 +112,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 redirect('/login');
             }
             if (response.status === 400) {
-                return (NotFound()); // remplacer par Bad request ? "file required" ? 
+                return (BadRequest()); // remplacer par Bad request ? "file required" ? 
             }   
             if (response.status === 413) {
                 // format pas autorise

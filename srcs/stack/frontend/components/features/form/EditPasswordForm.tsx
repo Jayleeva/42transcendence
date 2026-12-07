@@ -1,5 +1,6 @@
 "use client"
 
+import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
@@ -29,7 +30,7 @@ export default function EditPasswordForm()
                 if (response.status === 401)
                     redirect('/login');
                 if (response.status === 400)
-                    return (NotFound()); // remplacer par Bad Request
+                    return (BadRequest()); // remplacer par Bad Request
             }
         }
         else
