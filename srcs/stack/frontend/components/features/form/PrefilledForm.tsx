@@ -12,8 +12,8 @@ import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
-import { getImageUrl } from '@/utils/functions/getImageFullUrl';
 import BadRequest from '@/app/bad-request';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 
 
 type MiniButtonProps = {

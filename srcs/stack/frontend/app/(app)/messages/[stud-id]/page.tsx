@@ -3,26 +3,54 @@
 import Avatar from '@/components/ui/Avatar';
 import ChatBubble from '@/components/features/ChatBubble';
 import MessageInput from '@/components/features/MessageInput';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
+import BadRequest from '@/app/bad-request';
+import NotFound from '@/app/not-found';
+import { UserSummary } from '@/components/ui/NotifModal';
 
 export const metadata={
     title:'Messagerie',
 };
 
-export default function Page() {
+export default async function Page({
+  params,
+  }: {
+  params: Promise<{ 'stud-id': string }>;
+  }) {
+  const { 'stud-id': convId } = await params;
+
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
+  const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
+  if (!meData.ok || !convData.ok || !messagesData.ok) {
+    if (meData.status === 401 || convData.status === 401 || messagesData.status === 401)
+      redirect('/login');
+    if (convData.status === 404 || messagesData.status === 404)
+      return (NotFound());
+    if (convData.status === 400 || messagesData.status === 400)
+      return (BadRequest());
+    // if 403
+  }
+
+  const myId = meData.data.id;
+  const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
+  const initials = other.username[0].toUpperCase();
+  const msgs = messagesData.data.messages;
   return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
-        <Avatar size="sm" alt="Melo">M</Avatar>
-        <h1 className="font-semibold text-brand">Melo</h1>
+        <Avatar size="sm" src={other.avatar} alt={other.username}>{initials}</Avatar>
+        <h1 className="font-semibold text-brand">{other.username}</h1>
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
-        <ChatBubble message="Salut, ton chien est trop mignon !" time="12:30" />
-        <ChatBubble message="Merci ! Il s’appelle Milo." isOwn time="12:31" />
+        {msgs.map((m: any) => (
+          <ChatBubble message={m.content} time={m.time} isOwn={m.sender === myId ? true : false} />
+        ))}
       </div>
 
       <MessageInput />
     </>
   );
 }
-

@@ -2,6 +2,8 @@
 
 import SearchBar from '@/components/ui/SearchBar';
 import ConversationItem from '@/components/features/ConversationItem';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
 
 // truc codés en dur à remplacer par le backend i dont know hooowww
 const conversations = [
@@ -11,6 +13,21 @@ const conversations = [
   { id: 4, username: 'Lisa', time: 'Hier', isOnline: false, hasUnreadMessages: true },
   { id: 5, username: 'Mathieu', time: 'Hier', isOnline: true, hasUnreadMessages: true },
 ];
+
+type Conv = {
+  id: string;
+  username: string;
+  time: string;
+  isOnline: boolean;
+  hasUnreadMessages: boolean;
+}
+
+/*const conv = await callApiWithCookie("/api/conversations", "GET");
+if (!conv.ok) {
+  if (conv.status === 401)
+    redirect('/login');
+}
+const conversations = conv.data;*/
 
 export default function MessagesLayout({ children }: { children: React.ReactNode }) {
   return (

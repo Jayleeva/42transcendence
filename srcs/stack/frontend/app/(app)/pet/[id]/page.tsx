@@ -7,7 +7,7 @@ import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getImageUrl } from '@/utils/functions/getImageFullUrl';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect } from 'next/navigation';
 
 export const metadata={
@@ -23,7 +23,7 @@ export default async function Page({
   
   const meData = await callApiWithCookie("/api/users/me", "GET");
   if (meData.status === 401)
-        redirect('/login');
+    redirect('/login');
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
   if (petData.status === 401)

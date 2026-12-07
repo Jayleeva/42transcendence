@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
-import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
@@ -15,7 +15,6 @@ import BadRequest from '@/app/bad-request';
 export type Photo = {
   id: string | number;
   src: string | undefined; 
-  image: string | undefined;
   createdAt: Date;
   likeCount?: number;     // nombre total de likes, vient du backend
   likedByMe?: boolean;  // si c'est deja like ou pas
@@ -49,7 +48,6 @@ export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, o
       const formattedPhotos = photosData.data.map((photo: any) => ({
       ...photo,
       src: photo.image,
-      image: getImageFullUrl(photo.image),
       }));
       console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
       setPhotoList(formattedPhotos);
@@ -105,12 +103,10 @@ export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, o
     const newPhoto: Photo = {
         id: response.data.id,
         src: response.data.image,
-        image: getImageFullUrl(response.data.image),
         createdAt: response.data.createdAt,
         likeCount: 0,
         likedByMe: false,
     };
-    console.log("full url image = ", newPhoto.image);
       
     setPhotoList((prev) => [...prev, newPhoto]);
     handleCloseUpload();
