@@ -9,8 +9,16 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PHOTO_RESIZE, StorageService } from '../storage/storage.service';
 import { Prisma, Status } from '../generated/prisma/client';
+import { CreateCommentDto } from './dto/create-comment.dto';
 
 const PAGE_SIZE = 20;
+
+const commentSelect = {
+  id: true,
+  content: true,
+  createdAt: true,
+  author: { select: { id: true, username: true, avatar: true } },
+} as const;
 
 function postSelect(userId: string) {
   return {
@@ -67,6 +75,13 @@ function cursorInvalid() {
   return new BadRequestException({
     statusCode: 400,
     errors: [{ field: 'cursor', code: 'CURSOR_INVALID' }],
+  });
+}
+
+function commentEmpty() {
+  return new BadRequestException({
+    statusCode: 400,
+    errors: [{ field: 'content', code: 'COMMENT_EMPTY' }],
   });
 }
 
@@ -171,6 +186,46 @@ export class PostService {
       where: { authorId: userId, postId: id },
     });
     return this.likeState(id, false);
+  }
+
+  async createComment(userId: string, id: string, dto: CreateCommentDto) {
+    const content = dto.content.trim();
+    if (!content) {
+      throw commentEmpty();
+    }
+    await this.assertPostExists(id);
+    return this.prisma.comment.create({
+      data: { content, authorId: userId, postId: id },
+      select: commentSelect,
+    });
+  }
+
+  async findComments(id: string, cursor?: string) {
+    await this.assertPostExists(id);
+    if (cursor) {
+      const cursorComment = await this.prisma.comment.findFirst({
+        where: { id: cursor, postId: id },
+        select: { id: true },
+      });
+      if (!cursorComment) {
+        throw cursorInvalid();
+      }
+    }
+    const comments = await this.prisma.comment.findMany({
+      where: { postId: id },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: PAGE_SIZE + 1,
+      cursor: cursor ? { id: cursor } : undefined,
+      skip: cursor ? 1 : 0,
+      select: commentSelect,
+    });
+    const hasMore = comments.length > PAGE_SIZE;
+    const page = comments.slice(0, PAGE_SIZE);
+    return {
+      comments: page,
+      nextCursor: hasMore ? page[page.length - 1].id : null,
+      hasMore,
+    };
   }
 
   private async assertAuthor(userId: string, postId: string) {

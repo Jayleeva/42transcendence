@@ -22,6 +22,7 @@ import { imageUploadOptions } from '../upload/upload.options';
 import { UploadExceptionFilter } from '../upload/upload-exception.filter';
 import { parseId } from '../common/pipes/parse-id.pipe';
 import { PostCursorDto } from './dto/post-cursor.dto';
+import { CreateCommentDto } from './dto/create-comment.dto';
 
 @UseGuards(SessionGuard)
 @Controller()
@@ -73,5 +74,22 @@ export class PostController {
   @Delete('posts/:id/like')
   unlike(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
     return this.postService.unlike(userId, id);
+  }
+
+  @Post('posts/:id/comments')
+  createComment(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Body() dto: CreateCommentDto,
+  ) {
+    return this.postService.createComment(userId, id, dto);
+  }
+
+  @Get('posts/:id/comments')
+  findComments(
+    @Param('id', parseId) id: string,
+    @Query() query: PostCursorDto,
+  ) {
+    return this.postService.findComments(id, query.cursor);
   }
 }
