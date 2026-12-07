@@ -14,9 +14,9 @@ import BadRequest from '@/app/bad-request';
 
 export type Photo = {
   id: string | number;
-  url: string | undefined;
   src?: string | null;
   alt?: string;
+  image: string | undefined;
   likeCount?: number;     // nombre total de likes, vient du backend
   likedByMe?: boolean;  // si c'est deja like ou pas
 };
@@ -91,7 +91,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
     const newPhoto: Photo = {
         id: response.data.id,
         src: response.data.image,
-        url: getImageFullUrl(response.data.image),
+        image: getImageFullUrl(response.data.image),
         likeCount: 0,
         likedByMe: false,
     };
@@ -163,8 +163,8 @@ const handleDeleteClick = async () => {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* chaque photo est dans un bouton carre*/}
         {photoList.map((photo, i) => {
-          photo.url = getImageFullUrl(photo.src);
-          if (!photo.url) return null;
+          photo.image = getImageFullUrl(photo.src);
+          if (!photo.image) return null;
           return (
               <button
                 key={photo.id}
@@ -175,7 +175,7 @@ const handleDeleteClick = async () => {
               >
 
               <Image
-                src={photo.url}
+                src={photo.image}
                 alt={`Photo ${i + 1} de ${petName}`}
                 fill
                 sizes="(min-width: 640px) 160px, 50vw"
@@ -210,9 +210,9 @@ const handleDeleteClick = async () => {
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
-                { selected.url && ( 
+                { selected.image && ( 
                 <Image
-                  src={selected.url}
+                  src={selected.image}
                   alt={`Photo de ${petName}`}
                   fill
                   sizes="(min-width: 1024px) 800px, 100vw"
