@@ -20,7 +20,7 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { PostService } from './post.service';
 import { imageUploadOptions } from '../upload/upload.options';
 import { UploadExceptionFilter } from '../upload/upload-exception.filter';
-import { parseId } from '../common/pipes/parse-id.pipe';
+import { parseId, parseCommentId } from '../common/pipes/parse-id.pipe';
 import { PostCursorDto } from './dto/post-cursor.dto';
 import { CreateCommentDto } from './dto/create-comment.dto';
 
@@ -91,5 +91,15 @@ export class PostController {
     @Query() query: PostCursorDto,
   ) {
     return this.postService.findComments(id, query.cursor);
+  }
+
+  @Delete('posts/:id/comments/:commentId')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  removeComment(
+    @CurrentUserId() userId: string,
+    @Param('id', parseId) id: string,
+    @Param('commentId', parseCommentId) commentId: string,
+  ) {
+    return this.postService.removeComment(userId, id, commentId);
   }
 }

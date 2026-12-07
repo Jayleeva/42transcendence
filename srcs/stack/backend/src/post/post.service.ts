@@ -85,6 +85,20 @@ function commentEmpty() {
   });
 }
 
+function commentNotFound() {
+  return new NotFoundException({
+    statusCode: 404,
+    errors: [{ field: 'commentId', code: 'COMMENT_NOT_FOUND' }],
+  });
+}
+
+function commentNotOwner() {
+  return new ForbiddenException({
+    statusCode: 403,
+    errors: [{ field: 'commentId', code: 'COMMENT_NOT_OWNER' }],
+  });
+}
+
 @Injectable()
 export class PostService {
   constructor(
@@ -226,6 +240,25 @@ export class PostService {
       nextCursor: hasMore ? page[page.length - 1].id : null,
       hasMore,
     };
+  }
+
+  async removeComment(
+    userId: string,
+    id: string,
+    commentId: string,
+  ): Promise<void> {
+    const comment = await this.prisma.comment.findFirst({
+      where: { id: commentId, postId: id },
+      select: { authorId: true },
+    });
+    if (!comment) {
+      await this.assertPostExists(id);
+      throw commentNotFound();
+    }
+    if (comment.authorId !== userId) {
+      throw commentNotOwner();
+    }
+    await this.prisma.comment.deleteMany({ where: { id: commentId } });
   }
 
   private async assertAuthor(userId: string, postId: string) {
