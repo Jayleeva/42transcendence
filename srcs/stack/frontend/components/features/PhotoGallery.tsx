@@ -14,8 +14,7 @@ import BadRequest from '@/app/bad-request';
 
 export type Photo = {
   id: string | number;
-  src?: string | null;
-  alt?: string;
+  src: string | undefined; 
   image: string | undefined;
   createdAt: Date;
   likeCount?: number;     // nombre total de likes, vient du backend
@@ -23,7 +22,6 @@ export type Photo = {
 };
 
 type PhotoGalleryProps = {
-  photos: Photo[];
   petId: string;
   petName: string;
   isOwner?: boolean;
@@ -31,18 +29,32 @@ type PhotoGalleryProps = {
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({ petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
-    const [photoList, setPhotoList] = useState<Photo[]>(photos);
+    const [photoList, setPhotoList] = useState<Photo[]>([]);
 
     useEffect(() => {
-      setPhotoList(photos);
-    }, [photos]);
+    const getPhotoList = async () => {
+      const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
+      
+      if (photosData.status === 404)
+        return (NotFound());
+      if (photosData.status === 400)
+        return (BadRequest());
+      const formattedPhotos = photosData.data.map((photo: any) => ({
+      ...photo,
+      src: photo.image,
+      image: getImageFullUrl(photo.image),
+      }));
+      console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
+      setPhotoList(formattedPhotos);
+    }; getPhotoList();
+  }, [petId]);
     // pour le compteru de like
     const [likeState, setLikeState] = useState<
       Record<string | number, { liked: boolean; count: number }>
@@ -65,9 +77,9 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         setSelectedFileName(null);
         setPreviewUrl(null);
     }
-  };
+    };
 
-  const handleUploadSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleUploadSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedFile) return;
 
@@ -86,6 +98,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         if (response.status === 413) {
               // format pas autorise
         }
+        return;
     }
 
     console.log("response.data = ", response.data);
@@ -97,6 +110,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         likeCount: 0,
         likedByMe: false,
     };
+    console.log("full url image = ", newPhoto.image);
       
     setPhotoList((prev) => [...prev, newPhoto]);
     handleCloseUpload();
@@ -107,6 +121,7 @@ const handleCloseUpload = () => {
     setUploadOpen(false);
     setSelectedFileName(null);
     setPreviewUrl(null);
+    setSelectedFile(null);
 };
 
 // fermature de la modal de photo 
@@ -165,8 +180,7 @@ const handleDeleteClick = async () => {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {/* chaque photo est dans un bouton carre*/}
         {photoList.map((photo, i) => {
-          photo.image = getImageFullUrl(photo.src);
-          if (!photo.image) return null;
+          if (!photo.src) return null;
           return (
               <button
                 key={photo.id}
@@ -175,9 +189,8 @@ const handleDeleteClick = async () => {
                 aria-label={`Agrandir la photo ${i + 1}`}
                 className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
               >
-
               <Image
-                src={photo.image}
+                src={photo.src}
                 alt={`Photo ${i + 1} de ${petName}`}
                 fill
                 sizes="(min-width: 640px) 160px, 50vw"
@@ -212,9 +225,9 @@ const handleDeleteClick = async () => {
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
-                { selected.image && ( 
+                { selected.src && ( 
                 <Image
-                  src={selected.image}
+                  src={selected.src}
                   alt={`Photo de ${petName}`}
                   fill
                   sizes="(min-width: 1024px) 800px, 100vw"

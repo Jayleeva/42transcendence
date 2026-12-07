@@ -7,7 +7,7 @@ import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getNfriends } from "@/utils/functions/getNfriends";
-import { getImageFullUrl } from "@/utils/functions/getImageFullUrl";
+import { getImageUrl } from "@/utils/functions/getImageFullUrl";
 
 
 // a supprimer apres, juste pour le visu de la page
@@ -51,13 +51,13 @@ export default async function Page() {
   
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageFullUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 
+      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 
       
       <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
       <div className="flex flex-wrap gap-2 w-full">
         {petsData.data.map((i:any) => (
           <div key={i.id}>
-            <MiniPetCard id={i.id} name={i.name} avatarUrl={getImageFullUrl(i.avatar)}/>
+            <MiniPetCard id={i.id} name={i.name} avatarUrl={getImageUrl(i.avatar)}/>
           </div>
         ))}
       <AddPetCard />

@@ -7,7 +7,7 @@ import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+import { getImageUrl } from '@/utils/functions/getImageFullUrl';
 import { redirect } from 'next/navigation';
 
 export const metadata={
@@ -30,13 +30,6 @@ export default async function Page({
     return (NotFound());
   }
 
-  const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
-  console.log("photosData = ", JSON.stringify(photosData));
-  if (photosData.status === 404)
-    return (NotFound());
-  if (photosData.status === 400)
-    return (BadRequest()); // remplacer par Bad request
-
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
     <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
@@ -44,7 +37,7 @@ export default async function Page({
         id={petData.data?.id} 
         type={petData.data?.type} 
         race={petData.data?.race} 
-        avatarUrl={getImageFullUrl(petData.data?.avatar)} 
+        avatarUrl={getImageUrl(petData.data?.avatar)} 
         birthDate={petData.data?.birthDate} 
         bio={petData.data?.bio} 
         isOwner={petData.data?.isOwner}
@@ -52,7 +45,7 @@ export default async function Page({
         ownerUsername={petData.data?.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery photos={photosData.data} petName={petData.data?.name} petId={petData.data?.id} isOwner={petData.data?.isOwner} />
+    <PhotoGallery petName={petData.data?.name} petId={petData.data?.id} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );
