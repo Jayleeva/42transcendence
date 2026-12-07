@@ -24,12 +24,12 @@ export type Photo = {
 type PhotoGalleryProps = {
   petId: string;
   petName: string;
-  isOwner?: boolean;
+  isOwner: boolean;
   onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);

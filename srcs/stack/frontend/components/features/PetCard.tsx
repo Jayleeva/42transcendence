@@ -23,7 +23,7 @@ export default function PetCard({
   birthDate,
   avatarUrl,
   bio,
-  isOwner = true,
+  isOwner,
   ownerID,
   ownerUsername,
 }: PetCardProps) {
