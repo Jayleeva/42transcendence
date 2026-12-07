@@ -81,7 +81,7 @@ export default function Page() {
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
-                Assure l’esthétique du produit, son accessibilité et sa responsivité.
+                {t('mlaffita')}
               </td>
             </tr>
 
