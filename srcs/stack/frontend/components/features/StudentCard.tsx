@@ -11,6 +11,7 @@ import { FriendRequest, UserSummary } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
+import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 
 type StudentCardProps = {
   id: string;
@@ -157,27 +158,19 @@ export default function StudentCard({
     }
   }
 
-  async function newMessage(){
-    /*const myConvs = await callApiWithCookie("/api/conversations/", "GET");
-  
-    let path;
-    const existingConvId = myConvs.data.find(id).id;
-    if (existingConvId) { // si deja conversation avec cette personne
-      path = `/messages/${existingConvId}`;
-    }
-    else {
-      const data = {id, myId};
-      const newConv = await callApiWithCookie("/api/conversations/", "POST", JSON.stringify(data));
-      if (newConv.status === 401)
+  async function messageFriend(){
+    const conv = await callApiWithCookie("/api/conversations/", "POST", {receiverId:id});
+    if (!conv.ok) {
+      if (conv.status === 401)
         redirect('/login');
       // if 404 : devrait juste en recréer du coup non?
-      if (newConv.status === 400 )
-        return (BadRequest()); // ou autre chose pour signaler que l'id est pas valable? "Bad request"?
+      if (conv.status === 400 )
+        return (BadRequest());
       // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
       // if 409 : échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
-      path = `/messages/${newConv.data.id}`;
     }
-    redirect(path);*/
+    console.log("conv = ", conv.data);
+    redirect(`/messages/${conv.data.id}`)
   }
 
   return (
@@ -227,7 +220,7 @@ export default function StudentCard({
                 </button>
               ) : (
                 <>
-                <button onClick={newMessage} className={buttonStyle}>
+                <button onClick={messageFriend} className={buttonStyle}>
                   <Mail className="w-3.5 h-3.5" />
                   <span>Envoyer un message</span>
                 </button>

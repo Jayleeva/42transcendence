@@ -7,7 +7,8 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
-import { UserSummary } from '@/components/ui/NotifModal';
+import { MdFormatListNumbered } from 'react-icons/md';
+import { formatTime } from '@/utils/functions/formatTime';
 
 export const metadata={
     title:'Messagerie',
@@ -16,9 +17,9 @@ export const metadata={
 export default async function Page({
   params,
   }: {
-  params: Promise<{ 'stud-id': string }>;
+  params: Promise<{ 'id': string }>;
   }) {
-  const { 'stud-id': convId } = await params;
+  const { 'id': convId } = await params;
 
   const meData = await callApiWithCookie("/api/users/me", "GET");
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
@@ -35,22 +36,22 @@ export default async function Page({
 
   const myId = meData.data.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
-  const initials = other.username[0].toUpperCase();
   const msgs = messagesData.data.messages;
+
   return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
-        <Avatar size="sm" src={other.avatar} alt={other.username}>{initials}</Avatar>
+        <Avatar size="sm" src={other.avatar} alt={other.username}/>
         <h1 className="font-semibold text-brand">{other.username}</h1>
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
         {msgs.map((m: any) => (
-          <ChatBubble message={m.content} time={m.time} isOwn={m.sender === myId ? true : false} />
+          <ChatBubble message={m.content} time={formatTime(m.time)} isOwn={m.sender === myId ? true : false} />
         ))}
       </div>
 
-      <MessageInput />
+      <MessageInput convId={convId} />
     </>
   );
 }

@@ -6,13 +6,13 @@ import Avatar from '@/components/ui/Avatar';
 type ConversationItemProps = {
   id: string | number;
   username: string;
-  photoUrl?: string | null;
+  avatarUrl?: string | null;
   time?: string;
   isOnline?: boolean;
   hasUnreadMessages?: boolean;
 };
 
-export default function ConversationItem({ id, username, photoUrl, time, isOnline = false, hasUnreadMessages = false }: ConversationItemProps) {
+export default function ConversationItem({ id, username, avatarUrl, time, isOnline = false, hasUnreadMessages = false }: ConversationItemProps) {
   return (
     <Link
       href={`/messages/${id}`}
@@ -27,7 +27,7 @@ export default function ConversationItem({ id, username, photoUrl, time, isOnlin
             : ""
         }`}
       >
-        <Avatar src={photoUrl} alt={username} size="sm">
+        <Avatar src={avatarUrl} alt={username} size="sm">
           {username.charAt(0).toUpperCase()}
         </Avatar>
       </div>
