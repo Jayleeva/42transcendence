@@ -39,6 +39,11 @@ export class PostController {
     return this.postService.create(userId, dto, file?.buffer);
   }
 
+  @Get('posts')
+  findFeed(@CurrentUserId() userId: string, @Query() query: PostCursorDto) {
+    return this.postService.findFeed(userId, query.cursor);
+  }
+
   @Get('posts/:id')
   findOne(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
     return this.postService.findOne(userId, id);

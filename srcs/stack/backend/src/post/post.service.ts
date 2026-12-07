@@ -8,7 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PHOTO_RESIZE, StorageService } from '../storage/storage.service';
-import { Prisma } from '../generated/prisma/client';
+import { Prisma, Status } from '../generated/prisma/client';
 
 const PAGE_SIZE = 20;
 
@@ -129,6 +129,15 @@ export class PostService {
     return this.findPage(userId, { authorId }, cursor);
   }
 
+  async findFeed(userId: string, cursor?: string) {
+    const friendIds = await this.findFriendIds(userId);
+    return this.findPage(
+      userId,
+      { authorId: { in: [userId, ...friendIds] } },
+      cursor,
+    );
+  }
+
   async remove(userId: string, id: string): Promise<void> {
     await this.assertAuthor(userId, id);
 
@@ -188,5 +197,20 @@ export class PostService {
       nextCursor: hasMore ? page[page.length - 1].id : null,
       hasMore,
     };
+  }
+
+  private async findFriendIds(userId: string) {
+    const friendships = await this.prisma.friendship.findMany({
+      where: {
+        status: Status.ACCEPTED,
+        OR: [{ requesterId: userId }, { receiverId: userId }],
+      },
+      select: { requesterId: true, receiverId: true },
+    });
+    return friendships.map((friendship) =>
+      friendship.requesterId === userId
+        ? friendship.receiverId
+        : friendship.requesterId,
+    );
   }
 }
