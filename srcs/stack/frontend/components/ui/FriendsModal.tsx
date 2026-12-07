@@ -14,9 +14,10 @@ type FriendsModalProps = {
   onClose: () => void; // fonction pour fermer modal
   friends: UserSummary[]; // le tableau qui va contenir tous les amis
   onRemove: (friend: UserSummary) => void; // fonction pour retirer un friend
+  isOnline?: boolean;
 };
 
-export default function FriendsModal({ open, onClose, friends, onRemove }: FriendsModalProps) {
+export default function FriendsModal({ open, onClose, friends, onRemove, isOnline }: FriendsModalProps) {
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
 
@@ -68,9 +69,18 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
                 }}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-brand/10"
               >
+                <div 
+                className={`rounded-full transition-shadow ${
+                isOnline
+                    ? "ring-2 ring-green-500 ring-offset-2"
+                    : ""
+                }`}
+                >
                 <Avatar size="sm" src={friend.avatar} alt={friend.username}>
                   {friend.username.charAt(0).toUpperCase()}
                 </Avatar>
+                </div>
+
                 <span className="flex-1 truncate font-medium">
                   {friend.username}
                 </span>
