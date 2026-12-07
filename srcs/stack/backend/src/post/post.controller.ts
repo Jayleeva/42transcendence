@@ -63,4 +63,15 @@ export class PostController {
   remove(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
     return this.postService.remove(userId, id);
   }
+
+  @Post('posts/:id/like')
+  @HttpCode(HttpStatus.OK)
+  like(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
+    return this.postService.like(userId, id);
+  }
+
+  @Delete('posts/:id/like')
+  unlike(@CurrentUserId() userId: string, @Param('id', parseId) id: string) {
+    return this.postService.unlike(userId, id);
+  }
 }

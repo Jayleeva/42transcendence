@@ -155,6 +155,24 @@ export class PostService {
     await this.storage.removeDir(`users/${userId}/posts/${id}`);
   }
 
+  async like(userId: string, id: string) {
+    await this.assertPostExists(id);
+    await this.prisma.postLike.upsert({
+      where: { authorId_postId: { authorId: userId, postId: id } },
+      create: { authorId: userId, postId: id },
+      update: {},
+    });
+    return this.likeState(id, true);
+  }
+
+  async unlike(userId: string, id: string) {
+    await this.assertPostExists(id);
+    await this.prisma.postLike.deleteMany({
+      where: { authorId: userId, postId: id },
+    });
+    return this.likeState(id, false);
+  }
+
   private async assertAuthor(userId: string, postId: string) {
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
@@ -212,5 +230,20 @@ export class PostService {
         ? friendship.receiverId
         : friendship.requesterId,
     );
+  }
+
+  private async likeState(postId: string, liked: boolean) {
+    const likeCount = await this.prisma.postLike.count({ where: { postId } });
+    return { liked, likeCount };
+  }
+
+  private async assertPostExists(id: string) {
+    const post = await this.prisma.post.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!post) {
+      throw postNotFound();
+    }
   }
 }
