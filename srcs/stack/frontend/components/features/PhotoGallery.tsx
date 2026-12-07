@@ -17,6 +17,7 @@ export type Photo = {
   src?: string | null;
   alt?: string;
   image: string | undefined;
+  createdAt: Date;
   likeCount?: number;     // nombre total de likes, vient du backend
   likedByMe?: boolean;  // si c'est deja like ou pas
 };
@@ -92,6 +93,7 @@ export default function PhotoGallery({ photos, petName, petId, isOwner = true, o
         id: response.data.id,
         src: response.data.image,
         image: getImageFullUrl(response.data.image),
+        createdAt: response.data.createdAt,
         likeCount: 0,
         likedByMe: false,
     };
