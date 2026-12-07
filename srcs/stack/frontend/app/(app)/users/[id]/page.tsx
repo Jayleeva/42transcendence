@@ -5,7 +5,6 @@ import MiniPetCard from "@/components/features/MiniPetCard";
 import StudentCard from "@/components/features/StudentCard";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
-import { getNfriends } from "@/utils/functions/getNfriends";
 import { redirect } from "next/navigation";
 
 // penser a passer isOwner={false}

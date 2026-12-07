@@ -6,7 +6,6 @@ import StudentCard from "@/components/features/StudentCard";
 import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getNfriends } from "@/utils/functions/getNfriends";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 
 
