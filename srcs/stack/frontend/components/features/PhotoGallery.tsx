@@ -225,11 +225,12 @@ const handleDeleteClick = async () => {
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
-                { selected.src && ( 
+                { selected.src && (
                 <Image
                   src={selected.src}
                   alt={`Photo de ${petName}`}
                   fill
+                  unoptimized
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="object-contain"
                 />
