@@ -45,13 +45,14 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       redirect('/login');
   }
   const myId = meData.data.id;
-  const conversations : ConversationItemProps[] = [];
 
+  const conversations : ConversationItemProps[] = [];
   for (const conv of convData.data) {
-    const other = conv.data.members[0].id !== myId ? conv.data.members[0] : conv.data.members[1];
+    const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
     const isOnline = _isOnline();
     const hasUnreadMessages = _hasUnreadMessages();
-    const formatedConv = {id: conv.data.id, username: other.username, avatarUrl: other.avatarUrl, time: conv.lastMessage.time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
+    const time = conv.lastMessage ? conv.lastMessage.time : null;
+    const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatarUrl, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
     conversations.push(formatedConv);
   }
 
