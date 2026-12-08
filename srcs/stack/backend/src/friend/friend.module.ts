@@ -3,9 +3,10 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { FriendController } from './friend-requests.controller';
 import { FriendService } from './friend.service';
 import { FriendsController } from './friends.controller';
+import { RealtimeModule } from '../realtime/realtime.module';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, RealtimeModule],
   controllers: [FriendController, FriendsController],
   providers: [FriendService],
 })
