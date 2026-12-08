@@ -45,9 +45,9 @@ export default async function Page({
     if (!cursor.ok) {
       if (cursor.status === 401)
         redirect('/login');
-      if (cursor.status === 404 || cursor.status === 404)
+      if (cursor.status === 404)
         return (NotFound());
-      if (cursor.status === 400 || cursor.status === 400)
+      if (cursor.status === 400)
         return (BadRequest());
       // if 403
     }
@@ -56,7 +56,7 @@ export default async function Page({
     msgs = last50Msgs.concat(msgs);
   };
 
-
+ // trouver le moyen de centrer le scroll sur le dernier message (non lu?)
   return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
