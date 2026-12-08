@@ -8,6 +8,7 @@ import { PetModule } from './pet/pet.module';
 import { FriendModule } from './friend/friend.module';
 import { MessagingModule } from './messaging/messaging.module';
 import { PostModule } from './post/post.module';
+import { RealtimeModule } from './realtime/realtime.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { PostModule } from './post/post.module';
     FriendModule,
     MessagingModule,
     PostModule,
+    RealtimeModule,
   ],
   controllers: [AppController],
   providers: [AppService],
