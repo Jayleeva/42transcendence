@@ -42,12 +42,18 @@ make
 - https://ably.com/topic/socketio-vs-websocket
 - https://openclassrooms.com/en/courses/1733551-gerez-votre-serveur-linux-et-ses-services/5236081-mettez-en-place-un-reverse-proxy-avec-nginx
 
+### Database
+- https://www.postgresql.org/docs/16/index.html
+- https://www.prisma.io/docs/orm/v7
+
 ### Github remote
 - https://docs.github.com/en/get-started/git-basics/managing-remote-repositories
 
 ### HashiCorp Vault
 - https://developer.hashicorp.com/hcp/docs
 
+### Support for multiple languages
+- https://next-intl.dev/docs/getting-started
 
 ## AI use
 AI was heavily used to understand HashiCorp Vault, how it works, and most importantly, how to implement it. Once this became clearer, we rewrote our own code and used more traditional sources such as the official documentation to make sure we did understand it properly.
@@ -69,6 +75,7 @@ Everyone assessed which position they were willing to assume and voted for their
 
 ## Tools
 - Miro
+- Notion
 
 ## Communication medium
 Discord server.
@@ -85,9 +92,17 @@ Discord server.
 |Vault|HashiCorp|The only vault accepted by the subject.|
 
 # Database Schema
-(visual of the db structure)
-(tables/collections and their relationships)
-(key fields and data types)
+The application uses PostgreSQL as a relational database, managed through Prisma ORM.
+The database is structured around several main entities:
+  - Users and authentication: user profiles, OAuth accounts and two-factor authentication.
+  - Pets: pet profiles, photos and ownership.
+  - Social interactions: friendships, posts, comments and likes.
+  - Messaging: conversations, conversation members and private messages.
+  - Notifications and achievements: user notifications and earned achievements.
+
+The schema includes one-to-one, one-to-many and many-to-many relationships. UUIDs, primary and foreign keys, unique constraints and cascading deletions are used to ensure data integrity and consistency.
+
+The following Entity-Relationship Diagram (ERD) illustrates the database structure, including tables, relationships, key fields and data types.
 
 # Features List
 |Feature|Student|Brief description|
@@ -113,7 +128,7 @@ Discord server.
 |Web|Custom-made design system| |1|
 |Web|Implement advanced search functionality| |1|
 |Web|File upload and management system| |1|
-|Accessibility and Internationalization|Support for multiple languages| |1|
+|Accessibility and Internationalization|Support for multiple languages|mrosset|1|
 |Accessibility and Internationalization|Support for additional browsers| |1|
 |User management|Standard user management and authentication| |2|
 |User management|Remote authentication| |1|
@@ -158,6 +173,8 @@ In our understanding, there was no offered module that encapsulated the "posting
 
 ## How each was implemented
 
+We chose `next-intl` because it integrates easily with `Next.js` and supports both Server and Client Components. It also provides pluralization, dynamic translations and locale management.
+
 # Individual Contributions
 ## cyglardo
 ### Breakdown of contribution
@@ -188,13 +205,14 @@ Designed the frontend's visuals on Figma. Created custom components. Coded the a
 
 ## mrosset
 ### Breakdown of contribution
-Managed the project: planned meetings, lead the meetings, wrote and posted the meeting's records, insured everyone was tasked with something. Designed the database.
+Managed the project: planned meetings, lead the meetings, wrote and posted the meeting's records, insured everyone was tasked with something. Designed the database and implementation of multilingual support.
 
 ### Specific modules / features / components
 - Database
+- Support for multiple languages
 
 ### Specific challenges
-
+Maintaining team alignment, organizing and managing effective team meetings, coordinating dependencies between different part of the project, ensuring data integrity while adapting database schema to envolving requirements, and integrating multilingual support across an existing frontend without affecting its functionality.
 
 ## mtaramar
 ### Breakdown of contribution
