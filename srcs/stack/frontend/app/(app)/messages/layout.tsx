@@ -4,6 +4,7 @@ import ConversationItem, { ConversationItemProps } from '@/components/features/C
 import SearchBar from '@/components/ui/SearchBar';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { formatTime } from '@/utils/functions/formatTime';
 import { redirect } from 'next/navigation';
 
 // truc codés en dur à remplacer par le backend i dont know hooowww
@@ -51,7 +52,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
     const isOnline = _isOnline();
     const hasUnreadMessages = _hasUnreadMessages();
-    const time = conv.lastMessage ? conv.lastMessage.time : null;
+    const time = conv.lastMessage ? formatTime(conv.lastMessage.time) : formatTime(conv.createdAt);
     const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatarUrl, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
     conversations.push(formatedConv);
   }
