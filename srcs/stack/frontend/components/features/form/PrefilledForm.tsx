@@ -225,7 +225,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         const response = await callApiWithCookie(
             endpoint,
             miniconf.call,
-            submittedFormData
+            data
         );
 
         if (response.ok) {
