@@ -1,10 +1,13 @@
 "use client"
 
+import BadRequest from "@/app/bad-request";
+import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
-import { editPasswordFormConf, editPasswordFormFields } from "@/utils/types/editPasswordForm";
 import { useTranslations } from 'next-intl';
+import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
+import { redirect } from "next/navigation";
 
 export default function EditPasswordForm()
 {
@@ -22,14 +25,18 @@ export default function EditPasswordForm()
 
         if (data.confPassword === data.newPassword) {
             delete data.confPassword;
-            const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
+            const response = await callApiWithCookie("api/auth/password", "PATCH", JSON.stringify(data));
 
             console.log(response);
             if (response.ok) {
-                alert(t('success'));
-            } else {
-            // Affiche les erreurs précises du backend NestJS ou un message par défaut
-            alert(t('error'));
+                alert("Mot de passe modifié!");
+            }
+            else {
+                alert(JSON.stringify(response.data.errors));
+                if (response.status === 401)
+                    redirect('/login');
+                if (response.status === 400)
+                    return (BadRequest()); // remplacer par Bad Request
             }
         }
         else

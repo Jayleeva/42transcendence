@@ -1,10 +1,32 @@
 // la ou on tape le gtexte pour envoyer les mess 
+"use client"
 
+import BadRequest from "@/app/bad-request";
+import NotFound from "@/app/not-found";
+import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
+import { redirect } from "next/navigation";
 
-export default function MessageInput() {
+export default function MessageInput( {convId}: {convId: string}) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const content = formData.get('content');
+    const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
+    if (!response.ok) {
+      if (response.status === 401)
+        redirect('/login');
+      if (response.status === 404)
+        return (NotFound());
+      if (response.status === 400)
+        return (BadRequest());
+      // if 403
+    }
+    form.reset();
+  }
   return (
-    <form className="px-4 pb-4 pt-2">
+    <form onSubmit={handleSubmit} className="px-4 pb-4 pt-2">
       <label htmlFor="message" className="sr-only">
         Votre message
       </label>
@@ -12,7 +34,7 @@ export default function MessageInput() {
       <div className="flex items-center rounded-full border-2 border-brand bg-white pr-2">
       <input
         id="message"
-        name="message"
+        name="content"
         type="text"
         placeholder="Entrez un message ..."
         autoComplete="off"

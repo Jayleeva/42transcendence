@@ -27,8 +27,11 @@ export default async function Page() {
   if (!userData.ok) {
     redirect('/login');
   }
-
-
+  const meData = await callApiWithCookie('/api/users/me', 'GET');
+  if (!meData.ok) {
+    if (meData.status === 401)
+          redirect('/login');
+  }
   return (
     <main className="flex flex-1 flex-col px-4 pt-4 pb-20">
         <BackButton />
@@ -45,7 +48,7 @@ export default async function Page() {
           <EditPasswordForm />
         </section>
 
-        <DeleteButton path='/api/users/me'/>
+        <DeleteButton endpoint='/api/users/me' url='/login'/>
         </div>
     </main>
   );

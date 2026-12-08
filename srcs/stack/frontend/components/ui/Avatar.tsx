@@ -30,6 +30,8 @@ export default function Avatar({ src, alt, size = 'lg', children }: AvatarProps)
           fill
           sizes={`${s.px}px`}
           className="object-cover"
+          unoptimized
+          loading="eager" 
         />
       ) : (
         <div className={`flex h-full w-full items-center justify-center text-gray-500 ${s.text}`}>

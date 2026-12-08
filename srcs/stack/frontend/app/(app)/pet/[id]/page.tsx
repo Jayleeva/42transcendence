@@ -2,11 +2,14 @@
 // ici on mettra une condition ds le code pour differencier si c'est le pet de l'user ou pas 
 // ( pour pouvoir modifier ou pas les infos du pet )
 
+import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getTranslations } from 'next-intl/server';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
+import { redirect } from 'next/navigation';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Pet.[Id].Page');
@@ -15,15 +18,6 @@ export async function generateMetadata() {
         title: t('title'),
     };
 }
-
-
-// hard code a remplacer par le back end
-const photos = [
-  { id: 1, url: '/images-test/milo-couch.jpg', likes: 5, isLiked: true },
-  { id: 2, url: '/images-test/milo-beach.jpg', likes: 3, isLiked: false },
-  { id: 3, url: '/images-test/milo-sunset.jpg', likes: 10, isLiked: true },
-  { id: 4, url: '/images-test/milo-mountain.jpg', likes: 7, isLiked: false },
-];
 
 export default async function Page({
   params,
@@ -36,25 +30,36 @@ export default async function Page({
   const { 'id': petId } = await params;
 
   // 2. On injecte userId directement dans l'URL de l'API
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  if (!meData.ok) {
+    if (meData.status === 401)
+      redirect('/login');
+  }
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  /*if (!petData) {
-    return (NotFound());
-  }*/
+  if (!petData.ok) {
+    if (petData.status === 401)
+      redirect('/login');
+    if (petData.status === 404) {
+      return (NotFound());
+    }
+  }
+
+  const isOwner = petData.data.owner.id === meData.data.id ? true : false;
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-    <h1 className="font-display text-6xl font-bold text-center">{petData.data?.name} </h1>
+    <h1 className="font-display text-6xl font-bold text-center">{petData.data.name} </h1>
       <PetCard 
-        id={petData.data?.id} 
-        type={petData.data?.type} 
-        race={petData.data?.race} 
-        photoUrl={petData.data?.photoUrl} 
-        birthDate={petData.data?.birthDate} 
-        bio={petData.data?.bio} 
-        isOwner={petData.data?.isOwner}
-        ownerID={petData.data?.owner.id}
-        ownerUsername={petData.data?.owner.username} >
+        id={petData.data.id} 
+        type={petData.data.type} 
+        race={petData.data.race} 
+        avatarUrl={getImageUrl(petData.data.avatar)} 
+        birthDate={petData.data.birthDate} 
+        bio={petData.data.bio} 
+        isOwner={isOwner}
+        ownerID={petData.data.owner.id}
+        ownerUsername={petData.data.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">{t('photoGallery')}</h2>
     <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />

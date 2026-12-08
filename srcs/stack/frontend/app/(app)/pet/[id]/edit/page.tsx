@@ -8,6 +8,7 @@ import NotFound from '@/app/not-found';
 import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
 import { getTranslations } from 'next-intl/server';
+import { redirect } from 'next/navigation';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
@@ -28,13 +29,18 @@ export default async function Page({
 
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
-  const url = `/api/pets/${petId}`;
+  const endpoint = `/api/pets/${petId}`;
+  const url = `/pet/${petId}`;
 
   // 2. On injecte userId directement dans l'URL de l'API
-  const petData = await callApiWithCookie(url, 'GET');
+  const petData = await callApiWithCookie(endpoint, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
-  if (!petData.data) {
-    return (NotFound());
+  if (!petData.ok) {
+    if (petData.status === 401)
+          redirect('/login');
+    if (petData.status === 404) {
+      return (NotFound());
+    }
   }
 
   return (

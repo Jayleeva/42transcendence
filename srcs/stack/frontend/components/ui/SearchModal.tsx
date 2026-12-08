@@ -7,6 +7,7 @@ import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useTranslations } from 'next-intl';
+import { redirect } from 'next/navigation';
 
 // 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
@@ -40,7 +41,10 @@ export default function SearchModal() {
     startTransition(async () => {
       try {
         const data = await callApiWithCookie('/api/users', 'GET');
-
+        if (!data.ok) {
+          if (data.status === 401)
+              redirect('/login');
+        }
         // 3. On vérifie que "data" est bien un tableau avant de faire .filter()
         if (Array.isArray(data.data)) {
           const filtered = data.data.filter((r: any) =>

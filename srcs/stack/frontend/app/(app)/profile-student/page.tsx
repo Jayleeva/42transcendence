@@ -6,8 +6,8 @@ import StudentCard from "@/components/features/StudentCard";
 import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getNfriends } from "@/utils/functions/getNfriends";
 import { getTranslations } from 'next-intl/server';
+import { getImageUrl } from "@/utils/functions/getImageUrl";
 
 
 // a supprimer apres, juste pour le visu de la page
@@ -49,10 +49,13 @@ export default async function Page() {
   const userData = await callApiWithCookie('/api/users/me', 'GET');
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
-  console.log("recieved userdata = " + JSON.stringify(userData));
-  if (!userData.ok) {
-    redirect('/login');
+  console.log("recieved medata = " + JSON.stringify(meData));
+
+  if (!meData.ok || !petsData.ok) {
+    if (meData.status === 401 || petsData.status === 401)
+          redirect('/login');
   }
+
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard id={userData.data.id} username={userData.data.username } photoUrl={userData.data.avatarUrl} bio={userData.data.bio} isOwner={true}/> 
@@ -61,7 +64,7 @@ export default async function Page() {
       <div className="flex flex-wrap gap-2 w-full">
         {petsData.data.map((i:any) => (
           <div key={i.id}>
-            <MiniPetCard id={i.id} name={i.name} />
+            <MiniPetCard id={i.id} name={i.name} avatarUrl={getImageUrl(i.avatar)}/>
           </div>
         ))}
       <AddPetCard />
