@@ -51,8 +51,10 @@ export default function NotificationsModal() {
   useEffect( () => {
     const getRequests = async () => {
         const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
-        if (requestsRes.status === 401)
-          redirect('/login');
+        if (!requestsRes.ok) {
+          if (requestsRes.status === 401)
+            redirect('/login');
+        }
         setRequests(requestsRes?.data?.received);
     }; getRequests();
   }, []);

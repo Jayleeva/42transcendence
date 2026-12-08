@@ -40,11 +40,13 @@ export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, o
     useEffect(() => {
     const getPhotoList = async () => {
       const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
-      
-      if (photosData.status === 404)
-        return (NotFound());
-      if (photosData.status === 400)
-        return (BadRequest());
+      if (!photosData.ok) {
+        if (photosData.status === 404)
+          return (NotFound());
+        if (photosData.status === 400)
+          return (BadRequest());
+      }
+
       const formattedPhotos = photosData.data.map((photo: any) => ({
       ...photo,
       src: photo.image,
@@ -90,7 +92,7 @@ export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, o
             return (NotFound());
         }
         if (response.status === 400) {
-            return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+            return (BadRequest()); //  "file required" ? 
         }   
         //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
         if (response.status === 413) {
@@ -142,7 +144,7 @@ const handleDeleteClick = async () => {
       return (NotFound());
     }
     if (response.status === 400) {
-      return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+      return (BadRequest()); //  "file required" ? 
     }   
     //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
   }

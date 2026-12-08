@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Avatar from '@/components/ui/Avatar';
 
-type ConversationItemProps = {
+export type ConversationItemProps = {
   id: string | number;
   username: string;
   avatarUrl?: string | null;

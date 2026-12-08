@@ -45,9 +45,11 @@ export default async function Page() {
 
   console.log("recieved medata = " + JSON.stringify(meData));
 
-  if (meData.status === 401 || petsData.status === 401)
-        redirect('/login');
-  
+  if (!meData.ok || !petsData.ok) {
+    if (meData.status === 401 || petsData.status === 401)
+          redirect('/login');
+  }
+
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 

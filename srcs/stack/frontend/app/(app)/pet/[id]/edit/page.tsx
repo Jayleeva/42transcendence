@@ -26,12 +26,14 @@ export default async function Page({
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(endpoint, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
-  if (petData.status === 401)
-        redirect('/login');
-  if (petData.status === 404) {
-    return (NotFound());
+  if (!petData.ok) {
+    if (petData.status === 401)
+          redirect('/login');
+    if (petData.status === 404) {
+      return (NotFound());
+    }
   }
-  
+
   return (
     <main className="flex flex-1 flex-col px-4 pt-4 pb-12">
         <BackButton />

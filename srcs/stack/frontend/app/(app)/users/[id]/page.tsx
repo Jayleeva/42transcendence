@@ -27,10 +27,12 @@ export default async function Page({
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
   console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
 
-  if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
-        redirect('/login');
-  if (userData.status === 404 || petsData.status === 404) {
-    return (NotFound());
+  if (!meData.ok || !userData.ok || !petsData.ok) {
+    if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
+          redirect('/login');
+    if (userData.status === 404 || petsData.status === 404) {
+      return (NotFound());
+    }
   }
 
   return (

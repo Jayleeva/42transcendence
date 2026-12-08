@@ -44,14 +44,17 @@ export default function StudentCard({
     const getFriendshipData = async () => {
       // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
-      if (friendsRes.status === 401)
-        redirect('/login');
-      if (friendsRes.status === 404) {
-        return (NotFound());
+      if (!friendsRes.ok) {
+        if (friendsRes.status === 401)
+          redirect('/login');
+        if (friendsRes.status === 404) {
+          return (NotFound());
+        }
+        if (friendsRes.status === 400) {
+          return (BadRequest());
+        }
       }
-      if (friendsRes.status === 400) {
-        return (BadRequest()); // remplacer par Bad request
-      }
+
       const friends: UserSummary[] = friendsRes?.data ?? [];
       setFriendList(friends);
 
@@ -95,8 +98,6 @@ export default function StudentCard({
   async function newFriendRequest(){
     const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
     console.log("request = ", request);
-    if (request.status === 401)
-      redirect('/login');
     if (request.ok) {
       setIsPending(true);
       setRequestId(request.data.id);
@@ -104,6 +105,8 @@ export default function StudentCard({
     }
     else {
       alert(JSON.stringify(request.data.errors));
+      if (request.status === 401)
+        redirect('/login');
       if (request.status === 404)
         return (NotFound());
       if (request.status === 400)
@@ -131,7 +134,7 @@ export default function StudentCard({
         if (cancel.status === 404)
           return (NotFound());
         if (cancel.status === 400)
-          return (BadRequest()); // remplacer par Bad request
+          return (BadRequest());
         // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
         // if 403 ? 
     }
@@ -247,8 +250,10 @@ export default function StudentCard({
 async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
   console.log("requests = ", requests);
-  if (requests.status === 401)
-        redirect('/login');
+  if (!requests.ok) {
+    if (requests.status === 401)
+          redirect('/login');
+  }
       
   const requestsArray: FriendRequest[] = [
     ...(requests?.data?.sent ?? []),

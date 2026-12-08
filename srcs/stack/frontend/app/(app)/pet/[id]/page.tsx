@@ -22,15 +22,20 @@ export default async function Page({
   const { 'id': petId } = await params;
   
   const meData = await callApiWithCookie("/api/users/me", "GET");
-  if (meData.status === 401)
-    redirect('/login');
+  if (!meData.ok) {
+    if (meData.status === 401)
+      redirect('/login');
+  }
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-  if (petData.status === 401)
-    redirect('/login');
-  if (petData.status === 404) {
-    return (NotFound());
+  if (!petData.ok) {
+    if (petData.status === 401)
+      redirect('/login');
+    if (petData.status === 404) {
+      return (NotFound());
+    }
   }
+
   const isOwner = petData.data.owner.id === meData.data.id ? true : false;
 
   return (
