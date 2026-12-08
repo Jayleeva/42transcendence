@@ -7,36 +7,6 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 import { redirect } from 'next/navigation';
 
-// truc codés en dur à remplacer par le backend i dont know hooowww
-/*const conversations = [
-  { id: 1, username: 'Melo', avatar:'', time: '12:30', isOnline: true, hasUnreadMessages: true },
-  { id: 2, username: 'Marjo', avatar:'', time: '11:02', isOnline: false, hasUnreadMessages: false },
-  { id: 3, username: 'Cynthia', avatar:'', time: 'Hier', isOnline: true, hasUnreadMessages: false },
-  { id: 4, username: 'Lisa', avatar:'', time: 'Hier', isOnline: false, hasUnreadMessages: true },
-  { id: 5, username: 'Mathieu', avatar:'', time: 'Hier', isOnline: true, hasUnreadMessages: true },
-];*/
-
-/*type Members = {
-  id: string;
-  username: string;
-  avatar: string;
-};
-
-type Message = {
-  id: string;
-  content: string;
-  sender: string;
-  time: string | Date;
-}
-
-type Conversation = {
-  id: string;
-  createdAt: string | Date;
-  updatedAt: string | Date;
-  members: Members[];
-  lastMessage: Message;
-}*/
-
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
 
   const meData = await callApiWithCookie("/api/users/me", "GET");
