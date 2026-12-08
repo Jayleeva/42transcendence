@@ -36,7 +36,26 @@ export default async function Page({
 
   const myId = meData.data.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
-  const msgs = messagesData.data.messages;
+  let msgs = messagesData.data.messages;
+  let cursor = messagesData;
+  console.log("cursor.data = ", cursor.data);
+
+  while (cursor.data.hasMore) {
+    cursor = await callApiWithCookie(`/api/conversations/${convId}/messages?cursor=${messagesData.data.nextCursor}`, "GET");
+    if (!cursor.ok) {
+      if (cursor.status === 401)
+        redirect('/login');
+      if (cursor.status === 404 || cursor.status === 404)
+        return (NotFound());
+      if (cursor.status === 400 || cursor.status === 400)
+        return (BadRequest());
+      // if 403
+    }
+    const last50Msgs = cursor.data.messages;
+    console.log ("last 50 msgs = ", last50Msgs);
+    msgs = last50Msgs.concat(msgs);
+  };
+
 
   return (
     <>
