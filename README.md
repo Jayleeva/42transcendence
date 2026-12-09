@@ -107,16 +107,25 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 # Features List
 |Feature|Student|Brief description|
 |---|---|---|
+|WAF|mtaramar||
 |Vault|cyglardo|The secrets are centralized, isolated and encrypted for max. security.|
 |ORM|mrosset|The database is migrated easily through Prisma.|
-|Authentication|mlaffita, mtaramar, llabatut|Users must create and use their own credentials to access the app.|
-|Post| |Users can create posts, with or without pictures.|
-|Comment| |Users can comment posts.|
-|Profile page| |Users can view profiles and edit their own.|
-|Friends system| |Users can add each other as friends.|
-|Private messages| |Users can send private messages to their added friends.|
-|Badges| |Users can get and display badges related to specific achievements.|
-
+|Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must create and use their own credentials to access the app.|
+|RemoteAuth|llabatut|Users can use remote auth from 42 to log in.|
+|Deconnexion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can end a session.|
+|Data deletion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can delete their profile, their pets, their gallery photos, their posts, their comments.|
+|Profile page|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can view profiles and edit their own.|
+|Friends system|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can add each other as friends.|
+|Private messages|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can send private messages to their added friends.|
+|Pet profiles|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can create and edit profiles for their pets on their own profile.|
+|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can add pictures in their pets' respective galleries.|
+|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can create posts, with or without pictures.|
+|Comment|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can comment posts.|
+|Like|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can like/unlike posts and gallery pictures.|
+|Feed|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can see their friends' last posts in real time.|
+|Notifications|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users are notified in real-time when someone did something related to them (private msgs, friend request, likes and comments).|
+|Footer|mlaffita|Users can read the politics and general conditions, get info on the team and on how to contact them.|
+|Translation|mrosset|Users can display the app in French, English, and German.|
 
 # Modules 
 |Module type|Module|Student(s)|Points|
