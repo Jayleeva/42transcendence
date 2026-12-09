@@ -47,8 +47,8 @@ const MOCK_POSTS: Post[] = [
 export default async function FeedPage() {
   const lastPostsData = await callApiWithCookie("/api/posts", "GET");
   if (!lastPostsData.ok) {
-    if (lastPostsData.status === 401) {
-      redirect('/login');}
+    if (lastPostsData.status === 401)
+      redirect('/login');
     //if (lastPostsData.status === 400)
       // 
     //alert(JSON.stringify(lastPostsData.data.errors)); // ?
