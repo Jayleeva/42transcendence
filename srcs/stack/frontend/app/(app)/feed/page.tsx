@@ -49,17 +49,21 @@ export default async function FeedPage() {
   if (!lastPostsData.ok) {
     if (lastPostsData.status === 401)
       redirect('/login');
-    if (lastPostsData.status === 400)
-      alert(lastPostsData.data.errors); // ?
+    //if (lastPostsData.status === 400)
+      // 
+    alert(lastPostsData.data.errors); // ?
   }
   const lastPosts = lastPostsData.data;
+  console.log("lasposts = ", lastPosts);
     return (
         <main className="bg-slate-100">
         <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
             <h1 className="font-bold text-2xl">Récemment posté par vous et vous amis : </h1>
-            {lastPosts.map((p: Post) => (
+            {lastPosts ? lastPosts.map((p: Post) => (
               <PostCard post={p} />
-            ))}
+            )) : (
+              <h2>Rien de neuf!</h2>
+            )}
         </div>
         </main>
     );
