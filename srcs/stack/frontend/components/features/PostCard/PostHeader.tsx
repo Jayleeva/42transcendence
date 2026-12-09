@@ -1,5 +1,4 @@
 import Avatar from '@/components/ui/Avatar';
-import { useLocale } from 'next-intl';
 
 type PostHeaderProps = {
   author: { username: string; avatarUrl?: string | null };
@@ -7,9 +6,7 @@ type PostHeaderProps = {
 };
 
 export default function PostHeader({ author, createdAt }: PostHeaderProps) {
-  const locale = useLocale();
-
-  const date = new Date(createdAt).toLocaleDateString(locale, {
+  const date = new Date(createdAt).toLocaleDateString('fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -33,4 +30,21 @@ export default function PostHeader({ author, createdAt }: PostHeaderProps) {
     Rajouter dans les headerProp un param locale: string;
     c'est la ou on va mettre fr-FR ou en-US     
     chercher plus en detail ?? 
+*/}
+
+{/* 
+    Pour marjo react-i18next : 
+
+    import { useTranslation } from 'react-i18next';
+
+    export default function PostHeader({ author, createdAt }: PostHeaderProps) {
+    const { i18n } = useTranslation();
+
+    const date = new Date(createdAt).toLocaleDateString(i18n.language, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    });
+    // ...
+
 */}

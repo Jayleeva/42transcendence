@@ -1,7 +1,7 @@
 ## Descrpition
 PostgreSQL is a **Relational Database Management System (RDBMS)**. Its role is to store, organize, secure, and retrieve data. It is free and open-source. It can store a vast array of different **data types**. Its primary language is **SQL**, though it supports other languages ​​as well. It is a system that executes transactions adhering to **ACID** properties. **MVCC** is used to ensure complete isolation during transactions.
 
-![alt text](Architecture_DB.png)
+![alt text](Architecture_DB-1.png)
 
 *This is a representative image, not an exact depiction of our project.*
 
@@ -91,11 +91,17 @@ Prisma provides several commands to manage and interact with the database schema
 
 ## Ressources
 
-- [PostgeSQL](https://www.postgresql.org/docs/current/)
-- [PostgeSQL FR](https://docs.postgresql.fr/)
-- [Youtube tuto for PostgreSQL (FR)](https://www.youtube.com/playlistlist=PLy8DguObsSuZOpEaANfgf_cccmnWiPW39)
-- [Prisma](https://www.prisma.io/docs/orm/v7)
+- Official docs (EN, FR):
+	* https://www.postgresql.org/docs/current/
+  * https://docs.postgresql.fr/
+
+- Youtube tuto for PostgreSQL (FR):
+  * https://www.youtube.com/playlist?list=PLy8DguObsSuZOpEaANfgf_cccmnWiPW39
+
 - Various resources for understanding RDBMS:
 	* https://fr.wikipedia.org/wiki/Propri%C3%A9t%C3%A9s_ACID
 	* https://fr.wikipedia.org/wiki/Multiversion_Concurrency_Control
   * https://www.databricks.com/fr/blog/sql-data-types
+
+- Prisma:
+  * https://www.prisma.io/docs/orm/v7

@@ -40,7 +40,6 @@ FT_CLIENT_ID=yourclientid
 FT_CLIENT_SECRET=yourclientssecret
 FT_CALLBACK_URL_LOCAL=yourcallbackurloption1
 FT_CALLBACK_URL_REMOTE=yourcallbackurloption2
-WS_ALLOWED_ORIGINS=https://localhost:8443,https://lauzanimo.ch
 ````
 
 CAREFUL: once the username and password have been used to create the database, you won't be able to change them without erasing all its data.

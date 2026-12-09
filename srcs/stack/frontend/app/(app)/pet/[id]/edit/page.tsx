@@ -7,26 +7,17 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
-import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 
-export async function generateMetadata() {
-    const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
-
-    return {
-        title: t('title'),
-    };
-}
+export const metadata={
+    title:'Modifier un animal',
+};
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
-  const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
-  const tForm = await getTranslations('Utils.Types.PetForm');
-  const tPetTypes = await getTranslations('Lib.PetTypes');
-
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   const endpoint = `/api/pets/${petId}`;
@@ -48,17 +39,12 @@ export default async function Page({
         <BackButton />
        <div className="mx-auto flex w-full max-w-md flex-col gap-8 pt-4">
         <h1 className="font-display text-5xl font-bold text-center">
-          {t('title')}
+          Modifier un animal
         </h1>
 
-        <PrefilledForm<PetProfileFormState>
-          fields={petFormFields(tForm, tPetTypes)}
-          miniconf={petEditFormConf(tForm)}
-          endpoint={url}
-          initialData={petData.data}
-          />
-
-        <DeleteButton path={url}/>
+        <PrefilledForm<PetProfileFormState> fields={petFormFields} miniconf={petEditFormConf} endpoint={endpoint} url={url} initialData={petData.data} />
+        
+        <DeleteButton endpoint={endpoint} url='/profile-student'/>
       </div>
     </main>
   );

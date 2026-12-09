@@ -5,13 +5,9 @@ import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import Form from '@/components/features/form/Form';
 import { loginFormConf, loginFormInputs } from '@/utils/types/loginForm';
-import { useTranslations } from 'next-intl';
 
 
 export default function Page() {
-  const t = useTranslations('App.Page');
-  const tForm = useTranslations('Utils.Types.LoginForm');
-
   return (
     <main className="flex min-h-screen w-full flex-col px-6 py-12 md:px-8 max-w-7xl mx-auto">
       <h1>
@@ -40,11 +36,9 @@ export default function Page() {
           </div>
 
           <p className="font-display text-2xl text-center mt-8 leading-none mx-auto max-w-lg">
-            {t.rich('description', {
-              bold: (chunks) => <span className="font-bold">{chunks}</span>
-            })}
+            <span className="font-bold">Lauzanimo</span> est un réseau social de présentation des animaux de compagnie des étudiants de l’école 42.
             <br />
-            {t('invitation')}
+            Connectez-vous pour partager vos animaux de compagnie et découvrir ceux des autres étudiants !
           </p>
         </div>
 
@@ -52,25 +46,25 @@ export default function Page() {
         <div className="flex flex-col justify-center md:border-l-3 md:border-black md:px-8">
           <div className="mx-auto flex w-full max-w-md flex-col gap-4">
             <h2 className="font-display text-5xl font-bold text-center">
-              {t('title')}
+              Connectez-vous ou créez un compte
             </h2>
 
             <Button>
-              <a href={"/api/auth/42"}>{t('loginWith42')}</a>
+              <a href={"/api/auth/42"}>Se connecter avec votre login 42</a>
             </Button>
 
             <div className="flex items-center gap-4">
               <hr className="flex-1 border-slate-300" />
-              <span className="text-sm text-slate-500">{t('or')}</span>
+              <span className="text-sm text-slate-500">ou</span>
               <hr className="flex-1 border-slate-300" />
             </div>
 
-            <Form fields={loginFormInputs(tForm)} conf={loginFormConf(tForm)} />
+            <Form fields={loginFormInputs} conf={loginFormConf} toSave={false} url="/feed" />
 
             <p className="text-center text-sm">
-              {t('noAccount')}{' '}
+              Pas de compte ?{' '}
               <Link href="/register" className="font-semibold underline">
-                {t('createAccount')}
+                Créez-en un ici
               </Link>
             </p>
           </div>

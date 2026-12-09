@@ -1,9 +1,9 @@
-  export const detailedProfileFormFields = (t: (key: string) => string) => [
+  export const detailedProfileFormFields = [
     {
       id:"firstname",
       name:"firstname",
       type:"name",
-      label:t('firstname'),
+      label:"Prénom",
       disabled:false,
       as:'input',
     },
@@ -11,7 +11,7 @@
       id:"lastname",
       name:"lastname",
       type:"name",
-      label:t('lastname'),
+      label:"Nom",
       disabled:false,
       as:'input',
     },
@@ -19,7 +19,7 @@
       id:"username",
       name:"username",
       type:"username",
-      label:t('username'),
+      label:"Pseudo",
       disabled:false,
       as:'input',
     },
@@ -27,7 +27,7 @@
       id:"birthDate",
       name:"birthDate",
       type:"date",
-      label:t('birthDate'),
+      label:"Date de naissance",
       disabled:true,
       as:'input',
     },
@@ -35,7 +35,7 @@
       id:"email",
       name:"email",
       type:"email",
-      label:t('email'),
+      label:"Email",
       disabled:true,
       as:'input',
     },
@@ -43,17 +43,17 @@
       id:"bio",
       name:"bio",
       type:"text",
-      label:t('bio'),
-      placeholder:t('bioPlaceholder'),
+      label:"Bio",
+      placeholder:"Ecrivez quelque chose à propos de vous...",
       disabled:false,
       as:'textarea',
     },
   ];
 
-  export const detailedProfileConf = (t: (key: string) => string) =>
-  ({
+  export const detailedProfileConf = 
+  {
     type:"submit",
     variant:"outline",
-    name:t('saveChanges'),
+    name:"Valider les modifications",
     call:"PATCH",
-  } as const);
+  } as const;

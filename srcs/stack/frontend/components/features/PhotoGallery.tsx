@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
-import { useTranslations } from 'next-intl';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
@@ -29,8 +28,7 @@ type PhotoGalleryProps = {
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
-    const t = useTranslations('Components.Features.PhotoGallery');
+export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -180,9 +178,6 @@ const handleDeleteClick = async () => {
     onToggleLike?.(selected, !liked); 
   };
 
-if (photos.length === 0 && !isOwner) {
-    return <p className="text-slate-500">{t('noPhoto')}</p>;
-}
   const { liked: isSelectedLiked, count: likeCount } = selected
     ? getLike(selected)
     : { liked: false, count: 0 };
@@ -233,7 +228,7 @@ if (photos.length === 0 && !isOwner) {
         <Modal
           open={selected !== null}
           onClose={handleCloseSelected}
-          title={t('photoTitle', { petName })}
+          title={`Photo de ${petName}`}
           size="lg"
         >
           {selected && (
@@ -264,7 +259,7 @@ if (photos.length === 0 && !isOwner) {
                     }`}
                   >
                     <PawPrint className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`} />
-                    {!isSelectedLiked && <span>{t('like')}</span>}
+                    {!isSelectedLiked && <span>J'aime</span>}
                   </button>
 
                   <span className="text-sm text-slate-600" aria-label={`${likeCount} j'aime`}>
@@ -286,7 +281,7 @@ if (photos.length === 0 && !isOwner) {
                     }`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>{isConfirmingDelete ? t('confirmDelete') : t('deletePhoto')}</span>
+                    <span>{isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}</span>
                   </button>
                 )}
               </div>
@@ -295,8 +290,8 @@ if (photos.length === 0 && !isOwner) {
         </Modal>
 
         {/* upload d'une nouvelle photo */}
-        <Modal open={uploadOpen} onClose={handleCloseUpload} title={t('addPhoto')}>
-            <form className="flex items-center flex-col gap-4">
+        <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
+            <form className="flex items-center flex-col gap-4" onSubmit={handleUploadSubmit}>
                 {/* Miniature affichée uniquement quand une image est choisie */}
                 {previewUrl && (
                 <div className="flex justify-center">
@@ -314,7 +309,7 @@ if (photos.length === 0 && !isOwner) {
                     htmlFor="photo-upload"
                     className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-50"
                 >
-                    {t('chooseFile')}
+                    Choisir un fichier
                 </label>
 
                 <input
@@ -329,13 +324,13 @@ if (photos.length === 0 && !isOwner) {
 
                 {/* truncate évite que les noms de fichiers très longs ne cassent la mise en page */}
                 <span className="truncate text-sm italic text-slate-500">
-                    {selectedFileName || t('noFileChosen')}
+                    {selectedFileName || 'Aucun fichier choisi'}
                 </span>
                 </div>
 
                 <div>
                 <MiniButton type="submit" variant="outline">
-                    {t('add')}
+                    Ajouter
                 </MiniButton>
                 </div>
             </form>

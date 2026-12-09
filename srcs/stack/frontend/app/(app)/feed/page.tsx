@@ -1,16 +1,10 @@
 // Feed page
 
 import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
-import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
 
-export async function generateMetadata() {
-    const t = await getTranslations('App.(App).Feed.Page');
-
-    return {
-        title: t('title'),
-    };
-}
+export const metadata={
+    title:'Fil d’actualité',
+};
 
 const MOCK_POSTS: Post[] = [
   {
@@ -49,11 +43,10 @@ const MOCK_POSTS: Post[] = [
 ];
 
 export default function FeedPage() {
-     const t = useTranslations('App.(App).Feed.Page');
     return (
         <main className="bg-slate-100">
         <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-            <h1 className="font-bold text-2xl">{t('title')}</h1>
+            <h1 className="font-bold text-2xl">Test Feed : </h1>
             {/* code en dur ici pour le test des posts */}
                 <PostCard post={MOCK_POSTS[0]} />
                 <PostCard post={MOCK_POSTS[1]} />
@@ -62,3 +55,6 @@ export default function FeedPage() {
         </main>
     );
 }
+
+
+

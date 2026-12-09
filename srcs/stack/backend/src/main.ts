@@ -10,7 +10,6 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import type { ValidationError } from 'class-validator';
-import { SessionIoAdapter } from './realtime/session-io.adapter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -36,26 +35,21 @@ async function bootstrap() {
     throw new Error('SESSION_SECRET must contain at least 32 characters');
   }
 
-  // Create a shared session middleware for HTTP and WebSocket connections.
-  const sessionMiddleware = session({
-    store: sessionStore,
-    name: 'transcendence.sid',
-    secret: sessionSecret,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'lax',
-      maxAge: 24 * 60 * 60 * 1000,
-    },
-  });
-
-  // Apply the session middleware to HTTP requests.
-  app.use(sessionMiddleware);
-
-  // Use the shared session middleware for Socket.IO connections.
-  app.useWebSocketAdapter(new SessionIoAdapter(app, sessionMiddleware));
+  app.use(
+    session({
+      store: sessionStore,
+      name: 'transcendence.sid',
+      secret: sessionSecret,
+      resave: false,
+      saveUninitialized: false,
+      cookie: {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'lax',
+        maxAge: 24 * 60 * 60 * 1000,
+      },
+    }),
+  );
 
   // Validate incoming request data using DTO rules.
   app.useGlobalPipes(
