@@ -14,7 +14,6 @@ export default function EditPasswordForm()
     const t = useTranslations('Components.Features.Form.EditPasswordForm');
     const tForm = useTranslations('Utils.Types.EditPasswordForm');
     const fields = editPasswordFormFields(tForm);
-    const conf = editPasswordFormConf(tForm);
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
@@ -52,8 +51,8 @@ export default function EditPasswordForm()
             ))}
         </div>
         <div className="flex flex-col items-start gap-4">
-            <MiniButton type={conf.type} variant={conf.variant}>
-                {conf.name}
+            <MiniButton type="submit" variant="outline">
+                {tForm('saveChanges')}
             </MiniButton>
         </div>
         </form>

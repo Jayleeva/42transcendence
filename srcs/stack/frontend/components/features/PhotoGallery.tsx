@@ -29,7 +29,7 @@ type PhotoGalleryProps = {
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ photos, petName, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const t = useTranslations('Components.Features.PhotoGallery');
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
@@ -180,9 +180,6 @@ const handleDeleteClick = async () => {
     onToggleLike?.(selected, !liked); 
   };
 
-if (photos.length === 0 && !isOwner) {
-    return <p className="text-slate-500">{t('noPhoto')}</p>;
-}
   const { liked: isSelectedLiked, count: likeCount } = selected
     ? getLike(selected)
     : { liked: false, count: 0 };
@@ -296,7 +293,7 @@ if (photos.length === 0 && !isOwner) {
 
         {/* upload d'une nouvelle photo */}
         <Modal open={uploadOpen} onClose={handleCloseUpload} title={t('addPhoto')}>
-            <form className="flex items-center flex-col gap-4">
+            <form className="flex items-center flex-col gap-4" onSubmit={handleUploadSubmit}>
                 {/* Miniature affichée uniquement quand une image est choisie */}
                 {previewUrl && (
                 <div className="flex justify-center">

@@ -31,7 +31,7 @@ export default function Page() {
             {t('title')}
           </h2>
 
-          <Form fields={basicProfileFormInputs(tForm)} conf={basicProfileConf(tForm)}/>
+          <Form fields={basicProfileFormInputs(tForm)} conf={basicProfileConf(tForm)} toSave={true} url='/login'/>
 
           <p className="text-center text-sm">
             {' '}

@@ -29,7 +29,7 @@ export default function Page() {
 
         <Form
         fields={petFormFields(tForm, tPetTypes)}
-        conf={petCreateFormConf(tForm)} 
+        conf={petCreateFormConf(tForm)} toSave={true} url='/profile-student'
         />
       </div>
     </main>

@@ -24,12 +24,3 @@
       as:'input',
     }
   ];
-
-export const editPasswordFormConf = (t: (key: string) => string) =>
-  ({
-    type:"submit",
-    variant:"outline",
-    name:t('saveChanges'),
-    call:"PATCH",
-    endpoint:"/api/auth/password",
-  } as const);

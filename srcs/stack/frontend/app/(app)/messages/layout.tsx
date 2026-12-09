@@ -2,13 +2,14 @@
 
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import SearchBar from '@/components/ui/SearchBar';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 import { redirect } from 'next/navigation';
 
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
+    const t = await getTranslations('App.(App).Messages.Layout');
 
   const meData = await callApiWithCookie("/api/users/me", "GET");
   const convData = await callApiWithCookie("/api/conversations", "GET");
@@ -27,9 +28,6 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatarUrl, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
     conversations.push(formatedConv);
   }
-
-export default function MessagesLayout({ children }: { children: React.ReactNode }) {
-  const t = useTranslations('App.(App).Messages.Layout');
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">

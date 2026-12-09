@@ -36,7 +36,7 @@ export default function Page() {
           <hr className="flex-1 border-slate-300" />
         </div>
 
-        <Form fields={loginFormInputs(tForm)} conf={loginFormConf(tForm)} />
+        <Form fields={loginFormInputs(tForm)} conf={loginFormConf(tForm)} toSave={false} url='/feed'/>
 
         <p className="text-center text-sm">
           {t('noAccount')}{' '}

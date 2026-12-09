@@ -62,7 +62,7 @@ export default async function Page({
         ownerUsername={petData.data.owner.username} >
       </PetCard>
     <h2 className="font-display text-3xl font-bold pt-4">{t('photoGallery')}</h2>
-    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
+    <PhotoGallery petName={petData.data?.name} petId={petData.data.id} isOwner={petData.data?.isOwner} />
     {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );

@@ -149,17 +149,7 @@ export default function StudentCard({
       alert(t('friendRemoved'));
       setIsFriend(false);
       window.dispatchEvent(new CustomEvent('friend-removed'));
-    }
-    else
-      alert(t('error'));
-  }
-
-  async function newMessage(){
-    /*const me = await callApiWithCookie("/api/users/me", "GET");
-    const myConvs = await callApiWithCookie("/api/conversations/", "GET");
-    let path; 
-    if ((const oldConv = ) !== null) { // si deja conversation avec cette personne
-      path = `/messages/${oldConv.id}`;
+      alert("Retiré des amis");
     }
     else {
       alert(JSON.stringify(deleteF.data.errors));

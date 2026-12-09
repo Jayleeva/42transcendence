@@ -58,7 +58,7 @@ export default async function Page({
           initialData={petData.data}
           />
 
-        <DeleteButton path={url}/>
+        <DeleteButton endpoint={endpoint} url='/profile-student'/>
       </div>
     </main>
   );
