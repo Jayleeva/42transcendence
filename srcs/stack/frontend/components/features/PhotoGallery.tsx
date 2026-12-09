@@ -10,6 +10,7 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { useRouter } from 'next/router';
+import { redirect } from 'next/navigation';
 
 
 export type Photo = {
@@ -169,7 +170,7 @@ const handleDeleteClick = async () => {
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
     if (!response.ok) {
       if (response.status === 401)
-        router.push('/login');
+        redirect('/login');
       if (response.status === 404) {
         return (NotFound());
       }

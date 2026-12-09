@@ -14,6 +14,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { useRouter } from 'next/router';
+import { redirect } from 'next/navigation';
 
 
 type MiniButtonProps = {
@@ -110,7 +111,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         if (!response.ok) {
             alert(JSON.stringify(response.data.errors));
             if (response.status === 401) {
-                router.push('/login');
+                redirect('/login');
             }
             if (response.status === 400) {
                 return (BadRequest()); // remplacer par Bad request ? "file required" ? 
@@ -171,7 +172,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
             if (!response.ok) {
                 if (response.status === 401) {
-                    router.push('/login');
+                    redirect('/login');
                 }
                 if (response.status === 404) { // comment ca?
                     return (NotFound());
@@ -231,7 +232,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setFormData(buildState<T>(fields, response.data));
             alert("Données enregistrées!");
             if (url) {
-                router.push(url);
+                redirect(url);
             }
         }
         else {

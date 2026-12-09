@@ -6,6 +6,7 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
+import { redirect } from "next/navigation";
 import { useRouter } from "next/router";
 
 
@@ -24,11 +25,11 @@ interface FormProps {
     toSave: boolean;
 }
 
-
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
-    const router = useRouter();
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+        const router = useRouter();
+
         event.preventDefault(); // empeche le reload
 
         const formData = new FormData(event.currentTarget);
@@ -43,7 +44,7 @@ export default function Form({fields, conf, url, toSave}: FormProps)
             if (toSave)
                 alert("Données enregistrées!");
             if (url) {
-                router.push(url);
+                redirect(url);
             }
         }
         else {

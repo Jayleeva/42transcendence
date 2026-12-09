@@ -7,6 +7,7 @@ import { CircleUserRound } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { useRouter } from 'next/router';
+import { redirect } from 'next/navigation';
 
 
 export default function UserMenu() {
@@ -39,12 +40,12 @@ export default function UserMenu() {
     console.log(response);
     if (response.ok) {
       cookieStore.delete({name:'transcendence.sid', path: '/'});
-      router.push('/');
+      redirect('/');
     }
     else {
       alert(JSON.stringify(response.data.errors));
       if (response.status === 401)
-        router.push('/login');
+        redirect('/login');
       if (response.status === 500)
         return (NotFound()); // remplacer par "Internal Server Error"
     } 

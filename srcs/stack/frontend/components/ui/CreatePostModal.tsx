@@ -7,7 +7,7 @@ import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { useRouter } from 'next/navigation';
+import { redirect, useRouter } from 'next/navigation';
 import { UserSummary } from './NotifModal';
 import BadRequest from '@/app/bad-request';
 
@@ -61,14 +61,14 @@ export default function CreatePostModal({author} : {author: UserSummary}) {
     const response = await callApiWithCookie("/api/posts", "POST", {text: text.trim(), file: file});
     if (!response.ok) {
       if (response.status === 401)
-        router.push('/login');
+        redirect('/login');
       if (response.status === 400)
         alert(response.data.errors); // invalid file?
     }
 
     setIsSubmitting(false);
     handleClose();
-    router.push('/feed');
+    redirect('/feed');
   };
 
   return (
