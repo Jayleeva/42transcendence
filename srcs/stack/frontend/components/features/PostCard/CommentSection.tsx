@@ -15,8 +15,8 @@ export type Comment = {
   text: string;
 };
 
-type CommentSectionProps = {
-  comments: Comment[];
+export type CommentSectionProps = {
+  comments?: Comment[];
   onAdd?: (text: string) => void;
 };
 
@@ -33,7 +33,7 @@ export default function CommentSection({ comments, onAdd }: CommentSectionProps)
 
   return (
     <section aria-label="Commentaires" className="border-t border-slate-100 p-4">
-      {comments.length > 0 ? (
+      {comments && comments.length > 0 ? (
         <ul className="flex max-h-80 flex-col gap-3 overflow-y-auto">
           {comments.map((c) => (
             <CommentItem

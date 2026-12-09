@@ -5,25 +5,36 @@ import { useState } from 'react';
 import PostHeader from './PostHeader';
 import PostContent from './PostContent';
 import PostActions from './PostActions';
-import CommentSection, { type Comment } from './CommentSection';
+import CommentSection, { CommentSectionProps, type Comment } from './CommentSection';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotFound from '@/app/not-found';
+import { redirect } from 'next/navigation';
 
 export type Post = {
   id: string | number;
   author: { username: string; avatarUrl?: string | null };
   createdAt: string;
-  text?: string;
-  imageUrl?: string;
+  content?: string;
+  image?: string;
   imageWidth?: number;
   imageHeight?: number;
   likeCount: number;
   commentCount: number;
-  comments: { id: string | number; username: string; text: string }[];
+  comments?: Comment[];
 };
 
-export default function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
+export default async function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
 
   const [showComments, setShowComments] = useState(false);
-
+  const commentsData = await callApiWithCookie(`/api/posts/${post.id}`, "GET"); 
+  if (!commentsData.ok) {
+    if (commentsData.status === 401) {
+      redirect('/login');
+    }
+    if (commentsData.status === 404)
+      return (NotFound());
+  }
+  post.comments = commentsData.data.comments;
   return (
     <article 
     className={`w-full max-w-xl rounded-2xl bg-white text-black shadow-md ${bordered ? 'border border-slate-200' : ''}`}>
@@ -34,9 +45,8 @@ export default function PostCard({ post, bordered = false }: { post: Post; borde
         commentsCount={post.commentCount}
         onToggleComments={() => setShowComments((v) => !v)}
       />
-
+      {post.commentCount}
+           {showComments && <CommentSection comments={post.comments ?? undefined} />}
     </article>
   );
 }
-
-//      {showComments && <CommentSection comments={post.comments} />}

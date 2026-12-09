@@ -9,31 +9,6 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 
 
-// a supprimer apres, juste pour le visu de la page
-const MOCK_POSTS: Post[] = [
-  {
-    id: 1,
-    author: { username: "Marjo" },
-    createdAt: "2026-11-20",
-    text: "Texte seul, sans image.",
-    likes: 3,
-    comments: [],
-  },
-  {
-    id: 2,
-    author: { username: "Melo" },
-    createdAt: "2026-11-22",
-    text: "Image horizontale",
-    imageUrl: "/images-test/milo-horizontal.jpg",
-    imageWidth: 1600,
-    imageHeight: 900,
-    likes: 12,
-    comments: [
-      { id: 1, username: "user1", text: "Trop mignon" },
-      { id: 2, username: "user2", text: "😍" },
-    ],
-  },
-];
 
 export const metadata={
     title:'Profil',
@@ -67,11 +42,12 @@ export default async function Page() {
       <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
       {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
       <div className="flex flex-col gap-6 w-full">
-        {MOCK_POSTS.map((post) => (
-          <PostCard key={post.id} post={post} bordered={true} />
-        ))}
+
       </div>
     </main>
   );
 }
  
+//        {MOCK_POSTS.map((post) => (
+//          <PostCard key={post.id} post={post} bordered={true} />
+//        ))}
