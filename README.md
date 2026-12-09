@@ -119,57 +119,55 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 
 
 # Modules 
-|Module type|Module|Student|Points|
+|Module type|Module|Student(s)|Points|
 |---|---|---|---|
-|Web|Use a framework for both the frontend and backend|llabatut, mlaffita, mtaramar|2|
-|Web|Allow users to interact with other users| |2|
-|Web|Notification system| |1|
+|Web|Use a framework for both the frontend and backend|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
+|Web|Implement Websockets|llabatut|2|
+|Web|Allow users to interact with other users|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
+|Web|Notification system|cyglardo, llabatut, mlaffita|1|
 |Web|ORM for database|mrosset|1|
-|Web|Custom-made design system| |1|
-|Web|Implement advanced search functionality| |1|
-|Web|File upload and management system| |1|
+|Web|Custom-made design system|mlaffita, cyglardo|1|
+|Web|(File upload and management system)|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1| * pas vraiment fileupload, plutôt custom imageupload *
 |Accessibility and Internationalization|Support for multiple languages|mrosset|1|
-|Accessibility and Internationalization|Support for additional browsers| |1|
-|User management|Standard user management and authentication| |2|
-|User management|Remote authentication| |1|
-|User management|(Advanced permissions system) | |2|
-|User management|(Implement complete 2FA system)| |1|
-|Artificial intelligence|(Content moderation)| |1|
+|Accessibility and Internationalization|(Support for additional browsers)| |1|
+|User management|Standard user management and authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
+|User management|Remote authentication|llabatut|1|
 |Cybersecurity|Implement WAF/ModSecurity (hardened) + HashiCorp Vault for secrets|cyglardo, mtaramar|2|
-|Devops|Health check and status page system|cyglardo, mtaramar|1|
-|Data|(GDPR compliance features)| |1|
-|Module of choice|Post| |1|
-|Module of choice|Achievements/Badges| |1|
-|**Total points**| | |**24**| 
+|Devops|(Health check and status page system)|cyglardo, mtaramar|1|
+|Module of choice|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
+|Module of choice|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
+|**Total points**| | |**17**| 
 
 ## Justification
-Using frameworks is the professionnal way of doing things: we "loose" some time understanding how it works, but we gain time by not having to reinvent what was already invented.
+Using frameworks is the professionnal way of doing things: we "loose" some time understanding how it works, but we gain time by not having to reinvent what was already invented. We did use Next.js for the front and Nest.js for the back.
 
-User interactions is mandatory for a "social" platform.
+Using Websockets allows for instant updates which is necessary for a social platform where you want to know immediately if someone did anything related to you. Our project does have real-time updates across clients (chat, notifications, online status), it does handle connection/disconnection gracefully !!!, and it does have an efficient message broadcasting !!!. 
 
-Same for the notification system: users need an easy way to know if someone tried to reach them, commented or liked a post of theirs, and so on.
+User interactions is mandatory for a "social" platform. Our users can indeed chat which each other (as long as they're friends), view each other's profiles, and add each other as friend.
 
-Using an ORM actually simplifies the management of the database and is more professionnal.
+We first understood the notification system as "notify users when other users did something related to them", which we implemented using websockets, as it makes sense for a social platform. We later realized that what the module intended was toast notifications. We do have some toast notifications: confirmations that modifications of profiles (users' and pets') have been saved. Right now, we don't have toast notifications for creation and deletion: we intend to make some for the creation and deletion of posts. !!!
 
-Making our own components made sense for two reasons: for its learning value and its reusability.
+Using an ORM actually simplifies the management of the database and is more professionnal. We did use () !!!.
 
-Being able to search for specific content or user makes sense on a social platform.
+Making our own components made sense for two reasons: for its learning value and its reusability. We did follow a graphic chart that includes a color palette and a typography(!!! est-ce qu'on devait faire nos propres fonts?); the icons used all come from the same library (!!! est-ce qu'on devait les faire nous?). We did create more than 10 reusable components (!!!). We also made custom illustrations for some pages (404, 400, contact !!!). 
 
-Since the goal of our platform is the sharing of pets' pictures, a file upload and management system was mandatory.
+(Since the goal of our platform is the sharing of pets' pictures, a file upload and management system was mandatory.) Even if we don't allow for any type of files to be uploaded, we do offer the possibility to upload pictures, preview, change and delete them. We don't have progress indicators since the upload is fast enough (!!!). The pictures are validated in both client and server sides (!!!) and are stored securely with proper access control (!!!).
 
-Supporting multiple languages is easy to implement and allows for a bigger audience, which makes sense for a social platform.
+Supporting multiple languages is easy to implement and allows for a bigger audience, which makes sense for a social platform. We used i18n (!!!) for translations so that the website can be displayed in French, English, or German.  
 
-Same for the support for additionnal browsers.
+(Same for the support for additionnal browsers. !!!)
 
-Having standard user management and authentication is mandatory for a social platform.
+Having standard user management and authentication is mandatory for a social platform. Our website is indeed accessible only through authentication, either by creating an account directly on it and login with that, or by using the remote authentication from 42. If not authenticated, each API call will end up with a 401 status and redirect on the login page. Users can update their profile, upload an avatar, add each other as friends and see each other's online status, and they have a profile page displaying the information they gave.
 
-Remote authentication made sense for our project, since we're targetting 42's students.
+Remote authentication made sense for our project, since we're targetting 42's students. We did implement it.
 
-We chose to use WAF and HashiCorp Vault in order to get more familiar with professional ways of protecting webapps, and in a concern to protect our users' data.
+We chose to use WAF and HashiCorp Vault in order to get more familiar with professional ways of protecting webapps, and in a concern to protect our users' data. All environment variable, secret or not, are injected into Vault during the building phase, and the file that was read in order to do that is then deleted and never, ever pushed on git. Special credentials are created strictly for the services that need to access them: here, only the backend. The certificate and its key are created by Vault and only Nginx is given access to it. WAF is implemented (!!!).
 
-We chose to implement a health check and status page system to further learn how to monitor dockers and anticipate disasters with automated backups and recovery procedures. 
+(We chose to implement a health check and status page system to further learn how to monitor dockers and anticipate disasters with automated backups and recovery procedures. !!!)
 
-In our understanding, there was no offered module that encapsulated the "posting" feature. We see it as a minor module, worth 1 point.
+We know that we can't pretend to the "File upload" minor module, however, we consider that our "gallery" feature is close enough: users can upload pictures, they are validated by both client and server sides (!!!), there's a preview, the upload is fast enough that there's no need for a progress indicator (!!!), they're stored securely with proper access control(!!!), and their owners can delete them. Plus, people can like the pictures. We think it deserves 1 point. 
+
+In our understanding, there was no offered module that encapsulated the "post" feature. Our users can create posts, either simple texts or captioned pictures, and share them on the platform for their friends to see on their feed, or anyone on their profile page. People can like and comment those. We see it as a minor module, worth 1 point.
 
 ## How each was implemented
 
