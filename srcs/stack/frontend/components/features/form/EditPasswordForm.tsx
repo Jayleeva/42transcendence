@@ -6,7 +6,8 @@ import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
-import { redirect } from "next/navigation";
+import router from "next/router";
+
 
 export default function EditPasswordForm()
 {
@@ -28,7 +29,7 @@ export default function EditPasswordForm()
             else {
                 alert(JSON.stringify(response.data.errors));
                 if (response.status === 401)
-                    redirect('/login');
+                    router.push('/login');
                 if (response.status === 400)
                     return (BadRequest()); // remplacer par Bad Request
             }

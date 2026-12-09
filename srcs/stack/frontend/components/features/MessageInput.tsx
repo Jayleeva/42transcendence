@@ -5,7 +5,7 @@ import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
-import { redirect } from "next/navigation";
+import router from "next/router";
 
 export default function MessageInput( {convId}: {convId: string}) {
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -16,7 +16,7 @@ export default function MessageInput( {convId}: {convId: string}) {
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
       if (response.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (response.status === 404)
         return (NotFound());
       if (response.status === 400)

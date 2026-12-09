@@ -1,18 +1,18 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { ImagePlus, CirclePlus, X } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import router from 'next/router';
 
 // code en dur ici pour test 
 const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 
-export default function CreatePostModal() {
-  const router = useRouter();
+export default async function CreatePostModal() {
   const formRef = useRef<HTMLFormElement>(null);
 
   const [open, setOpen] = useState(false);
@@ -20,6 +20,14 @@ export default function CreatePostModal() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  /*const meData = await callApiWithCookie("/api/users/me" , "GET");
+  if (!meData.ok) {
+    if (meData.status === 401)
+      router.push('/login');
+  }
+  const author = meData.data;*/
+  const author = FAKE_AUTHOR;
 
   const clearPhoto = () => {
     if (preview) URL.revokeObjectURL(preview);
@@ -74,10 +82,10 @@ export default function CreatePostModal() {
       <Modal open={open} onClose={handleClose} title="Créer un post">
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Avatar size="sm" src={FAKE_AUTHOR.avatarUrl} alt={FAKE_AUTHOR.username}>
-              {FAKE_AUTHOR.username.charAt(0).toUpperCase()}
+            <Avatar size="sm" src={author.avatarUrl} alt={author.username}>
+              {author.username.charAt(0).toUpperCase()}
             </Avatar>
-            <span className="truncate font-medium">{FAKE_AUTHOR.username}</span>
+            <span className="truncate font-medium">{author.username}</span>
           </div>
 
           <Textarea

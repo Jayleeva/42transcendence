@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CircleUserRound } from 'lucide-react';
-import { redirect } from 'next/navigation';
+
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
+import router from 'next/router';
 
 export default function UserMenu() {
   const [open, setOpen] = useState(false);
@@ -36,12 +37,12 @@ export default function UserMenu() {
     console.log(response);
     if (response.ok) {
       cookieStore.delete({name:'transcendence.sid', path: '/'});
-      redirect('/');
+      router.push('/');
     }
     else {
       alert(JSON.stringify(response.data.errors));
       if (response.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (response.status === 500)
         return (NotFound()); // remplacer par "Internal Server Error"
     } 

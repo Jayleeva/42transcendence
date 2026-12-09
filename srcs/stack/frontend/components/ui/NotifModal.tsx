@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
-import { redirect } from 'next/navigation';
 import BadRequest from '@/app/bad-request';
+import router from 'next/router';
 
 interface Notification {
   id: number;
@@ -53,7 +53,7 @@ export default function NotificationsModal() {
         const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
         if (!requestsRes.ok) {
           if (requestsRes.status === 401)
-            redirect('/login');
+            router.push('/login');
         }
         setRequests(requestsRes?.data?.received);
     }; getRequests();
@@ -73,7 +73,7 @@ export default function NotificationsModal() {
     else {
       alert(JSON.stringify(acceptR.data.errors));
       if (acceptR.status === 401)
-          redirect('/login');
+          router.push('/login');
       if (acceptR.status === 404) //, 404, 403, 409)
         return (NotFound());
       if (acceptR.status === 400)
@@ -95,7 +95,7 @@ export default function NotificationsModal() {
     else {
       alert(JSON.stringify(refuseR.data.errors));
       if (refuseR.status === 401)
-          redirect('/login');
+          router.push('/login');
       if (refuseR.status === 404)
         return (NotFound());
       if (refuseR.status === 400)

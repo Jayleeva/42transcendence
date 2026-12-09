@@ -2,9 +2,9 @@
 
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
-import { redirect } from "next/navigation";
 import { pathToFileURL } from "url";
 import NotFound from "@/app/not-found";
+import router from "next/router";
 
 interface DeleteProps {
   endpoint: string;
@@ -20,12 +20,12 @@ export default async function DeleteButton( {endpoint, url } : DeleteProps) {
     console.log(response);
     if (response.ok) {
         alert("Suppression effectuée!");
-        redirect(url);
+        router.push(url);
     }
     else {
       alert(JSON.stringify(response.data.errors));
       if (response.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (response.status === 404)
         return (NotFound());
       // if 403 pas owner (du coup bouton n'est pas dispo. Nécessaire?) 

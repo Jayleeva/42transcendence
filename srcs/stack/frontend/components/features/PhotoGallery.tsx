@@ -7,9 +7,9 @@ import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
+import router from 'next/router';
 
 
 export type Photo = {
@@ -168,7 +168,7 @@ const handleDeleteClick = async () => {
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
     if (!response.ok) {
       if (response.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (response.status === 404) {
         return (NotFound());
       }

@@ -6,7 +6,8 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
-import { redirect } from 'next/navigation';
+import router from "next/router";
+
 
 type ButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -41,7 +42,7 @@ export default function Form({fields, conf, url, toSave}: FormProps)
             if (toSave)
                 alert("Données enregistrées!");
             if (url) {
-                redirect(url);
+                router.push(url);
             }
         }
         else {

@@ -5,13 +5,14 @@ import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest, UserSummary } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
+import router from 'next/router';
 
 type StudentCardProps = {
   id: string;
@@ -46,7 +47,7 @@ export default function StudentCard({
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
       if (!friendsRes.ok) {
         if (friendsRes.status === 401)
-          redirect('/login');
+          router.push('/login');
         if (friendsRes.status === 404) {
           return (NotFound());
         }
@@ -106,7 +107,7 @@ export default function StudentCard({
     else {
       alert(JSON.stringify(request.data.errors));
       if (request.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (request.status === 404)
         return (NotFound());
       if (request.status === 400)
@@ -130,7 +131,7 @@ export default function StudentCard({
       else {
         alert(JSON.stringify(cancel.data.errors));
         if (cancel.status === 401)
-          redirect('/login');
+          router.push('/login');
         if (cancel.status === 404)
           return (NotFound());
         if (cancel.status === 400)
@@ -151,7 +152,7 @@ export default function StudentCard({
     else {
       alert(JSON.stringify(deleteF.data.errors));
       if (deleteF.status === 401)
-        redirect('/login');
+        router.push('/login');
       if (deleteF.status === 404)
         return (NotFound());
       if (deleteF.status === 400)
@@ -165,7 +166,7 @@ export default function StudentCard({
     const conv = await callApiWithCookie("/api/conversations/", "POST", {receiverId:id});
     if (!conv.ok) {
       if (conv.status === 401)
-        redirect('/login');
+        router.push('/login');
       // if 404 : devrait juste en recréer du coup non?
       if (conv.status === 400 )
         return (BadRequest());
@@ -173,7 +174,7 @@ export default function StudentCard({
       // if 409 : échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
     }
     console.log("conv = ", conv.data);
-    redirect(`/messages/${conv.data.id}`)
+    router.push(`/messages/${conv.data.id}`)
   }
 
   return (
@@ -252,7 +253,7 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
   console.log("requests = ", requests);
   if (!requests.ok) {
     if (requests.status === 401)
-          redirect('/login');
+          router.push('/login');
   }
       
   const requestsArray: FriendRequest[] = [

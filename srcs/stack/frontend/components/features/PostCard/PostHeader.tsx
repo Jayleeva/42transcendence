@@ -1,5 +1,6 @@
 import Avatar from '@/components/ui/Avatar';
 
+
 type PostHeaderProps = {
   author: { username: string; avatarUrl?: string | null };
   createdAt: string;
