@@ -13,3 +13,4 @@ export function uuidPipe(field: string) {
 
 export const parseId = uuidPipe('id');
 export const parsePhotoId = uuidPipe('photoId');
+export const parseCommentId = uuidPipe('commentId');
