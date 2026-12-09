@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import router from 'next/router';
 import { UserSummary } from './NotifModal';
+import BadRequest from '@/app/bad-request';
 
 // code en dur ici pour test 
 //const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
@@ -54,7 +55,15 @@ export default function CreatePostModal({author} : {author: UserSummary}) {
 
     // back ici ?? envoyer tous les elements/ Appel API ? 
     console.log('Post à créer :', { text: text.trim(), file });
-    await new Promise((r) => setTimeout(r, 800)); // juste pour simuler l'envoi
+    //await new Promise((r) => setTimeout(r, 800)); // juste pour simuler l'envoi
+
+    const response = await callApiWithCookie("/api/posts", "POST", {text: text.trim(), file: file});
+    if (!response.ok) {
+      if (response.status === 401)
+        router.push('/login');
+      if (response.status === 400)
+        alert(response.data.errors); // invalid file?
+    }
 
     setIsSubmitting(false);
     handleClose();
