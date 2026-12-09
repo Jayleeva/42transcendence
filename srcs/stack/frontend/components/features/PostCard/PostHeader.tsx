@@ -1,5 +1,4 @@
 import Avatar from '@/components/ui/Avatar';
-import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useLocale } from 'next-intl';
 
 type PostHeaderProps = {
@@ -7,7 +6,7 @@ type PostHeaderProps = {
   createdAt: string;
 };
 
-export default async function PostHeader({ author, createdAt }: PostHeaderProps) {
+export default function PostHeader({ author, createdAt }: PostHeaderProps) {
   const locale = useLocale();
 
   const date = new Date(createdAt).toLocaleDateString(locale, {
@@ -15,9 +14,6 @@ export default async function PostHeader({ author, createdAt }: PostHeaderProps)
     month: 'long',
     year: 'numeric',
   });
-
-  //const meData = await callApiWithCookie("/api/users/me", "GET");
-
 
   return (
     <header className="flex items-center gap-3 p-4">
