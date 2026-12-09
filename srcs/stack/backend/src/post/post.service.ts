@@ -26,17 +26,22 @@ function postSelect(userId: string) {
     content: true,
     createdAt: true,
     author: { select: { id: true, username: true, avatar: true } },
-    images: { select: { id: true, image: true } },
+    images: { select: { image: true } },
     _count: { select: { likes: true, comments: true } },
     likes: { where: { authorId: userId }, select: { id: true } },
   } as const;
 }
 
 function toPost<
-  T extends { _count: { likes: number; comments: number }; likes: unknown[] },
->({ _count, likes, ...post }: T) {
+  T extends {
+    _count: { likes: number; comments: number };
+    likes: unknown[];
+    images: { image: string }[];
+  },
+>({ _count, likes, images, ...post }: T) {
   return {
     ...post,
+    image: images[0]?.image ?? null,
     likeCount: _count.likes,
     commentCount: _count.comments,
     likedByMe: likes.length > 0,
