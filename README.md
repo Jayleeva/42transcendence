@@ -110,10 +110,9 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |WAF|mtaramar||
 |Vault|cyglardo|The secrets are centralized, isolated and encrypted for max. security.|
 |ORM|mrosset|The database is migrated easily through Prisma.|
-|Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must create and use their own credentials to access the app.|
-|RemoteAuth|llabatut|Users can use remote auth from 42 to log in.|
-|Deconnexion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can end a session.|
-|Data deletion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can delete their profile, their pets, their gallery photos, their posts, their comments.|
+|Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must use valid credentials in order to log in. They can create an account in order to do so.|
+|RemoteAuth|llabatut|Users can use remote auth from 42 in order to log in.|
+|Disconnection|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can log out.|
 |Profile page|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can view profiles and edit their own.|
 |Friends system|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can add each other as friends.|
 |Private messages|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can send private messages to their added friends.|
@@ -123,8 +122,10 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |Comment|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can comment posts.|
 |Like|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can like/unlike posts and gallery pictures.|
 |Feed|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can see their friends' last posts in real time.|
+|Data deletion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can delete their profile, their pets, their gallery photos, their posts, their comments.|
 |Notifications|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users are notified in real-time when someone did something related to them (private msgs, friend request, likes and comments).|
-|Footer|mlaffita|Users can read the politics and general conditions, get info on the team and on how to contact them.|
+|Backbutton|cyglardo, mlaffita|Users can retrace their route on the app via a backbutton.| !!!
+|Footer|mlaffita|Users can read the politics and general conditions, get info on the team and on how to contact them, from anywhere in the app.|
 |Translation|mrosset|Users can display the app in French, English, and German.|
 
 # Modules 
