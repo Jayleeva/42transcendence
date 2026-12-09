@@ -6,7 +6,7 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
-import router from "next/router";
+import { useRouter } from "next/router";
 
 
 type ButtonProps = {
@@ -27,6 +27,7 @@ interface FormProps {
 
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
+    const router = useRouter();
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 

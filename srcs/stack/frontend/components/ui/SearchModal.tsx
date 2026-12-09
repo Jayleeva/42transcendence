@@ -6,11 +6,11 @@ import { Search } from 'lucide-react';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import router from 'next/router';
-
+import { useRouter } from 'next/router';
 
 // 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
+  const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);

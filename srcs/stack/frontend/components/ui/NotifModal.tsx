@@ -5,7 +5,8 @@ import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
-import router from 'next/router';
+import { useRouter } from 'next/router';
+
 
 interface Notification {
   id: number;
@@ -36,6 +37,7 @@ export type FriendRequest = {
 
 
 export default function NotificationsModal() {
+  const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = () => dialogRef.current?.showModal();
   const close = () => dialogRef.current?.close();

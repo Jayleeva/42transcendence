@@ -12,7 +12,7 @@ import FriendsModal from '../ui/FriendsModal';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
-import router from 'next/router';
+import { useRouter } from 'next/router';
 
 type StudentCardProps = {
   id: string;
@@ -22,6 +22,8 @@ type StudentCardProps = {
   myId: string;
   onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
 };
+
+const router = useRouter();
 
 export default function StudentCard({ 
   id, 

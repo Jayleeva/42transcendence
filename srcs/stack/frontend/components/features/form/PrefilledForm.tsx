@@ -13,7 +13,7 @@ import Textarea from '@/components/ui/Textarea';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
-import router from 'next/router';
+import { useRouter } from 'next/router';
 
 
 type MiniButtonProps = {
@@ -48,6 +48,7 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
+const router = useRouter();
 
 export default function PrefilledForm<T extends Record<string, any>>({
     fields,
