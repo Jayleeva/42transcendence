@@ -57,8 +57,9 @@ export default function CreatePostModal({author} : {author: UserSummary}) {
     // back ici ?? envoyer tous les elements/ Appel API ? 
     console.log('Post à créer :', { text: text.trim(), file });
     //await new Promise((r) => setTimeout(r, 800)); // juste pour simuler l'envoi
-
-    const response = await callApiWithCookie("/api/posts", "POST", {text: text.trim(), file: file});
+ // , file: file
+    const response = await callApiWithCookie("/api/posts", "POST", {content: text.trim()});
+    console.log("response post =", JSON.stringify(response));
     if (!response.ok) {
       if (response.status === 401)
         redirect('/login');

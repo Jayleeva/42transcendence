@@ -15,7 +15,8 @@ export type Post = {
   imageUrl?: string;
   imageWidth?: number;
   imageHeight?: number;
-  likes: number;
+  likeCount: number;
+  commentCount: number;
   comments: { id: string | number; username: string; text: string }[];
 };
 
@@ -29,11 +30,13 @@ export default function PostCard({ post, bordered = false }: { post: Post; borde
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostContent post={post} />
       <PostActions
-        likes={post.likes}
-        commentsCount={post.comments.length}
+        likes={post.likeCount}
+        commentsCount={post.commentCount}
         onToggleComments={() => setShowComments((v) => !v)}
       />
-      {showComments && <CommentSection comments={post.comments} />}
+
     </article>
   );
 }
+
+//      {showComments && <CommentSection comments={post.comments} />}
