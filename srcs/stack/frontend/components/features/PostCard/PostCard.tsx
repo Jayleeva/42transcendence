@@ -11,7 +11,7 @@ import NotFound from '@/app/not-found';
 import { redirect } from 'next/navigation';
 
 export type Post = {
-  id: string | number;
+  id: string;
   author: { username: string; avatarUrl?: string | null };
   createdAt: string;
   content?: string;
@@ -19,34 +19,43 @@ export type Post = {
   imageWidth?: number;
   imageHeight?: number;
   likeCount: number;
+  likedByme: boolean;
   commentCount: number;
   comments?: Comment[];
 };
 
-export default async function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
+export default function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
 
   const [showComments, setShowComments] = useState(false);
-  const commentsData = await callApiWithCookie(`/api/posts/${post.id}`, "GET"); 
-  if (!commentsData.ok) {
-    if (commentsData.status === 401) {
-      redirect('/login');
+
+  async function getComments() {
+    const commentsData = await callApiWithCookie(`/api/posts/${post.id}`, "GET"); 
+    if (!commentsData.ok) {
+      if (commentsData.status === 401) {
+        redirect('/login');
+      }
+      if (commentsData.status === 404)
+        return (NotFound());
     }
-    if (commentsData.status === 404)
-      return (NotFound());
+    return commentsData.data.comments;
   }
-  post.comments = commentsData.data.comments;
+
   return (
     <article 
     className={`w-full max-w-xl rounded-2xl bg-white text-black shadow-md ${bordered ? 'border border-slate-200' : ''}`}>
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostContent post={post} />
       <PostActions
-        likes={post.likeCount}
+        postId={post.id}
+        likedByMe={post.likedByme}
+        likeCount={post.likeCount}
         commentsCount={post.commentCount}
-        onToggleComments={() => setShowComments((v) => !v)}
+        
+        onToggleComments={() => setShowComments((v) => !v)
+        }
       />
-      {post.commentCount}
-           {showComments && <CommentSection comments={post.comments ?? undefined} />}
+        {showComments && <CommentSection comments={post.comments ?? undefined} />}
     </article>
   );
 }
+//comments={() => getComments()}
