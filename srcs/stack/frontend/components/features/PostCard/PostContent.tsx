@@ -10,15 +10,15 @@ export default function PostContent({ post }: { post: Post }) {
         <p className="whitespace-pre-line break-words px-4 pb-3">{post.content}</p>
       )}
 
-      {post.image && post.imageWidth && post.imageHeight && (
+      {post.image && (
         <div className="bg-slate-200">
           <Image
             src={post.image}
             alt={post.content?.slice(0, 80) || 'Photo du post'}
-            width={post.imageWidth}
-            height={post.imageHeight}
-            sizes="(max-width: 640px) 100vw, 576px"
-            className="mx-auto h-auto max-h-[600px] w-full object-contain"
+            fill
+            unoptimized
+            sizes="(min-width: 1024px) 800px, 100vw"
+            className="object-contain"
           />
         </div>
       )}
