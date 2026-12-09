@@ -51,7 +51,7 @@ export default async function FeedPage() {
       redirect('/login');}
     //if (lastPostsData.status === 400)
       // 
-    alert(JSON.stringify(lastPostsData.data.errors)); // ?
+    //alert(JSON.stringify(lastPostsData.data.errors)); // ?
   }
   const lastPosts = lastPostsData.data;
   console.log("lasposts = ", lastPosts);

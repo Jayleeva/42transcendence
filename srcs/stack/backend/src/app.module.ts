@@ -7,9 +7,20 @@ import { UserModule } from './user/user.module';
 import { PetModule } from './pet/pet.module';
 import { FriendModule } from './friend/friend.module';
 import { MessagingModule } from './messaging/messaging.module';
+import { PostModule } from './post/post.module';
+import { RealtimeModule } from './realtime/realtime.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, UserModule, PetModule, FriendModule, MessagingModule],
+  imports: [
+    PrismaModule,
+    AuthModule,
+    UserModule,
+    PetModule,
+    FriendModule,
+    MessagingModule,
+    PostModule,
+    RealtimeModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

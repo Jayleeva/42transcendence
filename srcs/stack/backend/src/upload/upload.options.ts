@@ -17,9 +17,12 @@ export function fileRequired(field: string) {
   });
 }
 
-export function imageUploadOptions(field: string): MulterModuleOptions {
+export function imageUploadOptions(
+  field: string,
+  fields = 0,
+): MulterModuleOptions {
   return {
-    limits: { fileSize: MAX_IMAGE_SIZE, files: 1, fields: 0 },
+    limits: { fileSize: MAX_IMAGE_SIZE, files: 1, fields },
     fileFilter: (_req, filed, callback) => {
       if (
         !filed.mimetype.startsWith('image/') ||
