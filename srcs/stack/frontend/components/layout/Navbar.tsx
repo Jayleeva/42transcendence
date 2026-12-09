@@ -6,16 +6,19 @@ import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
 import NotifModal from "../ui/NotifModal";
 import CreatePostModal from "../ui/CreatePostModal";
-
-// tableau pour creer les boutons
-// url de dest, texte descrip, l'icone ( importé de lucide-react )
-
-const links = [
-  { href: '/feed', label: 'Accueil', Icon: House },
-  { href: '/messages', label: 'Messages', Icon: Mail },
-];
+import { useTranslations } from 'next-intl';
 
 export default function Navbar() {
+  const t = useTranslations('Components.Layout.Navbar');
+
+  // tableau pour creer les boutons
+  // url de dest, texte descrip, l'icone ( importé de lucide-react )
+
+  const links = [
+    { href: '/feed', label: t('home'), Icon: House },
+    { href: '/messages', label: t('messages'), Icon: Mail },
+  ];
+
   return (
     <nav className="flex items-center justify-center gap-10 bg-brand px-6 py-3 text-white ">
       {links.map(({ href, label, Icon }) => (
@@ -40,4 +43,4 @@ export default function Navbar() {
 
 // aria-label={label}. Indique le nom du lien aux lecteurs d'écran pour l'accessibilité
 // car le bouton ne contient qu'une icône et pas de texte visible
-// et aussi pour le SEO 
+// et aussi pour le SEO

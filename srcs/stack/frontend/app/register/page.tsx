@@ -3,13 +3,21 @@ import Link from 'next/link';
 import BackButton from '@/components/ui/BackButton';
 import Form from '@/components/features/form/Form';
 import { basicProfileConf, basicProfileFormInputs } from '@/utils/types/basicProfileForm';
+import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata={
-    title:'Créer un compte',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.Register.Page');
+
+  return {
+    title: t('metadataTitle'),
+  };
+}
 
 
 export default function Page() {
+  const t = useTranslations('App.Register.Page');
+  const tForm = useTranslations('Utils.Types.BasicProfileForm');
 
   // as const = instruction TypeScript
   // fige les valeurs de l'objet pour garantir que "submit" et "outline" traités comme 
@@ -20,19 +28,18 @@ export default function Page() {
       <div className="flex w-full max-w-md flex-col gap-6">
           <BackButton />
           <h2 className="font-display text-5xl font-bold text-center">
-            Créez un compte
+            {t('title')}
           </h2>
 
-          <Form fields={basicProfileFormInputs} conf={basicProfileConf} toSave={true} url="/login"/>
+          <Form fields={basicProfileFormInputs(tForm)} conf={basicProfileConf(tForm)}/>
 
           <p className="text-center text-sm">
             {' '}
             <Link href="/login" className="font-semibold underline">
-              J'ai déjà un compte
+              {t('alreadyHaveAccount')}
             </Link>
           </p>
         </div>
     </main>
   );
 }
-

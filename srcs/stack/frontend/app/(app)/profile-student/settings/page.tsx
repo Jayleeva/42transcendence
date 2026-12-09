@@ -9,12 +9,24 @@ import { StudentProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import EditPasswordForm from '@/components/features/form/EditPasswordForm';
 import MiniButton from '@/components/ui/MiniButton';
 import DeleteButton from '@/components/ui/DeleteButton';
+import { getTranslations } from 'next-intl/server';
 
-export const metadata={
-    title:'Paramètres',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.(App).ProfileStudent.Settings.Page');
+
+  return {
+    title: t('metadataTitle'),
+  };
+}
 
 export default async function Page() {
+  const t = await getTranslations('App.(App).ProfileStudent.Settings.Page');
+  const tForm = await getTranslations('Utils.Types.DetailedProfileForm');
+  const userData = await callApiWithCookie('/api/users/me', 'GET');
+
+  if (!userData.ok) {
+    redirect('/login');
+  }
   const meData = await callApiWithCookie('/api/users/me', 'GET');
   if (!meData.ok) {
     if (meData.status === 401)
@@ -25,14 +37,14 @@ export default async function Page() {
         <BackButton />
        <div className="mx-auto flex w-full max-w-md flex-col gap-8 pt-4">
         <h1 className="font-display text-5xl font-bold text-center">
-          Modifier le profil
+          {t('title')}
         </h1>
 
-        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields} miniconf={detailedProfileConf} endpoint={"/api/users/me"} url={"/profile-student"} initialData={meData.data} />
+        <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields(tForm)} miniconf={detailedProfileConf(tForm)} endpoint={"/api/users/me"} initialData={userData.data} />
 
         {/* FORMULAIRE 3 : Changement de mot de passe*/}
         <section className="flex flex-col gap-4">
-          <h2 className="font-bold">Changer de mot de passe</h2>
+          <h2 className="font-bold">{t('changePassword')}</h2>
           <EditPasswordForm />
         </section>
 

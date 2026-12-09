@@ -1,0 +1,725 @@
+{
+    "App": {
+        "(App)": {
+            "Feed": {
+                "Page": {
+                    "title": "Fil d’actualité"
+                }
+            },
+
+            "Messages": {
+                "[Stud-Id]": {
+                    "Page": {
+                        "metadataTitle": "Messagerie"
+                    }
+                },
+                "Layout": {
+                    "searchUser": "Rechercher quelqu’un..."
+                },
+                "Page": {
+                    "metadataTitle": "Messagerie",
+                    "selectUser": "Sélectionnez un utilisateur pour commencer une conversation"
+                }
+            },
+
+            "Pet": {
+                "[Id]": {
+                    "Edit": {
+                        "Page": {
+                            "title": "Modifier un animal"
+                        }
+                    },
+                    "Page": {
+                        "title": "Profil",
+                        "photoGallery": "Galerie photo"
+                    }
+                },
+                "Create": {
+                    "Page": {
+                        "metadataTitle": "Créer un animal",
+                        "title": "Ajouter un animal"
+                    }
+                }
+            },
+
+            "ProfileStudent": {
+                "Settings": {
+                    "Page": {
+                        "metadataTitle": "Paramètres",
+                        "title": "Modifier le profil",
+                        "changePassword": "Changer de mot de passe"
+                    }
+                },
+                "Page": {
+                    "title": "Profil",
+                    "pets": "Animaux",
+                    "latestPosts": "Derniers posts"
+                }
+            },
+
+            "Users": {
+                "[Id]": {
+                    "Page": {
+                        "title": "Profil"
+                    }
+                }
+            }
+        },
+
+        "Contact": {
+            "Page": {
+                "title": "Contact",
+                "description": "Des questions ? Vous pouvez nous contacter à l'adresse suivante :",
+                "country": "Suisse",
+                "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2744.776562648884!2d6.591994399999999!3d46.5323231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c313bc50f881d%3A0x3391ff3a058119b7!2s42%20Lausanne!5e0!3m2!1sfr!2sch!4v1777026935914!5m2!1sfr!2sch", 
+                "mapTitle": "Carte indiquant l'emplacement du campus"
+            }
+        },
+
+        "Login": {
+            "Page": {
+                "metadataTitle": "Se connecter",
+                "title": "Connectez-vous",
+                "loginWith42": "Se connecter avec votre login 42",
+                "or": "ou",
+                "noAccount": "Pas de compte ?",
+                "createAccount": "Créez-en un ici"
+            }
+        },
+
+        "Privacy": {
+            "Page": {
+                "title": "Politique de confidentialité",
+                "lastUpdate": "Dernière mise à jour : 24 octobre 2026",
+                "Introduction": {
+                    "paragraph1": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42.",
+                    "paragraph2": "Cette politique de confidentialité explique quelles données personnelles peuvent être collectées lorsque vous utilisez Lauzanimo, pourquoi elles sont utilisées et quels sont vos droits concernant ces données."
+                },
+                "DataController": {
+                    "title": "1. Responsable du traitement",
+                    "paragraph1": "Lauzanimo est un projet étudiant développé par une équipe de cinq étudiants de 42.",
+                    "paragraph2": "Dans le cadre du projet, les données personnelles sont traitées uniquement dans le but de permettre le fonctionnement et l'expérimentation du réseau social.",
+                    "paragraph3": "Pour toute question concernant la protection de vos données ou l'exercice de vos droits, vous pouvez contacter l'équipe du projet par le moyen de contact indiqué sur le site de Lauzanimo."
+                },
+                "Eligibility": {
+                    "title": "2. Qui peut utiliser Lauzanimo ?",
+                    "paragraph1": "Lauzanimo est principalement destiné aux étudiants et anciens étudiants de 42, quel que soit leur campus.",
+                    "paragraph2": "Techniquement, l'inscription est également accessible aux personnes disposant d'une adresse e-mail valide. L'utilisation de Lauzanimo n'est donc pas limitée techniquement aux étudiants ou anciens étudiants de 42.",
+                    "paragraph3": "Lauzanimo étant un projet étudiant, le service est actuellement accessible publiquement sur Internet."
+                },
+                "PersonalData": {
+                    "title": "3. Données personnelles collectées",
+                    "paragraph1": "Selon les fonctionnalités utilisées, Lauzanimo peut collecter ou traiter notamment les données suivantes :",
+                    "items": {
+                        "fullName": "prénom et nom ;",
+                        "email": "adresse e-mail ;",
+                        "username": "pseudonyme ;",
+                        "profilePicture": "photo de profil ;",
+                        "petInformation": "informations concernant l'animal de compagnie, telles que son nom, son âge, son espèce ou sa race ;",
+                        "userContent": "photos et autres contenus publiés par l'utilisateur ;",
+                        "postsAndComments": "publications et commentaires ;",
+                        "interactions": "mentions « j'aime » et autres interactions ;",
+                        "friendsAndFollowers": "liste d'amis ou d'abonnements ;",
+                        "privateMessages": "messages privés envoyés à d'autres utilisateurs ;",
+                        "notifications": "notifications liées à l'utilisation du service."
+                    },
+                    "paragraph2": "Certaines données peuvent être nécessaires au fonctionnement du compte, tandis que d'autres sont fournies volontairement par l'utilisateur."
+                },
+                "AccountCreation": {
+                    "title": "4. Création du compte",
+                    "paragraph1": "Un compte Lauzanimo peut être créé :",
+                    "items": {
+                        "emailAndPassword": "à l'aide d'une adresse e-mail et d'un mot de passe ;",
+                        "authentication42": "ou, lorsque cette fonctionnalité est disponible, à l'aide du système d'authentification de 42."
+                    },
+                    "paragraph2": "Lorsque l'utilisateur choisit une authentification externe, certaines informations nécessaires à la création et à l'identification du compte peuvent être transmises à Lauzanimo par le service d'authentification concerné."
+                },
+                "DataUsage": {
+                    "title": "5. Utilisation des données",
+                    "paragraph1": "Les données collectées sont utilisées principalement afin de :",
+                    "items": {
+                        "accountManagement": "créer et gérer le compte utilisateur ;",
+                        "authentication": "permettre aux utilisateurs de se connecter ;",
+                        "profileDisplay": "afficher le profil de l'utilisateur ;",
+                        "contentPublishing": "permettre la publication et l'affichage de contenus ;",
+                        "userInteractions": "permettre les interactions entre utilisateurs ;",
+                        "privateMessages": "permettre l'envoi et la réception de messages privés ;",
+                        "notifications": "envoyer des notifications liées à l'activité du compte ;",
+                        "security": "assurer la sécurité et le bon fonctionnement du service ;",
+                        "abusePrevention": "détecter et prévenir les utilisations abusives du service ;",
+                        "maintenance": "maintenir et améliorer le projet."
+                    },
+                    "paragraph2": "Les données ne sont pas utilisées à des fins de publicité personnalisée et Lauzanimo ne vend pas les données personnelles de ses utilisateurs."
+                },
+                "PublishedContent": {
+                    "title": "6. Contenus publiés",
+                    "paragraph1": "Lauzanimo permet aux utilisateurs de publier notamment des textes, photos et informations concernant leurs animaux.",
+                    "paragraph2": "Les contenus publiés dans les espaces publics du réseau social peuvent être consultés par les autres utilisateurs de Lauzanimo.",
+                    "paragraph3": "L'utilisateur doit donc éviter de publier des informations personnelles qu'il ne souhaite pas rendre accessibles aux autres utilisateurs.",
+                    "paragraph4": "Les messages privés envoyés entre utilisateurs sont, quant à eux, destinés aux participants de la conversation et ne sont pas affichés publiquement sur le profil de l'utilisateur."
+                },
+                "PetData": {
+                    "title": "7. Données concernant les animaux",
+                    "paragraph1": "Lauzanimo permet aux utilisateurs de partager des informations concernant leurs animaux de compagnie, telles que leur nom, leur âge, leur espèce, leur race ou leur photo.",
+                    "paragraph2": "Ces informations peuvent indirectement être considérées comme des données personnelles lorsqu'elles permettent d'identifier ou de caractériser une personne.",
+                    "paragraph3": "L'utilisateur reste responsable des informations qu'il choisit de publier concernant son animal et doit s'assurer qu'il dispose des droits nécessaires sur les photos ou autres contenus qu'il met en ligne."
+                },
+                "DataRetention": {
+                    "title": "8. Conservation des données",
+                    "paragraph1": "Les données sont conservées pendant la durée nécessaire au fonctionnement du compte et du service.",
+                    "paragraph2": "Lorsqu'un utilisateur supprime son compte, Lauzanimo a vocation à supprimer ou anonymiser les données personnelles associées au compte, sous réserve des données qui doivent éventuellement être conservées pour des raisons légales, de sécurité ou de preuve.",
+                    "paragraph3": "Les modalités techniques exactes de suppression peuvent dépendre de l'infrastructure utilisée par Lauzanimo."
+                },
+                "Hosting": {
+                    "title": "9. Hébergement et prestataires techniques",
+                    "paragraph1": "Lauzanimo utilise des services d'hébergement et d'infrastructure nécessaires à son fonctionnement.",
+                    "paragraph2": "Dans le cadre du projet, les données sont hébergées sur une infrastructure utilisée par 42 et/ou un fournisseur d'hébergement tel qu'Infomaniak.",
+                    "paragraph3": "Les données peuvent ainsi être traitées par des prestataires techniques agissant pour le compte du projet, uniquement dans la mesure nécessaire au fonctionnement, à la maintenance ou à la sécurité du service.",
+                    "paragraph4": "Les informations relatives à l'infrastructure et aux prestataires utilisés pourront être précisées ou mises à jour lorsque l'architecture définitive du projet sera établie."
+                },
+                "Security": {
+                    "title": "10. Sécurité",
+                    "paragraph1": "L'équipe de Lauzanimo met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données personnelles contre les accès non autorisés, la perte, la modification ou la divulgation.",
+                    "paragraph2": "Toutefois, aucun service accessible sur Internet ne peut garantir une sécurité absolue.",
+                    "paragraph3": "Les utilisateurs doivent également protéger leurs identifiants et ne pas communiquer leur mot de passe à des tiers."
+                },
+                "DataSharing": {
+                    "title": "11. Partage des données",
+                    "paragraph1": "Lauzanimo ne vend pas les données personnelles de ses utilisateurs.",
+                    "paragraph2": "Les données peuvent être accessibles aux autres utilisateurs lorsque cela est nécessaire au fonctionnement du réseau social, notamment pour les informations et contenus volontairement publiés sur un profil ou dans des espaces publics.",
+                    "paragraph3": "Certaines données peuvent également être traitées par les prestataires techniques nécessaires à l'hébergement, à l'authentification ou au fonctionnement du service.",
+                    "paragraph4": "Aucune donnée n'est destinée à être communiquée à des fins commerciales ou publicitaires."
+                },
+                "Cookies": {
+                    "title": "12. Cookies et technologies similaires",
+                    "paragraph1": "Lauzanimo peut utiliser des cookies ou des technologies similaires nécessaires au fonctionnement du site, notamment pour maintenir une session utilisateur ou assurer la sécurité du service.",
+                    "paragraph2": "Si des cookies non nécessaires au fonctionnement du service sont ajoutés ultérieurement, leur utilisation fera l'objet d'une information appropriée et, lorsque cela est requis, d'un consentement."
+                },
+                "UserRights": {
+                    "title": "13. Vos droits",
+                    "paragraph1": "Conformément à la législation suisse applicable en matière de protection des données, vous disposez notamment, dans les conditions prévues par la loi, de droits concernant vos données personnelles.",
+                    "paragraph2": "Vous pouvez notamment demander :",
+                    "items": {
+                        "information": "des informations sur les données personnelles vous concernant qui sont traitées ;",
+                        "access": "l'accès à vos données ;",
+                        "rectification": "la rectification de données incorrectes ou incomplètes ;",
+                        "deletion": "la suppression de vos données lorsque les conditions légales sont remplies ;",
+                        "restrictionAndObjection": "la limitation ou l'opposition à certains traitements, lorsque ces droits sont applicables."
+                    },
+                    "paragraph3": "Vous pouvez également retirer un consentement lorsque le traitement repose sur celui-ci.",
+                    "paragraph4": "Pour exercer vos droits ou poser une question concernant vos données, vous pouvez contacter l'équipe de Lauzanimo via le moyen de contact indiqué sur le site."
+                },
+                "PolicyChanges": {
+                    "title": "14. Modifications de cette politique",
+                    "paragraph1": "Cette politique de confidentialité peut être modifiée afin de tenir compte de l'évolution de Lauzanimo, de ses fonctionnalités ou de la législation applicable.",
+                "paragraph2": "La version publiée sur le site est la version en vigueur."
+                },
+                "Contact": {
+                    "title": "15. Contact",
+                    "paragraph1": "Pour toute question concernant cette politique de confidentialité ou le traitement de vos données personnelles, vous pouvez contacter l'équipe de développement de Lauzanimo via le moyen de contact indiqué sur le site."
+                }
+            }
+        },
+
+        "Register": {
+            "Page": {
+                "metadataTitle": "Créer un compte",
+                "title": "Créez un compte",
+                "alreadyHaveAccount": "J'ai déjà un compte"
+            }
+        },
+
+        "Team": {
+            "Page": {
+                "title": "",
+                "Introduction": "",
+                "cyglardo": "",
+                "llabatut": "",
+                "mlaffita": "",
+                "mrosset": "",
+                "mtaramar": ""
+            }
+        },
+
+        "Terms": {
+            "Page": {
+                "title": "Conditions générales d'utilisation",
+                "metadataTitle": "CGU",
+                "lastUpdate": "Dernière mise à jour : 24 octobre 2026",
+                "Introduction": {
+                    "paragraph1": "Bienvenue sur Lauzanimo.",
+                    "paragraph2": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42. Il permet notamment aux utilisateurs de créer un profil, de présenter leurs animaux de compagnie, de publier du contenu et d'interagir avec d'autres utilisateurs.",
+                    "paragraph3": "En créant un compte ou en utilisant Lauzanimo, vous acceptez les présentes Conditions générales d'utilisation."
+                },
+                "ServicePurpose": {
+                    "title": "1. Objet du service",
+                    "paragraph1": "Lauzanimo est une plateforme sociale destinée principalement aux étudiants et anciens étudiants de 42 ainsi qu'à leur communauté.",
+                    "paragraph2": "Le service permet notamment de :",
+                    "items": {
+                        "createProfile": "créer un profil utilisateur ;",
+                        "presentPets": "présenter un ou plusieurs animaux de compagnie ;",
+                        "publishContent": "publier des textes et des photos ;",
+                        "viewPosts": "consulter les publications d'autres utilisateurs ;",
+                        "userInteractions": "interagir avec d'autres utilisateurs ;",
+                        "privateMessages": "envoyer et recevoir des messages privés ;",
+                        "followUsers": "suivre ou ajouter d'autres utilisateurs."
+                    },
+                    "paragraph3": "Lauzanimo est un projet étudiant et peut évoluer, être modifié ou être interrompu."
+                },
+                "AccountCreation": {
+                    "title": "2. Création d'un compte",
+                    "paragraph1": "L'utilisateur peut créer un compte à l'aide d'une adresse e-mail et d'un mot de passe ou, lorsque cette fonctionnalité est disponible, via le système d'authentification de 42.",
+                    "paragraph2": "L'utilisateur s'engage à fournir des informations exactes et à maintenir ses informations de compte à jour.",
+                    "paragraph3": "Chaque utilisateur est responsable de la confidentialité de ses identifiants et de toute activité effectuée depuis son compte.",
+                    "paragraph4": "L'utilisateur doit informer l'équipe de Lauzanimo s'il constate une utilisation non autorisée de son compte."
+                },
+                "AcceptableUse": {
+                    "title": "3. Utilisation acceptable",
+                    "paragraph1": "Lauzanimo est destiné à permettre aux utilisateurs de partager et d'échanger dans un environnement respectueux.",
+                    "paragraph2": "Il est interdit notamment de :",
+                    "items": {
+                        "illegalContent": "publier du contenu illégal ;",
+                        "harassment": "publier du contenu menaçant, violent ou destiné à harceler une personne ;",
+                        "identityTheft": "utiliser Lauzanimo pour usurper l'identité d'une autre personne ;",
+                        "falseInformation": "publier volontairement de fausses informations dans le but de nuire à autrui ;",
+                        "spam": "diffuser du spam ou des contenus promotionnels non sollicités ;",
+                        "dataAbuse": "utiliser le service pour tenter d'obtenir les données personnelles d'autres utilisateurs de manière abusive ;",
+                        "securityBypass": "tenter de contourner les mesures de sécurité du service ;",
+                        "maliciousSoftware": "introduire des logiciels malveillants ou du code destiné à compromettre le service ;",
+                        "unauthorizedAccess": "utiliser le compte d'une autre personne sans son autorisation ;",
+                        "illegalUse": "utiliser Lauzanimo à des fins contraires à la loi applicable."
+                    },
+                    "paragraph3": "Cette liste n'est pas exhaustive. Tout comportement susceptible de compromettre la sécurité du service ou les droits des autres utilisateurs peut faire l'objet d'une intervention de l'équipe."
+                },
+                "UserContent": {
+                    "title": "4. Publications et contenus des utilisateurs",
+                    "paragraph1": "Les utilisateurs restent responsables des contenus qu'ils publient sur Lauzanimo.",
+                    "paragraph2": "Cela comprend notamment :",
+                    "items": {
+                        "posts": "les publications ;",
+                        "comments": "les commentaires ;",
+                        "photos": "les photos ;",
+                        "petInformation": "les informations concernant leurs animaux ;",
+                        "messages": "les messages envoyés à d'autres utilisateurs."
+                    },
+                    "paragraph3": "L'utilisateur doit disposer des droits nécessaires pour publier les contenus qu'il met en ligne.",
+                    "paragraph4": "En particulier, l'utilisateur ne doit pas publier une photographie, une vidéo ou un autre contenu appartenant à un tiers lorsqu'il ne dispose pas des droits ou de l'autorisation nécessaires."
+                },
+                "PublicContent": {
+                    "title": "5. Contenus accessibles publiquement",
+                    "paragraph1": "Les publications et autres contenus placés dans les espaces publics de Lauzanimo peuvent être consultés par les autres utilisateurs du service.",
+                    "paragraph2": "L'utilisateur doit donc tenir compte du caractère potentiellement visible de ces contenus avant de les publier.",
+                    "paragraph3": "Les messages privés sont destinés aux participants de la conversation et ne constituent pas des publications publiques."
+                },
+                "IntellectualProperty": {
+                    "title": "6. Propriété intellectuelle",
+                    "paragraph1": "Le logiciel, l'interface, le nom Lauzanimo, les éléments graphiques et les autres éléments développés spécifiquement pour la plateforme restent la propriété de leurs titulaires respectifs.",
+                    "paragraph2": "Les contenus publiés par les utilisateurs restent leur propriété ou celle de leurs titulaires respectifs.",
+                    "paragraph3": "En publiant du contenu sur Lauzanimo, l'utilisateur accorde à la plateforme une licence limitée, non exclusive et nécessaire au fonctionnement du service pour héberger, stocker, reproduire techniquement et afficher ce contenu aux autres utilisateurs conformément aux fonctionnalités de Lauzanimo.",
+                    "paragraph4": "Cette licence prend fin lorsque le contenu est supprimé, sous réserve des copies techniques ou obligations légales éventuelles."
+                },
+                "Moderation": {
+                    "title": "7. Modération",
+                    "paragraph1": "Afin de préserver le bon fonctionnement du service, l'équipe de Lauzanimo peut examiner les contenus signalés ou manifestement contraires aux présentes conditions.",
+                    "paragraph2": "L'équipe peut notamment :",
+                    "items": {
+                        "removeContent": "supprimer ou masquer un contenu ;",
+                        "restrictFeatures": "limiter certaines fonctionnalités ;",
+                        "suspendAccount": "suspendre un compte ;",
+                        "deleteAccount": "supprimer un compte dans les cas graves ou répétés."
+                    },
+                    "paragraph3": "Ces mesures peuvent notamment être prises en cas de contenu illégal, de harcèlement, d'abus, de fraude, de tentative de compromission du service ou de violation répétée des présentes conditions.",
+                    "paragraph4": "Dans la mesure du possible, l'utilisateur pourra être informé de la raison d'une mesure prise à l'encontre de son compte."
+                },
+                "Reporting": {
+                    "title": "8. Signalement",
+                    "paragraph1": "Les utilisateurs sont encouragés à signaler à l'équipe de Lauzanimo tout contenu ou comportement qui leur semble contraire aux présentes conditions ou à la loi.",
+                    "paragraph2": "L'équipe pourra examiner le signalement et prendre les mesures qu'elle estime appropriées."
+                },
+                "PrivateMessages": {
+                    "title": "9. Messages privés",
+                    "paragraph1": "Lauzanimo permet aux utilisateurs d'échanger des messages privés.",
+                    "paragraph2": "Ces messages ne sont pas destinés à être publiés publiquement.",
+                    "paragraph3": "Les utilisateurs doivent néanmoins respecter les mêmes règles générales de comportement dans leurs conversations privées. L'utilisation de la messagerie pour harceler, menacer, escroquer ou porter atteinte aux droits d'une autre personne est interdite."
+                },
+                "ServiceAvailability": {
+                    "title": "10. Disponibilité du service",
+                    "paragraph1": "Lauzanimo est un projet étudiant et est fourni dans ce contexte.",
+                    "paragraph2": "L'équipe fait son possible pour maintenir le service disponible et fonctionnel, mais ne garantit pas une disponibilité permanente ou sans interruption.",
+                    "paragraph3": "Le service peut notamment être temporairement indisponible en raison :",
+                    "items": {
+                        "maintenance": "de travaux de maintenance ;",
+                        "technicalIssues": "de problèmes techniques ;",
+                        "infrastructureFailure": "d'une panne d'infrastructure ;",
+                        "update": "d'une mise à jour ;",
+                        "securityIssue": "d'un problème de sécurité ;",
+                        "externalCircumstances": "de circonstances indépendantes de la volonté de l'équipe."
+                    },
+                    "paragraph4": "L'équipe peut également modifier, suspendre ou arrêter certaines fonctionnalités du service."
+                },
+                "LiabilityLimitation": {
+                    "title": "11. Limitation de responsabilité",
+                    "paragraph1": "Lauzanimo étant un projet étudiant, le service est fourni dans la mesure des capacités techniques et des ressources disponibles pour le projet.",
+                    "paragraph2": "L'équipe ne peut garantir que le service sera exempt de toute erreur, interruption ou vulnérabilité.",
+                    "paragraph3": "L'équipe ne peut notamment pas être tenue responsable des contenus publiés par les utilisateurs, des interactions entre utilisateurs ou des conséquences résultant de la publication volontaire d'informations personnelles par un utilisateur, dans la mesure permise par la loi applicable.",
+                    "paragraph4": "Cette limitation ne s'applique pas lorsque la responsabilité ne peut légalement pas être exclue ou limitée."
+                },
+                "AccountSecurity": {
+                    "title": "12. Sécurité du compte",
+                    "paragraph1": "L'utilisateur est responsable de la sécurité de son compte et doit conserver ses identifiants confidentiels.",
+                    "paragraph2": "Il est interdit de tenter d'accéder au compte d'un autre utilisateur ou aux données auxquelles l'utilisateur n'est pas autorisé à accéder.",
+                    "paragraph3": "Toute vulnérabilité ou faille de sécurité découverte dans Lauzanimo devrait être signalée à l'équipe plutôt que d'être exploitée."
+                },
+                "AccountDeletion": {
+                    "title": "13. Suppression du compte",
+                    "paragraph1": "L'utilisateur peut demander la suppression de son compte.",
+                    "paragraph2": "Les modalités techniques de suppression pourront évoluer en fonction de l'implémentation du projet.",
+                    "paragraph3": "La suppression du compte a vocation à entraîner la suppression ou l'anonymisation des données personnelles associées au compte, sous réserve des données qui doivent être conservées pour des raisons légales, de sécurité ou de preuve.",
+                    "paragraph4": "La suppression définitive des contenus associés à un compte peut également dépendre de l'architecture technique du service."
+                },
+                "FraudulentAccounts": {
+                    "title": "14. Comptes et contenus frauduleux",
+                    "paragraph1": "L'équipe peut prendre des mesures contre les comptes créés dans le but d'abuser du service, de tromper d'autres utilisateurs, de contourner une suspension ou de compromettre la sécurité de Lauzanimo.",
+                    "paragraph2": "Un utilisateur ne doit pas créer intentionnellement plusieurs comptes dans le but de contourner les règles ou les mesures de modération."
+                },
+                "ServiceEvolution": {
+                    "title": "15. Évolution du service",
+                    "paragraph1": "Lauzanimo étant un projet en développement, ses fonctionnalités peuvent évoluer.",
+                    "paragraph2": "L'équipe peut ajouter, modifier ou supprimer certaines fonctionnalités.",
+                    "paragraph3": "Les présentes conditions pourront être mises à jour afin de refléter ces changements."
+                },
+                "ServiceTermination": {
+                    "title": "16. Fin du service",
+                    "paragraph1": "Lauzanimo étant un projet étudiant, son fonctionnement n'est pas garanti indéfiniment.",
+                    "paragraph2": "Le projet peut être suspendu ou arrêté à tout moment, notamment à la fin du projet académique ou en cas de contraintes techniques.",
+                    "paragraph3": "En cas d'arrêt du service, l'équipe prendra, dans la mesure du possible, les mesures appropriées concernant les données personnelles conformément à la politique de confidentialité et à la législation applicable."
+                },
+                "TermsChanges": {
+                    "title": "17. Modification des conditions",
+                    "paragraph1": "Les présentes Conditions générales d'utilisation peuvent être modifiées lorsque cela est nécessaire, notamment en cas d'évolution du service ou de la législation.",
+                    "paragraph2": "La version publiée sur Lauzanimo constitue la version applicable.",
+                    "paragraph3": "En continuant à utiliser le service après une modification substantielle des conditions, l'utilisateur accepte les nouvelles conditions, dans la mesure permise par la législation applicable."
+                },
+                "ApplicableLaw": {
+                    "title": "18. Droit applicable",
+                    "paragraph1": "Les présentes conditions sont régies par le droit suisse, sous réserve des dispositions impératives qui pourraient être applicables à l'utilisateur.",
+                    "paragraph2": "Tout litige relatif à l'utilisation de Lauzanimo sera soumis aux autorités compétentes conformément aux règles suisses applicables en matière de compétence."
+                },
+                "Contact": {
+                    "title": "19. Contact",
+                    "paragraph1": "Pour toute question concernant ces conditions ou le fonctionnement de Lauzanimo, l'utilisateur peut contacter l'équipe du projet via le moyen de contact indiqué sur le site."
+                }
+            }
+        },
+
+        "Layout": {
+            "description": "Le réseau social des animaux de compagnie des étudiants de 42"
+        },
+        "NotFound": {
+            "title": "La page que vous cherchez n’existe pas...",
+            "description": "Vérifiez l’URL ou retournez à la page <link>d’accueil</link>."
+        },
+        "Page": {
+            "description": "<bold>Lauzanimo</bold> est un réseau social de présentation des animaux de compagnie des étudiants de l’école 42.",
+            "invitation": "Connectez-vous pour partager vos animaux de compagnie et découvrir ceux des autres étudiants !",
+            "title": "Connectez-vous ou créez un compte",
+            "loginWith42": "Se connecter avec votre login 42",
+            "or": "ou",
+            "noAccount": "Pas de compte ?",
+            "createAccount": "Créez-en un ici"
+        }
+    },
+
+    "Components": {
+        "Features": {
+            "Form": {
+                "EditPasswordForm": {
+                    "success": "Action confirmée !",
+                    "error": "Erreur",
+                    "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe."
+                },
+                "Form": {
+                    "success": "Action confirmée !"
+                },
+                "PrefilledForm": {
+                    "success": "Action confirmée !",
+                    "profilePhoto": "Photo de profil",
+                    "addOrEdit": "Ajouter / modifier",
+                    "confirmDelete": "Supprimer ?",
+                    "delete": "Supprimer",
+                    "bio": "Bio",
+                    "generalInformation": "Informations générales",
+                    "editProfilePhoto": "Modifier la photo de profil",
+                    "chooseFile": "Choisir un fichier",
+                    "noFileChosen": "Aucun fichier choisi",
+                    "applyPhoto": "Appliquer la photo"
+                }
+            },
+
+            "PostCard": {
+                "CommentSection": {
+                    "noComments": "Aucun commentaire pour le moment.",
+                    "writeComment": "Écrire un commentaire..."
+                },
+                "PostActions": {
+                    "commentCount": "{count, plural, one {# commentaire} other {# commentaires}}"
+                }
+            },
+
+            "AddPetCard": {
+                "addPet": "Ajouter un animal"
+            },
+
+            "MessageInput": {
+                "yourMessage": "Votre message",
+                "textMessage": "Entrez un message ...",
+                "sendButton": "Envoyer le message"
+            },
+
+            "PetCard": {
+                "race": "Race :",
+                "birthDate": "Date de naissance :",
+                "bio": "Bio :",
+                "ownerProfile": "Profil du propriétaire :",
+                "editProfile": "Modifier le profil"
+            },
+
+            "PhotoGallery": {
+                "noPhoto": "Aucune photo pour le moment.",
+                "enlargePhoto": "Agrandir la photo {index}",
+                "photoAlt": "Photo {index} de {petName}",
+                "photoTitle": "Photo de {petName}",
+                "addPhoto": "Ajouter une photo",
+                "photoPreview": "Aperçu de la photo sélectionnée",
+                "chooseFile": "Choisir un fichier",
+                "noFileChosen": "Aucun fichier choisi",
+                "add": "Ajouter",
+                "like": "J'aime",
+                "confirmDelete": "Supprimer ?",
+                "deletePhoto": "Supprimer la photo"
+            },
+
+            "StudentCard": {
+                "editProfile": "Modifier le profil",
+                "addFriend": "Ajouter en ami",
+                "sendMessage": "Envoyer un message",
+                "friendCount": "{count, plural, one {# ami} other {# amis}}",
+                "manageFriendRequest": "Gerer la demande d'ami",
+                "removeFriend": "Retirer des amis",
+                "friendRequestSent": "Demande d'ami envoyée!",
+                "friendRequestCancelled": "Demande d'ami annulée!",
+                "friendRemoved": "Retiré des amis!",
+                "error": "Erreur"
+            }
+        },
+
+        "Layout": {
+            "Footer": {
+                "privacyPolicy": "Politique de confidentialité",
+                "termsOfService": "CGU",
+                "team": "Équipe",
+                "contact": "Contact"
+            },
+            "LanguageMenu": {
+                "chooseLanguage": "Choix de la langue"
+            },
+            "Navbar": {
+                "home": "Accueil",
+                "messages": "Messages"
+            },
+            "UserMenu": {
+                "accountMenu": "Menu du compte",
+                "myProfile": "Mon profil",
+                "settings": "Paramètres",
+                "logout": "Déconnexion"
+            }
+        },
+
+        "Ui": {
+            "BackButton": {
+                "back": "Retour"
+            },
+            "CreatePostModal": {
+                "title": "Créer un post",
+                "placeholder": "Ecrivez quelque chose...",
+                "changePhoto": "Changer la photo",
+                "addPhoto": "Ajouter une photo",
+                "publishing": "Publication...",
+                "publish": "Publier"
+            },
+            "DatePicker": {
+                "clear": "Effacer",
+                "today": "Aujourd'hui",
+                "selectDate": "Sélectionnez une date"
+            },
+            "DeleteButton": {
+                    "success": "Action confirmée !",
+                    "delete": "Supprimer"
+            },
+            "FriendsModal": {
+                "title": "Mes amis",
+                "searchFriend": "Rechercher un ami...",
+                "confirmDelete": "Supprimer ?",
+                "noResults": "Aucun résultat"
+            },
+            "NotifModal": {
+                "notifications": "Notifications",
+                "pendingRequests": "Demandes en attente",
+                "noNotifications": "Aucune notification.",
+                "noPendingRequests": "Aucune demande en attente.",
+                "accept": "Accepter",
+                "refuse": "Refuser"
+            },
+            "SearchModal": {
+                "searchUser": "Rechercher un utilisateur...",
+                "loading": "Chargement...",
+                "user": "Utilisateur",
+                "pet": "Animal",
+                "noResults": "Aucun résultat"
+            }
+        }
+    },
+
+    "Lib": {
+        "PetTypes": {
+            "DOG": "Chien",
+            "CAT": "Chat",
+            "BUNNY": "Lapin",
+            "BIRD": "Oiseau",
+            "HAMSTER": "Hamster",
+            "GINEAPIG": "Cochon d’Inde",
+            "MOUSE": "Souris",
+            "RAT": "Rat",
+            "FISH": "Poisson",
+            "LIZARD": "Lézard",
+            "SNAKE": "Serpent",
+            "TURTLE": "Tortue",
+            "OTHER": "Autre"
+        }
+    },
+
+    "Utils": {
+        "Types": {
+            "BasicProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "password": "Mot de passe",
+                "register": "S'enregistrer"
+            },
+            "DetailedProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de vous...",
+                "saveChanges": "Valider les modifications"
+            },
+            "EditPasswordForm": {
+                "currentPassword": "Ancien mot de passe",
+                "newPassword": "Nouveau mot de passe",
+                "confPassword": "Confirmer le nouveau mot de passe",
+                "saveChanges": "Valider les modifications"
+            },
+            "LoginForm": {
+                "email": "Email",
+                "password": "Mot de passe",
+                "login": "Se connecter"
+            },
+            "PetForm": {
+                "name": "Nom",
+                "species": "Espèce",
+                "speciesPlaceholder": "Sélectionnez une espèce",
+                "race": "Race",
+                "birthDate": "Date de naissance",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de votre animal...",
+                "save": "Enregistrer",
+                "saveChanges": "Valider les modifications"
+            }
+        }
+    },
+
+    "Errors": {
+        "FIRSTNAME_INVALID_TYPE": "Type de prénom invalide",
+        "FIRSTNAME_REQUIRED": "Prénom obligatoire",
+        "FIRSTNAME_TOO_LONG": "Prénom trop long",
+
+        "LASTNAME_INVALID_TYPE": "Type de nom invalide",
+        "LASTNAME_REQUIRED": "Nom obligatoire",
+        "LASTNAME_TOO_LONG": "Nom trop long",
+        
+        "USERNAME_INVALID_TYPE": "Type de pseudo invalide",
+        "USERNAME_REQUIRED": "Pseudo obligatoire",
+        "USERNAME_INVALID_LENGTH": "Longueur du pseudo invalide",
+        "USERNAME_INVALID_FORMAT": "Format du pseudo invalide",
+
+        "EMAIL_REQUIRED": "Email obligatoire",
+        "EMAIL_INVALID_FORMAT": "Format d'email invalide",
+
+        "PASSWORD_INVALID_TYPE": "Type de mot de passe invalide",
+        "PASSWORD_REQUIRED": "Mot de passe obligatoire",
+        "PASSWORD_TOO_SHORT": "Mot de passe trop court",
+        "PASSWORD_TOO_LONG": "Mot de passe trop long",
+        "PASSWORD_NOT_SET": "Pas de mot de passe local (OAuth 42)",
+
+        "BIRTHDATE_REQUIRED": "Date de naissance requise",
+        "BIRTHDATE_INVALID_FORMAT": "Format de date de naissance invalide",
+        "BIRTHDATE_TOO_YOUNG": "Vous devez avoir au moins 18 ans",
+        "BIRTHDATE_IN_FUTURE": "La date de naissance ne peut pas être dans le futur",
+        "BIRTHDATE_ALREADY_SET": "Date de naissance déjà renseignée",
+        "INVALID_FILE_TYPE": "Format de fichier non autorisé",
+        "FILE_TOO_LARGE": "Fichier trop volumineux (10 Mo maximum)",
+        "FILE_REQUIRED": "Veuillez sélectionner un fichier",
+        
+        "INVALID_PET_TAG": "Cet animal ne peut pas être identifié dans la publication",
+        "INVALID_CREDENTIALS": "Email ou mot de passe incorrect",
+        "NOT_AUTHENTICATED": "Veuillez vous connecter",
+        "FORBIDDEN": "Action non autorisée",
+        
+        "USER_NOT_FOUND": "Utilisateur introuvable",
+        "POST_NOT_FOUND": "Publication introuvable",
+        "PET_NOT_FOUND": "Animal introuvable",
+        "COMMENT_NOT_FOUND": "Commentaire introuvable",
+        "CONVERSATION_NOT_FOUND": "Conversation introuvable",
+        "MESSAGE_NOT_FOUND": "Message introuvable",
+
+        "USERNAME_ALREADY_EXISTS": "Pseudo déjà utilisé",
+        "EMAIL_ALREADY_EXISTS": "Email déjà utilisé",
+        "ALREADY_LIKED": "Vous avez déjà aimé ce contenu",
+
+        "INTERNAL_SERVER_ERROR": "Une erreur est survenue. Veuillez réessayer.",
+        
+        "OAUTH_EMAIL_ALREADY_REGISTERED": "Votre adresse email 42 est déjà associée à un compte Lauzanimo",
+        "OAUTH_SESSION_CONFLICT": "Vous êtes déjà connecté à un autre compte Lauzanimo",
+        "OAUTH_ACCESS_DENIED": "Autorisation refusée",
+        "OAUTH_ACCOUNT_ALREADY_LINKED": "Ce compte 42 est déjà associé à un compte Lauzanimo",
+        
+        "PET_NAME_REQUIRED": "Nom de l'animal obligatoire",
+        "PET_NAME_TOO_LONG": "Le nom de l'animal ne doit pas dépasser 30 caractères",
+        "SPECIES_INVALID": "Espèce absente ou invalide",
+        "RACE_TOO_LONG": "La race ne doit pas dépasser 50 caractères",
+        "PET_NOT_OWNER": "Vous n'êtes pas le propriétaire de cet animal",
+        
+        "BIO_TOO_LONG": "La biographie ne doit pas dépasser 300 caractères",
+        
+        "SEARCH_TOO_LONG": "La recherche ne doit pas dépasser 50 caractères",
+        
+        "CANNOT_FRIEND_YOURSELF": "Vous ne pouvez pas vous ajouter vous-même en ami",
+        "FRIEND_REQUEST_FORBIDDEN": "Action non autorisée sur cette demande",
+        "FRIEND_REQUEST_NOT_FOUND": "Demande d'amitié introuvable",
+        "FRIENDSHIP_NOT_FOUND": "Relation d'amitié introuvable",
+        "ALREADY_FRIENDS": "Vous êtes déjà amis",
+        "FRIEND_REQUEST_ALREADY_EXISTS": "Une demande d'amitié est déjà en attente",
+        "FRIENDSHIP_ALREADY_EXISTS": "Une relation d'amitié existe déjà",
+        "FRIEND_REQUEST_NOT_PENDING": "Cette demande d'amitié n'est pas en attente",
+        "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée",
+
+        "PHOTO_LIMIT_REACHED": "La limite de 28 photos a été atteinte.",
+        "PHOTO_NOT_FOUND": "La photo n'existe pas."
+    }
+}

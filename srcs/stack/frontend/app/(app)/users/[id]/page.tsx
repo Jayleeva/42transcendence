@@ -6,13 +6,18 @@ import StudentCard from "@/components/features/StudentCard";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { redirect } from "next/navigation";
+import { getTranslations } from 'next-intl/server';
 
 // penser a passer isOwner={false}
 // comme ca la card addpet apparait pas 
 
-export const metadata={
-    title:'Profil',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.(App).Users.[Id].Page');
+
+  return {
+    title: t('title'),
+  };
+}
 
 export default async function Page({
   params,

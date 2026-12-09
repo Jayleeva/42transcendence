@@ -6,6 +6,7 @@ import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { UserSummary } from './NotifModal';
+import { useTranslations } from 'next-intl';
 
 
 // les props pour le composant 
@@ -17,6 +18,7 @@ type FriendsModalProps = {
 };
 
 export default function FriendsModal({ open, onClose, friends, onRemove }: FriendsModalProps) {
+  const t = useTranslations('Components.Ui.FriendsModal');
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
 
@@ -44,13 +46,13 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title="Mes amis">
+    <Modal open={open} onClose={handleClose} title={t('title')}>
       <SearchBar
         value={query}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setQuery(e.target.value)
         }
-        placeholder="Rechercher un ami..."
+        placeholder={t('searchFriend')}
         aria-label="Rechercher un ami"
       />
 
@@ -89,13 +91,13 @@ export default function FriendsModal({ open, onClose, friends, onRemove }: Frien
                       : 'rounded-full p-2 hover:bg-white'
                   }`}
                 >
-                  {isConfirming ? 'Supprimer ?' : <UserMinus size={20} />}
+                  {isConfirming ? t('confirmDelete') : <UserMinus size={20} />}
                 </button>
               </li>
             );
           })
         ) : (
-          <li className="px-3 py-2 text-sm text-slate-500">Aucun résultat</li>
+          <li className="px-3 py-2 text-sm text-slate-500">{t('noResults')}</li>
         )}
       </ul>
     </Modal>

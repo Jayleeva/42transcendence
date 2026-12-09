@@ -7,20 +7,29 @@ import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect } from 'next/navigation';
 
-export const metadata={
-    title:'Profil',
-};
+export async function generateMetadata() {
+    const t = await getTranslations('App.(App).Pet.[Id].Page');
+
+    return {
+        title: t('title'),
+    };
+}
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
+  const t = await getTranslations('App.(App).Pet.[Id].Page');
+
+  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
-  
+
+  // 2. On injecte userId directement dans l'URL de l'API
   const meData = await callApiWithCookie("/api/users/me", "GET");
   if (!meData.ok) {
     if (meData.status === 401)
@@ -52,8 +61,9 @@ export default async function Page({
         ownerID={petData.data.owner.id}
         ownerUsername={petData.data.owner.username} >
       </PetCard>
-    <h2 className="font-display text-3xl font-bold pt-4">Galerie photo</h2>
-    <PhotoGallery petName={petData.data.name} petId={petData.data.id} isOwner={isOwner} />
+    <h2 className="font-display text-3xl font-bold pt-4">{t('photoGallery')}</h2>
+    <PhotoGallery photos={photos} petName={petData.data?.name} isOwner={petData.data?.isOwner} />
+    {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
     </main>
   );
 }

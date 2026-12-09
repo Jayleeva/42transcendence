@@ -7,10 +7,14 @@ import type { Request, Response } from 'express';
 import { SessionGuard } from './guards/session.guard';
 import { CurrentUserId } from './decorators/current-user-id.decorator';
 import { randomBytes } from 'node:crypto';
+import { RealtimeGateway } from '../realtime/realtime.gateway';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    private readonly authService: AuthService,
+    private readonly realtimeGateway: RealtimeGateway,
+  ) {}
   // Handles account registration requests.
   @Post('register')
   register(@Body() registerDto: RegisterDto) {
@@ -18,23 +22,15 @@ export class AuthController {
   }
 
   @Get('42')
-  async loginWith42(
-    @Req() req: Request,
-    @Res() res: Response,
-  ) {
+  async loginWith42(@Req() req: Request, @Res() res: Response) {
     return this.start42OAuth(req, res, 'login');
   }
 
-
   @Get('42/link')
   @UseGuards(SessionGuard)
-  async linkWith42(
-    @Req() req: Request,
-    @Res() res: Response,
-  ) {
+  async linkWith42(@Req() req: Request, @Res() res: Response) {
     return this.start42OAuth(req, res, 'link');
   }
-
 
   @Get('42/callback')
   async callback42(
@@ -82,11 +78,14 @@ export class AuthController {
     if (oauthError) {
       throw new UnauthorizedException({
         statusCode: 401,
-        errors: [{
-          code: oauthError === 'access_denied'
-            ? 'OAUTH_ACCESS_DENIED'
-            : 'OAUTH_PROVIDER_ERROR',
-        }],
+        errors: [
+          {
+            code:
+              oauthError === 'access_denied'
+                ? 'OAUTH_ACCESS_DENIED'
+                : 'OAUTH_PROVIDER_ERROR',
+          },
+        ],
       });
     }
 
@@ -115,7 +114,10 @@ export class AuthController {
     }
 
     // Exchange the code and retrieve the 42 identity.
-    const accessToken = await this.authService.exchange42Code(code, redirectUri);
+    const accessToken = await this.authService.exchange42Code(
+      code,
+      redirectUri,
+    );
     const profile = await this.authService.get42Profile(accessToken);
 
     const existingUser = await this.authService.find42User(
@@ -123,8 +125,8 @@ export class AuthController {
     );
 
     if (mode === 'login') {
-      const user = existingUser
-        ?? await this.authService.create42User(profile);
+      const user =
+        existingUser ?? (await this.authService.create42User(profile));
 
       // Regenerate the session to prevent session fixation.
       await new Promise<void>((resolve, reject) => {
@@ -165,14 +167,10 @@ export class AuthController {
     }
 
     // Link 42 without changing the existing password or session.
-    await this.authService.link42User(
-      linkUserId,
-      profile.providerAccountId,
-    );
+    await this.authService.link42User(linkUserId, profile.providerAccountId);
 
     return res.redirect(303, '/profile-student');
   }
-
 
   private async start42OAuth(
     req: Request,
@@ -232,10 +230,7 @@ export class AuthController {
   // Handle login requests and create an authenticated session.
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  async login(
-    @Body() loginDto: LoginDto,
-    @Req() req: Request,
-  ) {
+  async login(@Body() loginDto: LoginDto, @Req() req: Request) {
     // Validate credentials and retrieve the authenticated user's ID.
     const { userId } = await this.authService.login(loginDto);
 
@@ -279,10 +274,10 @@ export class AuthController {
   // Destroy the current session and clear its cookie.
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
-  async logout(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ) {
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    // Retrieve the session ID before destroying the session.
+    const sessionId = req.sessionID;
+
     // Destroy the server-side session.
     await new Promise<void>((resolve, reject) => {
       req.session.destroy((err) => {
@@ -293,6 +288,9 @@ export class AuthController {
         resolve();
       });
     });
+
+    // Disconnect all sockets associated with this session.
+    this.realtimeGateway.disconnectSession(sessionId);
 
     // Remove the session cookie from the browser.
     res.clearCookie('transcendence.sid', {
