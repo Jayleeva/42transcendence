@@ -6,6 +6,8 @@ import UserMenu from '@/components/layout/UserMenu';
 import SearchModal from "@/components/ui/SearchModal";
 import NotifModal from "../ui/NotifModal";
 import CreatePostModal from "../ui/CreatePostModal";
+import { redirect } from "next/navigation";
+import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 
 // tableau pour creer les boutons
 // url de dest, texte descrip, l'icone ( importé de lucide-react )
@@ -15,7 +17,12 @@ const links = [
   { href: '/messages', label: 'Messages', Icon: Mail },
 ];
 
-export default function Navbar() {
+export default async function Navbar() {
+  const meData = await callApiWithCookie("/api/users/me" , "GET");
+  if (!meData.ok) {
+    if (meData.status === 401)
+      redirect('/login');
+  }
   return (
     <nav className="flex items-center justify-center gap-10 bg-brand px-6 py-3 text-white ">
       {links.map(({ href, label, Icon }) => (
@@ -23,7 +30,7 @@ export default function Navbar() {
           <Icon size={32} />
         </Link>
       ))}
-    <CreatePostModal />
+    <CreatePostModal author={meData.data}/>
     <NotifModal />
     <SearchModal />
     <UserMenu />

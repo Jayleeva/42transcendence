@@ -19,7 +19,11 @@ export type UserSummary = {
   username: string;
   firstname?: string;
   lastname?: string;
+  birthDate?: string;
   avatar: string | null;
+  bio?: string;
+  createdAt?: string;
+  email?: string;
 }
 
 export type FriendRequest = {

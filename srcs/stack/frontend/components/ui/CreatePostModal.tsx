@@ -11,29 +11,16 @@ import router from 'next/router';
 import { UserSummary } from './NotifModal';
 
 // code en dur ici pour test 
-const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
+//const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 
-export default function CreatePostModal() {
+export default function CreatePostModal({author} : {author: UserSummary}) {
   const formRef = useRef<HTMLFormElement>(null);
 
-  const [author, setAuthor] = useState(null);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    const getAuthor = async () => {
-    const meData = await callApiWithCookie("/api/users/me" , "GET");
-    if (!meData.ok) {
-      if (meData.status === 401)
-        router.push('/login');
-    }
-    setAuthor(meData.data);
-  }; getAuthor;});
-
-  //const author = FAKE_AUTHOR;
 
   const clearPhoto = () => {
     if (preview) URL.revokeObjectURL(preview);
@@ -88,7 +75,7 @@ export default function CreatePostModal() {
       <Modal open={open} onClose={handleClose} title="Créer un post">
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Avatar size="sm" src={author.avatarUrl} alt={author.username}>
+            <Avatar size="sm" src={author.avatar} alt={author.username}>
               {author.username.charAt(0).toUpperCase()}
             </Avatar>
             <span className="truncate font-medium">{author.username}</span>
