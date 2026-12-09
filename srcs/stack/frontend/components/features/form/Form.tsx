@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import Input from "../../ui/Input";
 import Button from '@/components/ui/Button';

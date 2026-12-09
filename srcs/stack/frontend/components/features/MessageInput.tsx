@@ -1,5 +1,5 @@
 // la ou on tape le gtexte pour envoyer les mess 
-"use client"
+'use client';
 
 import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";

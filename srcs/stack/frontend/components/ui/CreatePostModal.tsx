@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, CirclePlus, X } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
@@ -8,26 +8,32 @@ import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import router from 'next/router';
+import { UserSummary } from './NotifModal';
 
 // code en dur ici pour test 
 const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 
-export default async function CreatePostModal() {
+export default function CreatePostModal() {
   const formRef = useRef<HTMLFormElement>(null);
 
+  const [author, setAuthor] = useState(null);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  /*const meData = await callApiWithCookie("/api/users/me" , "GET");
-  if (!meData.ok) {
-    if (meData.status === 401)
-      router.push('/login');
-  }
-  const author = meData.data;*/
-  const author = FAKE_AUTHOR;
+  useEffect(() => {
+    const getAuthor = async () => {
+    const meData = await callApiWithCookie("/api/users/me" , "GET");
+    if (!meData.ok) {
+      if (meData.status === 401)
+        router.push('/login');
+    }
+    setAuthor(meData.data);
+  }; getAuthor;});
+
+  //const author = FAKE_AUTHOR;
 
   const clearPhoto = () => {
     if (preview) URL.revokeObjectURL(preview);

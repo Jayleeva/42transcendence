@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";

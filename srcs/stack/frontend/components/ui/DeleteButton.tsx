@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
