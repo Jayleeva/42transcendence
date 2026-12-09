@@ -6,12 +6,12 @@ import { CircleUserRound } from 'lucide-react';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
-import { useRouter } from 'next/router';
+//import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 
 
 export default function UserMenu() {
-  const router = useRouter();
+  //const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 

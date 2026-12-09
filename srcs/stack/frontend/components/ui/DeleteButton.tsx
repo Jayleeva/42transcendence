@@ -4,7 +4,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
 import { pathToFileURL } from "url";
 import NotFound from "@/app/not-found";
-import { useRouter } from "next/router";
+//import { useRouter } from "next/router";
 import { redirect } from "next/navigation";
 
 
@@ -15,7 +15,7 @@ interface DeleteProps {
 
 
 export default async function DeleteButton( {endpoint, url } : DeleteProps) {
-  const router = useRouter();
+  //const router = useRouter();
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const response = await callApiWithCookie(endpoint, 'DELETE');

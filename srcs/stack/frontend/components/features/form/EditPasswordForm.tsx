@@ -7,11 +7,11 @@ import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
 import { redirect } from "next/navigation";
-import { useRouter } from "next/router";
+//import { useRouter } from "next/router";
 
 
 export default function EditPasswordForm(){
-    const router = useRouter();
+    //const router = useRouter();
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 

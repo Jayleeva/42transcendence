@@ -6,10 +6,10 @@ import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
 import { redirect } from "next/navigation";
-import { useRouter } from "next/router";
+//import { useRouter } from "next/router";
 
 export default function MessageInput( {convId}: {convId: string}) {
-  const router = useRouter();
+  //const router = useRouter();
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;

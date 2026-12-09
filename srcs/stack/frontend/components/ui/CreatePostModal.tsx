@@ -7,7 +7,7 @@ import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect, useRouter } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { UserSummary } from './NotifModal';
 import BadRequest from '@/app/bad-request';
 
@@ -15,7 +15,7 @@ import BadRequest from '@/app/bad-request';
 //const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 
 export default function CreatePostModal({author} : {author: UserSummary}) {
-  const router = useRouter();
+  //const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [open, setOpen] = useState(false);

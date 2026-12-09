@@ -7,7 +7,7 @@ import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
 import { redirect } from "next/navigation";
-import { useRouter } from "next/router";
+//import { useRouter } from "next/router";
 
 
 type ButtonProps = {
@@ -28,7 +28,7 @@ interface FormProps {
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        const router = useRouter();
+        //const router = useRouter();
 
         event.preventDefault(); // empeche le reload
 

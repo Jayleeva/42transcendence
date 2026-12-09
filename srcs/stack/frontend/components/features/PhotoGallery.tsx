@@ -9,7 +9,7 @@ import MiniButton from '@/components/ui/MiniButton';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
-import { useRouter } from 'next/router';
+//import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 
 
@@ -30,7 +30,7 @@ type PhotoGalleryProps = {
 };
 
 export default function PhotoGallery({ petName, petId, isOwner, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
-    const router = useRouter();  
+    //const router = useRouter();  
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
