@@ -17,8 +17,8 @@ export default function PostContent({ post }: { post: Post }) {
             alt={post.content?.slice(0, 80) || 'Photo du post'}
             fill
             unoptimized
-            sizes="(min-width: 1024px) 800px, 100vw"
-            className="object-contain"
+            sizes="(max-width: 640px) 100vw, 576px"
+            className="mx-auto h-auto max-h-[600px] w-full object-contain"
           />
         </div>
       )}
