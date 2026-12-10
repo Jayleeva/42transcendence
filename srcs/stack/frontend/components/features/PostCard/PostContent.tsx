@@ -15,7 +15,8 @@ export default function PostContent({ post }: { post: Post }) {
           <Image
             src={post.image}
             alt={post.content?.slice(0, 80) || 'Photo du post'}
-            fill
+            width={0}
+            height={0}
             unoptimized
             sizes="(max-width: 640px) 100vw, 576px"
             className="mx-auto h-auto max-h-[600px] w-full object-contain"
