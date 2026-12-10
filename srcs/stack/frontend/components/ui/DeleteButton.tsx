@@ -4,6 +4,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
 import { redirect } from "next/navigation";
 import { pathToFileURL } from "url";
+import { useTranslations } from 'next-intl';
 import NotFound from "@/app/not-found";
 
 interface DeleteProps {
@@ -11,8 +12,9 @@ interface DeleteProps {
   url: string;
 }
 
-
 export default async function DeleteButton( {endpoint, url } : DeleteProps) {
+  const t = useTranslations('Components.Ui.DeleteButton');
+
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const response = await callApiWithCookie(endpoint, 'DELETE');
@@ -35,7 +37,7 @@ export default async function DeleteButton( {endpoint, url } : DeleteProps) {
   }
     return (
         <div>
-            <MiniButton onClick={handleDelete} type="button" variant="primary">Supprimer</MiniButton>
+             <MiniButton onClick={handleDelete} type="button" variant="primary">{t('delete')}</MiniButton>
         </div>
     )
 };

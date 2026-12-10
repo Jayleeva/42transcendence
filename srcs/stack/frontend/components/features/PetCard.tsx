@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Avatar from '@/components/ui/Avatar';
-import { getPetTypeLabel } from '@/lib/petTypes';
+import { useLocale, useTranslations } from 'next-intl';
 
 type PetCardProps = {
   id: string | number;
@@ -11,9 +11,9 @@ type PetCardProps = {
   birthDate?: string | null;
   avatarUrl?: string | null;
   bio?: string | null;
-  isOwner?: boolean;
-  ownerID?: string | null;
-  ownerUsername?: string | null;
+  isOwner: boolean;
+  ownerID: string | null;
+  ownerUsername: string | null;
 };
 
 export default function PetCard({
@@ -23,13 +23,25 @@ export default function PetCard({
   birthDate,
   avatarUrl,
   bio,
-  isOwner = true,
+  isOwner,
   ownerID,
   ownerUsername,
 }: PetCardProps) {
-  const typeLabel = getPetTypeLabel(type);
-  const date = birthDate?.split('T')[0];
+  const t = useTranslations('Components.Features.PetCard');
+  const tPetTypes = useTranslations('Lib.PetTypes');
+  const locale = useLocale();
+
+  const typeLabel = tPetTypes.has(type) ? tPetTypes(type) : type;
+  const date = birthDate
+    ? new Date(birthDate.split('T')[0]).toLocaleDateString(locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : null;
   const ownerProfileLink = `/users/${ownerID}`;
+  console.log("isOwner = ", isOwner);
   return (
  <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
   <div className="w-1/4 flex justify-center shrink-0">
@@ -38,10 +50,10 @@ export default function PetCard({
 
       <div className="flex flex-1 flex-col gap-2 text-sm text-slate-600">
         <p className="font-semibold text-black">{typeLabel}</p>
-        {race && <p><span className="font-bold text-black">Race :</span> {race}</p>}
-        {birthDate && <p><span className="font-bold text-black">Date de naissance :</span> {date}</p>}
-        {bio && <p><span className="font-bold text-black">Bio :</span> {bio}</p>}
-        {ownerID && <p><span className="font-bold text-black">Profil du propriétaire : </span>
+        {race && <p><span className="font-bold text-black">{t('race')}</span> {race}</p>}
+        {birthDate && <p><span className="font-bold text-black">{t('birthDate')}</span> {date}</p>}
+        {bio && <p><span className="font-bold text-black">{t('bio')}</span> {bio}</p>}
+        {ownerID && <p><span className="font-bold text-black">{t('ownerProfile')} </span>
           <Link href={ownerProfileLink} className="underline">
             {ownerUsername}
           </Link>
@@ -50,7 +62,7 @@ export default function PetCard({
           <Link
             href={`/pet/${id}/edit`}
             className="w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white mt-2">
-            Modifier le profil
+            {t('editProfile')}
           </Link>
         )}
       </div>

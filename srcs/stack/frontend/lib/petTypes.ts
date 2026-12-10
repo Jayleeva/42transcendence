@@ -4,7 +4,7 @@ export const petTypes = [
   { value: 'BUNNY', label: 'Lapin' },
   { value: 'BIRD', label: 'Oiseau' },
   { value: 'HAMSTER', label: 'Hamster' },
-  { value: 'GINEAPIG', label: 'Cochon d’Inde' },
+  { value: 'GUINEAPIG', label: 'Cochon d’Inde' },
   { value: 'MOUSE', label: 'Souris' },
   { value: 'RAT', label: 'Rat' },
   { value: 'FISH', label: 'Poisson' },

@@ -1,9 +1,9 @@
-  export const loginFormInputs = [
+  export const loginFormInputs = (t: (key: string) => string) => [
     {
       id:"email",
       name:"email",
       type:"email",
-      label:"Email",
+      label:t('email'),
       disabled:false,
       as:'input',
     },
@@ -11,16 +11,17 @@
       id:"password",
       name:"password",
       type:"password",
-      label:"Mot de passe",
+      label:t('password'),
       disabled:false,
       as:'input',
     }
   ];
-  export const loginFormConf =
-    {
+  export const loginFormConf = (t: (key: string) => string) =>
+    ({
     type:"submit",
     variant:"outline",
-    name:"Se connecter",
+    name:t('login'),
     call:"POST",
     endpoint:"/api/auth/login",
-  } as const;
+    redirect:"/feed"
+  } as const);

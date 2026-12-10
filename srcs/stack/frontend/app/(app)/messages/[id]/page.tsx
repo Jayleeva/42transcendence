@@ -1,0 +1,76 @@
+// la page de conversation entre 2 users
+
+import Avatar from '@/components/ui/Avatar';
+import ChatBubble from '@/components/features/ChatBubble';
+import MessageInput from '@/components/features/MessageInput';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
+import BadRequest from '@/app/bad-request';
+import NotFound from '@/app/not-found';
+import { MdFormatListNumbered } from 'react-icons/md';
+import { formatTime } from '@/utils/functions/formatTime';
+
+export const metadata={
+    title:'Messagerie',
+};
+
+export default async function Page({
+  params,
+  }: {
+  params: Promise<{ 'id': string }>;
+  }) {
+  const { 'id': convId } = await params;
+
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
+  const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
+  if (!meData.ok || !convData.ok || !messagesData.ok) {
+    if (meData.status === 401 || convData.status === 401 || messagesData.status === 401)
+      redirect('/login');
+    if (convData.status === 404 || messagesData.status === 404)
+      return (NotFound());
+    if (convData.status === 400 || messagesData.status === 400)
+      return (BadRequest());
+    // if 403
+  }
+
+  const myId = meData.data.id;
+  const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
+  let msgs = messagesData.data.messages;
+  let cursor = messagesData;
+  console.log("cursor.data = ", cursor.data);
+
+  while (cursor.data.hasMore) {
+    cursor = await callApiWithCookie(`/api/conversations/${convId}/messages?cursor=${messagesData.data.nextCursor}`, "GET");
+    if (!cursor.ok) {
+      if (cursor.status === 401)
+        redirect('/login');
+      if (cursor.status === 404)
+        return (NotFound());
+      if (cursor.status === 400)
+        return (BadRequest());
+      // if 403
+    }
+    const last50Msgs = cursor.data.messages;
+    console.log ("last 50 msgs = ", last50Msgs);
+    msgs = last50Msgs.concat(msgs);
+  };
+
+ // trouver le moyen de centrer le scroll sur le dernier message (non lu?)
+  return (
+    <>
+      <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
+        <Avatar size="sm" src={other.avatar} alt={other.username}/>
+        <h1 className="font-semibold text-brand">{other.username}</h1>
+      </header>
+
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
+        {msgs.map((m: any) => (
+          <ChatBubble message={m.content} time={formatTime(m.time)} isOwn={m.sender === myId ? true : false} />
+        ))}
+      </div>
+
+      <MessageInput convId={convId} />
+    </>
+  );
+}

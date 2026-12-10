@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronUp } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 
 const languages = [
@@ -48,13 +48,14 @@ export default function LanguageMenu() {
   }, [open]);
 
   const itemClass = 'block w-full px-5 py-2 text-left text-sm hover:bg-brand/10';
+  const t = useTranslations('Components.Layout.LanguageMenu');
 
   return (
     <div ref={ref} className="relative flex">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label="Choix de la langue"
+        aria-label={t('chooseLanguage')}
         aria-expanded={open}
         className="flex cursor-pointer items-center gap-1 hover:underline"
       >
@@ -80,12 +81,3 @@ export default function LanguageMenu() {
     </div>
   );
 }
-
-{/* 
-  Quand on fera le modul trad :
-    librairie next-intl ?
-    Avoir un fichier de textes pour chaque langue
-    utiliser l'array languqge ? 
-    A voir comment on fait ca 
-  
-*/}

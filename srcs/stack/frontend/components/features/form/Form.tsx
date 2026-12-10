@@ -7,6 +7,7 @@ import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
 import { redirect } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 type ButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -26,6 +27,8 @@ interface FormProps {
 
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
+    const t = useTranslations('Components.Features.Form.Form');
+    
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 

@@ -6,10 +6,12 @@ import { Search } from 'lucide-react';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 
 // 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
+  const t = useTranslations('Components.Ui.SearchModal');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);
@@ -39,9 +41,10 @@ export default function SearchModal() {
     startTransition(async () => {
       try {
         const data = await callApiWithCookie('/api/users', 'GET');
-
-        if (data.status === 401)
-            redirect('/login');
+        if (!data.ok) {
+          if (data.status === 401)
+              redirect('/login');
+        }
         // 3. On vérifie que "data" est bien un tableau avant de faire .filter()
         if (Array.isArray(data.data)) {
           const filtered = data.data.filter((r: any) =>
@@ -85,12 +88,12 @@ export default function SearchModal() {
           <SearchBar
             value={query}
             onChange={handleSearch}
-            placeholder="Rechercher un utilisateur..."
+            placeholder={t('searchUser')}
             aria-label="Rechercher un utilisateur"
           />
 
           {isPending && (
-            <p className="mt-2 px-3 text-sm text-slate-500">Chargement...</p>
+            <p className="mt-2 px-3 text-sm text-slate-500">{t('loading')}</p>
           )}
 
           {search && !isPending && (
@@ -98,7 +101,7 @@ export default function SearchModal() {
               {results.length > 0 ? (
                 results.map((r) => {
                   // 4. Adaptation aux vraies propriétés renvoyées par /api/users
-                  const displayName = r.username || 'Utilisateur';
+                  const displayName = r.username || t('user');
                   const userHref = r.href || `/users/${r.id}`;
 
                   return (
@@ -115,7 +118,7 @@ export default function SearchModal() {
                           {displayName}
                         </span>
                         <span className="shrink-0 text-xs text-slate-500">
-                          {r.kind === 'pet' ? 'Animal' : 'Utilisateur'}
+                          {r.kind === 'pet' ? t('pet') : t('user')}
                         </span>
                       </Link>
                     </li>
@@ -123,7 +126,7 @@ export default function SearchModal() {
                 })
               ) : (
                 <li className="px-3 py-2 text-sm text-slate-500">
-                  Aucun résultat
+                  {t('noResults')}
                 </li>
               )}
             </ul>

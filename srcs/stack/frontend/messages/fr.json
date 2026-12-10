@@ -2,36 +2,66 @@
     "App": {
         "(App)": {
             "Feed": {
-                "Page": {}
+                "Page": {
+                    "title": "Fil d’actualité"
+                }
             },
 
             "Messages": {
-                "Layout": {},
-                "Page": {}
+                "[Stud-Id]": {
+                    "Page": {
+                        "metadataTitle": "Messagerie"
+                    }
+                },
+                "Layout": {
+                    "searchUser": "Rechercher quelqu’un..."
+                },
+                "Page": {
+                    "metadataTitle": "Messagerie",
+                    "selectUser": "Sélectionnez un utilisateur pour commencer une conversation"
+                }
             },
 
             "Pet": {
                 "[Id]": {
                     "Edit": {
-                        "Page": {}
+                        "Page": {
+                            "title": "Modifier un animal"
+                        }
                     },
-                    "Page": {}
+                    "Page": {
+                        "title": "Profil",
+                        "photoGallery": "Galerie photo"
+                    }
                 },
                 "Create": {
-                    "Page": {}
+                    "Page": {
+                        "metadataTitle": "Créer un animal",
+                        "title": "Ajouter un animal"
+                    }
                 }
             },
 
-            "Profile-student": {
+            "ProfileStudent": {
                 "Settings": {
-                    "Page": {}
+                    "Page": {
+                        "metadataTitle": "Paramètres",
+                        "title": "Modifier le profil",
+                        "changePassword": "Changer de mot de passe"
+                    }
                 },
-                "Page": {}
+                "Page": {
+                    "title": "Profil",
+                    "pets": "Animaux",
+                    "latestPosts": "Derniers posts"
+                }
             },
 
             "Users": {
                 "[Id]": {
-                    "Page": {}
+                    "Page": {
+                        "title": "Profil"
+                    }
                 }
             }
         },
@@ -47,11 +77,14 @@
         },
 
         "Login": {
-            "Page": {}
-        },
-
-        "Notifications": {
-            "Page": {}
+            "Page": {
+                "metadataTitle": "Se connecter",
+                "title": "Connectez-vous",
+                "loginWith42": "Se connecter avec votre login 42",
+                "or": "ou",
+                "noAccount": "Pas de compte ?",
+                "createAccount": "Créez-en un ici"
+            }
         },
 
         "Privacy": {
@@ -189,7 +222,11 @@
         },
 
         "Register": {
-            "Page": {}
+            "Page": {
+                "metadataTitle": "Créer un compte",
+                "title": "Créez un compte",
+                "alreadyHaveAccount": "J'ai déjà un compte"
+            }
         },
 
         "Team": {
@@ -379,18 +416,58 @@
             }
         },
 
-        "Layout": {},
-        "Not-found": {},
-        "Page": {}
-
+        "Layout": {
+            "description": "Le réseau social des animaux de compagnie des étudiants de 42"
+        },
+        "NotFound": {
+            "title": "La page que vous cherchez n’existe pas...",
+            "description": "Vérifiez l’URL ou retournez à la page <link>d’accueil</link>."
+        },
+        "Page": {
+            "description": "<bold>Lauzanimo</bold> est un réseau social de présentation des animaux de compagnie des étudiants de l’école 42.",
+            "invitation": "Connectez-vous pour partager vos animaux de compagnie et découvrir ceux des autres étudiants !",
+            "title": "Connectez-vous ou créez un compte",
+            "loginWith42": "Se connecter avec votre login 42",
+            "or": "ou",
+            "noAccount": "Pas de compte ?",
+            "createAccount": "Créez-en un ici"
+        }
     },
 
     "Components": {
         "Features": {
             "Form": {
-                "EditPasswordForm": {},
-                "Form": {},
-                "PrefilledForm": {}
+                "EditPasswordForm": {
+                    "success": "Action confirmée !",
+                    "error": "Erreur",
+                    "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe."
+                },
+                "Form": {
+                    "success": "Action confirmée !"
+                },
+                "PrefilledForm": {
+                    "success": "Action confirmée !",
+                    "profilePhoto": "Photo de profil",
+                    "addOrEdit": "Ajouter / modifier",
+                    "confirmDelete": "Supprimer ?",
+                    "delete": "Supprimer",
+                    "bio": "Bio",
+                    "generalInformation": "Informations générales",
+                    "editProfilePhoto": "Modifier la photo de profil",
+                    "chooseFile": "Choisir un fichier",
+                    "noFileChosen": "Aucun fichier choisi",
+                    "applyPhoto": "Appliquer la photo"
+                }
+            },
+
+            "PostCard": {
+                "CommentSection": {
+                    "noComments": "Aucun commentaire pour le moment.",
+                    "writeComment": "Écrire un commentaire..."
+                },
+                "PostActions": {
+                    "commentCount": "{count, plural, one {# commentaire} other {# commentaires}}"
+                }
             },
 
             "AddPetCard": {
@@ -420,14 +497,23 @@
                 "photoPreview": "Aperçu de la photo sélectionnée",
                 "chooseFile": "Choisir un fichier",
                 "noFileChosen": "Aucun fichier choisi",
-                "add": "Ajouter"
+                "add": "Ajouter",
+                "like": "J'aime",
+                "confirmDelete": "Supprimer ?",
+                "deletePhoto": "Supprimer la photo"
             },
 
-             "StudentCard": {
+            "StudentCard": {
                 "editProfile": "Modifier le profil",
                 "addFriend": "Ajouter en ami",
                 "sendMessage": "Envoyer un message",
-                "friendCount": "{count, plural, one {# ami} other {# amis}}"
+                "friendCount": "{count, plural, one {# ami} other {# amis}}",
+                "manageFriendRequest": "Gerer la demande d'ami",
+                "removeFriend": "Retirer des amis",
+                "friendRequestSent": "Demande d'ami envoyée!",
+                "friendRequestCancelled": "Demande d'ami annulée!",
+                "friendRemoved": "Retiré des amis!",
+                "error": "Erreur"
             }
         },
 
@@ -438,18 +524,13 @@
                 "team": "Équipe",
                 "contact": "Contact"
             },
-
             "LanguageMenu": {
                 "chooseLanguage": "Choix de la langue"
             },
-
             "Navbar": {
                 "home": "Accueil",
-                "messages": "Messages",
-                "notifications": "Notifications",
-                "createPost": "Créer un post"
+                "messages": "Messages"
             },
-
             "UserMenu": {
                 "accountMenu": "Menu du compte",
                 "myProfile": "Mon profil",
@@ -459,12 +540,47 @@
         },
 
         "Ui": {
-            "Avatar": {},
-            "BackButton": {},
-            "DeleteButton": {},
-            "MiniButton": {},
-            "Modal": {},
-            "SearchModal": {}
+            "BackButton": {
+                "back": "Retour"
+            },
+            "CreatePostModal": {
+                "title": "Créer un post",
+                "placeholder": "Ecrivez quelque chose...",
+                "changePhoto": "Changer la photo",
+                "addPhoto": "Ajouter une photo",
+                "publishing": "Publication...",
+                "publish": "Publier"
+            },
+            "DatePicker": {
+                "clear": "Effacer",
+                "today": "Aujourd'hui",
+                "selectDate": "Sélectionnez une date"
+            },
+            "DeleteButton": {
+                    "success": "Action confirmée !",
+                    "delete": "Supprimer"
+            },
+            "FriendsModal": {
+                "title": "Mes amis",
+                "searchFriend": "Rechercher un ami...",
+                "confirmDelete": "Supprimer ?",
+                "noResults": "Aucun résultat"
+            },
+            "NotifModal": {
+                "notifications": "Notifications",
+                "pendingRequests": "Demandes en attente",
+                "noNotifications": "Aucune notification.",
+                "noPendingRequests": "Aucune demande en attente.",
+                "accept": "Accepter",
+                "refuse": "Refuser"
+            },
+            "SearchModal": {
+                "searchUser": "Rechercher un utilisateur...",
+                "loading": "Chargement...",
+                "user": "Utilisateur",
+                "pet": "Animal",
+                "noResults": "Aucun résultat"
+            }
         }
     },
 
@@ -475,7 +591,7 @@
             "BUNNY": "Lapin",
             "BIRD": "Oiseau",
             "HAMSTER": "Hamster",
-            "GINEAPIG": "Cochon d’Inde",
+            "GUINEAPIG": "Cochon d’Inde",
             "MOUSE": "Souris",
             "RAT": "Rat",
             "FISH": "Poisson",
@@ -488,11 +604,47 @@
 
     "Utils": {
         "Types": {
-            "BasicProfileForm": {},
-            "DetailedProfileForm": {},
-            "EditPasswordForm": {},
-            "LoginForm": {},
-            "PetForm": {}
+            "BasicProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "password": "Mot de passe",
+                "register": "S'enregistrer"
+            },
+            "DetailedProfileForm": {
+                "firstname": "Prénom",
+                "lastname": "Nom",
+                "username": "Pseudo",
+                "birthDate": "Date de naissance",
+                "email": "Email",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de vous...",
+                "saveChanges": "Valider les modifications"
+            },
+            "EditPasswordForm": {
+                "currentPassword": "Ancien mot de passe",
+                "newPassword": "Nouveau mot de passe",
+                "confPassword": "Confirmer le nouveau mot de passe",
+                "saveChanges": "Valider les modifications"
+            },
+            "LoginForm": {
+                "email": "Email",
+                "password": "Mot de passe",
+                "login": "Se connecter"
+            },
+            "PetForm": {
+                "name": "Nom",
+                "species": "Espèce",
+                "speciesPlaceholder": "Sélectionnez une espèce",
+                "race": "Race",
+                "birthDate": "Date de naissance",
+                "bio": "Bio",
+                "bioPlaceholder": "Ecrivez quelque chose à propos de votre animal...",
+                "save": "Enregistrer",
+                "saveChanges": "Valider les modifications"
+            }
         }
     },
 

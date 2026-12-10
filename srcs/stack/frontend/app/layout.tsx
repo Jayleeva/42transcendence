@@ -6,15 +6,19 @@ import { dongle } from '@/lib/fonts';
 
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-export const metadata = {
-  title: {
-    default: 'Lauzanimo',
-    template: '%s | Lauzanimo',
-  },
-  description: 'Le réseau social des animaux de compagnie des étudiants de 42',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('App.Layout');
+
+  return {
+    title: {
+      default: 'Lauzanimo',
+      template: '%s | Lauzanimo',
+    },
+    description: t('description'),
+  };
+}
 
 export default async function RootLayout({
   children,

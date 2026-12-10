@@ -4,9 +4,9 @@ import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";
 import StudentCard from "@/components/features/StudentCard";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
-import { getImageUrl } from "@/utils/functions/getImageFullUrl";
-import { getNfriends } from "@/utils/functions/getNfriends";
+import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { redirect } from "next/navigation";
+import { getTranslations } from 'next-intl/server';
 import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 
 // penser a passer isOwner={false}
@@ -38,9 +38,13 @@ const MOCK_POSTS: Post[] = [
   },
 ];
 
-export const metadata={
-    title:'Profil',
-};
+export async function generateMetadata() {
+  const t = await getTranslations('App.(App).Users.[Id].Page');
+
+  return {
+    title: t('title'),
+  };
+}
 
 export default async function Page({
   params,
@@ -55,10 +59,12 @@ export default async function Page({
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
   console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
 
-  if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
-        redirect('/login');
-  if (userData.status === 404 || petsData.status === 404) {
-    return (NotFound());
+  if (!meData.ok || !userData.ok || !petsData.ok) {
+    if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
+          redirect('/login');
+    if (userData.status === 404 || petsData.status === 404) {
+      return (NotFound());
+    }
   }
 
   return (

@@ -339,6 +339,17 @@
                 "termsOfService": "Terms of Use",
                 "team": "Team",
                 "contact": "Contact"
+            },
+            "LanguageMenu": {
+                "chooseLanguage": "Choose language"
+            }
+        },
+
+        "Ui": {
+            "DatePicker": {
+                "clear": "Clear",
+                "today": "Today",
+                "selectDate": "Select a date"
             }
         }
     }

@@ -1,9 +1,9 @@
-  export const editPasswordFormFields = [
+  export const editPasswordFormFields = (t: (key: string) => string) => [
     {
       id:"currentPassword",
       name:"currentPassword",
       type:"password",
-      label:"Ancien mot de passe",
+      label:t('currentPassword'),
       disabled:false,
       as:'input',
     },
@@ -11,7 +11,7 @@
       id:"newPassword",
       name:"newPassword",
       type:"password",
-      label:"Nouveau mot de passe",
+      label:t('newPassword'),
       disabled:false,
       as:'input',
     },
@@ -19,7 +19,7 @@
       id:"confPassword",
       name:"confPassword",
       type:"password",
-      label:"Confirmer le nouveau mot de passe",
+      label:t('confPassword'),
       disabled:false,
       as:'input',
     }

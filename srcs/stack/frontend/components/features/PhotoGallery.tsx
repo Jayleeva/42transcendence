@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
-import { getImageFullUrl } from '@/utils/functions/getImageFullUrl';
+import { useTranslations } from 'next-intl';
+
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
@@ -15,7 +16,6 @@ import BadRequest from '@/app/bad-request';
 export type Photo = {
   id: string | number;
   src: string | undefined; 
-  image: string | undefined;
   createdAt: Date;
   likeCount?: number;     // nombre total de likes, vient du backend
   likedByMe?: boolean;  // si c'est deja like ou pas
@@ -24,12 +24,13 @@ export type Photo = {
 type PhotoGalleryProps = {
   petId: string;
   petName: string;
-  isOwner?: boolean;
+  isOwner: boolean;
   onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
   onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
 };
 
-export default function PhotoGallery({ petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+    const t = useTranslations('Components.Features.PhotoGallery');
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -41,15 +42,16 @@ export default function PhotoGallery({ petName, petId, isOwner = true, onDeleteP
     useEffect(() => {
     const getPhotoList = async () => {
       const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
-      
-      if (photosData.status === 404)
-        return (NotFound());
-      if (photosData.status === 400)
-        return (BadRequest());
+      if (!photosData.ok) {
+        if (photosData.status === 404)
+          return (NotFound());
+        if (photosData.status === 400)
+          return (BadRequest());
+      }
+
       const formattedPhotos = photosData.data.map((photo: any) => ({
       ...photo,
       src: photo.image,
-      image: getImageFullUrl(photo.image),
       }));
       console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
       setPhotoList(formattedPhotos);
@@ -92,7 +94,7 @@ export default function PhotoGallery({ petName, petId, isOwner = true, onDeleteP
             return (NotFound());
         }
         if (response.status === 400) {
-            return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+            return (BadRequest()); //  "file required" ? 
         }   
         //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
         if (response.status === 413) {
@@ -105,12 +107,10 @@ export default function PhotoGallery({ petName, petId, isOwner = true, onDeleteP
     const newPhoto: Photo = {
         id: response.data.id,
         src: response.data.image,
-        image: getImageFullUrl(response.data.image),
         createdAt: response.data.createdAt,
         likeCount: 0,
         likedByMe: false,
     };
-    console.log("full url image = ", newPhoto.image);
       
     setPhotoList((prev) => [...prev, newPhoto]);
     handleCloseUpload();
@@ -146,7 +146,7 @@ const handleDeleteClick = async () => {
       return (NotFound());
     }
     if (response.status === 400) {
-      return (BadRequest()); // remplacer par Bad request ? "file required" ? 
+      return (BadRequest()); //  "file required" ? 
     }   
     //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
   }
@@ -156,7 +156,7 @@ const handleDeleteClick = async () => {
 };
 
   // NOUVELLE VERSION POUR CONPTEUR DE LIKE
-  const handleToggleLike = () => {
+  const handleToggleLike = async () => {
     if (!selected) return;
 
     const { liked, count } = getLike(selected);
@@ -166,7 +166,18 @@ const handleDeleteClick = async () => {
       [selected.id]: { liked: !liked, count: count + (liked ? -1 : 1) },
     }));
 
-    onToggleLike?.(selected, !liked); // appel API here
+    const method = liked ? "DELETE" : "POST"; 
+    const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
+    if (!response.ok) {
+      if (response.status === 401)
+        redirect('/login');
+      if (response.status === 404) {
+        return (NotFound());
+      }
+      if (response.status === 400)
+        return (BadRequest());
+    }
+    onToggleLike?.(selected, !liked); 
   };
 
   const { liked: isSelectedLiked, count: likeCount } = selected
@@ -219,17 +230,18 @@ const handleDeleteClick = async () => {
         <Modal
           open={selected !== null}
           onClose={handleCloseSelected}
-          title={`Photo de ${petName}`}
+          title={t('photoTitle', { petName })}
           size="lg"
         >
           {selected && (
             <div className="flex flex-col gap-4">
               <div className="relative h-[60vh] w-full">
-                { selected.src && ( 
+                { selected.src && (
                 <Image
                   src={selected.src}
                   alt={`Photo de ${petName}`}
                   fill
+                  unoptimized
                   sizes="(min-width: 1024px) 800px, 100vw"
                   className="object-contain"
                 />
@@ -249,7 +261,7 @@ const handleDeleteClick = async () => {
                     }`}
                   >
                     <PawPrint className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`} />
-                    {!isSelectedLiked && <span>J'aime</span>}
+                    {!isSelectedLiked && <span>{t('like')}</span>}
                   </button>
 
                   <span className="text-sm text-slate-600" aria-label={`${likeCount} j'aime`}>
@@ -271,7 +283,7 @@ const handleDeleteClick = async () => {
                     }`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>{isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}</span>
+                    <span>{isConfirmingDelete ? t('confirmDelete') : t('deletePhoto')}</span>
                   </button>
                 )}
               </div>
@@ -280,7 +292,7 @@ const handleDeleteClick = async () => {
         </Modal>
 
         {/* upload d'une nouvelle photo */}
-        <Modal open={uploadOpen} onClose={handleCloseUpload} title="Ajouter une photo">
+        <Modal open={uploadOpen} onClose={handleCloseUpload} title={t('addPhoto')}>
             <form className="flex items-center flex-col gap-4" onSubmit={handleUploadSubmit}>
                 {/* Miniature affichée uniquement quand une image est choisie */}
                 {previewUrl && (
@@ -299,7 +311,7 @@ const handleDeleteClick = async () => {
                     htmlFor="photo-upload"
                     className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-50"
                 >
-                    Choisir un fichier
+                    {t('chooseFile')}
                 </label>
 
                 <input
@@ -314,13 +326,13 @@ const handleDeleteClick = async () => {
 
                 {/* truncate évite que les noms de fichiers très longs ne cassent la mise en page */}
                 <span className="truncate text-sm italic text-slate-500">
-                    {selectedFileName || 'Aucun fichier choisi'}
+                    {selectedFileName || t('noFileChosen')}
                 </span>
                 </div>
 
                 <div>
                 <MiniButton type="submit" variant="outline">
-                    Ajouter
+                    {t('add')}
                 </MiniButton>
                 </div>
             </form>

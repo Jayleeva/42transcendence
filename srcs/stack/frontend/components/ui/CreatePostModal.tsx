@@ -7,11 +7,13 @@ import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
+import { useTranslations } from 'next-intl';
 
 // code en dur ici pour test 
 const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 
 export default function CreatePostModal() {
+  const t = useTranslations('Components.Ui.CreatePostModal');
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -71,7 +73,7 @@ export default function CreatePostModal() {
         <CirclePlus size={32} />
       </button>
 
-      <Modal open={open} onClose={handleClose} title="Créer un post">
+      <Modal open={open} onClose={handleClose} title={t('title')}>
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <Avatar size="sm" src={FAKE_AUTHOR.avatarUrl} alt={FAKE_AUTHOR.username}>
@@ -84,7 +86,7 @@ export default function CreatePostModal() {
             name="text"
             lastValue={null}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Ecrivez quelque chose..."
+            placeholder={t('placeholder')}
             aria-label="Contenu du post"
           />
 
@@ -108,7 +110,7 @@ export default function CreatePostModal() {
 
           <label className="flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
             <ImagePlus size={18} />
-            {file ? 'Changer la photo' : 'Ajouter une photo'}
+            {file ? t('changePhoto') : t('addPhoto')}
             <input
               type="file"
               accept="image/*"
@@ -122,7 +124,7 @@ export default function CreatePostModal() {
             disabled={!canSubmit}
             className="disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isSubmitting ? 'Publication...' : 'Publier'}
+            {isSubmitting ? t('publishing') : t('publish')}
           </Button>
         </form>
       </Modal>

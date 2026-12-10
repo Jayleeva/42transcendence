@@ -5,11 +5,16 @@ import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
+import { useTranslations } from 'next-intl';
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
 import { redirect } from "next/navigation";
 
 export default function EditPasswordForm()
 {
+    const t = useTranslations('Components.Features.Form.EditPasswordForm');
+    const tForm = useTranslations('Utils.Types.EditPasswordForm');
+    const fields = editPasswordFormFields(tForm);
+
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 
@@ -34,21 +39,21 @@ export default function EditPasswordForm()
             }
         }
         else
-            alert("Confirmation doesn't match new password");
+            alert(t('passwordMismatch'));
     };
     return (
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
         <div className="flex flex-col gap-4">
-            {editPasswordFormFields.map((field:any) => (
+            {fields.map((field:any) => (
                 <div key={field.id}>
                 <Input id={field.id} name={field.name} type={field.type} label={field.label}/>
                 </div>
             ))}
         </div>
         <div className="flex flex-col items-start gap-4">
-        <MiniButton type="submit" variant="outline">
-            "Valider les modifications"
-        </MiniButton>
+            <MiniButton type="submit" variant="outline">
+                {tForm('saveChanges')}
+            </MiniButton>
         </div>
         </form>
     );
