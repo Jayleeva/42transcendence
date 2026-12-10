@@ -19,7 +19,7 @@ type FriendsModalProps = {
   isOnline?: boolean;
 };
 
-export default function FriendsModal({ open, onClose, friends, onRemove }: FriendsModalProps) {
+export default function FriendsModal({ open, onClose, friends, onRemove, isOnline }: FriendsModalProps) {
   const t = useTranslations('Components.Ui.FriendsModal');
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf

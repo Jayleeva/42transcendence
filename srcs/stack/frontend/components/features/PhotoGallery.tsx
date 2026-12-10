@@ -17,19 +17,19 @@ export type Photo = {
   id: string | number;
   src: string | undefined; 
   createdAt: Date;
-  likeCount?: number;     // nombre total de likes, vient du backend
-  likedByMe?: boolean;  // si c'est deja like ou pas
+  likeCount?: number;
+  likedByMe?: boolean;
 };
 
 type PhotoGalleryProps = {
   petId: string;
   petName: string;
   isOwner: boolean;
-  onDeletePhoto?: (photo: Photo) => void;  // attention back ici 
-  onToggleLike?: (photo: Photo, isLiked: boolean) => void; // attention back ici aussi 
+  onDeletePhoto?: (photo: Photo) => void;
+  onToggleLike?: (photo: Photo, isLiked: boolean) => void;
 };
 
-export default function PhotoGallery({petName, petId, isOwner = true, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
+export default function PhotoGallery({petName, petId, isOwner = false, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const t = useTranslations('Components.Features.PhotoGallery');
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
@@ -186,45 +186,63 @@ const handleDeleteClick = async () => {
 
 
   return (
-    <>
-    {/* 2 colonne sur mobile, 4 sur ecran*/}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {/* chaque photo est dans un bouton carre*/}
-        {photoList.map((photo, i) => {
-          if (!photo.src) return null;
-          return (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => setSelected(photo)}
-                aria-label={`Agrandir la photo ${i + 1}`}
-                className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
-              >
-              <Image
-                src={photo.src}
-                alt={`Photo ${i + 1} de ${petName}`}
-                fill
-                sizes="(min-width: 640px) 160px, 50vw"
-                className="object-cover"
-                unoptimized
-                loading="eager"
-              />
-              </button>
-          )}
-        )}
+  <>
+        {/* Si pas proprio et aucune photo */}
+        {!isOwner && photoList.length === 0 ? (
+          <p className="py-8 text-sm italic text-slate-500">
+            Pas de photos pour le moment
+          </p>
+        ) : (
 
-        {isOwner && photoList.length < 28 && (
-          <button
-            type="button"
-            onClick={() => setUploadOpen(true)}
-            aria-label="Ajouter une photo"
-            className="flex aspect-square cursor-pointer items-center justify-center rounded-lg bg-slate-200 text-slate-500 transition-colors hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-brand"
-          >
-            <Plus size={32} aria-hidden="true" />
-          </button>
-        )}
-      </div>
+          <>
+            {/* 2 colonnes sur mobile, 4 sur écran */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 
+              {/* Chaque photo est dans un bouton carré */}
+              {photoList.map((photo, i) => {
+                if (!photo.src) return null;
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setSelected(photo)}
+                    aria-label={`Agrandir la photo ${i + 1}`}
+                    className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={`Photo ${i + 1} de ${petName}`}
+                      fill
+                      sizes="(min-width: 640px) 160px, 50vw"
+                      className="object-cover"
+                      unoptimized
+                      loading="eager"
+                    />
+                  </button>
+                );
+              })}
+
+              {/* Bouton de add pic pour proprio JUSQUA 28 pic */}
+              {isOwner && photoList.length < 28 && (
+                <button
+                  type="button"
+                  onClick={() => setUploadOpen(true)}
+                  aria-label="Ajouter une photo"
+                  className="flex aspect-square cursor-pointer items-center justify-center rounded-lg bg-slate-200 text-slate-500 transition-colors hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  <Plus size={32} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            {/* Mess pour proprio si limite atteinte*/}
+            {isOwner && photoList.length >= 28 && (
+              <p className="mt-3 text-center text-xs font-medium text-slate-500">
+                Maximum de photos atteint
+              </p>
+            )}
+          </>
+        )}
 
         {/* photo agrandie */}
         <Modal

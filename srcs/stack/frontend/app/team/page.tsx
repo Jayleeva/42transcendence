@@ -2,6 +2,7 @@
 import {useTranslations} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
 import BackButton from '@/components/ui/BackButton';
+import Image from 'next/image';
 
 export async function generateMetadata() {
   const t = await getTranslations('App.Team.Page');
@@ -21,8 +22,18 @@ export default function Page() {
         {t('title')}
       </h1>
 
-      <br />
-      {/* Ajout d'une image ici potentiellement*/}
+      <div className="flex justify-center">
+        <h2>
+          <Image
+            src="/logo.webp"
+            alt="Lauzanimo"
+            width={130}
+            height={130}
+            priority
+            className="h-auto w-[130px] md:w-[130px] mb-2"
+          />
+        </h2>
+      </div>
       <br />
 
       <div className="text-center text-lg"> 

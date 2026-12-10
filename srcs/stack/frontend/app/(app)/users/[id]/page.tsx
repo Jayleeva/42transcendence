@@ -13,30 +13,30 @@ import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 // comme ca la card addpet apparait pas 
 
 // a supprimer apres, juste pour le visu de la page
-const MOCK_POSTS: Post[] = [
-  {
-    id: 1,
-    author: { username: "Marjo" },
-    createdAt: "2026-11-20",
-    text: "Texte seul, sans image.",
-    likes: 3,
-    comments: [],
-  },
-  {
-    id: 2,
-    author: { username: "Melo" },
-    createdAt: "2026-11-22",
-    text: "Image horizontale",
-    imageUrl: "/images-test/milo-horizontal.jpg",
-    imageWidth: 1600,
-    imageHeight: 900,
-    likes: 12,
-    comments: [
-      { id: 1, username: "user1", text: "Trop mignon" },
-      { id: 2, username: "user2", text: "😍" },
-    ],
-  },
-];
+// const MOCK_POSTS: Post[] = [
+//   {
+//     id: 1,
+//     author: { username: "Marjo" },
+//     createdAt: "2026-11-20",
+//     text: "Texte seul, sans image.",
+//     likes: 3,
+//     comments: [],
+//   },
+//   {
+//     id: 2,
+//     author: { username: "Melo" },
+//     createdAt: "2026-11-22",
+//     text: "Image horizontale",
+//     imageUrl: "/images-test/milo-horizontal.jpg",
+//     imageWidth: 1600,
+//     imageHeight: 900,
+//     likes: 12,
+//     comments: [
+//       { id: 1, username: "user1", text: "Trop mignon" },
+//       { id: 2, username: "user2", text: "😍" },
+//     ],
+//   },
+// ];
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).Users.[Id].Page');
@@ -67,27 +67,48 @@ export default async function Page({
     }
   }
 
+  const pets = petsData.data || []; 
+  //const posts = MOCK_POSTS || [];
+  const posts : Post[] = []; // test tableau vide 
+
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={userData.data.id} username={userData.data.username } avatarUrl={getImageUrl(userData.data.avatar)} bio={userData.data.bio} myId={meData.data.id}/> 
+      <StudentCard 
+        id={userData.data.id} 
+        username={userData.data.username } 
+        avatarUrl={getImageUrl(userData.data.avatar)} 
+        bio={userData.data.bio} 
+        // is owner ?? 
+        myId={meData.data.id}/> 
 
+      {/* Pet ici */}
       <h1 className="font-display text-3xl font-bold pt-4">Animaux</h1> 
+        {pets.length > 0 ? (
+        <div className="flex flex-wrap gap-2 w-full">
+          {pets.map((i: any) => (
+            <div key={i.id}>
+              <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-gray-500 italic">
+          Aucun animal enregistré pour le moment.
+        </p>
+      )}
 
-      <div className="flex flex-wrap gap-2 w-full">
-        {petsData.data.map((i:any) => (
-          <div key={i.id}>
-            <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
-          </div>
-        ))}
-      </div>
-
+      {/* Pet ici */}
       <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
-      {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
-      <div className="flex flex-col gap-6 w-full">
-        {MOCK_POSTS.map((post) => (
-          <PostCard key={post.id} post={post} bordered={true} />
-        ))}
-      </div>
+      {/* ici c est les mockpost comme sur le feed, a connecter avec le back later */}
+      {posts.length > 0 ? (
+        <div className="flex flex-col gap-6 w-full">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} bordered={true} />
+          ))}
+        </div>
+      ) : (
+        <p className="text-gray-500 italic">Aucun post pour le moment.</p>
+      )}
 
     </main>
   );
