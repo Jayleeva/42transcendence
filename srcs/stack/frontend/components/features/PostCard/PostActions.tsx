@@ -29,6 +29,13 @@ export default function PostActions({
     count: likeCount ?? 0,
   })
 
+  useEffect(() => {
+    setLikeState({
+      liked: likedByMe ?? false,
+      count: likeCount ?? 0,
+    });
+  }, [likedByMe, likeCount]);
+
   const handleToggleLike = async () => {
     const currentState = likeState;
     const incomingLiked = !currentState.liked;
@@ -39,16 +46,18 @@ export default function PostActions({
       count: incomingCount,
     });
 
-    const method = likeState.liked ? "DELETE" : "POST"; 
+    const method = currentState.liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/posts/${postId}/like`, method);
     if (!response.ok) {
+      setLikeState(currentState);
       if (response.status === 401)
         redirect('/login');
       if (response.status === 404) {
         return (NotFound());
       }
+      return ;
     }
-    onToggleLike?.(!incomingLiked); 
+    onToggleLike?.(incomingLiked); 
   };
 
   return (
@@ -78,4 +87,3 @@ export default function PostActions({
     </div>
   );
 }
-//{() => handleToggleLike()}

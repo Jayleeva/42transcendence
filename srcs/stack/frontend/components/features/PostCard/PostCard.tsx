@@ -19,7 +19,7 @@ export type Post = {
   imageWidth?: number;
   imageHeight?: number;
   likeCount: number;
-  likedByme: boolean;
+  likedByMe: boolean;
   commentCount: number;
   comments?: Comment[];
 };
@@ -47,7 +47,7 @@ export default function PostCard({ post, bordered = false }: { post: Post; borde
       <PostContent post={post} />
       <PostActions
         postId={post.id}
-        likedByMe={post.likedByme}
+        likedByMe={post.likedByMe}
         likeCount={post.likeCount}
         commentsCount={post.commentCount}
         
