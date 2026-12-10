@@ -51,7 +51,7 @@ export default function Page() {
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
-                Définit la vision du produit, priorise les fonctionnalités et veille à ce que le projet réponde aux besoins des utilisateurs.
+                {t('cyglardo')}
               </td>
             </tr>
 
@@ -96,7 +96,7 @@ export default function Page() {
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
-                Facilite la coordination de l’équipe et lève les obstacles.
+                {t('mrosset')}
               </td>
             </tr>
 
@@ -107,7 +107,7 @@ export default function Page() {
               </td>
               <td className="py-4 px-6 whitespace-nowrap">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand/10 text-brand">
-                  Security Lead
+                  Dev Backend / Security Lead
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
