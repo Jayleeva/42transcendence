@@ -2,7 +2,7 @@
 
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import SearchBar from '@/components/ui/SearchBar';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
@@ -10,6 +10,7 @@ import { redirect } from 'next/navigation';
 
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
     const t = await getTranslations('App.(App).Messages.Layout');
+    const locale = await getLocale();
 
   const meData = await callApiWithCookie("/api/users/me", "GET");
   const convData = await callApiWithCookie("/api/conversations", "GET");
@@ -24,7 +25,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
     const isOnline = _isOnline();
     const hasUnreadMessages = _hasUnreadMessages();
-    const time = conv.lastMessage ? formatTime(conv.lastMessage.time) : formatTime(conv.createdAt);
+    const time = conv.lastMessage ? formatTime(conv.lastMessage.time, locale) : formatTime(conv.createdAt, locale);
     const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatarUrl, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
     conversations.push(formatedConv);
   }

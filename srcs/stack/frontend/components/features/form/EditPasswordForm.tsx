@@ -28,7 +28,7 @@ export default function EditPasswordForm()
 
             console.log(response);
             if (response.ok) {
-                alert("Mot de passe modifié!");
+                alert(t('success'));
             }
             else {
                 alert(JSON.stringify(response.data.errors));

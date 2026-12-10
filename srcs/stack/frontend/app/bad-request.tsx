@@ -3,8 +3,11 @@
 import BackButton from "@/components/ui/BackButton"
 import Link from "next/dist/client/link";
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function BadRequest() {
+    const t = useTranslations('App.BadRequest');
+
     return (
         <main className="flex min-h-screen w-full flex-col px-6 py-12 md:px-8 max-w-7xl mx-auto">
             <BackButton />
@@ -20,15 +23,18 @@ export default function BadRequest() {
                     />
                 </h1>
                 <h2 className="font-display text-5xl font-bold text-center">
-                    Quelque chose s'est mal passé...
+                    {t('title')}
                 </h2>
                 <p className="font-display text-3xl text-center">
-                    Vérifiez l’URL ou retournez à la page {''}
-                    <Link href="/" className="underline">
-                        d’accueil
-                    </Link>.
+                    {t.rich('description', {
+                        link: (chunks) => (
+                            <Link href="/" className="underline">
+                                {chunks}
+                            </Link>
+                        )
+                    })}
                 </p>
             </div>
         </main>
     );
-}  
+}

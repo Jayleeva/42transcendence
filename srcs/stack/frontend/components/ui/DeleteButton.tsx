@@ -12,7 +12,7 @@ interface DeleteProps {
   url: string;
 }
 
-export default async function DeleteButton( {endpoint, url } : DeleteProps) {
+export default function DeleteButton( {endpoint, url } : DeleteProps) {
   const t = useTranslations('Components.Ui.DeleteButton');
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -21,7 +21,7 @@ export default async function DeleteButton( {endpoint, url } : DeleteProps) {
 
     console.log(response);
     if (response.ok) {
-        alert("Suppression effectuée!");
+        alert(t('success'));
         redirect(url);
     }
     else {

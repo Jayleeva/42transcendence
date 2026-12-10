@@ -8,7 +8,7 @@
             },
 
             "Messages": {
-                "[Stud-Id]": {
+                "[Id]": {
                     "Page": {
                         "metadataTitle": "Messagerie"
                     }
@@ -416,6 +416,11 @@
             }
         },
 
+        "BadRequest": {
+            "title": "Quelque chose s'est mal passé...",
+            "description": "Vérifiez l’URL ou retournez à la page <link>d’accueil</link>."
+        },
+
         "Layout": {
             "description": "Le réseau social des animaux de compagnie des étudiants de 42"
         },
@@ -438,15 +443,14 @@
         "Features": {
             "Form": {
                 "EditPasswordForm": {
-                    "success": "Action confirmée !",
-                    "error": "Erreur",
+                    "success": "Mot de passe modifié !",
                     "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe."
                 },
                 "Form": {
-                    "success": "Action confirmée !"
+                    "success": "Données enregistrées !"
                 },
                 "PrefilledForm": {
-                    "success": "Action confirmée !",
+                    "success": "Données enregistrées !",
                     "profilePhoto": "Photo de profil",
                     "addOrEdit": "Ajouter / modifier",
                     "confirmDelete": "Supprimer ?",
@@ -500,7 +504,8 @@
                 "add": "Ajouter",
                 "like": "J'aime",
                 "confirmDelete": "Supprimer ?",
-                "deletePhoto": "Supprimer la photo"
+                "deletePhoto": "Supprimer la photo",
+                "photoLimitReached": "Maximum de photos atteint"
             },
 
             "StudentCard": {
@@ -508,12 +513,11 @@
                 "addFriend": "Ajouter en ami",
                 "sendMessage": "Envoyer un message",
                 "friendCount": "{count, plural, one {# ami} other {# amis}}",
-                "manageFriendRequest": "Gerer la demande d'ami",
+                "manageFriendRequest": "Gérer la demande d'ami",
                 "removeFriend": "Retirer des amis",
                 "friendRequestSent": "Demande d'ami envoyée!",
                 "friendRequestCancelled": "Demande d'ami annulée!",
-                "friendRemoved": "Retiré des amis!",
-                "error": "Erreur"
+                "friendRemoved": "Retiré des amis!"
             }
         },
 
@@ -557,7 +561,7 @@
                 "selectDate": "Sélectionnez une date"
             },
             "DeleteButton": {
-                    "success": "Action confirmée !",
+                    "success": "Suppression effectuée !",
                     "delete": "Supprimer"
             },
             "FriendsModal": {
@@ -572,7 +576,9 @@
                 "noNotifications": "Aucune notification.",
                 "noPendingRequests": "Aucune demande en attente.",
                 "accept": "Accepter",
-                "refuse": "Refuser"
+                "refuse": "Refuser",
+                "friendRequestAccepted": "Demande d'ami acceptée !",
+                "friendRequestRefused": "Demande d'ami refusée !"
             },
             "SearchModal": {
                 "searchUser": "Rechercher un utilisateur...",

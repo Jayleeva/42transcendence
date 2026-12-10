@@ -190,7 +190,7 @@ const handleDeleteClick = async () => {
         {/* Si pas proprio et aucune photo */}
         {!isOwner && photoList.length === 0 ? (
           <p className="py-8 text-sm italic text-slate-500">
-            Pas de photos pour le moment
+            {t('noPhoto')}
           </p>
         ) : (
 
@@ -238,7 +238,7 @@ const handleDeleteClick = async () => {
             {/* Mess pour proprio si limite atteinte*/}
             {isOwner && photoList.length >= 28 && (
               <p className="mt-3 text-center text-xs font-medium text-slate-500">
-                Maximum de photos atteint
+                {t('photoLimitReached')}
               </p>
             )}
           </>

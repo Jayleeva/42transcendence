@@ -42,7 +42,7 @@ export default function Form({fields, conf, url, toSave}: FormProps)
         console.log(response);
         if (response.ok) {
             if (toSave)
-                alert("Données enregistrées!");
+                alert(t('success'));
             if (url) {
                 redirect(url);
             }

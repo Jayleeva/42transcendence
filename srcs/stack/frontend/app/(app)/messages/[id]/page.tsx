@@ -9,16 +9,22 @@ import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import { MdFormatListNumbered } from 'react-icons/md';
 import { formatTime } from '@/utils/functions/formatTime';
+import { getLocale, getTranslations } from 'next-intl/server';
 
-export const metadata={
-    title:'Messagerie',
-};
+export async function generateMetadata() {
+    const t = await getTranslations('App.(App).Messages.[Id].Page');
+
+    return {
+        title: t('metadataTitle'),
+    };
+}
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
+  const locale = await getLocale();
   const { 'id': convId } = await params;
 
   const meData = await callApiWithCookie("/api/users/me", "GET");
@@ -66,7 +72,7 @@ export default async function Page({
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
         {msgs.map((m: any) => (
-          <ChatBubble message={m.content} time={formatTime(m.time)} isOwn={m.sender === myId ? true : false} />
+          <ChatBubble message={m.content} time={formatTime(m.time, locale)} isOwn={m.sender === myId ? true : false} />
         ))}
       </div>
 

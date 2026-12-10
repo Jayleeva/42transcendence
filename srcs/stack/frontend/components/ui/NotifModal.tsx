@@ -69,7 +69,7 @@ export default function NotificationsModal() {
     if (acceptR.ok) {
       window.dispatchEvent(new CustomEvent('friend-added'));
       onRemoveRequest(request);
-      alert("Demande d'ami acceptée!");
+      alert(t('friendRequestAccepted'));
     }
     else {
       alert(JSON.stringify(acceptR.data.errors));
@@ -91,7 +91,7 @@ export default function NotificationsModal() {
     const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, "DELETE");
     if (refuseR.ok) {
       onRemoveRequest(request);
-      alert("Demande d'ami refusée!");
+      alert(t('friendRequestRefused'));
     }
     else {
       alert(JSON.stringify(refuseR.data.errors));

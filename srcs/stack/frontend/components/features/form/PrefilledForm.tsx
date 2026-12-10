@@ -231,7 +231,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         if (response.ok) {
             setSavedData(response.data);
             setFormData(buildState<T>(fields, response.data));
-            alert("Données enregistrées!");
+            alert(t('success'));
             if (url) {
                 redirect(url);
             }

@@ -149,7 +149,6 @@ export default function StudentCard({
       alert(t('friendRemoved'));
       setIsFriend(false);
       window.dispatchEvent(new CustomEvent('friend-removed'));
-      alert("Retiré des amis");
     }
     else {
       alert(JSON.stringify(deleteF.data.errors));

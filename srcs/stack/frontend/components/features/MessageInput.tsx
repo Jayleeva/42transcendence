@@ -6,8 +6,11 @@ import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
 import { redirect } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 export default function MessageInput( {convId}: {convId: string}) {
+  const t = useTranslations('Components.Features.MessageInput');
+
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -28,7 +31,7 @@ export default function MessageInput( {convId}: {convId: string}) {
   return (
     <form onSubmit={handleSubmit} className="px-4 pb-4 pt-2">
       <label htmlFor="message" className="sr-only">
-        Votre message
+        {t('yourMessage')}
       </label>
 
       <div className="flex items-center rounded-full border-2 border-brand bg-white pr-2">
@@ -36,13 +39,13 @@ export default function MessageInput( {convId}: {convId: string}) {
         id="message"
         name="content"
         type="text"
-        placeholder="Entrez un message ..."
+        placeholder={t('textMessage')}
         autoComplete="off"
         className="w-full bg-transparent px-5 py-3 focus:outline-none"
       />
         <button
           type="submit"
-          aria-label="Envoyer le message"
+          aria-label={t('sendButton')}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:opacity-80"
         >
           <Send size={20} />
