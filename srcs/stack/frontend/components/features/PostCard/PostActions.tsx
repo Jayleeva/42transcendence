@@ -23,27 +23,23 @@ export default function PostActions({
   onToggleComments,
   onToggleLike,
 }: PostActionsProps) {
-  const [liked, setLiked] = useState(likedByMe);
-  const likes = likeCount + (liked ? 1 : 0);
 
-  //const handleToggleLike = () => {};
-  /*// pour le compteru de like
-  const [likeState, setLikeState] = useState<
-    Record<string | number, { liked: boolean; count: number }>
-  >({});
-  // état courant d'un post
-  const getLike = () =>
-    likeState[postId] ?? { liked: likedByMe ?? false, count: likeCount ?? 0 };
+  const [likeState, setLikeState] = useState({
+    liked: likedByMe ?? false,
+    count: likeCount ?? 0,
+  })
 
   const handleToggleLike = async () => {
-    const { liked, count } = getLike();
+    const currentState = likeState;
+    const incomingLiked = !currentState.liked;
+    const incomingCount = currentState.count + (currentState.liked ? -1 : 1);
 
-    setLikeState((prev) => ({
-      ...prev,
-      [postId]: { liked: !liked, count: count + (liked ? -1 : 1) },
-    }));
+    setLikeState({
+      liked: incomingLiked,
+      count: incomingCount,
+    });
 
-    const method = liked ? "DELETE" : "POST"; 
+    const method = likeState.liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/posts/${postId}/like`, method);
     if (!response.ok) {
       if (response.status === 401)
@@ -52,23 +48,23 @@ export default function PostActions({
         return (NotFound());
       }
     }
-    onToggleLike?.(!liked); 
-  };*/
+    onToggleLike?.(!incomingLiked); 
+  };
 
   return (
     <div className="flex items-center gap-6 border-t border-slate-100 px-4 py-3">
       <button
         type="button"
-        onClick={() => setLiked((v) => !v)}
-        aria-pressed={liked}
-        aria-label={liked ? 'Retirer le like' : 'Aimer'}
+        onClick={handleToggleLike}
+        aria-pressed={likeState.liked}
+        aria-label={likeState.liked ? 'Retirer le like' : 'Aimer'}
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-pink-500"
       >
         <PawPrint
           size={20}
-          className={liked ? 'fill-pink-500 text-pink-500' : ''}
+          className={likeState.liked ? 'fill-pink-500 text-pink-500' : ''}
         />
-        {likes}
+        {likeState.count}
       </button>
 
       <button
