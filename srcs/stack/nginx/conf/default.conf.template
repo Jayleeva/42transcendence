@@ -1,6 +1,6 @@
 server {
 	# --- TLS ---
-	listen 443 ssl;
+	listen 8443 ssl;
 	ssl_protocols TLSv1.2 TLSv1.3;
 
 	ssl_certificate ${SSL_CERT_FILE};

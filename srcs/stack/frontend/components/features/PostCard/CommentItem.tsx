@@ -1,24 +1,33 @@
 import Avatar from '@/components/ui/Avatar';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { Trash2 } from 'lucide-react';
+import { redirect } from 'next/navigation';
 
-type CommentItemProps = {
-  username: string;
-  avatarUrl?: string | null;
+export type CommentItemProps = {
+  id: string | number;
+  createdAt: string;
+  author: { id: string, username: string, avatar: string };
   text: string;
-  isOwnComment?: boolean;
   onDelete?: () => void;
 };
 
-export default function CommentItem({ username, avatarUrl, text, onDelete, isOwnComment = false, }: CommentItemProps) {
+export default async function CommentItem({ author, text, onDelete }: CommentItemProps) {
+  const meData = await callApiWithCookie("/api/users/me", "GET");
+  if (!meData.ok) {
+    if (meData.status === 401)
+      redirect('/login');
+  }
+  const isOwnComment = author.id === meData.data.id ? true : false;
+
   return (
     <li className="flex items-start gap-3">
-      <Avatar size="sm" src={avatarUrl} alt={username}>
-        {username.charAt(0).toUpperCase()}
+      <Avatar size="sm" src={author.avatar} alt={author.username}>
+        {author.username.charAt(0).toUpperCase()}
       </Avatar>
 
       <div className="flex min-w-0 items-center gap-2">
       <div className="min-w-0 rounded-2xl bg-slate-100 px-3 py-2">
-        <p className="text-sm font-bold">{username}</p>
+        <p className="text-sm font-bold">{author.username}</p>
         <p className="break-words text-sm">{text}</p>
       </div>
 

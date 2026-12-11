@@ -1,14 +1,15 @@
 // Le composant global qui assemble tout
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PostHeader from './PostHeader';
 import PostContent from './PostContent';
 import PostActions from './PostActions';
-import CommentSection, { CommentSectionProps, type Comment } from './CommentSection';
+import CommentSection, { CommentSectionProps } from './CommentSection';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { redirect } from 'next/navigation';
+import { CommentItemProps } from './CommentItem';
 
 export type Post = {
   id: string;
@@ -16,29 +17,17 @@ export type Post = {
   createdAt: string;
   content?: string;
   image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
+  //imageWidth?: number;
+  //imageHeight?: number;
   likeCount: number;
   likedByMe: boolean;
   commentCount: number;
-  comments?: Comment[];
 };
+
 
 export default function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
 
   const [showComments, setShowComments] = useState(false);
-
-  async function getComments() {
-    const commentsData = await callApiWithCookie(`/api/posts/${post.id}`, "GET"); 
-    if (!commentsData.ok) {
-      if (commentsData.status === 401) {
-        redirect('/login');
-      }
-      if (commentsData.status === 404)
-        return (NotFound());
-    }
-    return commentsData.data.comments;
-  }
 
   return (
     <article 
@@ -50,12 +39,10 @@ export default function PostCard({ post, bordered = false }: { post: Post; borde
         likedByMe={post.likedByMe}
         likeCount={post.likeCount}
         commentsCount={post.commentCount}
-        
         onToggleComments={() => setShowComments((v) => !v)
         }
       />
-        {showComments && <CommentSection comments={post.comments ?? undefined} />}
+        {showComments && <CommentSection postId={post.id} isOpen={showComments}/>}
     </article>
   );
 }
-//comments={() => getComments()}

@@ -49,7 +49,7 @@ export default async function Page({
         return (NotFound());
       if (cursor.status === 400)
         return (BadRequest());
-      // if 403
+      // if 403 l'utilisateur n'est plus membre
     }
     const last50Msgs = cursor.data.messages;
     console.log ("last 50 msgs = ", last50Msgs);

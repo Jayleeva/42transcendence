@@ -4,29 +4,72 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Send } from 'lucide-react';
-import CommentItem from './CommentItem';
-
-export type Comment = {
-  id: string | number;
-  username: string;
-  avatarUrl?: string | null;
-  text: string;
-};
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import NotFound from '@/app/not-found';
+import { redirect } from 'next/navigation';
+import CommentItem, { CommentItemProps } from './CommentItem';
+import BadRequest from '@/app/bad-request';
 
 export type CommentSectionProps = {
-  comments?: Comment[];
+  postId: string;
+  isOpen: boolean;
   onAdd?: (text: string) => void;
 };
 
-export default function CommentSection({ comments, onAdd }: CommentSectionProps) {
+export default function CommentSection({ postId, isOpen, onAdd }: CommentSectionProps) {
   const [text, setText] = useState('');
+  const [comments, setComments] = useState<CommentItemProps[]>([]);
 
-    const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  useEffect(() => {
+  const getComments = async () => {
+    if (isOpen) {
+    const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
+    if (!commentsData.ok) {
+      if (commentsData.status === 401) {
+        redirect('/login');
+      }
+      if (commentsData.status === 404)
+        return (NotFound());
+    }
+    setComments(commentsData.data);
+    }
+  }; getComments();
+  }, [isOpen]);
+  console.log("comments = ", comments);
+
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
     const clean = text.trim();
     if (!clean) return;
+
+    const response = await callApiWithCookie(`/api/posts/${postId}/comments`, "POST", {content: clean});
+    if (!response.ok) {
+        alert(JSON.stringify(response.data.errors));
+        if (response.status === 401) {
+            redirect('/login');
+        }
+        if (response.status === 404) {
+            return (NotFound());
+        }
+        if (response.status === 400) {
+            return (BadRequest());
+        }
+        return;
+    }
+
+    console.log("response.data = ", response.data);
+    const newComment: CommentItemProps = {
+        id: response.data.id,
+        createdAt: response.data.createdAt,
+        author: response.data.author,
+        text: response.data.content,
+    };
+
+    setComments((prev:any) => [...prev, newComment]);
+
     onAdd?.(clean);
     setText('');
   };
@@ -35,15 +78,16 @@ export default function CommentSection({ comments, onAdd }: CommentSectionProps)
     <section aria-label="Commentaires" className="border-t border-slate-100 p-4">
       {comments && comments.length > 0 ? (
         <ul className="flex max-h-80 flex-col gap-3 overflow-y-auto">
-          {comments.map((c) => (
-            <CommentItem
-              key={c.id}
-              username={c.username}
-              avatarUrl={c.avatarUrl}
-              text={c.text}
-              isOwnComment={true}
-            //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
-            />
+          {comments.map((c: CommentItemProps) => (
+            <div key={c.id}>
+              <CommentItem
+                id={c.id}
+                createdAt={c.createdAt}
+                author={c.author}
+                text={c.text}
+              //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
+              />
+            </div>
           ))}
         </ul>
       ) : (
