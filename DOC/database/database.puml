@@ -16,7 +16,7 @@ left to right direction
 rectangle User #FFE2CC [
 <b>USER</b>
 |= id |= lastname |= firstname |= username |= email |= password |= bio |= avatar |= birthDate |= twoFAEnabled |= twoFASecret |= createdAt |= updatedAt |
-| <i>UUID</i> | <i>String</i> | <i>String</i> | <i>String UNIQUE</i> | <i>String UNIQUE</i> | <i>String?</i> | <i>String?</i> | <i>String?</i> | <i>DateTime?</i> | <i>Boolean</i> | <i>String?</i> | <i>DateTime</i> | <i>DateTime</i> |
+| <i>UUID</i> | <i>String</i> | <i>String</i> | <i>Citext UNIQUE</i> | <i>Citext UNIQUE</i> | <i>String?</i> | <i>String?</i> | <i>String?</i> | <i>DateTime?</i> | <i>Boolean</i> | <i>String?</i> | <i>DateTime</i> | <i>DateTime</i> |
 ]
 
 rectangle Friendship #FFE2CC [
@@ -51,8 +51,8 @@ rectangle PetPhoto #DDF2E1 [
 
 rectangle Post #DDEBFA [
 <b>POST</b>
-|= id |= content |= image |= createdAt |= updatedAt |= authorId |
-| <i>UUID</i> | <i>String</i> | <i>String?</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> |
+|= id |= content |= createdAt |= updatedAt |= authorId |
+| <i>UUID</i> | <i>String?</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> |
 ]
 
 rectangle PostImage #DDEBFA [
@@ -85,10 +85,10 @@ rectangle CommentLike #FFF3CD [
 | <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> |
 ]
 
-rectangle PetLike #FFF3CD [
-<b>PET LIKE</b>
-|= id |= createdAt |= updatedAt |= authorId |= petId |= petPhotoId |
-| <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> | <i>UUID?</i> |
+rectangle PetPhotoLike #FFF3CD [
+<b>PET PHOTO LIKE</b>
+|= id |= createdAt |= updatedAt |= authorId |= petPhotoId |
+| <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> |
 ]
 
 
@@ -137,71 +137,92 @@ rectangle UserAchievement #D6EAF8 [
 ]
 
 
-' ==================== SESSIONS ====================
-
-rectangle Session #E2E3E5 [
-<b>SESSION</b>
-|= id |= expiresAt |= createdAt |= updatedAt |= userId |
-| <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> |
-]
-
-
 ' ==================== RELATIONS ====================
 
 ' User / Friendship
-User "1" --> "0..*" Friendship : requesterId
-User "1" --> "0..*" Friendship : receiverId
+User "1" --> "0..*" Friendship : requesterId\nCASCADE
+User "1" --> "0..*" Friendship : receiverId\nCASCADE
 
 ' User / OAuth
-User "1" --> "0..*" OAuthAccount : userId
+User "1" --> "0..*" OAuthAccount : userId\nCASCADE
 
 ' User / Pet
-User "1" --> "0..*" Pet : ownerId
-Pet "1" --> "0..*" PetPhoto : petId
+User "1" --> "0..*" Pet : ownerId\nCASCADE
+Pet "1" --> "0..*" PetPhoto : petId\nCASCADE
 
 ' User / Post
-User "1" --> "0..*" Post : authorId
+User "1" --> "0..*" Post : authorId\nCASCADE
 
 ' Pet / Post (implicit many-to-many)
 Pet "0..*" -- "0..*" Post : pets
 
 ' Post / Images
-Post "1" --> "0..*" PostImage : postId
+Post "1" --> "0..*" PostImage : postId\nCASCADE
 
 ' Comments
-User "1" --> "0..*" Comment : authorId
-Post "1" --> "0..*" Comment : postId
+User "1" --> "0..*" Comment : authorId\nCASCADE
+Post "1" --> "0..*" Comment : postId\nCASCADE
 
 ' Post Likes
-User "1" --> "0..*" PostLike : authorId
-Post "1" --> "0..*" PostLike : postId
+User "1" --> "0..*" PostLike : authorId\nCASCADE
+Post "1" --> "0..*" PostLike : postId\nCASCADE
 
 ' Comment Likes
-User "1" --> "0..*" CommentLike : authorId
-Comment "1" --> "0..*" CommentLike : commentId
+User "1" --> "0..*" CommentLike : authorId\nCASCADE
+Comment "1" --> "0..*" CommentLike : commentId\nCASCADE
 
-' Pet Likes
-User "1" --> "0..*" PetLike : authorId
-Pet "1" --> "0..*" PetLike : petId
-PetPhoto "0..1" --> "0..*" PetLike : petPhotoId
+' Pet Photo Likes
+User "1" --> "0..*" PetPhotoLike : authorId\nCASCADE
+PetPhoto "1" --> "0..*" PetPhotoLike : petPhotoId\nCASCADE
 
 ' Conversations
-Conversation "1" --> "0..*" ConversationMember : conversationId
-User "1" --> "0..*" ConversationMember : userId
+Conversation "1" --> "0..*" ConversationMember : conversationId\nCASCADE
+User "1" --> "0..*" ConversationMember : userId\nCASCADE
 
-Conversation "1" --> "0..*" Message : conversationId
-User "1" --> "0..*" Message : senderId
+Conversation "1" --> "0..*" Message : conversationId\nCASCADE
+User "1" --> "0..*" Message : senderId\nCASCADE
 
 ' Notifications
-User "1" --> "0..*" Notification : userId
-User "0..1" --> "0..*" Notification : actorId
+User "1" --> "0..*" Notification : userId\nCASCADE
+User "0..1" --> "0..*" Notification : actorId\nCASCADE
 
 ' Achievements
-User "1" --> "0..*" UserAchievement : userId
-Achievement "1" --> "0..*" UserAchievement : achievementId
+User "1" --> "0..*" UserAchievement : userId\nCASCADE
+Achievement "1" --> "0..*" UserAchievement : achievementId\nCASCADE
 
-' Sessions
-User "1" --> "0..*" Session : userId
+
+' ==================== CONSTRAINTS ====================
+
+note bottom of OAuthAccount
+<b>UNIQUE</b>
+(provider, providerAccountId)
+(userId, provider)
+end note
+
+note bottom of PostLike
+<b>UNIQUE</b>
+(authorId, postId)
+end note
+
+note bottom of CommentLike
+<b>UNIQUE</b>
+(authorId, commentId)
+end note
+
+note bottom of PetPhotoLike
+<b>UNIQUE</b>
+(authorId, petPhotoId)
+end note
+
+note bottom of ConversationMember
+<b>PRIMARY KEY</b>
+(conversationId, userId)
+end note
+
+note bottom of UserAchievement
+<b>UNIQUE</b>
+(userId, achievementId)
+end note
 
 
 ' ==================== ENUMS ====================
@@ -210,7 +231,6 @@ note bottom of Friendship
 <b>Status</b>
 PENDING
 ACCEPTED
-DECLINED
 BLOCKED
 end note
 
@@ -237,7 +257,7 @@ FRIEND_REQUEST
 FRIEND_ACCEPTED
 POST_LIKE
 COMMENT_LIKE
-PET_LIKE
+PET_PHOTO_LIKE
 COMMENT
 MESSAGE
 ACHIEVEMENT
