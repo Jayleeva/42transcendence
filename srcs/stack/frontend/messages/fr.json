@@ -730,6 +730,17 @@
         "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée",
 
         "PHOTO_LIMIT_REACHED": "La limite de 28 photos a été atteinte.",
-        "PHOTO_NOT_FOUND": "La photo n'existe pas."
+        "PHOTO_NOT_FOUND": "La photo n'existe pas.",
+        "CANNOT_MESSAGE_YOURSELF": "Vous ne pouvez pas créer une conversation avec vous-même.",
+        "MESSAGE_CONTENT_REQUIRED": "Le message ne peut pas être vide.",
+        "MESSAGE_CONTENT_TOO_LONG": "Le message ne peut pas dépasser 2'000 caractères.",
+        "NOT_FRIENDS": "Vous devez être amis pour échanger des messages.",
+        "CONVERSATION_FORBIDDEN": "Vous n'avez plus accès à cette conversation.",
+        "POST_NOT_OWNER": "Vous n'êtes pas l'auteur de ce post.",
+        "COMMENT_EMPTY": "Le commentaire ne peut pas être vide.",
+        "COMMENT_NOT_OWNER": "Vous n'êtes pas l'auteur de ce commentaire.",
+        "NOTIFICATION_NOT_FOUND": "La notification est introuvable.",
+        "CONTENT_TOO_LONG": "Le contenu est trop long.",
+        "POST_EMPTY": "Le post doit contenir au moins du texte ou une image."
     }
 }
