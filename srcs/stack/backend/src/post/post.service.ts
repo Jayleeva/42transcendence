@@ -8,8 +8,9 @@ import { randomUUID } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PHOTO_RESIZE, StorageService } from '../storage/storage.service';
-import { Prisma, Status } from '../generated/prisma/client';
+import { Prisma, Status, NotificationType } from '../generated/prisma/client';
 import { CreateCommentDto } from './dto/create-comment.dto';
+import { NotificationService } from '../notification/notification.service';
 
 const PAGE_SIZE = 20;
 
@@ -109,6 +110,7 @@ export class PostService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
+    private readonly notificationService: NotificationService,
   ) {}
 
   async create(userId: string, dto: CreatePostDto, image?: Buffer) {
@@ -190,12 +192,22 @@ export class PostService {
   }
 
   async like(userId: string, id: string) {
-    await this.assertPostExists(id);
-    await this.prisma.postLike.upsert({
-      where: { authorId_postId: { authorId: userId, postId: id } },
-      create: { authorId: userId, postId: id },
-      update: {},
+    const post = await this.assertPostExists(id);
+
+    const result = await this.prisma.postLike.createMany({
+      data: { authorId: userId, postId: id },
+      skipDuplicates: true,
     });
+
+    // Notify the post author only when a new like is created
+    if (result.count > 0) {
+      await this.notificationService.createNotification(
+        post.authorId,
+        userId,
+        NotificationType.POST_LIKE,
+      );
+    }
+
     return this.likeState(id, true);
   }
 
@@ -212,11 +224,21 @@ export class PostService {
     if (!content) {
       throw commentEmpty();
     }
-    await this.assertPostExists(id);
-    return this.prisma.comment.create({
+    const post = await this.assertPostExists(id);
+
+    const comment = await this.prisma.comment.create({
       data: { content, authorId: userId, postId: id },
       select: commentSelect,
     });
+
+    // Notify the post author after the comment is created
+    await this.notificationService.createNotification(
+      post.authorId,
+      userId,
+      NotificationType.COMMENT,
+    );
+
+    return comment;
   }
 
   async findComments(id: string, cursor?: string) {
@@ -333,10 +355,11 @@ export class PostService {
   private async assertPostExists(id: string) {
     const post = await this.prisma.post.findUnique({
       where: { id },
-      select: { id: true },
+      select: { id: true, authorId: true },
     });
     if (!post) {
       throw postNotFound();
     }
+    return post;
   }
 }
