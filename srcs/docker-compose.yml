@@ -17,7 +17,7 @@ services:
       - frontend-network
       - vault-network
     ports:
-      - 8443:443
+      - "${HTTPS_PORT:-8443}:443"
     environment:
       SERVER_NAME: "${DOMAIN_NAME}"
       SSL_CERT_FILE: "/etc/nginx/ssl/transcendence.crt"
