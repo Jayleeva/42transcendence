@@ -9,6 +9,7 @@ import { FriendModule } from './friend/friend.module';
 import { MessagingModule } from './messaging/messaging.module';
 import { PostModule } from './post/post.module';
 import { RealtimeModule } from './realtime/realtime.module';
+import { NotificationModule } from './notification/notification.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { RealtimeModule } from './realtime/realtime.module';
     MessagingModule,
     PostModule,
     RealtimeModule,
+    NotificationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
