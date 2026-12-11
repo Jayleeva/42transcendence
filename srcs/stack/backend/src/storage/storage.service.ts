@@ -14,6 +14,7 @@ export const PHOTO_RESIZE = {
   fit: 'inside',
   withoutEnlargement: true,
 } as const;
+export type SavedImage = { url: string; width: number; height: number };
 
 @Injectable()
 export class StorageService {
@@ -25,13 +26,27 @@ export class StorageService {
     field: string,
     resize: sharp.ResizeOptions,
   ): Promise<string> {
-    const webp = await this.toWebp(buffer, field, resize);
+    const saved = await this.saveImageWithSize(buffer, folder, field, resize);
+    return saved.url;
+  }
+
+  async saveImageWithSize(
+    buffer: Buffer,
+    folder: string,
+    field: string,
+    resize: sharp.ResizeOptions,
+  ): Promise<SavedImage> {
+    const { data, info } = await this.toWebp(buffer, field, resize);
     const relative = path.posix.join(folder, `${randomUUID()}.webp`);
     const absolute = this.resolveInside(relative);
 
     await mkdir(path.dirname(absolute), { recursive: true });
-    await writeFile(absolute, webp);
-    return PUBLIC_PREFIX + relative;
+    await writeFile(absolute, data);
+    return {
+      url: PUBLIC_PREFIX + relative,
+      width: info.width,
+      height: info.height,
+    };
   }
 
   async remove(url: string | null | undefined): Promise<void> {
@@ -70,7 +85,7 @@ export class StorageService {
         .rotate()
         .resize(resize)
         .webp({ quality: 80 })
-        .toBuffer();
+        .toBuffer({ resolveWithObject: true });
     } catch {
       throw invalidFileType(field);
     }
