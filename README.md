@@ -163,9 +163,9 @@ Making our own components made sense for two reasons: for its learning value and
 
 Since the goal of our platform is the sharing of pets' pictures, a file upload and management system was mandatory. Even if we don't allow for any type of files to be uploaded, we do offer the possibility to upload pictures. The pictures are validated by both client and server sides (!!!), there's a preview, the upload is fast enough that there's no need for a progress indicator, there's a max size at 10 mb, the pictures are passed through Sharp in order to both avoid fake files and erase metadata, they're given an uuid, they're stored in a dedicated volume only accessible to the backend, and only their owners can delete them.
 
-Supporting multiple languages is easy to implement and allows for a bigger audience, which makes sense for a social platform. We used i18n (!!!) for translations so that the website can be displayed in French, English, or German.  
+Supporting multiple languages allows for a bigger audience, which makes sense for a social platform. We followed the i18n method, using next-intl for the translations so that the website can be displayed in French, English, or German.
 
-(Same for the support for additionnal browsers. !!!)
+Same for the support for additionnal browsers. Using frameworks greatly simplified this, as the responsive aspect is handled by them directly.
 
 Having standard user management and authentication is mandatory for a social platform. Our website is indeed accessible only through authentication, either by creating an account directly on it and login with that, or by using the remote authentication from 42. If not authenticated, each API call will end up with a 401 status and redirect on the login page. Users can update their profile, upload an avatar, add each other as friends and see each other's online status, and they have a profile page displaying the information they gave.
 
@@ -176,6 +176,8 @@ We chose to use WAF and HashiCorp Vault in order to get more familiar with profe
 We know that we can't pretend to the "File upload" minor module, however, we consider that our "gallery" feature is close enough: users can upload public pictures, which are validated by both client and server sides (!!!), there's a preview, the upload is fast enough that there's no need for a progress indicator, there's a max size at 10 mb, the pictures are passed through Sharp in order to both avoid fake files and erase metadata, they're given an uuid, they're stored in a dedicated volume only accessible to the backend, and only their owners can delete them. Plus, people can like the pictures. We think it deserves 1 point.
 
 In our understanding, there was no offered module that encapsulated the "post" feature. Our users can create posts, either simple texts or captioned pictures, and share them on the platform for their friends to see on their feed, or anyone on their profile page. People can like and comment those. We see it as a minor module, worth 1 point.
+
+We also understood that there was no offered module specifically for notifications as we made them. We do have the toasts ones, but in addition to that, we implemented notifications for likes, comments, and friend requests - using websockets, as it made sense for a social platform. We think it is worth 1 point.
 
 ## How each was implemented
 
