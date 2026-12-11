@@ -73,7 +73,7 @@ export default function Page() {
               </td>
               <td className="py-4 px-6 whitespace-nowrap">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand/10 text-brand">
-                  Tech Lead
+                  Tech Lead & Backend Developer
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
@@ -88,7 +88,7 @@ export default function Page() {
               </td>
               <td className="py-4 px-6 whitespace-nowrap">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand/10 text-brand">
-                  Lead UI/UX
+                  Lead UI/UX & Frontend Developer
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
@@ -118,7 +118,7 @@ export default function Page() {
               </td>
               <td className="py-4 px-6 whitespace-nowrap">
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand/10 text-brand">
-                  Dev Backend / Security Lead
+                  Security Lead & Backend Developer
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
