@@ -60,7 +60,11 @@
             "Users": {
                 "[Id]": {
                     "Page": {
-                        "title": "Profil"
+                        "title": "Profil",
+                        "pets": "Animaux",
+                        "noPets": "Aucun animal enregistré pour le moment.",
+                        "latestPosts": "Derniers posts",
+                        "noPosts": "Aucun post pour le moment."
                     }
                 }
             }
@@ -232,16 +236,16 @@
         "Team": {
             "Page": {
                 "title": "L'équipe de Lauzanimo",
-                "metadataTitle": "Equipe",
+                "metadataTitle": "Équipe",
                 "Introduction": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42 : Cynthia, Lisa, Melody, Marjorie et Mathieu.",
                 "members": "Membres",
                 "role": "Role",
                 "description": "Description",
                 "cyglardo": "Définit la vision du produit, priorise les fonctionnalités et veille à ce que le projet réponde aux besoins des utilisateurs. Tâches accomplies: suivi de l'avancement des modules, rédaction du ReadMe, création de la stack, mise en place de Vault, implémentation des call API dans le frontend, création des illustrations du site.",
-                "llabatut": "",
+                "llabatut": "Supervise les décisions techniques et conçoit l’architecture globale.",
                 "mlaffita": "Assure le developpement de l'interface front-end tout en assurant l’esthétique du produit, son accessibilité et sa responsivité.",
                 "mrosset": "Facilite la coordination de l’équipe, organisation et animation des réunions, rédaction des procès-verbaux. Conception et implémentation de la base de données et implémentation du support multilingue.",
-                "mtaramar": ""
+                "mtaramar": "Garantit la protection des données, gère les permissions et prévient les pannes"
             }
         },
 
@@ -513,7 +517,7 @@
                 "addFriend": "Ajouter en ami",
                 "sendMessage": "Envoyer un message",
                 "friendCount": "{count, plural, one {# ami} other {# amis}}",
-                "manageFriendRequest": "Gérer la demande d'ami",
+                "manageFriendRequest": "Supprimer la demande d'ami",
                 "removeFriend": "Retirer des amis",
                 "friendRequestSent": "Demande d'ami envoyée!",
                 "friendRequestCancelled": "Demande d'ami annulée!",

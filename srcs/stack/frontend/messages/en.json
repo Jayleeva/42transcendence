@@ -56,7 +56,11 @@
             "Users": {
                 "[Id]": {
                     "Page": {
-                        "title": "Profile"
+                        "title": "Profile",
+                        "pets": "Pets",
+                        "noPets": "No pets registered yet.",
+                        "latestPosts": "Latest posts",
+                        "noPosts": "No posts yet."
                     }
                 }
             }
@@ -229,10 +233,10 @@
                 "role": "Role",
                 "description": "Description",
                 "cyglardo": "Defines the product vision, prioritises features and ensures that the project meets users’ needs. Completed tasks: monitoring module progress, writing the README, creating the stack, setting up Vault, implementing API calls in the frontend and creating the website illustrations.",
-                "llabatut": "",
+                "llabatut": "Oversees technical decisions and designs the overall architecture.",
                 "mlaffita": "Develops the frontend interface while ensuring the product’s aesthetics, accessibility and responsiveness.",
                 "mrosset": "Facilitates team coordination, organises and leads meetings, and writes meeting minutes. Designs and implements the database and multilingual support.",
-                "mtaramar": ""
+                "mtaramar": "Ensures data protection, manages permissions and prevents system failures."
             }
         },
         "Terms": {
@@ -494,7 +498,7 @@
                 "addFriend": "Add friend",
                 "sendMessage": "Send message",
                 "friendCount": "{count, plural, one {# friend} other {# friends}}",
-                "manageFriendRequest": "Manage friend request",
+                "manageFriendRequest": "Cancel friend request",
                 "removeFriend": "Remove friend",
                 "friendRequestSent": "Friend request sent!",
                 "friendRequestCancelled": "Friend request cancelled!",
