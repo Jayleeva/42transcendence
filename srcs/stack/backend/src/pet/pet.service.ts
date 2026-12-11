@@ -5,7 +5,7 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { Prisma } from '../generated/prisma/client';
+import { Prisma, NotificationType } from '../generated/prisma/client';
 import { UpdatePetDto } from './dto/update-pet.dto';
 import { CreatePetDto } from './dto/create-pet.dto';
 import {
@@ -13,6 +13,7 @@ import {
   AVATAR_RESIZE,
   StorageService,
 } from '../storage/storage.service';
+import { NotificationService } from '../notification/notification.service';
 
 const petSelect = {
   id: true,
@@ -59,6 +60,7 @@ export class PetService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly storage: StorageService,
+    private readonly notificationService: NotificationService,
   ) {}
 
   create(ownerId: string, dto: CreatePetDto) {
@@ -270,12 +272,22 @@ export class PetService {
   }
 
   async likePhoto(userId: string, id: string, photoId: string) {
-    await this.assertPhotoOfPet(id, photoId);
-    await this.prisma.petPhotoLike.upsert({
-      where: { authorId_petPhotoId: { authorId: userId, petPhotoId: photoId } },
-      create: { authorId: userId, petPhotoId: photoId },
-      update: {},
+    const photo = await this.assertPhotoOfPet(id, photoId);
+
+    const result = await this.prisma.petPhotoLike.createMany({
+      data: { authorId: userId, petPhotoId: photoId },
+      skipDuplicates: true,
     });
+
+    // Notify the pet owner only when a new like is created
+    if (result.count > 0) {
+      await this.notificationService.createNotification(
+        photo.pet.ownerId,
+        userId,
+        NotificationType.PET_PHOTO_LIKE,
+      );
+    }
+
     return this.likeState(photoId, true);
   }
 
@@ -332,7 +344,10 @@ export class PetService {
   private async assertPhotoOfPet(id: string, photoId: string) {
     const photo = await this.prisma.petPhoto.findFirst({
       where: { id: photoId, petId: id },
-      select: { id: true },
+      select: {
+        id: true,
+        pet: { select: { ownerId: true } },
+      },
     });
     if (!photo) {
       const pet = await this.prisma.pet.findUnique({
@@ -341,5 +356,6 @@ export class PetService {
       });
       throw pet ? photoNotFound() : petNotFound();
     }
+    return photo;
   }
 }

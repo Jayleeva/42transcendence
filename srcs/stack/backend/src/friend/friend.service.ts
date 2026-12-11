@@ -6,15 +6,29 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { Prisma, Status } from '../generated/prisma/client';
 import { PresenceService } from '../realtime/presence.service';
+import { Prisma, Status, NotificationType } from '../generated/prisma/client';
+import { NotificationService } from '../notification/notification.service';
+import { RealtimeGateway } from '../realtime/realtime.gateway';
 
 @Injectable()
 export class FriendService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly presenceService: PresenceService,
+    private readonly notificationService: NotificationService,
+    private readonly realtimeGateway: RealtimeGateway,
   ) {}
+
+  private emitFriendRequestChanged(
+    requesterId: string,
+    receiverId: string,
+  ): void {
+    // Notify both users to refresh their friend requests
+    this.realtimeGateway.emitToUser(requesterId, 'friendRequestChanged', {});
+
+    this.realtimeGateway.emitToUser(receiverId, 'friendRequestChanged', {});
+  }
 
   async createFriendRequest(requesterId: string, receiverId: string) {
     // Prevent users from sending friend requests to themselves
@@ -71,13 +85,18 @@ export class FriendService {
 
     // Create a pending friend request
     try {
-      return await this.prisma.friendship.create({
+      const friendship = await this.prisma.friendship.create({
         data: {
           requesterId,
           receiverId,
           status: Status.PENDING,
         },
       });
+
+      // Notify both users after the friend request is created
+      this.emitFriendRequestChanged(requesterId, receiverId);
+
+      return friendship;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -179,7 +198,7 @@ export class FriendService {
 
     // Accept the pending friend request
     try {
-      return await this.prisma.friendship.update({
+      const acceptedFriendship = await this.prisma.friendship.update({
         where: {
           id: friendshipId,
           receiverId: userId,
@@ -189,6 +208,21 @@ export class FriendService {
           status: Status.ACCEPTED,
         },
       });
+
+      // Refresh friend requests for both users
+      this.emitFriendRequestChanged(
+        friendship.requesterId,
+        friendship.receiverId,
+      );
+
+      // Notify the original requester
+      await this.notificationService.createNotification(
+        friendship.requesterId,
+        userId,
+        NotificationType.FRIEND_ACCEPTED,
+      );
+
+      return acceptedFriendship;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -244,6 +278,12 @@ export class FriendService {
           OR: [{ requesterId: userId }, { receiverId: userId }],
         },
       });
+
+      // Notify both users after the friend request is deleted
+      this.emitFriendRequestChanged(
+        friendship.requesterId,
+        friendship.receiverId,
+      );
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&

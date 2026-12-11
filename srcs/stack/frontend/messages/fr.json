@@ -242,7 +242,7 @@
                 "role": "Role",
                 "description": "Description",
                 "cyglardo": "Définit la vision du produit, priorise les fonctionnalités et veille à ce que le projet réponde aux besoins des utilisateurs. Tâches accomplies: suivi de l'avancement des modules, rédaction du ReadMe, création de la stack, mise en place de Vault, implémentation des call API dans le frontend, création des illustrations du site.",
-                "llabatut": "Supervise les décisions techniques et conçoit l’architecture globale.",
+                "llabatut": "Supervise les décisions techniques, l'architecture du système ainsi que la conception et la coordination de l'API, notamment la documentation des endpoints et la standardisation des codes d'erreur. Responsable du développement de l'authentification, de la gestion des sessions, des relations d'amitié, de la messagerie privée et des fonctionnalités en temps réel, incluant l'infrastructure WebSocket, la gestion de la présence en ligne et les notifications sociales.",
                 "mlaffita": "Assure le developpement de l'interface front-end tout en assurant l’esthétique du produit, son accessibilité et sa responsivité.",
                 "mrosset": "Facilite la coordination de l’équipe, organisation et animation des réunions, rédaction des procès-verbaux. Conception et implémentation de la base de données et implémentation du support multilingue.",
                 "mtaramar": "Garantit la protection des données, gère les permissions et prévient les pannes"
@@ -527,6 +527,7 @@
 
         "Layout": {
             "Footer": {
+                "feed": "Accueil",
                 "privacyPolicy": "Politique de confidentialité",
                 "termsOfService": "CGU",
                 "team": "Équipe",

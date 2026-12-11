@@ -233,7 +233,7 @@
                 "role": "Role",
                 "description": "Description",
                 "cyglardo": "Defines the product vision, prioritises features and ensures that the project meets users’ needs. Completed tasks: monitoring module progress, writing the README, creating the stack, setting up Vault, implementing API calls in the frontend and creating the website illustrations.",
-                "llabatut": "Oversees technical decisions and designs the overall architecture.",
+                "llabatut": "Oversees technical decisions, system architecture, and API design and coordination, including endpoint documentation and error code standardization. Responsible for authentication, session management, friendship management, private messaging, and real-time features, including WebSocket infrastructure, online presence, and social notifications.",
                 "mlaffita": "Develops the frontend interface while ensuring the product’s aesthetics, accessibility and responsiveness.",
                 "mrosset": "Facilitates team coordination, organises and leads meetings, and writes meeting minutes. Designs and implements the database and multilingual support.",
                 "mtaramar": "Ensures data protection, manages permissions and prevents system failures."
@@ -507,6 +507,7 @@
         },
         "Layout": {
             "Footer": {
+                "feed": "Home",
                 "privacyPolicy": "Privacy Policy",
                 "termsOfService": "Terms of Use",
                 "team": "Team",
