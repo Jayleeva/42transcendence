@@ -41,11 +41,9 @@ model User {
   posts         Post[]
   comments      Comment[]
   postlikes     PostLike[]
-  commentlikes  CommentLike[]
   petphotolikes PetPhotoLike[]
   messages      Message[]
   conversations ConversationMember[]
-  achievements  UserAchievement[]
 }
 
 model Friendship {
@@ -169,7 +167,6 @@ model Comment {
   postId String @db.Uuid
   post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
 
-  likes CommentLike[]
 }
 
 // ==================== LIKES ====================
@@ -187,20 +184,6 @@ model PostLike {
   post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
 
   @@unique([authorId, postId])
-}
-
-model CommentLike {
-  id        String   @id @default(uuid()) @db.Uuid
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  authorId String @db.Uuid
-  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
-
-  commentId String  @db.Uuid
-  comment   Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
-
-  @@unique([authorId, commentId])
 }
 
 model PetPhotoLike {
@@ -271,35 +254,7 @@ enum NotificationType {
   FRIEND_REQUEST
   FRIEND_ACCEPTED
   POST_LIKE
-  COMMENT_LIKE
   PET_PHOTO_LIKE
   COMMENT
   MESSAGE
-  ACHIEVEMENT
-}
-
-// ==================== ACHIEVEMENTS ====================
-
-model Achievement {
-  id          String   @id @default(uuid()) @db.Uuid
-  name        String   @unique
-  description String
-  image       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  users UserAchievement[]
-}
-
-model UserAchievement {
-  id         String   @id @default(uuid()) @db.Uuid
-  unlockedAt DateTime @default(now())
-
-  userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  achievementId String      @db.Uuid
-  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
-
-  @@unique([userId, achievementId])
 }
