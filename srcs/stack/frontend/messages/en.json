@@ -507,6 +507,7 @@
         },
         "Layout": {
             "Footer": {
+                "feed": "Home",
                 "privacyPolicy": "Privacy Policy",
                 "termsOfService": "Terms of Use",
                 "team": "Team",

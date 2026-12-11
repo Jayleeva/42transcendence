@@ -527,6 +527,7 @@
 
         "Layout": {
             "Footer": {
+                "feed": "Accueil",
                 "privacyPolicy": "Politique de confidentialité",
                 "termsOfService": "CGU",
                 "team": "Équipe",

@@ -8,6 +8,7 @@ export default function Footer() {
   const t = useTranslations('Components.Layout.Footer');
 
   const links = [
+    { href: '/feed', label: t('feed') },
     { href: '/privacy', label: t('privacyPolicy') },
     { href: '/terms', label: t('termsOfService') },
     { href: '/team', label: t('team') },

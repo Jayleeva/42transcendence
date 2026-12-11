@@ -507,6 +507,7 @@
         },
         "Layout": {
             "Footer": {
+                "feed": "Startseite",
                 "privacyPolicy": "Datenschutzerklärung",
                 "termsOfService": "Nutzungsbedingungen",
                 "team": "Team",
