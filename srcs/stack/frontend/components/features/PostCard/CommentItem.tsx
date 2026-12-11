@@ -7,11 +7,11 @@ export type CommentItemProps = {
   id: string | number;
   createdAt: string;
   author: { id: string, username: string, avatar: string };
-  text: string;
+  content: string;
   onDelete?: () => void;
 };
 
-export default async function CommentItem({ author, text, onDelete }: CommentItemProps) {
+export default async function CommentItem({ author, content, onDelete }: CommentItemProps) {
   const meData = await callApiWithCookie("/api/users/me", "GET");
   if (!meData.ok) {
     if (meData.status === 401)
@@ -28,7 +28,7 @@ export default async function CommentItem({ author, text, onDelete }: CommentIte
       <div className="flex min-w-0 items-center gap-2">
       <div className="min-w-0 rounded-2xl bg-slate-100 px-3 py-2">
         <p className="text-sm font-bold">{author.username}</p>
-        <p className="break-words text-sm">{text}</p>
+        <p className="break-words text-sm">{content}</p>
       </div>
 
         {isOwnComment && (

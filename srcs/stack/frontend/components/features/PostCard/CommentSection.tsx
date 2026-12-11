@@ -33,10 +33,10 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
       if (commentsData.status === 404)
         return (NotFound());
     }
-    setComments(commentsData.data);
+    setComments(commentsData.data.comments);
     }
   }; getComments();
-  }, [isOpen]);
+  }, [isOpen, postId]);
   console.log("comments = ", comments);
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -65,11 +65,11 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
         id: response.data.id,
         createdAt: response.data.createdAt,
         author: response.data.author,
-        text: response.data.content,
+        content: response.data.content,
     };
 
     setComments((prev:any) => [...prev, newComment]);
-
+    
     onAdd?.(clean);
     setText('');
   };
@@ -84,7 +84,7 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
                 id={c.id}
                 createdAt={c.createdAt}
                 author={c.author}
-                text={c.text}
+                content={c.content}
               //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
               />
             </div>
