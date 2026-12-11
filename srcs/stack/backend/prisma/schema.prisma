@@ -123,7 +123,8 @@ model PetPhoto {
   petId String @db.Uuid
   pet   Pet    @relation(fields: [petId], references: [id], onDelete: Cascade)
 
-  likes PetPhotoLike[]
+  likes         PetPhotoLike[]
+  notifications Notification[]
 }
 
 // ==================== POST ====================
@@ -137,15 +138,18 @@ model Post {
   authorId String @db.Uuid
   author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
-  pets     Pet[]
-  images   PostImage[]
-  comments Comment[]
-  likes    PostLike[]
+  pets          Pet[]
+  images        PostImage[]
+  comments      Comment[]
+  likes         PostLike[]
+  notifications Notification[]
 }
 
 model PostImage {
   id        String   @id @default(uuid()) @db.Uuid
   image     String
+  width     Int
+  height    Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -167,6 +171,7 @@ model Comment {
   postId String @db.Uuid
   post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
 
+  notifications Notification[]
 }
 
 // ==================== LIKES ====================
@@ -248,6 +253,15 @@ model Notification {
 
   actorId String? @db.Uuid
   actor   User?   @relation("NotificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+
+  postId String? @db.Uuid
+  post   Post?   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  petPhotoId String?   @db.Uuid
+  petPhoto   PetPhoto? @relation(fields: [petPhotoId], references: [id], onDelete: Cascade)
+
+  commentId String?  @db.Uuid
+  comment   Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
 }
 
 enum NotificationType {
