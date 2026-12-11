@@ -14,11 +14,12 @@ import BadRequest from '@/app/bad-request';
 
 export type CommentSectionProps = {
   postId: string;
+  myId: string;
   isOpen: boolean;
   onAdd?: (text: string) => void;
 };
 
-export default function CommentSection({ postId, isOpen, onAdd }: CommentSectionProps) {
+export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentSectionProps) {
   const [text, setText] = useState('');
   const [comments, setComments] = useState<CommentItemProps[]>([]);
 
@@ -39,6 +40,7 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
   }, [isOpen, postId]);
   console.log("comments = ", comments);
 
+  
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     
@@ -66,6 +68,7 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
         createdAt: response.data.createdAt,
         author: response.data.author,
         content: response.data.content,
+        isOwner: response.data.author.id === myId ? true: false,
     };
 
     setComments((prev:any) => [...prev, newComment]);
@@ -85,6 +88,7 @@ export default function CommentSection({ postId, isOpen, onAdd }: CommentSection
                 createdAt={c.createdAt}
                 author={c.author}
                 content={c.content}
+                isOwner={c.isOwner}
               //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
               />
             </div>

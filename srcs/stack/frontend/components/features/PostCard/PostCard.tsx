@@ -25,7 +25,7 @@ export type Post = {
 };
 
 
-export default function PostCard({ post, bordered = false }: { post: Post; bordered?: boolean }) {
+export default function PostCard({ myId, post, bordered = false }: { myId:string; post: Post; bordered?: boolean }) {
 
   const [showComments, setShowComments] = useState(false);
 
@@ -42,7 +42,7 @@ export default function PostCard({ post, bordered = false }: { post: Post; borde
         onToggleComments={() => setShowComments((v) => !v)
         }
       />
-        {showComments && <CommentSection postId={post.id} isOpen={showComments}/>}
+        {showComments && <CommentSection postId={post.id} myId={myId} isOpen={showComments}/>}
     </article>
   );
 }

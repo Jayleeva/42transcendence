@@ -8,10 +8,11 @@ export type CommentItemProps = {
   createdAt: string;
   author: { id: string, username: string, avatar: string };
   content: string;
+  isOwner: boolean;
   onDelete?: () => void;
 };
 
-export default async function CommentItem({ author, content, onDelete }: CommentItemProps) {
+export default async function CommentItem({ author, content, isOwner, onDelete }: CommentItemProps) {
   const meData = await callApiWithCookie("/api/users/me", "GET");
   if (!meData.ok) {
     if (meData.status === 401)
