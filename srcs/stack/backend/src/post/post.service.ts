@@ -27,17 +27,24 @@ function postSelect(userId: string) {
     content: true,
     createdAt: true,
     author: { select: { id: true, username: true, avatar: true } },
-    images: { select: { id: true, image: true } },
+    images: { select: { image: true, width: true, height: true } },
     _count: { select: { likes: true, comments: true } },
     likes: { where: { authorId: userId }, select: { id: true } },
   } as const;
 }
 
 function toPost<
-  T extends { _count: { likes: number; comments: number }; likes: unknown[] },
->({ _count, likes, ...post }: T) {
+  T extends {
+    _count: { likes: number; comments: number };
+    likes: unknown[];
+    images: { image: string; width: number; height: number }[];
+  },
+>({ _count, likes, images, ...post }: T) {
   return {
     ...post,
+    image: images[0]?.image ?? null,
+    imageWidth: images[0]?.width ?? null,
+    imageHeight: images[0]?.height ?? null,
     likeCount: _count.likes,
     commentCount: _count.comments,
     likedByMe: likes.length > 0,
@@ -115,8 +122,13 @@ export class PostService {
     }
     const postId = randomUUID();
     const folder = `users/${userId}/posts/${postId}`;
-    const imagePath = image
-      ? await this.storage.saveImage(image, folder, 'image', PHOTO_RESIZE)
+    const saved = image
+      ? await this.storage.saveImageWithSize(
+          image,
+          folder,
+          'image',
+          PHOTO_RESIZE,
+        )
       : null;
 
     try {
@@ -125,13 +137,21 @@ export class PostService {
           id: postId,
           content,
           authorId: userId,
-          images: imagePath ? { create: { image: imagePath } } : undefined,
+          images: saved
+            ? {
+                create: {
+                  image: saved.url,
+                  width: saved.width,
+                  height: saved.height,
+                },
+              }
+            : undefined,
         },
         select: postSelect(userId),
       });
       return toPost(post);
     } catch (error) {
-      if (imagePath) {
+      if (saved) {
         await this.storage.removeDir(folder);
       }
       throw error;
