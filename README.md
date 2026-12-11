@@ -157,7 +157,7 @@ User interactions is mandatory for a "social" platform. Our users can indeed cha
 
 We first understood the notification system as "notify users when other users did something related to them", which we implemented using websockets, as it makes sense for a social platform. We later realized that what the module intended was toast notifications. We do have some toast notifications: confirmations that modifications of profiles (users' and pets') have been saved. Right now, we don't have toast notifications for creation and deletion: we intend to make some for the creation and deletion of posts. !!!
 
-Using an ORM actually simplifies the management of the database and is more professionnal. We did use () !!!.
+Using an ORM actually simplifies the management of the database and is more professionnal. We did use Prisma.
 
 Making our own components made sense for two reasons: for its learning value and its reusability. We did follow a graphic chart that includes a color palette and a typography(!!! est-ce qu'on devait faire nos propres fonts?); the icons used all come from the same library (!!! est-ce qu'on devait les faire nous?). We did create more than 10 reusable components (!!!). We also made custom illustrations for some pages (404, 400, contact !!!). 
 
