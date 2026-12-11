@@ -139,13 +139,14 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |Web|Custom-made design system|mlaffita, cyglardo|1|
 |Web|(File upload and management system)|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1| * pas vraiment fileupload, plutôt custom imageupload *
 |Accessibility and Internationalization|Support for multiple languages|mrosset|1|
-|Accessibility and Internationalization|(Support for additional browsers)| |1|
+|Accessibility and Internationalization|(Support for additional browsers)|mlaffita|1|
 |User management|Standard user management and authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
 |User management|Remote authentication|llabatut|1|
 |Cybersecurity|Implement WAF/ModSecurity (hardened) + HashiCorp Vault for secrets|cyglardo, mtaramar|2|
 |Devops|(Health check and status page system)|cyglardo, mtaramar|1|
 |Module of choice|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |Module of choice|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
+|Module of choice|Notifications+|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |**Total points**| | |**17**| 
 
 ## Justification
