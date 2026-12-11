@@ -143,7 +143,6 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |User management|Standard user management and authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
 |User management|Remote authentication|llabatut|1|
 |Cybersecurity|Implement WAF/ModSecurity (hardened) + HashiCorp Vault for secrets|cyglardo, mtaramar|2|
-|Devops|(Health check and status page system)|cyglardo, mtaramar|1|
 |Module of choice|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |Module of choice|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |Module of choice|Notifications+|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
