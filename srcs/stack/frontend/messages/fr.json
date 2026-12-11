@@ -60,7 +60,11 @@
             "Users": {
                 "[Id]": {
                     "Page": {
-                        "title": "Profil"
+                        "title": "Profil",
+                        "pets": "Animaux",
+                        "noPets": "Aucun animal enregistré pour le moment.",
+                        "latestPosts": "Derniers posts",
+                        "noPosts": "Aucun post pour le moment."
                     }
                 }
             }
@@ -232,16 +236,16 @@
         "Team": {
             "Page": {
                 "title": "L'équipe de Lauzanimo",
-                "metadataTitle": "Equipe",
+                "metadataTitle": "Équipe",
                 "Introduction": "Lauzanimo est un réseau social développé dans le cadre d'un projet étudiant par une équipe de cinq développeurs de 42 : Cynthia, Lisa, Melody, Marjorie et Mathieu.",
                 "members": "Membres",
                 "role": "Role",
                 "description": "Description",
                 "cyglardo": "Définit la vision du produit, priorise les fonctionnalités et veille à ce que le projet réponde aux besoins des utilisateurs. Tâches accomplies: suivi de l'avancement des modules, rédaction du ReadMe, création de la stack, mise en place de Vault, implémentation des call API dans le frontend, création des illustrations du site.",
-                "llabatut": "",
+                "llabatut": "Supervise les décisions techniques et conçoit l’architecture globale.",
                 "mlaffita": "Assure le developpement de l'interface front-end tout en assurant l’esthétique du produit, son accessibilité et sa responsivité.",
                 "mrosset": "Facilite la coordination de l’équipe, organisation et animation des réunions, rédaction des procès-verbaux. Conception et implémentation de la base de données et implémentation du support multilingue.",
-                "mtaramar": ""
+                "mtaramar": "Garantit la protection des données, gère les permissions et prévient les pannes"
             }
         },
 
@@ -513,7 +517,7 @@
                 "addFriend": "Ajouter en ami",
                 "sendMessage": "Envoyer un message",
                 "friendCount": "{count, plural, one {# ami} other {# amis}}",
-                "manageFriendRequest": "Gérer la demande d'ami",
+                "manageFriendRequest": "Supprimer la demande d'ami",
                 "removeFriend": "Retirer des amis",
                 "friendRequestSent": "Demande d'ami envoyée!",
                 "friendRequestCancelled": "Demande d'ami annulée!",
@@ -730,6 +734,17 @@
         "FRIEND_REQUEST_NO_LONGER_PENDING": "Cette demande d'amitié a été modifiée ou supprimée",
 
         "PHOTO_LIMIT_REACHED": "La limite de 28 photos a été atteinte.",
-        "PHOTO_NOT_FOUND": "La photo n'existe pas."
+        "PHOTO_NOT_FOUND": "La photo n'existe pas.",
+        "CANNOT_MESSAGE_YOURSELF": "Vous ne pouvez pas créer une conversation avec vous-même.",
+        "MESSAGE_CONTENT_REQUIRED": "Le message ne peut pas être vide.",
+        "MESSAGE_CONTENT_TOO_LONG": "Le message ne peut pas dépasser 2'000 caractères.",
+        "NOT_FRIENDS": "Vous devez être amis pour échanger des messages.",
+        "CONVERSATION_FORBIDDEN": "Vous n'avez plus accès à cette conversation.",
+        "POST_NOT_OWNER": "Vous n'êtes pas l'auteur de ce post.",
+        "COMMENT_EMPTY": "Le commentaire ne peut pas être vide.",
+        "COMMENT_NOT_OWNER": "Vous n'êtes pas l'auteur de ce commentaire.",
+        "NOTIFICATION_NOT_FOUND": "La notification est introuvable.",
+        "CONTENT_TOO_LONG": "Le contenu est trop long.",
+        "POST_EMPTY": "Le post doit contenir au moins du texte ou une image."
     }
 }

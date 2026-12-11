@@ -7,7 +7,7 @@ import Image from 'next/image';
 export async function generateMetadata() {
   const t = await getTranslations('App.Team.Page');
   return {
-    title: t('Equipe'),
+    title: t('metadataTitle'),
   };
 }
 
@@ -77,7 +77,7 @@ export default function Page() {
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
-                Supervise les décisions techniques et conçoit l’architecture globale.
+                {t('llabatut')}
               </td>
             </tr>
 
@@ -122,7 +122,7 @@ export default function Page() {
                 </span>
               </td>
               <td className="py-4 px-6 text-sm text-gray-600">
-                Garantit la protection des données, gère les permissions et prévient les pannes.
+                {t('mtaramar')}
               </td>
             </tr>
           </tbody>
