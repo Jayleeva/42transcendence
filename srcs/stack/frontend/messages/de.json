@@ -1,5 +1,66 @@
 {
     "App": {
+        "(App)": {
+            "Feed": {
+                "Page": {
+                    "title": "Newsfeed"
+                }
+            },
+            "Messages": {
+                "[Id]": {
+                    "Page": {
+                        "metadataTitle": "Nachrichten"
+                    }
+                },
+                "Layout": {
+                    "searchUser": "Person suchen..."
+                },
+                "Page": {
+                    "metadataTitle": "Nachrichten",
+                    "selectUser": "Wählen Sie einen Benutzer aus, um eine Unterhaltung zu beginnen"
+                }
+            },
+            "Pet": {
+                "[Id]": {
+                    "Edit": {
+                        "Page": {
+                            "title": "Haustier bearbeiten"
+                        }
+                    },
+                    "Page": {
+                        "title": "Profil",
+                        "photoGallery": "Fotogalerie"
+                    }
+                },
+                "Create": {
+                    "Page": {
+                        "metadataTitle": "Haustier erstellen",
+                        "title": "Haustier hinzufügen"
+                    }
+                }
+            },
+            "ProfileStudent": {
+                "Settings": {
+                    "Page": {
+                        "metadataTitle": "Einstellungen",
+                        "title": "Profil bearbeiten",
+                        "changePassword": "Passwort ändern"
+                    }
+                },
+                "Page": {
+                    "title": "Profil",
+                    "pets": "Haustiere",
+                    "latestPosts": "Neueste Beiträge"
+                }
+            },
+            "Users": {
+                "[Id]": {
+                    "Page": {
+                        "title": "Profil"
+                    }
+                }
+            }
+        },
         "Contact": {
             "Page": {
                 "title": "Kontakt",
@@ -9,7 +70,16 @@
                 "mapTitle": "Karte mit dem Standort des Campus"
             }
         },
-
+        "Login": {
+            "Page": {
+                "metadataTitle": "Anmelden",
+                "title": "Melden Sie sich an",
+                "loginWith42": "Mit Ihrem 42-Konto anmelden",
+                "or": "oder",
+                "noAccount": "Noch kein Konto?",
+                "createAccount": "Hier ein Konto erstellen"
+            }
+        },
         "Privacy": {
             "Page": {
                 "title": "Datenschutzerklärung",
@@ -143,7 +213,13 @@
                 }
             }
         },
-
+        "Register": {
+            "Page": {
+                "metadataTitle": "Konto erstellen",
+                "title": "Erstellen Sie ein Konto",
+                "alreadyHaveAccount": "Ich habe bereits ein Konto"
+            }
+        },
         "Team": {
             "Page": {
                 "title": "Das Team von Lauzanimo ",
@@ -152,18 +228,17 @@
                 "members": "Teammitglieder",
                 "role": "Funktion",
                 "description": "Beschreibung",
-                "cyglardo": "",
+                "cyglardo": "Definiert die Produktvision, priorisiert Funktionen und stellt sicher, dass das Projekt den Bedürfnissen der Benutzer entspricht. Erledigte Aufgaben: Überwachung des Fortschritts der Module, Erstellung des README, Aufbau des Stacks, Einrichtung von Vault, Implementierung der API-Aufrufe im Frontend und Erstellung der Illustrationen für die Website.",
                 "llabatut": "",
-                "mlaffita": "Übernimmt die gesamte Frontend-Entwicklung und sorgt für die Ästhetik, Barrierefreiheit und Responsivität des Produkts.",
-                "mrosset": "Förderung der Teamkoordination, Organisation und Moderation von Meetings sowie Erstellung von Sitzungsprotokollen. Datenbank konzipieren und implementieren sowie Mehrsprachigkeit umsetzen.",
+                "mlaffita": "Entwickelt die Frontend-Oberfläche und stellt dabei die Ästhetik, Barrierefreiheit und Responsivität des Produkts sicher.",
+                "mrosset": "Unterstützt die Teamkoordination, organisiert und moderiert Sitzungen und erstellt Sitzungsprotokolle. Konzipiert und implementiert die Datenbank sowie die Mehrsprachigkeit.",
                 "mtaramar": ""
             }
-    },
-
+        },
         "Terms": {
             "Page": {
-                "metadataTitle": "AGB",
                 "title": "Allgemeine Nutzungsbedingungen",
+                "metadataTitle": "AGB",
                 "lastUpdate": "Letzte Aktualisierung: 24. Oktober 2026",
                 "Introduction": {
                     "paragraph1": "Willkommen bei Lauzanimo.",
@@ -329,10 +404,103 @@
                     "paragraph1": "Bei Fragen zu diesen Bedingungen oder zum Betrieb von Lauzanimo können Nutzer das Projektteam über die auf der Website angegebene Kontaktmöglichkeit erreichen."
                 }
             }
+        },
+        "BadRequest": {
+            "title": "Etwas ist schiefgelaufen...",
+            "description": "Überprüfen Sie die URL oder kehren Sie zur <link>Startseite</link> zurück."
+        },
+        "Layout": {
+            "description": "Das soziale Netzwerk für Haustiere von Studierenden der Schule 42"
+        },
+        "NotFound": {
+            "title": "Die gesuchte Seite existiert nicht...",
+            "description": "Überprüfen Sie die URL oder kehren Sie zur <link>Startseite</link> zurück."
+        },
+        "Page": {
+            "description": "<bold>Lauzanimo</bold> ist ein soziales Netzwerk, in dem Studierende der Schule 42 ihre Haustiere vorstellen können.",
+            "invitation": "Melden Sie sich an, um Ihre Haustiere zu präsentieren und die Haustiere anderer Studierender zu entdecken!",
+            "title": "Melden Sie sich an oder erstellen Sie ein Konto",
+            "loginWith42": "Mit Ihrem 42-Konto anmelden",
+            "or": "oder",
+            "noAccount": "Noch kein Konto?",
+            "createAccount": "Hier ein Konto erstellen"
         }
     },
-
     "Components": {
+        "Features": {
+            "Form": {
+                "EditPasswordForm": {
+                    "success": "Passwort geändert!",
+                    "passwordMismatch": "Die Bestätigung stimmt nicht mit dem neuen Passwort überein."
+                },
+                "Form": {
+                    "success": "Daten gespeichert!"
+                },
+                "PrefilledForm": {
+                    "success": "Daten gespeichert!",
+                    "profilePhoto": "Profilfoto",
+                    "addOrEdit": "Hinzufügen / bearbeiten",
+                    "confirmDelete": "Löschen?",
+                    "delete": "Löschen",
+                    "bio": "Bio",
+                    "generalInformation": "Allgemeine Informationen",
+                    "editProfilePhoto": "Profilfoto bearbeiten",
+                    "chooseFile": "Datei auswählen",
+                    "noFileChosen": "Keine Datei ausgewählt",
+                    "applyPhoto": "Foto übernehmen"
+                }
+            },
+            "PostCard": {
+                "CommentSection": {
+                    "noComments": "Noch keine Kommentare.",
+                    "writeComment": "Kommentar schreiben..."
+                },
+                "PostActions": {
+                    "commentCount": "{count, plural, one {# Kommentar} other {# Kommentare}}"
+                }
+            },
+            "AddPetCard": {
+                "addPet": "Haustier hinzufügen"
+            },
+            "MessageInput": {
+                "yourMessage": "Ihre Nachricht",
+                "textMessage": "Nachricht eingeben...",
+                "sendButton": "Nachricht senden"
+            },
+            "PetCard": {
+                "race": "Rasse:",
+                "birthDate": "Geburtsdatum:",
+                "bio": "Bio:",
+                "ownerProfile": "Profil des Halters:",
+                "editProfile": "Profil bearbeiten"
+            },
+            "PhotoGallery": {
+                "noPhoto": "Noch keine Fotos.",
+                "enlargePhoto": "Foto {index} vergrössern",
+                "photoAlt": "Foto {index} von {petName}",
+                "photoTitle": "Foto von {petName}",
+                "addPhoto": "Foto hinzufügen",
+                "photoPreview": "Vorschau des ausgewählten Fotos",
+                "chooseFile": "Datei auswählen",
+                "noFileChosen": "Keine Datei ausgewählt",
+                "add": "Hinzufügen",
+                "like": "Gefällt mir",
+                "confirmDelete": "Löschen?",
+                "deletePhoto": "Foto löschen",
+                "photoLimitReached": "Maximale Anzahl an Fotos erreicht"
+            },
+            "StudentCard": {
+                "editProfile": "Profil bearbeiten",
+                "addFriend": "Als Freund hinzufügen",
+                "sendMessage": "Nachricht senden",
+                "friendCount": "{count, plural, one {# Freund} other {# Freunde}}",
+                "manageFriendRequest": "Freundschaftsanfrage verwalten",
+                "removeFriend": "Aus Freundesliste entfernen",
+                "friendRequestSent": "Freundschaftsanfrage gesendet!",
+                "friendRequestCancelled": "Freundschaftsanfrage zurückgezogen!",
+                "friendRemoved": "Aus Freundesliste entfernt!"
+            }
+        },
         "Layout": {
             "Footer": {
                 "privacyPolicy": "Datenschutzerklärung",
@@ -342,14 +510,123 @@
             },
             "LanguageMenu": {
                 "chooseLanguage": "Sprache auswählen"
+            },
+            "Navbar": {
+                "home": "Startseite",
+                "messages": "Nachrichten"
+            },
+            "UserMenu": {
+                "accountMenu": "Kontomenü",
+                "myProfile": "Mein Profil",
+                "settings": "Einstellungen",
+                "logout": "Abmelden"
             }
         },
-
         "Ui": {
+            "BackButton": {
+                "back": "Zurück"
+            },
+            "CreatePostModal": {
+                "title": "Beitrag erstellen",
+                "placeholder": "Schreiben Sie etwas...",
+                "changePhoto": "Foto ändern",
+                "addPhoto": "Foto hinzufügen",
+                "publishing": "Wird veröffentlicht...",
+                "publish": "Veröffentlichen"
+            },
             "DatePicker": {
                 "clear": "Löschen",
                 "today": "Heute",
                 "selectDate": "Datum auswählen"
+            },
+            "DeleteButton": {
+                "success": "Erfolgreich gelöscht!",
+                "delete": "Löschen"
+            },
+            "FriendsModal": {
+                "title": "Meine Freunde",
+                "searchFriend": "Freund suchen...",
+                "confirmDelete": "Löschen?",
+                "noResults": "Keine Ergebnisse"
+            },
+            "NotifModal": {
+                "notifications": "Benachrichtigungen",
+                "pendingRequests": "Offene Anfragen",
+                "noNotifications": "Keine Benachrichtigungen.",
+                "noPendingRequests": "Keine offenen Anfragen.",
+                "accept": "Annehmen",
+                "refuse": "Ablehnen",
+                "friendRequestAccepted": "Freundschaftsanfrage angenommen!",
+                "friendRequestRefused": "Freundschaftsanfrage abgelehnt!"
+            },
+            "SearchModal": {
+                "searchUser": "Benutzer suchen...",
+                "loading": "Wird geladen...",
+                "user": "Benutzer",
+                "pet": "Haustier",
+                "noResults": "Keine Ergebnisse"
+            }
+        }
+    },
+    "Lib": {
+        "PetTypes": {
+            "DOG": "Hund",
+            "CAT": "Katze",
+            "BUNNY": "Kaninchen",
+            "BIRD": "Vogel",
+            "HAMSTER": "Hamster",
+            "GUINEAPIG": "Meerschweinchen",
+            "MOUSE": "Maus",
+            "RAT": "Ratte",
+            "FISH": "Fisch",
+            "LIZARD": "Eidechse",
+            "SNAKE": "Schlange",
+            "TURTLE": "Schildkröte",
+            "OTHER": "Andere"
+        }
+    },
+    "Utils": {
+        "Types": {
+            "BasicProfileForm": {
+                "firstname": "Vorname",
+                "lastname": "Nachname",
+                "username": "Benutzername",
+                "birthDate": "Geburtsdatum",
+                "email": "E-Mail",
+                "password": "Passwort",
+                "register": "Registrieren"
+            },
+            "DetailedProfileForm": {
+                "firstname": "Vorname",
+                "lastname": "Nachname",
+                "username": "Benutzername",
+                "birthDate": "Geburtsdatum",
+                "email": "E-Mail",
+                "bio": "Bio",
+                "bioPlaceholder": "Schreiben Sie etwas über sich...",
+                "saveChanges": "Änderungen speichern"
+            },
+            "EditPasswordForm": {
+                "currentPassword": "Aktuelles Passwort",
+                "newPassword": "Neues Passwort",
+                "confPassword": "Neues Passwort bestätigen",
+                "saveChanges": "Änderungen speichern"
+            },
+            "LoginForm": {
+                "email": "E-Mail",
+                "password": "Passwort",
+                "login": "Anmelden"
+            },
+            "PetForm": {
+                "name": "Name",
+                "species": "Tierart",
+                "speciesPlaceholder": "Wählen Sie eine Tierart aus",
+                "race": "Rasse",
+                "birthDate": "Geburtsdatum",
+                "bio": "Bio",
+                "bioPlaceholder": "Schreiben Sie etwas über Ihr Haustier...",
+                "save": "Speichern",
+                "saveChanges": "Änderungen speichern"
             }
         }
     }

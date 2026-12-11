@@ -1,5 +1,66 @@
 {
     "App": {
+        "(App)": {
+            "Feed": {
+                "Page": {
+                    "title": "News feed"
+                }
+            },
+            "Messages": {
+                "[Id]": {
+                    "Page": {
+                        "metadataTitle": "Messaging"
+                    }
+                },
+                "Layout": {
+                    "searchUser": "Search for someone..."
+                },
+                "Page": {
+                    "metadataTitle": "Messaging",
+                    "selectUser": "Select a user to start a conversation"
+                }
+            },
+            "Pet": {
+                "[Id]": {
+                    "Edit": {
+                        "Page": {
+                            "title": "Edit a pet"
+                        }
+                    },
+                    "Page": {
+                        "title": "Profile",
+                        "photoGallery": "Photo gallery"
+                    }
+                },
+                "Create": {
+                    "Page": {
+                        "metadataTitle": "Create a pet",
+                        "title": "Add a pet"
+                    }
+                }
+            },
+            "ProfileStudent": {
+                "Settings": {
+                    "Page": {
+                        "metadataTitle": "Settings",
+                        "title": "Edit profile",
+                        "changePassword": "Change password"
+                    }
+                },
+                "Page": {
+                    "title": "Profile",
+                    "pets": "Pets",
+                    "latestPosts": "Latest posts"
+                }
+            },
+            "Users": {
+                "[Id]": {
+                    "Page": {
+                        "title": "Profile"
+                    }
+                }
+            }
+        },
         "Contact": {
             "Page": {
                 "title": "Contact",
@@ -9,7 +70,16 @@
                 "mapTitle": "Map showing the campus location"
             }
         },
-
+        "Login": {
+            "Page": {
+                "metadataTitle": "Log in",
+                "title": "Log in",
+                "loginWith42": "Log in with your 42 account",
+                "or": "or",
+                "noAccount": "No account?",
+                "createAccount": "Create one here"
+            }
+        },
         "Privacy": {
             "Page": {
                 "title": "Privacy Policy",
@@ -143,7 +213,13 @@
                 }
             }
         },
-
+        "Register": {
+            "Page": {
+                "metadataTitle": "Create an account",
+                "title": "Create an account",
+                "alreadyHaveAccount": "I already have an account"
+            }
+        },
         "Team": {
             "Page": {
                 "title": "Lauzanimo's Team",
@@ -152,18 +228,17 @@
                 "members": "Members",
                 "role": "Role",
                 "description": "Description",
-                "cyglardo": "",
+                "cyglardo": "Defines the product vision, prioritises features and ensures that the project meets users’ needs. Completed tasks: monitoring module progress, writing the README, creating the stack, setting up Vault, implementing API calls in the frontend and creating the website illustrations.",
                 "llabatut": "",
-                "mlaffita": "Handles the front-end interface and ensures the product's aesthetics, accessibility, and responsiveness.",
-                "mrosset": "Facilitate team coordination, organize and lead meetings, and draft meeting minutes. Responsible for database design and implementation, as well as the integration of multilingual support.",
+                "mlaffita": "Develops the frontend interface while ensuring the product’s aesthetics, accessibility and responsiveness.",
+                "mrosset": "Facilitates team coordination, organises and leads meetings, and writes meeting minutes. Designs and implements the database and multilingual support.",
                 "mtaramar": ""
             }
-    },
-
+        },
         "Terms": {
             "Page": {
-                "metadataTitle": "Terms of Use",
                 "title": "Terms and Conditions of Use",
+                "metadataTitle": "Terms of Use",
                 "lastUpdate": "Last updated: 24 October 2026",
                 "Introduction": {
                     "paragraph1": "Welcome to Lauzanimo.",
@@ -329,10 +404,103 @@
                     "paragraph1": "For any questions regarding these terms or the operation of Lauzanimo, users may contact the project team using the contact method indicated on the website."
                 }
             }
+        },
+        "BadRequest": {
+            "title": "Something went wrong...",
+            "description": "Check the URL or return to the <link>home page</link>."
+        },
+        "Layout": {
+            "description": "The social network for 42 students' pets"
+        },
+        "NotFound": {
+            "title": "The page you are looking for does not exist...",
+            "description": "Check the URL or return to the <link>home page</link>."
+        },
+        "Page": {
+            "description": "<bold>Lauzanimo</bold> is a social network for showcasing the pets of students at 42.",
+            "invitation": "Log in to share your pets and discover those of other students!",
+            "title": "Log in or create an account",
+            "loginWith42": "Log in with your 42 account",
+            "or": "or",
+            "noAccount": "No account?",
+            "createAccount": "Create one here"
         }
     },
-
     "Components": {
+        "Features": {
+            "Form": {
+                "EditPasswordForm": {
+                    "success": "Password changed!",
+                    "passwordMismatch": "The confirmation does not match the new password."
+                },
+                "Form": {
+                    "success": "Data saved!"
+                },
+                "PrefilledForm": {
+                    "success": "Data saved!",
+                    "profilePhoto": "Profile photo",
+                    "addOrEdit": "Add / edit",
+                    "confirmDelete": "Delete?",
+                    "delete": "Delete",
+                    "bio": "Bio",
+                    "generalInformation": "General information",
+                    "editProfilePhoto": "Edit profile photo",
+                    "chooseFile": "Choose a file",
+                    "noFileChosen": "No file chosen",
+                    "applyPhoto": "Apply photo"
+                }
+            },
+            "PostCard": {
+                "CommentSection": {
+                    "noComments": "No comments yet.",
+                    "writeComment": "Write a comment..."
+                },
+                "PostActions": {
+                    "commentCount": "{count, plural, one {# comment} other {# comments}}"
+                }
+            },
+            "AddPetCard": {
+                "addPet": "Add a pet"
+            },
+            "MessageInput": {
+                "yourMessage": "Your message",
+                "textMessage": "Enter a message...",
+                "sendButton": "Send message"
+            },
+            "PetCard": {
+                "race": "Breed:",
+                "birthDate": "Date of birth:",
+                "bio": "Bio:",
+                "ownerProfile": "Owner's profile:",
+                "editProfile": "Edit profile"
+            },
+            "PhotoGallery": {
+                "noPhoto": "No photos yet.",
+                "enlargePhoto": "Enlarge photo {index}",
+                "photoAlt": "Photo {index} of {petName}",
+                "photoTitle": "Photo of {petName}",
+                "addPhoto": "Add a photo",
+                "photoPreview": "Preview of the selected photo",
+                "chooseFile": "Choose a file",
+                "noFileChosen": "No file chosen",
+                "add": "Add",
+                "like": "Like",
+                "confirmDelete": "Delete?",
+                "deletePhoto": "Delete photo",
+                "photoLimitReached": "Maximum number of photos reached"
+            },
+            "StudentCard": {
+                "editProfile": "Edit profile",
+                "addFriend": "Add friend",
+                "sendMessage": "Send message",
+                "friendCount": "{count, plural, one {# friend} other {# friends}}",
+                "manageFriendRequest": "Manage friend request",
+                "removeFriend": "Remove friend",
+                "friendRequestSent": "Friend request sent!",
+                "friendRequestCancelled": "Friend request cancelled!",
+                "friendRemoved": "Friend removed!"
+            }
+        },
         "Layout": {
             "Footer": {
                 "privacyPolicy": "Privacy Policy",
@@ -342,14 +510,123 @@
             },
             "LanguageMenu": {
                 "chooseLanguage": "Choose language"
+            },
+            "Navbar": {
+                "home": "Home",
+                "messages": "Messages"
+            },
+            "UserMenu": {
+                "accountMenu": "Account menu",
+                "myProfile": "My profile",
+                "settings": "Settings",
+                "logout": "Log out"
             }
         },
-
         "Ui": {
+            "BackButton": {
+                "back": "Back"
+            },
+            "CreatePostModal": {
+                "title": "Create a post",
+                "placeholder": "Write something...",
+                "changePhoto": "Change photo",
+                "addPhoto": "Add a photo",
+                "publishing": "Publishing...",
+                "publish": "Publish"
+            },
             "DatePicker": {
                 "clear": "Clear",
                 "today": "Today",
                 "selectDate": "Select a date"
+            },
+            "DeleteButton": {
+                "success": "Successfully deleted!",
+                "delete": "Delete"
+            },
+            "FriendsModal": {
+                "title": "My friends",
+                "searchFriend": "Search for a friend...",
+                "confirmDelete": "Delete?",
+                "noResults": "No results"
+            },
+            "NotifModal": {
+                "notifications": "Notifications",
+                "pendingRequests": "Pending requests",
+                "noNotifications": "No notifications.",
+                "noPendingRequests": "No pending requests.",
+                "accept": "Accept",
+                "refuse": "Decline",
+                "friendRequestAccepted": "Friend request accepted!",
+                "friendRequestRefused": "Friend request declined!"
+            },
+            "SearchModal": {
+                "searchUser": "Search for a user...",
+                "loading": "Loading...",
+                "user": "User",
+                "pet": "Pet",
+                "noResults": "No results"
+            }
+        }
+    },
+    "Lib": {
+        "PetTypes": {
+            "DOG": "Dog",
+            "CAT": "Cat",
+            "BUNNY": "Rabbit",
+            "BIRD": "Bird",
+            "HAMSTER": "Hamster",
+            "GUINEAPIG": "Guinea pig",
+            "MOUSE": "Mouse",
+            "RAT": "Rat",
+            "FISH": "Fish",
+            "LIZARD": "Lizard",
+            "SNAKE": "Snake",
+            "TURTLE": "Turtle",
+            "OTHER": "Other"
+        }
+    },
+    "Utils": {
+        "Types": {
+            "BasicProfileForm": {
+                "firstname": "First name",
+                "lastname": "Last name",
+                "username": "Username",
+                "birthDate": "Date of birth",
+                "email": "Email",
+                "password": "Password",
+                "register": "Register"
+            },
+            "DetailedProfileForm": {
+                "firstname": "First name",
+                "lastname": "Last name",
+                "username": "Username",
+                "birthDate": "Date of birth",
+                "email": "Email",
+                "bio": "Bio",
+                "bioPlaceholder": "Write something about yourself...",
+                "saveChanges": "Save changes"
+            },
+            "EditPasswordForm": {
+                "currentPassword": "Current password",
+                "newPassword": "New password",
+                "confPassword": "Confirm new password",
+                "saveChanges": "Save changes"
+            },
+            "LoginForm": {
+                "email": "Email",
+                "password": "Password",
+                "login": "Log in"
+            },
+            "PetForm": {
+                "name": "Name",
+                "species": "Species",
+                "speciesPlaceholder": "Select a species",
+                "race": "Breed",
+                "birthDate": "Date of birth",
+                "bio": "Bio",
+                "bioPlaceholder": "Write something about your pet...",
+                "save": "Save",
+                "saveChanges": "Save changes"
             }
         }
     }
