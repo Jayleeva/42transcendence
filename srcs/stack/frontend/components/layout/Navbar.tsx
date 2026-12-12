@@ -9,17 +9,20 @@ import CreatePostModal from "../ui/CreatePostModal";
 import { redirect } from "next/navigation";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { requireCurrentUser } from "@/lib/getMe";
-
-// tableau pour creer les boutons
-// url de dest, texte descrip, l'icone ( importé de lucide-react )
-
-const links = [
-  { href: '/feed', label: 'Accueil', Icon: House },
-  { href: '/messages', label: 'Messages', Icon: Mail },
-];
+import { getTranslations } from 'next-intl/server';
 
 export default async function Navbar() {
+  const t = await getTranslations('Components.Layout.Navbar');
   const me = await requireCurrentUser();
+
+  // tableau pour creer les boutons
+  // url de dest, texte descrip, l'icone ( importé de lucide-react )
+
+  const links = [
+    { href: '/feed', label: t('home'), Icon: House },
+    { href: '/messages', label: t('messages'), Icon: Mail },
+  ];
+
   return (
     <nav className="flex items-center justify-center gap-10 bg-brand px-6 py-3 text-white ">
       {links.map(({ href, label, Icon }) => (
@@ -44,4 +47,4 @@ export default async function Navbar() {
 
 // aria-label={label}. Indique le nom du lien aux lecteurs d'écran pour l'accessibilité
 // car le bouton ne contient qu'une icône et pas de texte visible
-// et aussi pour le SEO 
+// et aussi pour le SEO

@@ -3,7 +3,9 @@
         "(App)": {
             "Feed": {
                 "Page": {
-                    "title": "Fil d’actualité"
+                    "title": "Fil d’actualité",
+                    "recentPosts": "Récemment posté par vous et vos amis :",
+                    "noPosts": "Rien de neuf !"
                 }
             },
 
@@ -471,10 +473,13 @@
             "PostCard": {
                 "CommentSection": {
                     "noComments": "Aucun commentaire pour le moment.",
-                    "writeComment": "Écrire un commentaire..."
+                    "writeComment": "Écrire un commentaire...",
+                    "sendComment": "Envoyer le commentaire"
                 },
                 "PostActions": {
-                    "commentCount": "{count, plural, one {# commentaire} other {# commentaires}}"
+                    "commentCount": "{count, plural, one {# commentaire} other {# commentaires}}",
+                    "unlike": "Retirer le like",
+                    "like": "Aimer"
                 }
             },
 
@@ -509,7 +514,9 @@
                 "like": "J'aime",
                 "confirmDelete": "Supprimer ?",
                 "deletePhoto": "Supprimer la photo",
-                "photoLimitReached": "Maximum de photos atteint"
+                "photoLimitReached": "Maximum de photos atteint",
+                "unlike": "Retirer le j'aime",
+                "likeCount": "{count} j'aime"
             },
 
             "StudentCard": {
@@ -558,7 +565,10 @@
                 "changePhoto": "Changer la photo",
                 "addPhoto": "Ajouter une photo",
                 "publishing": "Publication...",
-                "publish": "Publier"
+                "publish": "Publier",
+                "postContent": "Contenu du post",
+                "photoPreview": "Aperçu de la photo",
+                "removePhoto": "Retirer la photo"
             },
             "DatePicker": {
                 "clear": "Effacer",
@@ -573,7 +583,9 @@
                 "title": "Mes amis",
                 "searchFriend": "Rechercher un ami...",
                 "confirmDelete": "Supprimer ?",
-                "noResults": "Aucun résultat"
+                "noResults": "Aucun résultat",
+                "confirmRemoveFriend": "Confirmer la suppression de {username}",
+                "removeFriend": "Supprimer {username} de mes amis"
             },
             "NotifModal": {
                 "notifications": "Notifications",
@@ -583,14 +595,19 @@
                 "accept": "Accepter",
                 "refuse": "Refuser",
                 "friendRequestAccepted": "Demande d'ami acceptée !",
-                "friendRequestRefused": "Demande d'ami refusée !"
+                "friendRequestRefused": "Demande d'ami refusée !",
+                "openNotifications": "Ouvrir les notifications",
+                "notificationsAndRequests": "Notifications et demandes",
+                "close": "Fermer"
             },
             "SearchModal": {
                 "searchUser": "Rechercher un utilisateur...",
                 "loading": "Chargement...",
                 "user": "Utilisateur",
                 "pet": "Animal",
-                "noResults": "Aucun résultat"
+                "noResults": "Aucun résultat",
+                "search": "Rechercher",
+                "searchTitle": "Recherche"
             }
         }
     },

@@ -111,7 +111,7 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
         likeCount: 0,
         likedByMe: false,
     };
-      
+
     setPhotoList((prev) => [...prev, newPhoto]);
     handleCloseUpload();
   };
@@ -184,7 +184,6 @@ const handleDeleteClick = async () => {
     ? getLike(selected)
     : { liked: false, count: 0 };
 
-
   return (
   <>
         {/* Si pas proprio et aucune photo */}
@@ -206,12 +205,12 @@ const handleDeleteClick = async () => {
                     key={photo.id}
                     type="button"
                     onClick={() => setSelected(photo)}
-                    aria-label={`Agrandir la photo ${i + 1}`}
+                    aria-label={t('enlargePhoto', { index: i + 1 })}
                     className="relative aspect-square cursor-pointer overflow-hidden rounded-lg bg-slate-200 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-brand"
                   >
                     <Image
                       src={photo.src}
-                      alt={`Photo ${i + 1} de ${petName}`}
+                      alt={t('photoAlt', { index: i + 1, petName })}
                       fill
                       sizes="(min-width: 640px) 160px, 50vw"
                       className="object-cover"
@@ -227,7 +226,7 @@ const handleDeleteClick = async () => {
                 <button
                   type="button"
                   onClick={() => setUploadOpen(true)}
-                  aria-label="Ajouter une photo"
+                  aria-label={t('addPhoto')}
                   className="flex aspect-square cursor-pointer items-center justify-center rounded-lg bg-slate-200 text-slate-500 transition-colors hover:bg-slate-300 focus-visible:outline-2 focus-visible:outline-brand"
                 >
                   <Plus size={32} aria-hidden="true" />
@@ -248,7 +247,7 @@ const handleDeleteClick = async () => {
         <Modal
           open={selected !== null}
           onClose={handleCloseSelected}
-          title={`Photo de ${petName}`}
+          title={t('photoTitle', { petName })}
           size="lg"
         >
           {selected && (
@@ -257,7 +256,7 @@ const handleDeleteClick = async () => {
                 { selected.src && (
                 <Image
                   src={selected.src}
-                  alt={`Photo de ${petName}`}
+                  alt={t('photoTitle', { petName })}
                   fill
                   unoptimized
                   sizes="(min-width: 1024px) 800px, 100vw"
@@ -272,17 +271,17 @@ const handleDeleteClick = async () => {
                   <button
                     type="button"
                     onClick={handleToggleLike}
-                    aria-label={isSelectedLiked ? "Retirer le j'aime" : "J'aime"}
+                    aria-label={isSelectedLiked ? t('unlike') : t('like')}
                     aria-pressed={isSelectedLiked}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-medium text-white transition-all ${
                       isSelectedLiked ? 'bg-pink-500 hover:bg-pink-600' : 'bg-brand hover:opacity-90'
                     }`}
                   >
                     <PawPrint className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`} />
-                    {!isSelectedLiked && <span>J'aime</span>}
+                    {!isSelectedLiked && <span>{t('like')}</span>}
                   </button>
 
-                  <span className="text-sm text-slate-600" aria-label={`${likeCount} j'aime`}>
+                  <span className="text-sm text-slate-600" aria-label={t('likeCount', { count: likeCount })}>
                     {likeCount}
                   </span>
                 </div>
@@ -301,7 +300,7 @@ const handleDeleteClick = async () => {
                     }`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>{isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}</span>
+                    <span>{isConfirmingDelete ? t('confirmDelete') : t('deletePhoto')}</span>
                   </button>
                 )}
               </div>
@@ -317,7 +316,7 @@ const handleDeleteClick = async () => {
                 <div className="flex justify-center">
                     <img
                     src={previewUrl}
-                    alt="Aperçu de la photo sélectionnée"
+                    alt={t('photoPreview')}
                     className="h-32 w-32 rounded-xl border border-slate-200 object-cover shadow-sm"
                     />
                 </div>
@@ -329,13 +328,13 @@ const handleDeleteClick = async () => {
                     htmlFor="photo-upload"
                     className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-50"
                 >
-                    Choisir un fichier
+                    {t('chooseFile')}
                 </label>
 
                 <input
                     id="photo-upload"
-                    type="file"
                     name="photo"
+                    type="file"
                     accept="image/*"
                     required
                     onChange={handleFileChange}
@@ -344,13 +343,13 @@ const handleDeleteClick = async () => {
 
                 {/* truncate évite que les noms de fichiers très longs ne cassent la mise en page */}
                 <span className="truncate text-sm italic text-slate-500">
-                    {selectedFileName || 'Aucun fichier choisi'}
+                    {selectedFileName || t('noFileChosen')}
                 </span>
                 </div>
 
                 <div>
                 <MiniButton type="submit" variant="outline">
-                    Ajouter
+                    {t('add')}
                 </MiniButton>
                 </div>
             </form>

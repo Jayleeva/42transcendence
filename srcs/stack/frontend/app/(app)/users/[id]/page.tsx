@@ -107,7 +107,7 @@ export default async function Page({
       {posts.length > 0 ? (
         <div className="flex flex-col gap-6 w-full">
           {posts.map((post) => (
-            <PostCard key={post.id} post={post} bordered={true} />
+            <PostCard key={post.id} post={post} bordered={true} myId={me.id} />
           ))}
         </div>
       ) : (

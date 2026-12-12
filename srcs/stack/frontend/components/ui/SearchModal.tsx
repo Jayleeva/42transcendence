@@ -7,11 +7,13 @@ import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 //import { useRouter } from 'next/router';
+import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 
 // 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
   //const router = useRouter();
+  const t = useTranslations('Components.Ui.SearchModal');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<any[]>([]);
@@ -68,7 +70,7 @@ export default function SearchModal() {
       <button
         type="button"
         onClick={open}
-        aria-label="Rechercher"
+        aria-label={t('search')}
         className="cursor-pointer hover:opacity-70"
       >
         <Search size={32} />
@@ -77,7 +79,7 @@ export default function SearchModal() {
       {/* Fenêtre modal pop-up */}
       <dialog
         ref={dialogRef}
-        aria-label="Recherche"
+        aria-label={t('searchTitle')}
         onClose={close}
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
@@ -88,12 +90,12 @@ export default function SearchModal() {
           <SearchBar
             value={query}
             onChange={handleSearch}
-            placeholder="Rechercher un utilisateur..."
-            aria-label="Rechercher un utilisateur"
+            placeholder={t('searchUser')}
+            aria-label={t('searchUser')}
           />
 
           {isPending && (
-            <p className="mt-2 px-3 text-sm text-slate-500">Chargement...</p>
+            <p className="mt-2 px-3 text-sm text-slate-500">{t('loading')}</p>
           )}
 
           {search && !isPending && (
@@ -101,7 +103,7 @@ export default function SearchModal() {
               {results.length > 0 ? (
                 results.map((r) => {
                   // 4. Adaptation aux vraies propriétés renvoyées par /api/users
-                  const displayName = r.username || 'Utilisateur';
+                  const displayName = r.username || t('user');
                   const userHref = r.href || `/users/${r.id}`;
 
                   return (
@@ -118,7 +120,7 @@ export default function SearchModal() {
                           {displayName}
                         </span>
                         <span className="shrink-0 text-xs text-slate-500">
-                          {r.kind === 'pet' ? 'Animal' : 'Utilisateur'}
+                          {r.kind === 'pet' ? t('pet') : t('user')}
                         </span>
                       </Link>
                     </li>
@@ -126,7 +128,7 @@ export default function SearchModal() {
                 })
               ) : (
                 <li className="px-3 py-2 text-sm text-slate-500">
-                  Aucun résultat
+                  {t('noResults')}
                 </li>
               )}
             </ul>

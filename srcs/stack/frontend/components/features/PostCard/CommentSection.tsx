@@ -11,6 +11,7 @@ import NotFound from '@/app/not-found';
 import { redirect } from 'next/navigation';
 import CommentItem, { CommentItemProps } from './CommentItem';
 import BadRequest from '@/app/bad-request';
+import { useTranslations } from 'next-intl';
 
 export type CommentSectionProps = {
   postId: string;
@@ -20,6 +21,7 @@ export type CommentSectionProps = {
 };
 
 export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentSectionProps) {
+  const t = useTranslations('Components.Features.PostCard.CommentSection');
   const [text, setText] = useState('');
   const [comments, setComments] = useState<CommentItemProps[]>([]);
 
@@ -99,7 +101,7 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-slate-500">Aucun commentaire pour le moment.</p>
+        <p className="text-sm text-slate-500">{t('noComments')}</p>
       )}
 
       <form onSubmit={handleSubmit} className="mt-4 flex items-center gap-2">
@@ -107,13 +109,13 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Écrire un commentaire..."
+          placeholder={t('writeComment')}
           aria-label="Écrire un commentaire"
           className="flex-1 rounded-full bg-slate-100 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-slate-200"
         />
         <button
           type="submit"
-          aria-label="Envoyer le commentaire"
+          aria-label={t('sendComment')}
           disabled={!text.trim()}
           className="cursor-pointer rounded-full p-2 text-white bg-brand hover:bg-brand/80 disabled:cursor-not-allowed disabled:opacity-40"
         >

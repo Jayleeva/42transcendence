@@ -3,7 +3,9 @@
         "(App)": {
             "Feed": {
                 "Page": {
-                    "title": "Newsfeed"
+                    "title": "Newsfeed",
+                    "recentPosts": "Neue Beiträge von dir und deinen Freunden:",
+                    "noPosts": "Nichts Neues!"
                 }
             },
             "Messages": {
@@ -457,10 +459,13 @@
             "PostCard": {
                 "CommentSection": {
                     "noComments": "Noch keine Kommentare.",
-                    "writeComment": "Kommentar schreiben..."
+                    "writeComment": "Kommentar schreiben...",
+                    "sendComment": "Kommentar senden"
                 },
                 "PostActions": {
-                    "commentCount": "{count, plural, one {# Kommentar} other {# Kommentare}}"
+                    "commentCount": "{count, plural, one {# Kommentar} other {# Kommentare}}",
+                    "unlike": "Gefällt mir entfernen",
+                    "like": "Gefällt mir"
                 }
             },
             "AddPetCard": {
@@ -491,7 +496,9 @@
                 "like": "Gefällt mir",
                 "confirmDelete": "Löschen?",
                 "deletePhoto": "Foto löschen",
-                "photoLimitReached": "Maximale Anzahl an Fotos erreicht"
+                "photoLimitReached": "Maximale Anzahl an Fotos erreicht",
+                "unlike": "Gefällt mir entfernen",
+                "likeCount": "{count, plural, one {# Like} other {# Likes}}"
             },
             "StudentCard": {
                 "editProfile": "Profil bearbeiten",
@@ -537,7 +544,10 @@
                 "changePhoto": "Foto ändern",
                 "addPhoto": "Foto hinzufügen",
                 "publishing": "Wird veröffentlicht...",
-                "publish": "Veröffentlichen"
+                "publish": "Veröffentlichen",
+                "postContent": "Beitragsinhalt",
+                "photoPreview": "Fotovorschau",
+                "removePhoto": "Foto entfernen"
             },
             "DatePicker": {
                 "clear": "Löschen",
@@ -552,7 +562,9 @@
                 "title": "Meine Freunde",
                 "searchFriend": "Freund suchen...",
                 "confirmDelete": "Löschen?",
-                "noResults": "Keine Ergebnisse"
+                "noResults": "Keine Ergebnisse",
+                "confirmRemoveFriend": "Entfernen von {username} bestätigen",
+                "removeFriend": "{username} aus meiner Freundesliste entfernen"
             },
             "NotifModal": {
                 "notifications": "Benachrichtigungen",
@@ -562,14 +574,19 @@
                 "accept": "Annehmen",
                 "refuse": "Ablehnen",
                 "friendRequestAccepted": "Freundschaftsanfrage angenommen!",
-                "friendRequestRefused": "Freundschaftsanfrage abgelehnt!"
+                "friendRequestRefused": "Freundschaftsanfrage abgelehnt!",
+                "openNotifications": "Benachrichtigungen öffnen",
+                "notificationsAndRequests": "Benachrichtigungen und Anfragen",
+                "close": "Schliessen"
             },
             "SearchModal": {
                 "searchUser": "Benutzer suchen...",
                 "loading": "Wird geladen...",
                 "user": "Benutzer",
                 "pet": "Haustier",
-                "noResults": "Keine Ergebnisse"
+                "noResults": "Keine Ergebnisse",
+                "search": "Suchen",
+                "searchTitle": "Suche"
             }
         }
     },

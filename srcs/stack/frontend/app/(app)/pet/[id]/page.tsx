@@ -8,18 +8,26 @@ import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { requireCurrentUser } from '@/lib/getMe';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect } from 'next/navigation';
 
-export const metadata={
-    title:'Profil',
-};
+export async function generateMetadata() {
+    const t = await getTranslations('App.(App).Pet.[Id].Page');
+
+    return {
+        title: t('title'),
+    };
+}
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
+  const t = await getTranslations('App.(App).Pet.[Id].Page');
+
+  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   
   const me = await requireCurrentUser();

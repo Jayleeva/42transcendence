@@ -4,13 +4,6 @@ import Link from 'next/link';
 import LanguageMenu from './LanguageMenu';
 import { useTranslations } from 'next-intl';
 
-const links = [
-  { href: '/privacy', label: 'Politique de confidentialité' },
-  { href: '/terms', label: 'CGU' },
-  { href: '/team', label: 'Équipe' },
-  { href: '/contact', label: 'Contact' },
-];
-
 export default function Footer() {
   const t = useTranslations('Components.Layout.Footer');
 

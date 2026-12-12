@@ -3,7 +3,9 @@
         "(App)": {
             "Feed": {
                 "Page": {
-                    "title": "News feed"
+                    "title": "News feed",
+                    "recentPosts": "Recently posted by you and your friends:",
+                    "noPosts": "Nothing new!"
                 }
             },
             "Messages": {
@@ -457,10 +459,13 @@
             "PostCard": {
                 "CommentSection": {
                     "noComments": "No comments yet.",
-                    "writeComment": "Write a comment..."
+                    "writeComment": "Write a comment...",
+                    "sendComment": "Send comment"
                 },
                 "PostActions": {
-                    "commentCount": "{count, plural, one {# comment} other {# comments}}"
+                    "commentCount": "{count, plural, one {# comment} other {# comments}}",
+                    "unlike": "Unlike",
+                    "like": "Like"
                 }
             },
             "AddPetCard": {
@@ -491,7 +496,9 @@
                 "like": "Like",
                 "confirmDelete": "Delete?",
                 "deletePhoto": "Delete photo",
-                "photoLimitReached": "Maximum number of photos reached"
+                "photoLimitReached": "Maximum number of photos reached",
+                "unlike": "Unlike",
+                "likeCount": "{count, plural, one {# like} other {# likes}}"
             },
             "StudentCard": {
                 "editProfile": "Edit profile",
@@ -537,7 +544,10 @@
                 "changePhoto": "Change photo",
                 "addPhoto": "Add a photo",
                 "publishing": "Publishing...",
-                "publish": "Publish"
+                "publish": "Publish",
+                "postContent": "Post content",
+                "photoPreview": "Photo preview",
+                "removePhoto": "Remove photo"
             },
             "DatePicker": {
                 "clear": "Clear",
@@ -552,7 +562,9 @@
                 "title": "My friends",
                 "searchFriend": "Search for a friend...",
                 "confirmDelete": "Delete?",
-                "noResults": "No results"
+                "noResults": "No results",
+                "confirmRemoveFriend": "Confirm removal of {username}",
+                "removeFriend": "Remove {username} from my friends"
             },
             "NotifModal": {
                 "notifications": "Notifications",
@@ -562,14 +574,19 @@
                 "accept": "Accept",
                 "refuse": "Decline",
                 "friendRequestAccepted": "Friend request accepted!",
-                "friendRequestRefused": "Friend request declined!"
+                "friendRequestRefused": "Friend request declined!",
+                "openNotifications": "Open notifications",
+                "notificationsAndRequests": "Notifications and requests",
+                "close": "Close"
             },
             "SearchModal": {
                 "searchUser": "Search for a user...",
                 "loading": "Loading...",
                 "user": "User",
                 "pet": "Pet",
-                "noResults": "No results"
+                "noResults": "No results",
+                "search": "Search",
+                "searchTitle": "Search"
             }
         }
     },

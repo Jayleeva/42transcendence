@@ -10,12 +10,14 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import BadRequest from '@/app/bad-request';
 import { UserSummary } from '@/utils/types/UserSummary';
+import { useTranslations } from 'next-intl';
 
 // code en dur ici pour test 
 //const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
 //
 export default function CreatePostModal({me} : {me: UserSummary}) {
   //const router = useRouter();
+  const t = useTranslations('Components.Ui.CreatePostModal');
   const formRef = useRef<HTMLFormElement>(null);
 
   const [open, setOpen] = useState(false);
@@ -80,13 +82,13 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Créer un post"
+        aria-label={t('title')}
         className="cursor-pointer hover:opacity-70"
       >
         <CirclePlus size={32} />
       </button>
 
-      <Modal open={open} onClose={handleClose} title="Créer un post">
+      <Modal open={open} onClose={handleClose} title={t('title')}>
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <Avatar size="sm" src={me.avatar} alt={me.username}>
@@ -99,21 +101,21 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
             name="text"
             lastValue={null}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Ecrivez quelque chose..."
-            aria-label="Contenu du post"
+            placeholder={t('placeholder')}
+            aria-label={t('postContent')}
           />
 
           {preview && (
             <div className="relative">
               <img
                 src={preview}
-                alt="Aperçu de la photo"
+                alt={t('photoPreview')}
                 className="mx-auto max-h-80 w-full rounded-lg bg-gray-100 object-contain"
               />
               <button
                 type="button"
                 onClick={clearPhoto}
-                aria-label="Retirer la photo"
+                aria-label={t('removePhoto')}
                 className="absolute right-2 top-2 cursor-pointer rounded-full bg-black/60 p-1 text-white hover:bg-black/80"
               >
                 <X size={18} />
@@ -123,7 +125,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
 
           <label className="flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
             <ImagePlus size={18} />
-            {file ? 'Changer la photo' : 'Ajouter une photo'}
+            {file ? t('changePhoto') : t('addPhoto')}
             <input
               type="file"
               accept="image/*"
@@ -137,7 +139,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
             disabled={!canSubmit}
             className="disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isSubmitting ? 'Publication...' : 'Publier'}
+            {isSubmitting ? t('publishing') : t('publish')}
           </Button>
         </form>
       </Modal>

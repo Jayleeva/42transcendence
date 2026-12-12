@@ -9,6 +9,7 @@ import { notFound, redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
+import { useTranslations } from 'next-intl';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
@@ -34,6 +35,7 @@ export default function StudentCard({
   myId,
   onRemoveFriend, 
   }: StudentCardProps) {
+  const t = useTranslations('Components.Features.StudentCard');
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
@@ -90,7 +92,7 @@ export default function StudentCard({
 
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
-  
+
   const pendingButtonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
 
@@ -105,7 +107,7 @@ export default function StudentCard({
     if (request.ok) {
       setIsPending(true);
       setRequestId(request.data.id);
-      alert("Demande d'ami envoyée!");
+      alert(t('friendRequestSent'));
     }
     else {
       alert(JSON.stringify(request.data.errors));
@@ -116,7 +118,6 @@ export default function StudentCard({
       if (request.status === 400)
         return (BadRequest()); // remplacer par Bad request
       // if 409 : message is already friend
-      
     }
   }
 
@@ -129,7 +130,7 @@ export default function StudentCard({
       if (cancel.ok) {
         setIsPending(false);
         setRequestId(null);
-        alert("Demande d'ami annulée!");
+        alert(t('friendRequestCancelled'));
       }
       else {
         alert(JSON.stringify(cancel.data.errors));
@@ -140,17 +141,17 @@ export default function StudentCard({
         if (cancel.status === 400)
           return (BadRequest());
         // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
-        // if 403 ? 
-    }
+        // if 403 ?
+      }
     }
   }
 
   async function deleteFriend(id: string) {
     const deleteF = await callApiWithCookie(`/api/friends/${id}`, "DELETE");
     if (deleteF.ok) {
+      alert(t('friendRemoved'));
       setIsFriend(false);
       window.dispatchEvent(new CustomEvent('friend-removed'));
-      alert("Retiré des amis!");
     }
     else {
       alert(JSON.stringify(deleteF.data.errors));
@@ -160,8 +161,8 @@ export default function StudentCard({
         return (NotFound());
       if (deleteF.status === 400)
         return (BadRequest()); // remplacer par Bad request
-    // if 409 ?
-    // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)  
+      // if 409 ?
+      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
     }
   }
 
@@ -183,7 +184,7 @@ export default function StudentCard({
   return (
   <>
   <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
-    
+
     <div className="w-1/4 flex justify-center shrink-0">
     <Avatar src={avatarUrl ?? undefined} alt={username} />
     </div>
@@ -198,42 +199,42 @@ export default function StudentCard({
                 onClick={() => setIsFriendsOpen(true)}
                 className="underline cursor-pointer hover:text-slate-700 transition-colors"
               >
-                {friendList.length} {friendList.length > 1 ? 'amis' : 'ami'}
+                {t('friendCount', { count: friendList.length })}
               </button>
       </p>
 
       <p className="text-sm text-slate-600 break-words whitespace-pre-wrap">
         {bio}
       </p>
-      
+
       {/* Le conditionnel est ici */ }
       <div className="mt-2 flex flex-wrap items-center gap-2">
             {isOwner ? (
               <Link href="/profile-student/settings" className={buttonStyle}>
-                Modifier le profil
+                {t('editProfile')}
               </Link>
             ) : (
               <>
               {!isFriend && !isPending ? (
                 <button onClick={newFriendRequest} className={buttonStyle}>
                   <Users className="w-3.5 h-3.5" />
-                  <span>Ajouter en ami</span>
+                  <span>{t('addFriend')}</span>
                 </button>
               ) : isPending ? (
                 <button 
                   onClick={() => manageRequest(isReceiver, requestId)} className={pendingButtonStyle}>
                   <Clock className="w-3.5 h-3.5" />
-                    <span>Gerer la demande d'ami</span>
+                    <span>{t('manageFriendRequest')}</span>
                 </button>
               ) : (
                 <>
                 <button onClick={messageFriend} className={buttonStyle}>
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Envoyer un message</span>
+                  <span>{t('sendMessage')}</span>
                 </button>
                 <button onClick={() => deleteFriend(id)} className={pendingButtonStyle}>
                   <Users className="w-3.5 h-3.5" />
-                  <span>Retirer des amis</span>
+                  <span>{t('removeFriend')}</span>
                 </button>
                 </>
               )}
@@ -258,7 +259,7 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
     if (requests.status === 401)
           redirect('/login');
   }
-      
+
   const requestsArray: FriendRequest[] = [
     ...(requests?.data?.sent ?? []),
     ...(requests?.data?.received ?? []),

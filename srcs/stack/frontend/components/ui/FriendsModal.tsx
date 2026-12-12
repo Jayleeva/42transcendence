@@ -47,14 +47,14 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title="Mes amis">
+    <Modal open={open} onClose={handleClose} title={t('title')}>
       <SearchBar
         value={query}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setQuery(e.target.value)
         }
-        placeholder="Rechercher un ami..."
-        aria-label="Rechercher un ami"
+        placeholder={t('searchFriend')}
+        aria-label={t('searchFriend')}
       />
 
       <ul className="mt-4 max-h-80 overflow-y-auto">
@@ -98,8 +98,8 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                   onClick={() => handleRemoveClick(friend)}
                   aria-label={
                     isConfirming
-                      ? `Confirmer la suppression de ${friend.username}`
-                      : `Supprimer ${friend.username} de mes amis`
+                    ? t('confirmRemoveFriend', { username: friend.username })
+                    : t('removeFriend', { username: friend.username })
                   }
                   className={`shrink-0 cursor-pointer text-red-600 ${
                     isConfirming
@@ -107,13 +107,13 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                       : 'rounded-full p-2 hover:bg-white'
                   }`}
                 >
-                  {isConfirming ? 'Supprimer ?' : <UserMinus size={20} />}
+                  {isConfirming ? t('confirmDelete') : <UserMinus size={20} />}
                 </button>
               </li>
             );
           })
         ) : (
-          <li className="px-3 py-2 text-sm text-slate-500">Aucun résultat</li>
+          <li className="px-3 py-2 text-sm text-slate-500">{t('noResults')}</li>
         )}
       </ul>
     </Modal>

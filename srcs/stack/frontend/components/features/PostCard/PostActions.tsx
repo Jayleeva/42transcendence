@@ -5,6 +5,7 @@ import { Heart, MessageCircle, PawPrint } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
+import { useTranslations } from 'next-intl';
 
 type PostActionsProps = {
   postId: string;
@@ -23,6 +24,8 @@ export default function PostActions({
   onToggleComments,
   onToggleLike,
 }: PostActionsProps) {
+
+  const t = useTranslations('Components.Features.PostCard.PostActions');
 
   const [likeState, setLikeState] = useState({
     liked: likedByMe ?? false,
@@ -66,7 +69,7 @@ export default function PostActions({
         type="button"
         onClick={handleToggleLike}
         aria-pressed={likeState.liked}
-        aria-label={likeState.liked ? 'Retirer le like' : 'Aimer'}
+        aria-label={likeState.liked ? t('unlike') : t('like')}
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-pink-500"
       >
         <PawPrint
@@ -82,7 +85,7 @@ export default function PostActions({
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-slate-900"
       >
         <MessageCircle size={20} />
-        {commentsCount} {commentsCount > 1 ? 'commentaires' : 'commentaire'}
+        {t('commentCount', { count: commentsCount })}
       </button>
     </div>
   );

@@ -38,7 +38,7 @@ export default function DeleteButton( {endpoint, url } : DeleteProps) {
   }
     return (
         <div>
-            <MiniButton onClick={handleDelete} type="button" variant="primary">Supprimer</MiniButton>
+             <MiniButton onClick={handleDelete} type="button" variant="primary">{t('delete')}</MiniButton>
         </div>
     )
 };

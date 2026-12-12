@@ -31,7 +31,7 @@ export default async function Page() {
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 
+      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/>
 
       <h2 className="font-display text-3xl font-bold pt-4">{t('pets')}</h2>
       <div className="flex flex-wrap gap-2 w-full">
@@ -42,8 +42,8 @@ export default async function Page() {
         ))}
       <AddPetCard />
       </div>
-      
-      <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
+
+      <h2 className="font-display text-3xl font-bold pt-4">{t('latestPosts')}</h2>
       {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
       <div className="flex flex-col gap-6 w-full">
 
@@ -51,7 +51,7 @@ export default async function Page() {
     </main>
   );
 }
- 
+
 //        {MOCK_POSTS.map((post) => (
 //          <PostCard key={post.id} post={post} bordered={true} />
 //        ))}
