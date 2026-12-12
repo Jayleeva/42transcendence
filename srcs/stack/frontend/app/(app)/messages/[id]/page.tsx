@@ -10,6 +10,7 @@ import NotFound from '@/app/not-found';
 //import { MdFormatListNumbered } from 'react-icons/md';
 import { formatTime } from '@/utils/functions/formatTime';
 import { getLocale, getTranslations } from 'next-intl/server';
+import { requireCurrentUser } from '@/lib/getMe';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Messages.[Id].Page');
@@ -27,11 +28,11 @@ export default async function Page({
   const locale = await getLocale();
   const { 'id': convId } = await params;
 
-  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const me = await requireCurrentUser();
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
-  if (!meData.ok || !convData.ok || !messagesData.ok) {
-    if (meData.status === 401 || convData.status === 401 || messagesData.status === 401)
+  if (!convData.ok || !messagesData.ok) {
+    if (convData.status === 401 || messagesData.status === 401)
       redirect('/login');
     if (convData.status === 404 || messagesData.status === 404)
       return (NotFound());
@@ -40,7 +41,7 @@ export default async function Page({
     // if 403
   }
 
-  const myId = meData.data.id;
+  const myId = me.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
   let msgs = messagesData.data.messages;
   let cursor = messagesData;
@@ -55,7 +56,7 @@ export default async function Page({
         return (NotFound());
       if (cursor.status === 400)
         return (BadRequest());
-      // if 403
+      // if 403 l'utilisateur n'est plus membre
     }
     const last50Msgs = cursor.data.messages;
     console.log ("last 50 msgs = ", last50Msgs);

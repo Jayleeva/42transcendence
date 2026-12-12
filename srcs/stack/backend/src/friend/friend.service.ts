@@ -1,9 +1,7 @@
 import {
   Injectable,
   BadRequestException,
-  NotFoundException,
-  ConflictException,
-  ForbiddenException,
+  NotFoundException, ConflictException, ForbiddenException
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { PresenceService } from '../realtime/presence.service';
@@ -275,7 +273,10 @@ export class FriendService {
         where: {
           id: friendshipId,
           status: Status.PENDING,
-          OR: [{ requesterId: userId }, { receiverId: userId }],
+          OR: [
+            { requesterId: userId },
+            { receiverId: userId },
+          ],
         },
       });
 
@@ -317,7 +318,10 @@ export class FriendService {
     const friendships = await this.prisma.friendship.findMany({
       where: {
         status: Status.ACCEPTED,
-        OR: [{ requesterId: userId }, { receiverId: userId }],
+        OR: [
+          { requesterId: userId },
+          { receiverId: userId },
+        ],
       },
       select: {
         requester: {
@@ -344,17 +348,13 @@ export class FriendService {
       },
     });
 
-    // Extract the other user and include their online status
+    // Extract the other user from each friendship
     const friends = friendships.map((friendship) => {
-      const friend =
-        friendship.requester.id === user.id
-          ? friendship.receiver
-          : friendship.requester;
+      if (friendship.requester.id === user.id) {
+        return friendship.receiver;
+      }
 
-      return {
-        ...friend,
-        isOnline: this.presenceService.isOnline(friend.id),
-      };
+      return friendship.requester;
     });
 
     return friends;

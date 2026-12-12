@@ -1,40 +1,31 @@
 // la structure globale ( police, onglet etc ...)
 
+
 import '@/app/globals.css';
 import Footer from '@/components/layout/Footer';
 import { dongle } from '@/lib/fonts';
 
 import type { Metadata } from 'next';
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getTranslations } from 'next-intl/server';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('App.Layout');
+export const metadata = {
+  title: {
+    default: 'Lauzanimo',
+    template: '%s | Lauzanimo',
+  },
+  description: 'Le réseau social des animaux de compagnie des étudiants de 42',
+};
 
-  return {
-    title: {
-      default: 'Lauzanimo',
-      template: '%s | Lauzanimo',
-    },
-    description: t('description'),
-  };
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const locale = await getLocale();
-
   return (
-    <html lang={locale} className={dongle.variable}>
+    <html lang="fr" className={dongle.variable}>
       <body>
-        <NextIntlClientProvider>
-          {children}
-          <Footer />
-        </NextIntlClientProvider>
+        {children}
       </body>
+      <Footer />
     </html>
   );
 }

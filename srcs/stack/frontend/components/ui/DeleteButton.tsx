@@ -1,11 +1,12 @@
-"use client"
+'use client';
 
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import MiniButton from "./MiniButton";
-import { redirect } from "next/navigation";
 import { pathToFileURL } from "url";
-import { useTranslations } from 'next-intl';
 import NotFound from "@/app/not-found";
+//import { useRouter } from "next/router";
+import { redirect } from "next/navigation";
+import { useTranslations } from 'next-intl';
 
 interface DeleteProps {
   endpoint: string;
@@ -37,7 +38,7 @@ export default function DeleteButton( {endpoint, url } : DeleteProps) {
   }
     return (
         <div>
-             <MiniButton onClick={handleDelete} type="button" variant="primary">{t('delete')}</MiniButton>
+            <MiniButton onClick={handleDelete} type="button" variant="primary">Supprimer</MiniButton>
         </div>
     )
 };

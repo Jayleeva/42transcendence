@@ -6,35 +6,23 @@ import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
+import { requireCurrentUser } from '@/lib/getMe';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect } from 'next/navigation';
 
-export async function generateMetadata() {
-    const t = await getTranslations('App.(App).Pet.[Id].Page');
-
-    return {
-        title: t('title'),
-    };
-}
+export const metadata={
+    title:'Profil',
+};
 
 export default async function Page({
   params,
   }: {
   params: Promise<{ 'id': string }>;
   }) {
-  const t = await getTranslations('App.(App).Pet.[Id].Page');
-
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
-
-  // 2. On injecte userId directement dans l'URL de l'API
-  const meData = await callApiWithCookie("/api/users/me", "GET");
-  if (!meData.ok) {
-    if (meData.status === 401)
-      redirect('/login');
-  }
+  
+  const me = await requireCurrentUser();
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
   if (!petData.ok) {
@@ -45,7 +33,7 @@ export default async function Page({
     }
   }
 
-  const isOwner = petData.data.owner.id === meData.data.id ? true : false;
+  const isOwner = petData.data.owner.id === me.id ? true : false;
 
   return (
     <main className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">

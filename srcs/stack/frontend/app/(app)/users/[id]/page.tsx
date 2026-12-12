@@ -3,6 +3,7 @@
 import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";
 import StudentCard from "@/components/features/StudentCard";
+import { requireCurrentUser } from "@/lib/getMe";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { redirect } from "next/navigation";
@@ -56,12 +57,14 @@ export default async function Page({
   // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': userId } = await params;
   const meData = await callApiWithCookie('/api/users/me', 'GET');
+  
+  const me = await requireCurrentUser();
   const userData = await callApiWithCookie(`/api/users/${userId}`, 'GET');
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
   console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
 
-  if (!meData.ok || !userData.ok || !petsData.ok) {
-    if (meData.status === 401 || userData.status === 401 || petsData.status === 401)
+  if (!userData.ok || !petsData.ok) {
+    if (userData.status === 401 || petsData.status === 401)
           redirect('/login');
     if (userData.status === 404 || petsData.status === 404) {
       return (NotFound());

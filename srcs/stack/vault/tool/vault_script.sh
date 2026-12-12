@@ -91,8 +91,7 @@ vault kv put secret/transcendence \
     FT_CLIENT_ID="$FT_CLIENT_ID" \
     FT_CLIENT_SECRET="$FT_CLIENT_SECRET" \
     FT_CALLBACK_URL_LOCAL="$FT_CALLBACK_URL_LOCAL" \
-    FT_CALLBACK_URL_REMOTE="$FT_CALLBACK_URL_REMOTE" \
-    WS_ALLOWED_ORIGINS="$WS_ALLOWED_ORIGINS"
+    FT_CALLBACK_URL_REMOTE="$FT_CALLBACK_URL_REMOTE"
 
 echo "[VAULT] Configuration de l'AppRole pour le backend..."
 vault auth enable approle || true

@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import Input from "../../ui/Input";
 import Button from '@/components/ui/Button';
@@ -6,8 +6,9 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
-import { redirect } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { redirect } from "next/navigation";
+//import { useRouter } from "next/router";
+
 
 type ButtonProps = {
     type: "submit" | "reset" | "button" | undefined;
@@ -24,12 +25,11 @@ interface FormProps {
     toSave: boolean;
 }
 
-
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
-    const t = useTranslations('Components.Features.Form.Form');
-    
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+        //const router = useRouter();
+
         event.preventDefault(); // empeche le reload
 
         const formData = new FormData(event.currentTarget);

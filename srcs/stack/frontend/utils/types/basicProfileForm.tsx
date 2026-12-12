@@ -1,9 +1,9 @@
-  export const basicProfileFormInputs = (t: (key: string) => string) => [
+  export const basicProfileFormInputs = [
     {
       id:"firstname",
       name:"firstname",
       type:"name",
-      label:t('firstname'),
+      label:"Prénom",
       disabled:false,
       as:'input',
     },
@@ -11,7 +11,7 @@
       id:"lastname",
       name:"lastname",
       type:"name",
-      label:t('lastname'),
+      label:"Nom",
       disabled:false,
       as:'input',
     },
@@ -19,7 +19,7 @@
       id:"username",
       name:"username",
       type:"username",
-      label:t('username'),
+      label:"Pseudo",
       disabled:false,
       as:'input',
     },
@@ -27,7 +27,7 @@
       id:"birthDate",
       name:"birthDate",
       type:"date",
-      label:t('birthDate'),
+      label:"Date de naissance",
       disabled:false,
       as:'input',
     },
@@ -35,7 +35,7 @@
       id:"email",
       name:"email",
       type:"email",
-      label:t('email'),
+      label:"Email",
       disabled:false,
       as:'input',
     },
@@ -43,17 +43,16 @@
       id:"password",
       name:"password",
       type:"password",
-      label:t('password'),
+      label:"Mot de passe",
       disabled:false,
       as:'input',
     }
   ];
-  export const basicProfileConf = (t: (key: string) => string) =>
-  ({
+  export const basicProfileConf = 
+  {
     type:"submit",
     variant:"outline",
-    name:t('register'),
+    name:"S'enregistrer",
     call:"POST",
     endpoint:"/api/auth/register",
-    redirect:"/login"
-  } as const);
+  } as const;

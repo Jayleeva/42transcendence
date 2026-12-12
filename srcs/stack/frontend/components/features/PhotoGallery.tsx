@@ -5,12 +5,12 @@ import Image from 'next/image';
 import { Plus, Trash2, PawPrint } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
-import { useTranslations } from 'next-intl';
-
+import { useTranslations } from "next-intl";
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
+//import { useRouter } from 'next/router';
+import { redirect } from 'next/navigation';
 
 
 export type Photo = {
@@ -248,7 +248,7 @@ const handleDeleteClick = async () => {
         <Modal
           open={selected !== null}
           onClose={handleCloseSelected}
-          title={t('photoTitle', { petName })}
+          title={`Photo de ${petName}`}
           size="lg"
         >
           {selected && (
@@ -279,7 +279,7 @@ const handleDeleteClick = async () => {
                     }`}
                   >
                     <PawPrint className={`h-4 w-4 ${isSelectedLiked ? 'fill-current' : ''}`} />
-                    {!isSelectedLiked && <span>{t('like')}</span>}
+                    {!isSelectedLiked && <span>J'aime</span>}
                   </button>
 
                   <span className="text-sm text-slate-600" aria-label={`${likeCount} j'aime`}>
@@ -301,7 +301,7 @@ const handleDeleteClick = async () => {
                     }`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
-                    <span>{isConfirmingDelete ? t('confirmDelete') : t('deletePhoto')}</span>
+                    <span>{isConfirmingDelete ? 'Supprimer ?' : 'Supprimer la photo'}</span>
                   </button>
                 )}
               </div>
@@ -329,7 +329,7 @@ const handleDeleteClick = async () => {
                     htmlFor="photo-upload"
                     className="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-slate-50"
                 >
-                    {t('chooseFile')}
+                    Choisir un fichier
                 </label>
 
                 <input
@@ -344,13 +344,13 @@ const handleDeleteClick = async () => {
 
                 {/* truncate évite que les noms de fichiers très longs ne cassent la mise en page */}
                 <span className="truncate text-sm italic text-slate-500">
-                    {selectedFileName || t('noFileChosen')}
+                    {selectedFileName || 'Aucun fichier choisi'}
                 </span>
                 </div>
 
                 <div>
                 <MiniButton type="submit" variant="outline">
-                    {t('add')}
+                    Ajouter
                 </MiniButton>
                 </div>
             </form>

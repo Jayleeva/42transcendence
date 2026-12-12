@@ -1,20 +1,21 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import { ImagePlus, CirclePlus, X } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
-import { useTranslations } from 'next-intl';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { redirect } from 'next/navigation';
+import BadRequest from '@/app/bad-request';
+import { UserSummary } from '@/utils/types/UserSummary';
 
 // code en dur ici pour test 
-const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
-
-export default function CreatePostModal() {
-  const t = useTranslations('Components.Ui.CreatePostModal');
-  const router = useRouter();
+//const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
+//
+export default function CreatePostModal({me} : {me: UserSummary}) {
+  //const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
   const [open, setOpen] = useState(false);
@@ -53,13 +54,25 @@ export default function CreatePostModal() {
 
     setIsSubmitting(true);
 
-    // back ici ?? envoyer tous les elements/ Appel API ? 
-    console.log('Post à créer :', { text: text.trim(), file });
-    await new Promise((r) => setTimeout(r, 800)); // juste pour simuler l'envoi
+    const formData = new FormData();
+    formData.append('content', text.trim());
+    if (file) {
+      formData.append('image', file);
+    }
+    console.log('Post à créer :', { text: text.trim(), file: file});
+
+    const response = await callApiWithCookie("/api/posts", "POST", formData);
+    console.log("response post =", JSON.stringify(response));
+    if (!response.ok) {
+      if (response.status === 401)
+        redirect('/login');
+      if (response.status === 400)
+        alert(response.data.errors); // invalid file?
+    }
 
     setIsSubmitting(false);
     handleClose();
-    router.push('/feed');
+    redirect('/feed');
   };
 
   return (
@@ -73,20 +86,20 @@ export default function CreatePostModal() {
         <CirclePlus size={32} />
       </button>
 
-      <Modal open={open} onClose={handleClose} title={t('title')}>
+      <Modal open={open} onClose={handleClose} title="Créer un post">
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Avatar size="sm" src={FAKE_AUTHOR.avatarUrl} alt={FAKE_AUTHOR.username}>
-              {FAKE_AUTHOR.username.charAt(0).toUpperCase()}
+            <Avatar size="sm" src={me.avatar} alt={me.username}>
+              {me.username.charAt(0).toUpperCase()}
             </Avatar>
-            <span className="truncate font-medium">{FAKE_AUTHOR.username}</span>
+            <span className="truncate font-medium">{me.username}</span>
           </div>
 
           <Textarea
             name="text"
             lastValue={null}
             onChange={(e) => setText(e.target.value)}
-            placeholder={t('placeholder')}
+            placeholder="Ecrivez quelque chose..."
             aria-label="Contenu du post"
           />
 
@@ -110,7 +123,7 @@ export default function CreatePostModal() {
 
           <label className="flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50">
             <ImagePlus size={18} />
-            {file ? t('changePhoto') : t('addPhoto')}
+            {file ? 'Changer la photo' : 'Ajouter une photo'}
             <input
               type="file"
               accept="image/*"
@@ -124,7 +137,7 @@ export default function CreatePostModal() {
             disabled={!canSubmit}
             className="disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {isSubmitting ? t('publishing') : t('publish')}
+            {isSubmitting ? 'Publication...' : 'Publier'}
           </Button>
         </form>
       </Modal>

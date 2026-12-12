@@ -2,35 +2,29 @@
 import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from "./FieldProps";
 
-  export const petFormFields = (
-    t: (key: string) => string,
-    tPetTypes: (key: string) => string
-  ): FieldProps[] => [
+  export const petFormFields: FieldProps[] = [
     {
       id:"name",
       name:"name",
       type:"name",
-      label:t('name'),
+      label:"Nom",
       disabled:false,
       as: 'input',
     },
     {
       id:"species",
       name:"species",
-      label:t('species'),
+      label:"Espèce",
       disabled:false,
       as: 'select',
-      placeholder:t('speciesPlaceholder'),
-      options:petTypes.map((pet) => ({
-        ...pet,
-        label:tPetTypes(pet.value),
-      })),
+      placeholder:"Sélectionnez une espèce",
+      options:petTypes,
     },
     {
       id:"race",
       name:"race",
       type:"text",
-      label:t('race'),
+      label:"Race",
       disabled:false,
       as: 'input',
     },
@@ -38,7 +32,7 @@ import { FieldProps } from "./FieldProps";
       id:"birthDate",
       name:"birthDate",
       type:"date",
-      label:t('birthDate'),
+      label:"Date de naissance",
       disabled:false,
       as: 'input',
     },
@@ -46,28 +40,27 @@ import { FieldProps } from "./FieldProps";
       id:"bio",
       name:"bio",
       type:"text",
-      label:t('bio'),
-      placeholder:t('bioPlaceholder'),
+      label:"Bio",
+      placeholder:"Ecrivez quelque chose à propos de votre animal...",
       disabled:false,
       as: 'textarea',
     },
   ];
 
-  export const petCreateFormConf = (t: (key: string) => string) =>
-  ({
+  export const petCreateFormConf = 
+  {
     type:"submit",
     variant:"outline",
-    name:t('save'),
+    name:"Enregistrer",
     call:"POST",
     endpoint:"/api/pets",
-    redirect:"/profile-student",
-  } as const);
+  } as const;
 
 
-  export const petEditFormConf = (t: (key: string) => string) =>
-  ({
+  export const petEditFormConf = 
+  {
     type:"submit",
     variant:"outline",
-    name:t('saveChanges'),
+    name:"Valider les modifications",
     call:"PATCH",
-  } as const);
+  } as const;

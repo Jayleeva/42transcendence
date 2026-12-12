@@ -3,6 +3,7 @@
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import SearchBar from '@/components/ui/SearchBar';
 import { getTranslations, getLocale } from 'next-intl/server';
+import { requireCurrentUser } from '@/lib/getMe';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
@@ -12,13 +13,13 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     const t = await getTranslations('App.(App).Messages.Layout');
     const locale = await getLocale();
 
-  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const me = await requireCurrentUser();
   const convData = await callApiWithCookie("/api/conversations", "GET");
-  if (!meData.ok || !convData.ok) {
-    if (convData.status === 401 || meData.status === 401)
+  if (!convData.ok) {
+    if (convData.status === 401)
       redirect('/login');
   }
-  const myId = meData.data.id;
+  const myId = me.id;
 
   const conversations : ConversationItemProps[] = [];
   for (const conv of convData.data) {
@@ -34,7 +35,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
       {/* COLONNE GAUCHE : 1/3 */}
       <aside className="flex min-h-0 flex-col gap-4">
-        <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
+        <SearchBar placeholder="Rechercher quelqu’un..." aria-label="Rechercher une personne" />
 
         <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
           {conversations.map((c: ConversationItemProps) => (

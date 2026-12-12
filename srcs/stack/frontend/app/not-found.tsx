@@ -3,11 +3,8 @@
 import BackButton from "@/components/ui/BackButton"
 import Link from "next/dist/client/link";
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 
 export default function NotFound() {
-    const t = useTranslations('App.NotFound');
-
     return (
         <main className="flex min-h-screen w-full flex-col px-6 py-12 md:px-8 max-w-7xl mx-auto">
             <BackButton />
@@ -23,18 +20,15 @@ export default function NotFound() {
                     />
                 </h1>
                 <h2 className="font-display text-5xl font-bold text-center">
-                    {t('title')}
+                    La page que vous cherchez n’existe pas...
                 </h2>
                 <p className="font-display text-3xl text-center">
-                    {t.rich('description', {
-                        link: (chunks) => (
-                            <Link href="/" className="underline">
-                                {chunks}
-                            </Link>
-                        )
-                    })}
+                    Vérifiez l’URL ou retournez à la page {''}
+                    <Link href="/" className="underline">
+                        d’accueil
+                    </Link>.
                 </p>
             </div>
         </main>
     );
-}
+}  

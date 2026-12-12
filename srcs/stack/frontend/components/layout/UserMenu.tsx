@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CircleUserRound } from 'lucide-react';
-import { redirect } from 'next/navigation';
+
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { useTranslations } from 'next-intl';
 import NotFound from '@/app/not-found';
+//import { useRouter } from 'next/router';
+import { redirect } from 'next/navigation';
+
 
 export default function UserMenu() {
-  const t = useTranslations('Components.Layout.UserMenu');
+  //const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -56,7 +58,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label={t('accountMenu')}
+        aria-label="Menu du compte"
         aria-expanded={open}
         className="cursor-pointer hover:opacity-70"
       >
@@ -67,17 +69,17 @@ export default function UserMenu() {
         <ul className="absolute left-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-black shadow-lg">
           <li>
             <Link href="/profile-student" onClick={() => setOpen(false)} className={itemClass}>
-              {t('myProfile')}
+              Mon profil
             </Link>
           </li>
           <li>
             <Link href="/profile-student/settings" onClick={() => setOpen(false)} className={itemClass}>
-              {t('settings')}
+              Paramètres
             </Link>
           </li>
           <li className="border-t border-slate-200">
             <button type="button" onClick={handleLogout} className={`${itemClass} cursor-pointer`}>
-              {t('logout')}
+              Déconnexion
             </button>
           </li>
         </ul>

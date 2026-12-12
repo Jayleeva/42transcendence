@@ -6,17 +6,18 @@ import type { Post } from './PostCard';
 export default function PostContent({ post }: { post: Post }) {
   return (
     <div>
-      {post.text && (
-        <p className="whitespace-pre-line break-words px-4 pb-3">{post.text}</p>
+      {post.content && (
+        <p className="whitespace-pre-line break-words px-4 pb-3">{post.content}</p>
       )}
 
-      {post.imageUrl && post.imageWidth && post.imageHeight && (
+      {post.image && (
         <div className="bg-slate-200">
           <Image
-            src={post.imageUrl}
-            alt={post.text?.slice(0, 80) || 'Photo du post'}
-            width={post.imageWidth}
-            height={post.imageHeight}
+            src={post.image}
+            alt={post.content?.slice(0, 80) || 'Photo du post'}
+            width={0}
+            height={0}
+            unoptimized
             sizes="(max-width: 640px) 100vw, 576px"
             className="mx-auto h-auto max-h-[600px] w-full object-contain"
           />

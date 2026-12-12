@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 RUN npm install lucide-react
-RUN npm install date-fns
+RUN npm install date-fns react-day-picker
 RUN npm install next-intl
 
 COPY . .

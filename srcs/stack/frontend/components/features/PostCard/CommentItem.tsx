@@ -1,28 +1,35 @@
 import Avatar from '@/components/ui/Avatar';
+import { requireCurrentUser } from '@/lib/getMe';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { Trash2 } from 'lucide-react';
+import { redirect } from 'next/navigation';
 
-type CommentItemProps = {
-  username: string;
-  avatarUrl?: string | null;
-  text: string;
-  isOwnComment?: boolean;
+export type CommentItemProps = {
+  id: string | number;
+  createdAt: string;
+  author: { id: string, username: string, avatar: string };
+  content: string;
+  isOwner: boolean;
   onDelete?: () => void;
 };
 
-export default function CommentItem({ username, avatarUrl, text, onDelete, isOwnComment = false, }: CommentItemProps) {
+export default function CommentItem({ author, content, isOwner, onDelete }: CommentItemProps) {
+  //const me = await requireCurrentUser();
+  //const isOwnComment = author.id === me.id ? true : false;
+
   return (
     <li className="flex items-start gap-3">
-      <Avatar size="sm" src={avatarUrl} alt={username}>
-        {username.charAt(0).toUpperCase()}
+      <Avatar size="sm" src={author.avatar} alt={author.username}>
+        {author.username.charAt(0).toUpperCase()}
       </Avatar>
 
       <div className="flex min-w-0 items-center gap-2">
       <div className="min-w-0 rounded-2xl bg-slate-100 px-3 py-2">
-        <p className="text-sm font-bold">{username}</p>
-        <p className="break-words text-sm">{text}</p>
+        <p className="text-sm font-bold">{author.username}</p>
+        <p className="break-words text-sm">{content}</p>
       </div>
 
-        {isOwnComment && (
+        {isOwner && (
           <button
             type="button"
             onClick={onDelete ?? (() => console.log('Supprimer le commentaire'))}
