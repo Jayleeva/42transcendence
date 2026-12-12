@@ -27,29 +27,27 @@ export default function PostActions({
 
   const t = useTranslations('Components.Features.PostCard.PostActions');
 
-  const [pending, setPending] = useState(false);
   const [likeState, setLikeState] = useState({
     liked: likedByMe ?? false,
     count: likeCount ?? 0,
   })
 
+  const getLike = () =>
+    likeState ?? { liked: likedByMe ?? false, count: likeCount ?? 0 };
+
   const handleToggleLike = async () => {
-    if (pending) return;
 
-    const currentState = likeState;
-    const incomingLiked = !currentState.liked;
-    const incomingCount = currentState.count + (currentState.liked ? -1 : 1);
+    const { liked, count } = getLike();
 
-    setPending(true);
     setLikeState({
-      liked: incomingLiked,
-      count: incomingCount,
+      liked: !liked,
+      count: count + (liked ? -1 : 1),
     });
 
-    const method = currentState.liked ? "DELETE" : "POST"; 
+    const method = liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/posts/${postId}/like`, method);
     if (!response.ok) {
-      setLikeState(currentState);
+      setLikeState(getLike);
       if (response.status === 401)
         redirect('/login');
       if (response.status === 404) {
@@ -57,18 +55,18 @@ export default function PostActions({
       }
       return ;
     }
-    setLikeState({liked: response.data.likedByMe, count: response.data.likeCount});
-    onToggleLike?.(incomingLiked);
-    setPending(false);
+    onToggleLike?.(!liked);
   };
+
+  getLike();
 
   return (
     <div className="flex items-center gap-6 border-t border-slate-100 px-4 py-3">
       <button
         type="button"
         onClick={handleToggleLike}
-        aria-pressed={likeState.liked}
         aria-label={likeState.liked ? t('unlike') : t('like')}
+        aria-pressed={likeState.liked}
         className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 hover:text-pink-500"
       >
         <PawPrint
