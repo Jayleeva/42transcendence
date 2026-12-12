@@ -31,7 +31,7 @@ export default async function Page({
     if (convData.status === 404 || messagesData.status === 404)
       return (NotFound());
     if (convData.status === 400 || messagesData.status === 400)
-      return (BadRequest());
+      return (BadRequest()); // RECEIVER_ID_REQUIRED / INVALID, CANNOT MESSAGE YOURSELF,CONVERSATION ID INVALID, MESSAGE CONTENT REQUIRED - INVALID, MESSAGE CONTENT TOO LONG
     // if 403
   }
 

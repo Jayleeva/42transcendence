@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { requireCurrentUser } from "@/lib/getMe";
+import NotFound from "@/app/not-found";
 
 
 
@@ -18,10 +19,12 @@ export const metadata={
 export default async function Page() {
   const me = await requireCurrentUser();
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
-
-  if (!petsData.ok) {
-    if (petsData.status === 401)
-          redirect('/login');
+  const postsData = await callApiWithCookie(`/api/users/${me.id}/posts`, 'GET');
+  if (!petsData.ok || !postsData.ok) {
+    if (petsData.status === 401 || postsData.status === 401)
+      redirect('/login');
+    if (postsData.status === 404)
+      return (NotFound());
   }
 
   return (
@@ -40,8 +43,13 @@ export default async function Page() {
       
       <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
       {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
-      <div className="flex flex-col gap-6 w-full">
 
+      <div className="flex flex-col gap-6 w-full">
+        {postsData.data.posts.map((i:any) => (
+          <div key={i.id}>
+            <PostCard myId={me.id} post={i} bordered={true}/>
+          </div>
+        ))}
       </div>
     </main>
   );

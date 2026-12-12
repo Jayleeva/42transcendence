@@ -17,7 +17,7 @@ export default async function FeedPage() {
     if (lastPostsData.status === 401)
       redirect('/login');
     //if (lastPostsData.status === 400)
-      // 
+      // CURSOR_INVALID Bad request ? reload la page sans curseur?
     alert(JSON.stringify(lastPostsData.data.errors)); // ?
   }
   const lastPosts = lastPostsData.data.posts;

@@ -22,7 +22,7 @@ export default function MessageInput( {convId}: {convId: string}) {
       if (response.status === 404)
         return (NotFound());
       if (response.status === 400)
-        return (BadRequest());
+        return (BadRequest()); 
       // if 403
     }
     form.reset();
