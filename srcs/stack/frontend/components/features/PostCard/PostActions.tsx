@@ -27,23 +27,20 @@ export default function PostActions({
 
   const t = useTranslations('Components.Features.PostCard.PostActions');
 
+  const [pending, setPending] = useState(false);
   const [likeState, setLikeState] = useState({
     liked: likedByMe ?? false,
     count: likeCount ?? 0,
   })
 
-  useEffect(() => {
-    setLikeState({
-      liked: likedByMe ?? false,
-      count: likeCount ?? 0,
-    });
-  }, [likedByMe, likeCount]);
-
   const handleToggleLike = async () => {
+    if (pending) return;
+
     const currentState = likeState;
     const incomingLiked = !currentState.liked;
     const incomingCount = currentState.count + (currentState.liked ? -1 : 1);
 
+    setPending(true);
     setLikeState({
       liked: incomingLiked,
       count: incomingCount,
@@ -60,7 +57,9 @@ export default function PostActions({
       }
       return ;
     }
-    onToggleLike?.(incomingLiked); 
+    setLikeState({liked: response.data.likedByMe, count: response.data.likeCount});
+    onToggleLike?.(incomingLiked);
+    setPending(false);
   };
 
   return (
