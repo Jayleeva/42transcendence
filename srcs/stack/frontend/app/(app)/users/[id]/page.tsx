@@ -1,5 +1,6 @@
 // page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
 
+import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";
 import PostCard from "@/components/features/PostCard/PostCard";
@@ -43,6 +44,25 @@ export default async function Page({
     }
   }
 
+  let posts = postsData.data.posts;
+  let cursor = postsData;
+  console.log("cursor.data = ", cursor.data);
+  
+  while (cursor.data.hasMore) {
+    cursor = await callApiWithCookie(`/api/users/${userId}/posts?cursor=${postsData.data.nextCursor}`, "GET");
+    if (!cursor.ok) {
+      if (cursor.status === 401)
+        redirect('/login');
+      if (cursor.status === 404)
+        return (NotFound());
+      if (cursor.status === 400)
+        return (BadRequest());
+    }
+    const last20Posts = cursor.data.posts;
+    console.log ("last 20 posts = ", last20Posts);
+    posts = posts.concat(last20Posts);
+  }
+
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard id={userData.data.id} username={userData.data.username } avatarUrl={getImageUrl(userData.data.avatar)} bio={userData.data.bio} myId={me.id}/> 
@@ -59,7 +79,7 @@ export default async function Page({
       {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
 
       <div className="flex flex-col gap-6 w-full">
-        {postsData.data.posts.map((i:any) => (
+        {posts.map((i:any) => (
           <div key={i.id}>
             <PostCard myId={me.id} post={i} bordered={true}/>
           </div>
