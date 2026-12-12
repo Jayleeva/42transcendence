@@ -15,11 +15,10 @@ import BadRequest from '@/app/bad-request';
 export type CommentSectionProps = {
   postId: string;
   myId: string;
-  isOpen: boolean;
   onAdd?: (text: string) => void;
 };
 
-export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentSectionProps) {
+export default function CommentSection({ postId, myId, onAdd }: CommentSectionProps) {
   const [text, setText] = useState('');
   const [comments, setComments] = useState<CommentItemProps[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -27,16 +26,32 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
 
   useEffect(() => {
     const getComments = async () => {
-      if (isOpen) {
-        const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
-        if (!commentsData.ok) {
-          if (commentsData.status === 401) {
+      const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
+      if (!commentsData.ok) {
+        if (commentsData.status === 401)
+          redirect('/login');
+        if (commentsData.status === 404)
+          return (NotFound());
+      }
+      let coms = commentsData.data.comments;
+      let cursor = commentsData;
+      console.log("cursor.data = ", cursor.data);
+      
+      while (cursor.data.hasMore) {
+        cursor = await callApiWithCookie(`/api/posts/${postId}/comments?cursor=${cursor.data.nextCursor}`, "GET");
+        if (!cursor.ok) {
+          if (cursor.status === 401)
             redirect('/login');
-          }
-          if (commentsData.status === 404)
+          if (cursor.status === 404)
             return (NotFound());
+          if (cursor.status === 400)
+            return (BadRequest());
         }
-        const normalized = commentsData.data.comments.map((c:CommentItemProps) => ({
+        const last20Coms = cursor.data.comments;
+        console.log ("last 20 coms = ", last20Coms);
+        coms = coms.concat(last20Coms);
+
+        const normalized = coms.map((c:CommentItemProps) => ({
         ...c,
         isOwner: c.isOwner ?? c.author?.id === myId,
         }));
@@ -47,7 +62,7 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
     if (!confirmDeleteId) return;
     const timer = setTimeout(() => setConfirmDeleteId(null), 3000);
     return () => clearTimeout(timer);
-  }, [isOpen, postId, myId, confirmDeleteId]);
+  }, [postId, myId, confirmDeleteId]);
   
   console.log("comments = ", comments);
   
