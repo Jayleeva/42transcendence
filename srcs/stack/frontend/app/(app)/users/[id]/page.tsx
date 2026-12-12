@@ -1,43 +1,15 @@
 // page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
 
+import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";
+import PostCard from "@/components/features/PostCard/PostCard";
 import StudentCard from "@/components/features/StudentCard";
 import { requireCurrentUser } from "@/lib/getMe";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { redirect } from "next/navigation";
 import { getTranslations } from 'next-intl/server';
-import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
-
-// penser a passer isOwner={false}
-// comme ca la card addpet apparait pas 
-
-// a supprimer apres, juste pour le visu de la page
-// const MOCK_POSTS: Post[] = [
-//   {
-//     id: 1,
-//     author: { username: "Marjo" },
-//     createdAt: "2026-11-20",
-//     text: "Texte seul, sans image.",
-//     likes: 3,
-//     comments: [],
-//   },
-//   {
-//     id: 2,
-//     author: { username: "Melo" },
-//     createdAt: "2026-11-22",
-//     text: "Image horizontale",
-//     imageUrl: "/images-test/milo-horizontal.jpg",
-//     imageWidth: 1600,
-//     imageHeight: 900,
-//     likes: 12,
-//     comments: [
-//       { id: 1, username: "user1", text: "Trop mignon" },
-//       { id: 2, username: "user2", text: "😍" },
-//     ],
-//   },
-// ];
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).Users.[Id].Page');
@@ -52,16 +24,19 @@ export default async function Page({
   }: {
   params: Promise<{ 'id': string }>;
   }) {
-  const t = await getTranslations('App.(App).Users.[Id].Page');
-
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': userId } = await params;
-  const meData = await callApiWithCookie('/api/users/me', 'GET');
-  
+
+  const t = await getTranslations('App.(App).Users.[Id].Page');
   const me = await requireCurrentUser();
   const userData = await callApiWithCookie(`/api/users/${userId}`, 'GET');
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
-  console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
+  const postsData = await callApiWithCookie(`/api/users/${userId}/posts`, 'GET');
+  if (!petsData.ok || !postsData.ok) {
+    if (petsData.status === 401 || postsData.status === 401)
+      redirect('/login');
+    if (postsData.status === 404)
+      return (NotFound());
+  }
 
   if (!userData.ok || !petsData.ok) {
     if (userData.status === 401 || petsData.status === 401)
@@ -71,9 +46,25 @@ export default async function Page({
     }
   }
 
-  const pets = petsData.data || []; 
-  //const posts = MOCK_POSTS || [];
-  const posts : Post[] = []; // test tableau vide 
+  const pets = petsData.data;
+  let posts = postsData.data.posts;
+  let cursor = postsData;
+  console.log("cursor.data = ", cursor.data);
+  
+  while (cursor.data.hasMore) {
+    cursor = await callApiWithCookie(`/api/users/${userId}/posts?cursor=${postsData.data.nextCursor}`, "GET");
+    if (!cursor.ok) {
+      if (cursor.status === 401)
+        redirect('/login');
+      if (cursor.status === 404)
+        return (NotFound());
+      if (cursor.status === 400)
+        return (BadRequest());
+    }
+    const last20Posts = cursor.data.posts;
+    console.log ("last 20 posts = ", last20Posts);
+    posts = posts.concat(last20Posts);
+  }
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
@@ -82,38 +73,36 @@ export default async function Page({
         username={userData.data.username } 
         avatarUrl={getImageUrl(userData.data.avatar)} 
         bio={userData.data.bio} 
-        // is owner ?? 
-        myId={meData.data.id}/> 
+        myId={me.id}/>
 
-      {/* Pet ici */}
       <h1 className="font-display text-3xl font-bold pt-4">{t('pets')}</h1> 
-        {pets.length > 0 ? (
-        <div className="flex flex-wrap gap-2 w-full">
-          {pets.map((i: any) => (
-            <div key={i.id}>
-              <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
-            </div>
-          ))}
-        </div>
+      {pets && pets.length > 0 ? (
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {pets.map((i:any) => (
+          <div key={i.id}>
+            <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
+          </div>
+        ))}
+      </div>
       ) : (
         <p className="text-gray-500 italic">
           {t('noPets')}
         </p>
       )}
 
-      {/* Pet ici */}
+
       <h2 className="font-display text-3xl font-bold pt-4">{t('latestPosts')}</h2>
-      {/* ici c est les mockpost comme sur le feed, a connecter avec le back later */}
-      {posts.length > 0 ? (
-        <div className="flex flex-col gap-6 w-full">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} bordered={true} myId={me.id} />
-          ))}
-        </div>
+      {posts && posts.length > 0 ? (
+      <div className="flex flex-col gap-6 w-full">
+        {posts.map((i:any) => (
+          <div key={i.id}>
+            <PostCard myId={me.id} post={i} bordered={true}/>
+          </div>
+        ))}
+      </div>
       ) : (
         <p className="text-gray-500 italic">{t('noPosts')}</p>
       )}
-
     </main>
   );
 }

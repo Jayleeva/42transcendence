@@ -38,7 +38,7 @@ export default function PostCard({ myId, post, bordered = false }: { myId:string
         onToggleComments={() => setShowComments((v) => !v)
         }
       />
-        {showComments && <CommentSection postId={post.id} myId={myId} isOpen={showComments}/>}
+        {showComments && <CommentSection postId={post.id} myId={myId} />}
     </article>
   );
 }

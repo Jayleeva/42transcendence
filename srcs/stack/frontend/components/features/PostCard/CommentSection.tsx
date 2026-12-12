@@ -16,37 +16,84 @@ import { useTranslations } from 'next-intl';
 export type CommentSectionProps = {
   postId: string;
   myId: string;
-  isOpen: boolean;
   onAdd?: (text: string) => void;
 };
 
-export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentSectionProps) {
+export default function CommentSection({ postId, myId, onAdd }: CommentSectionProps) {
   const t = useTranslations('Components.Features.PostCard.CommentSection');
   const [text, setText] = useState('');
   const [comments, setComments] = useState<CommentItemProps[]>([]);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
-  const getComments = async () => {
-    if (isOpen) {
+    const getComments = async () => {
       const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
       if (!commentsData.ok) {
-        if (commentsData.status === 401) {
+        if (commentsData.status === 401)
           redirect('/login');
-        }
         if (commentsData.status === 404)
           return (NotFound());
       }
-      const normalized = commentsData.data.comments.map((c:CommentItemProps) => ({
-      ...c,
-      isOwner: c.isOwner ?? c.author?.id === myId,
-      }));
-      setComments(normalized);
-    }
-  }; getComments();
-  }, [isOpen, postId, myId]);
-  console.log("comments = ", comments);
+      let coms = commentsData.data.comments;
+      let cursor = commentsData;
+      console.log("cursor.data = ", cursor.data);
+      
+      while (cursor.data.hasMore) {
+        cursor = await callApiWithCookie(`/api/posts/${postId}/comments?cursor=${cursor.data.nextCursor}`, "GET");
+        if (!cursor.ok) {
+          if (cursor.status === 401)
+            redirect('/login');
+          if (cursor.status === 404)
+            return (NotFound());
+          if (cursor.status === 400)
+            return (BadRequest());
+        }
+        const last20Coms = cursor.data.comments;
+        console.log ("last 20 coms = ", last20Coms);
+        coms = coms.concat(last20Coms);
 
+        const normalized = coms.map((c:CommentItemProps) => ({
+        ...c,
+        isOwner: c.isOwner ?? c.author?.id === myId,
+        }));
+        setComments(normalized);
+      }
+    }; getComments();
+
+    if (!confirmDeleteId) return;
+    const timer = setTimeout(() => setConfirmDeleteId(null), 3000);
+    return () => clearTimeout(timer);
+  }, [postId, myId, confirmDeleteId]);
   
+  console.log("comments = ", comments);
+  
+  const handleDeleteClick = async (commentId: string) => {
+    if (deletingId) return;
+    
+    if (confirmDeleteId !== commentId) {
+      setConfirmDeleteId(commentId);
+      return;
+    }
+    
+    setConfirmDeleteId(null);
+    setDeletingId(commentId);
+
+    const response = await callApiWithCookie(`/api/posts/${postId}/comments/${commentId}`, "DELETE");
+    if (!response.ok) {
+      alert(JSON.stringify(response.data.errors));
+      if (response.status === 404) {
+        return (NotFound());
+      }
+      if (response.status === 400) {
+        return (BadRequest()); //  "file required" ? 
+      }   
+      //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+    }
+    setComments((prev) => prev.filter((c) => c.id !== commentId));
+    setDeletingId(null);
+  };
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     
@@ -74,7 +121,9 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
         createdAt: response.data.createdAt,
         author: response.data.author,
         content: response.data.content,
-        isOwner: response.data.author.id === myId ? true: false,
+        isOwner: true,
+        confirmingDelete: false,
+        deleting: false,
     };
 
     setComments((prev:any) => [...prev, newComment]);
@@ -95,7 +144,9 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
                 author={c.author}
                 content={c.content}
                 isOwner={c.isOwner}
-              //onDelete= mettre something ici (faire une fonction pour delete le com ?)         
+                confirmingDelete={c.confirmingDelete}
+                deleting={c.deleting}
+                onDelete={() => {void handleDeleteClick(c.id);}}         
               />
             </div>
           ))}

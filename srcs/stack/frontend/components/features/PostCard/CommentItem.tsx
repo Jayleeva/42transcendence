@@ -1,21 +1,18 @@
 import Avatar from '@/components/ui/Avatar';
-import { requireCurrentUser } from '@/lib/getMe';
-import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { Trash2 } from 'lucide-react';
-import { redirect } from 'next/navigation';
 
 export type CommentItemProps = {
-  id: string | number;
+  id: string;
   createdAt: string;
   author: { id: string, username: string, avatar: string };
   content: string;
   isOwner: boolean;
+  confirmingDelete: boolean,
+  deleting: boolean,
   onDelete?: () => void;
 };
 
-export default function CommentItem({ author, content, isOwner, onDelete }: CommentItemProps) {
-  //const me = await requireCurrentUser();
-  //const isOwnComment = author.id === me.id ? true : false;
+export default function CommentItem({ author, content, isOwner, confirmingDelete, deleting, onDelete }: CommentItemProps) {
 
   return (
     <li className="flex items-start gap-3">
@@ -29,13 +26,18 @@ export default function CommentItem({ author, content, isOwner, onDelete }: Comm
         <p className="break-words text-sm">{content}</p>
       </div>
 
-        {isOwner && (
+        {isOwner && onDelete && (
           <button
             type="button"
-            onClick={onDelete ?? (() => console.log('Supprimer le commentaire'))}
-            aria-label="Supprimer le commentaire"
-            className="shrink-0 cursor-pointer p-1 text-red-600 transition-colors hover:text-red-700"
-          >
+            onClick={onDelete}
+            disabled={deleting}
+            aria-label={confirmingDelete ? 'Supprimer ?' : 'Supprimer le commentaire'}
+            className={`shrink-0 cursor-pointer rounded-full p-1 transition-colors ${
+              confirmingDelete
+                ? 'bg-red-700 font-semibold text-white hover:bg-red-800'
+                : 'text-red-600 hover:bg-red-50 hover:text-red-700'
+            } disabled:cursor-not-allowed disabled:opacity-50`}
+            >
             <Trash2 size={16} />
           </button>
         )}
