@@ -2,6 +2,7 @@
 
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import SearchBar from '@/components/ui/SearchBar';
+import { requireCurrentUser } from '@/lib/getMe';
 
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
@@ -9,13 +10,13 @@ import { redirect } from 'next/navigation';
 
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
 
-  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const me = await requireCurrentUser();
   const convData = await callApiWithCookie("/api/conversations", "GET");
-  if (!meData.ok || !convData.ok) {
-    if (convData.status === 401 || meData.status === 401)
+  if (!convData.ok) {
+    if (convData.status === 401)
       redirect('/login');
   }
-  const myId = meData.data.id;
+  const myId = me.id;
 
   const conversations : ConversationItemProps[] = [];
   for (const conv of convData.data) {

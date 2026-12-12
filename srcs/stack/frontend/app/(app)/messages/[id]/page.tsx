@@ -9,6 +9,7 @@ import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
 import { MdFormatListNumbered } from 'react-icons/md';
 import { formatTime } from '@/utils/functions/formatTime';
+import { requireCurrentUser } from '@/lib/getMe';
 
 export const metadata={
     title:'Messagerie',
@@ -21,11 +22,11 @@ export default async function Page({
   }) {
   const { 'id': convId } = await params;
 
-  const meData = await callApiWithCookie("/api/users/me", "GET");
+  const me = await requireCurrentUser();
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
-  if (!meData.ok || !convData.ok || !messagesData.ok) {
-    if (meData.status === 401 || convData.status === 401 || messagesData.status === 401)
+  if (!convData.ok || !messagesData.ok) {
+    if (convData.status === 401 || messagesData.status === 401)
       redirect('/login');
     if (convData.status === 404 || messagesData.status === 404)
       return (NotFound());
@@ -34,7 +35,7 @@ export default async function Page({
     // if 403
   }
 
-  const myId = meData.data.id;
+  const myId = me.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
   let msgs = messagesData.data.messages;
   let cursor = messagesData;

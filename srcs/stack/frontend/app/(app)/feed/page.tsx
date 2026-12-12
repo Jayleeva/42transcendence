@@ -1,6 +1,7 @@
 // Feed page
 
 import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
+import { requireCurrentUser } from "@/lib/getMe";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { redirect } from "next/navigation";
 
@@ -22,11 +23,7 @@ export default async function FeedPage() {
   const lastPosts = lastPostsData.data.posts;
   console.log("lasposts = ", lastPosts);
 
-  const meData = await callApiWithCookie("/api/users/me", "GET");
-  if (!meData.ok) {
-    if (meData.status === 401)
-      redirect('/login');
-  }
+  const me = await requireCurrentUser();
 
     return (
         <main className="bg-slate-100">
@@ -34,7 +31,7 @@ export default async function FeedPage() {
             <h1 className="font-bold text-2xl">Récemment posté par vous et vous amis : </h1>
             {lastPosts.length > 0 ? lastPosts.map((p: Post) => (
               <div key={p.id}>
-                <PostCard post={p} myId={meData.data.id} />
+                <PostCard post={p} myId={me.id} />
               </div>
             )) : (
               <h2>Rien de neuf!</h2>

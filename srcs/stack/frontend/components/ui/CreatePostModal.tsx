@@ -8,13 +8,13 @@ import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
-import { UserSummary } from './NotifModal';
 import BadRequest from '@/app/bad-request';
+import { UserSummary } from '@/utils/types/UserSummary';
 
 // code en dur ici pour test 
 //const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
-
-export default function CreatePostModal({author} : {author: UserSummary}) {
+//
+export default function CreatePostModal({me} : {me: UserSummary}) {
   //const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -89,10 +89,10 @@ export default function CreatePostModal({author} : {author: UserSummary}) {
       <Modal open={open} onClose={handleClose} title="Créer un post">
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <Avatar size="sm" src={author.avatar} alt={author.username}>
-              {author.username.charAt(0).toUpperCase()}
+            <Avatar size="sm" src={me.avatar} alt={me.username}>
+              {me.username.charAt(0).toUpperCase()}
             </Avatar>
-            <span className="truncate font-medium">{author.username}</span>
+            <span className="truncate font-medium">{me.username}</span>
           </div>
 
           <Textarea

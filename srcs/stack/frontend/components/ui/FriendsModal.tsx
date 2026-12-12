@@ -5,7 +5,7 @@ import { UserMinus } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
-import { UserSummary } from './NotifModal';
+import { UserSummary } from '@/utils/types/UserSummary';
 
 
 // les props pour le composant 

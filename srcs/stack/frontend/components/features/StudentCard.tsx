@@ -7,11 +7,12 @@ import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
 import { notFound, redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { FriendRequest, UserSummary } from '../ui/NotifModal';
+import { FriendRequest } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
+import { UserSummary } from '@/utils/types/UserSummary';
 //import { useRouter } from 'next/router';
 
 type StudentCardProps = {

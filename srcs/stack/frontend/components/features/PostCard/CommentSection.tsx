@@ -26,18 +26,22 @@ export default function CommentSection({ postId, myId, isOpen, onAdd }: CommentS
   useEffect(() => {
   const getComments = async () => {
     if (isOpen) {
-    const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
-    if (!commentsData.ok) {
-      if (commentsData.status === 401) {
-        redirect('/login');
+      const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, "GET"); 
+      if (!commentsData.ok) {
+        if (commentsData.status === 401) {
+          redirect('/login');
+        }
+        if (commentsData.status === 404)
+          return (NotFound());
       }
-      if (commentsData.status === 404)
-        return (NotFound());
-    }
-    setComments(commentsData.data.comments);
+      const normalized = commentsData.data.comments.map((c:CommentItemProps) => ({
+      ...c,
+      isOwner: c.isOwner ?? c.author?.id === myId,
+      }));
+      setComments(normalized);
     }
   }; getComments();
-  }, [isOpen, postId]);
+  }, [isOpen, postId, myId]);
   console.log("comments = ", comments);
 
   

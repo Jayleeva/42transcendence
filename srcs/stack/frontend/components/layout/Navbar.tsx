@@ -8,6 +8,7 @@ import NotifModal from "../ui/NotifModal";
 import CreatePostModal from "../ui/CreatePostModal";
 import { redirect } from "next/navigation";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
+import { requireCurrentUser } from "@/lib/getMe";
 
 // tableau pour creer les boutons
 // url de dest, texte descrip, l'icone ( importé de lucide-react )
@@ -18,11 +19,7 @@ const links = [
 ];
 
 export default async function Navbar() {
-  const meData = await callApiWithCookie("/api/users/me" , "GET");
-  if (!meData.ok) {
-    if (meData.status === 401)
-      redirect('/login');
-  }
+  const me = await requireCurrentUser();
   return (
     <nav className="flex items-center justify-center gap-10 bg-brand px-6 py-3 text-white ">
       {links.map(({ href, label, Icon }) => (
@@ -30,7 +27,7 @@ export default async function Navbar() {
           <Icon size={32} />
         </Link>
       ))}
-    <CreatePostModal author={meData.data}/>
+    <CreatePostModal me={me}/>
     <NotifModal />
     <SearchModal />
     <UserMenu />

@@ -7,7 +7,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
-
+import { UserSummary } from '@/utils/types/UserSummary';
 
 interface Notification {
   id: number;
@@ -16,17 +16,7 @@ interface Notification {
   isRead?: boolean;
 }
 
-export type UserSummary = {
-  id: string;
-  username: string;
-  firstname?: string;
-  lastname?: string;
-  birthDate?: string;
-  avatar: string | null;
-  bio?: string;
-  createdAt?: string;
-  email?: string;
-}
+
 
 export type FriendRequest = {
   id: string;

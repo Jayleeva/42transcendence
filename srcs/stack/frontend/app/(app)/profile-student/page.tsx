@@ -7,6 +7,7 @@ import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
 import { redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getImageUrl } from "@/utils/functions/getImageUrl";
+import { requireCurrentUser } from "@/lib/getMe";
 
 
 
@@ -15,19 +16,17 @@ export const metadata={
 };
 
 export default async function Page() {
-  const meData = await callApiWithCookie('/api/users/me', 'GET');
+  const me = await requireCurrentUser();
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
 
-  console.log("recieved medata = " + JSON.stringify(meData));
-
-  if (!meData.ok || !petsData.ok) {
-    if (meData.status === 401 || petsData.status === 401)
+  if (!petsData.ok) {
+    if (petsData.status === 401)
           redirect('/login');
   }
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={meData.data.id} username={meData.data.username } avatarUrl={getImageUrl(meData.data.avatar)} bio={meData.data.bio} myId={meData.data.id}/> 
+      <StudentCard id={me.id} username={me.username } avatarUrl={getImageUrl(me.avatar)} bio={me.bio} myId={me.id}/> 
       
       <h2 className="font-display text-3xl font-bold pt-4">Animaux</h2>
       <div className="flex flex-wrap gap-2 w-full">

@@ -6,10 +6,6 @@ import PostHeader from './PostHeader';
 import PostContent from './PostContent';
 import PostActions from './PostActions';
 import CommentSection, { CommentSectionProps } from './CommentSection';
-import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import NotFound from '@/app/not-found';
-import { redirect } from 'next/navigation';
-import { CommentItemProps } from './CommentItem';
 
 export type Post = {
   id: string;

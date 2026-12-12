@@ -1,4 +1,5 @@
 import Avatar from '@/components/ui/Avatar';
+import { requireCurrentUser } from '@/lib/getMe';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { Trash2 } from 'lucide-react';
 import { redirect } from 'next/navigation';
@@ -12,13 +13,9 @@ export type CommentItemProps = {
   onDelete?: () => void;
 };
 
-export default async function CommentItem({ author, content, isOwner, onDelete }: CommentItemProps) {
-  const meData = await callApiWithCookie("/api/users/me", "GET");
-  if (!meData.ok) {
-    if (meData.status === 401)
-      redirect('/login');
-  }
-  const isOwnComment = author.id === meData.data.id ? true : false;
+export default function CommentItem({ author, content, isOwner, onDelete }: CommentItemProps) {
+  //const me = await requireCurrentUser();
+  //const isOwnComment = author.id === me.id ? true : false;
 
   return (
     <li className="flex items-start gap-3">
@@ -32,7 +29,7 @@ export default async function CommentItem({ author, content, isOwner, onDelete }
         <p className="break-words text-sm">{content}</p>
       </div>
 
-        {isOwnComment && (
+        {isOwner && (
           <button
             type="button"
             onClick={onDelete ?? (() => console.log('Supprimer le commentaire'))}
