@@ -285,6 +285,7 @@ export class PetService {
         photo.pet.ownerId,
         userId,
         NotificationType.PET_PHOTO_LIKE,
+        { petPhotoId: photoId },
       );
     }
 
