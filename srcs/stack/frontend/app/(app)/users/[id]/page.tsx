@@ -2,6 +2,7 @@
 
 import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";
+import PostCard from "@/components/features/PostCard/PostCard";
 import StudentCard from "@/components/features/StudentCard";
 import { requireCurrentUser } from "@/lib/getMe";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
@@ -26,7 +27,13 @@ export default async function Page({
   const me = await requireCurrentUser();
   const userData = await callApiWithCookie(`/api/users/${userId}`, 'GET');
   const petsData = await callApiWithCookie(`/api/users/${userId}/pets`, 'GET');
-  console.log("recieved userdata for searched profile = " + JSON.stringify(userData));
+  const postsData = await callApiWithCookie(`/api/users/${userId}/posts`, 'GET');
+  if (!petsData.ok || !postsData.ok) {
+    if (petsData.status === 401 || postsData.status === 401)
+      redirect('/login');
+    if (postsData.status === 404)
+      return (NotFound());
+  }
 
   if (!userData.ok || !petsData.ok) {
     if (userData.status === 401 || petsData.status === 401)
@@ -44,6 +51,17 @@ export default async function Page({
         {petsData.data.map((i:any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
+          </div>
+        ))}
+      </div>
+
+      <h2 className="font-display text-3xl font-bold pt-4">Derniers posts</h2>
+      {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
+
+      <div className="flex flex-col gap-6 w-full">
+        {postsData.data.posts.map((i:any) => (
+          <div key={i.id}>
+            <PostCard myId={me.id} post={i} bordered={true}/>
           </div>
         ))}
       </div>
