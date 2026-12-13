@@ -16,7 +16,7 @@ import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/s
 import { UserSummary } from '@/utils/types/UserSummary';
 //import { useRouter } from 'next/router';
 
-type StudentCardProps = {
+export type StudentCardProps = {
   id: string;
   username: string;
   avatarUrl?: string | null;
@@ -245,7 +245,9 @@ export default function StudentCard({
         </div>
       </div>
         <FriendsModal
-          open={isOwner ? isFriendsOpen : false}
+          open={isFriendsOpen}
+          owner={username}
+          isOwner={isOwner}
           onClose={() => setIsFriendsOpen(false)}
           friends={friendList}
           onRemove={handleRemove}
