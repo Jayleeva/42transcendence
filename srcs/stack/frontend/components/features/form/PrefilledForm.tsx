@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Avatar from "@/components/ui/Avatar";
-import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import Select from "@/components/ui/Select";
 import Modal from "@/components/ui/Modal";
@@ -15,6 +14,7 @@ import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
+import Input from '@/components/ui/Input';
 //import { useRouter } from 'next/router';
 
 

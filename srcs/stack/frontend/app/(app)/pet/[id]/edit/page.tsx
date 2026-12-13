@@ -54,7 +54,7 @@ export default async function Page({
         <PrefilledForm<PetProfileFormState>
           fields={petFormFields(tForm, tPetTypes)}
           miniconf={petEditFormConf(tForm)}
-          endpoint={url}
+          endpoint={endpoint}
           initialData={petData.data}
           />
 
