@@ -27,7 +27,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     const isOnline = _isOnline();
     const hasUnreadMessages = _hasUnreadMessages();
     const time = conv.lastMessage ? formatTime(conv.lastMessage.time, locale) : formatTime(conv.createdAt, locale);
-    const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatarUrl, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
+    const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatar, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
     conversations.push(formatedConv);
   }
 

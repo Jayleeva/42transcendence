@@ -1,10 +1,11 @@
 import Avatar from '@/components/ui/Avatar';
 import { useLocale } from 'next-intl';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { Trash2 } from 'lucide-react';
 
 
 type PostHeaderProps = {
-  author: { username: string; avatarUrl?: string | null };
+  author: { username: string; avatar?: string | null };
   createdAt: string;
   isOwner?: boolean;
   onDelete?: () => void;
@@ -21,7 +22,7 @@ export default function PostHeader({ author, createdAt, onDelete, isOwner }: Pos
 
   return (
     <header className="flex items-center gap-3 p-4">
-      <Avatar size="sm" src={author.avatarUrl} alt={author.username}>
+      <Avatar size="sm" src={getImageUrl(author.avatar)} alt={author.username}>
         {author.username.charAt(0).toUpperCase()}
       </Avatar>
       <div className="min-w-0 flex-1">

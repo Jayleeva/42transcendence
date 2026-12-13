@@ -50,7 +50,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title={isOwner ? t('title') : `Amis de ${owner}`}>
+    <Modal open={open} onClose={handleClose} title={isOwner ? t('title') : t('friendsOf', { username: owner })}>
       <SearchBar
         value={query}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>

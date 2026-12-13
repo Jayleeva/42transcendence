@@ -9,7 +9,7 @@ import CommentSection, { CommentSectionProps } from './CommentSection';
 
 export type Post = {
   id: string;
-  author: { username: string; avatarUrl?: string | null };
+  author: { username: string; avatar?: string | null };
   createdAt: string;
   content?: string;
   image?: string;

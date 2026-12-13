@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Avatar from '@/components/ui/Avatar';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 
 export type ConversationItemProps = {
   id: string | number;
@@ -27,7 +28,7 @@ export default function ConversationItem({ id, username, avatarUrl, time, isOnli
             : ""
         }`}
       >
-        <Avatar src={avatarUrl} alt={username} size="sm">
+        <Avatar src={getImageUrl(avatarUrl)} alt={username} size="sm">
           {username.charAt(0).toUpperCase()}
         </Avatar>
       </div>
