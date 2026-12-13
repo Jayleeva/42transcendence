@@ -85,7 +85,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
         aria-label={t('title')}
         className="cursor-pointer hover:opacity-70"
       >
-        <CirclePlus size={32} />
+        <CirclePlus className="h-6 w-6 sm:h-8 sm:w-8"/>
       </button>
 
       <Modal open={open} onClose={handleClose} title={t('title')}>

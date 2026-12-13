@@ -64,7 +64,7 @@ export default function UserMenu() {
         aria-expanded={open}
         className="cursor-pointer hover:opacity-70"
       >
-        <CircleUserRound size={32} />
+        <CircleUserRound className="h-6 w-6 sm:h-8 sm:w-8" />
       </button>
 
       {open && (
