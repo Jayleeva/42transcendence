@@ -184,13 +184,13 @@ export default function StudentCard({
 
   return (
   <>
-  <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
+  <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-4 sm:p-6 shadow-sm">
 
-    <div className="w-1/4 flex justify-center shrink-0">
+    <div className="flex justify-center shrink-0">
     <Avatar src={avatarUrl ?? undefined} alt={username} />
     </div>
 
-  <div className="flex-1 min-w-0 flex flex-col gap-2">
+  <div className="flex-1 min-w-0 flex flex-col items-center sm:items-start gap-2 w-full">
     <h2 className="text-xl font-bold text-slate-800">{username}</h2>
 
       <p className="text-sm font-medium text-slate-500">
@@ -209,7 +209,7 @@ export default function StudentCard({
       </p>
 
       {/* Le conditionnel est ici */ }
-      <div className="mt-2 flex flex-wrap items-center gap-2">
+      <div className="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-2">
             {isOwner ? (
               <Link href="/profile-student/settings" className={buttonStyle}>
                 {t('editProfile')}
