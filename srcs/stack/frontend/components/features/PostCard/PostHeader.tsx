@@ -1,14 +1,17 @@
 import Avatar from '@/components/ui/Avatar';
 import { useLocale } from 'next-intl';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
+import { Trash2 } from 'lucide-react';
 
 
 type PostHeaderProps = {
   author: { username: string; avatar?: string | null };
   createdAt: string;
+  isOwner?: boolean;
+  onDelete?: () => void;
 };
 
-export default function PostHeader({ author, createdAt }: PostHeaderProps) {
+export default function PostHeader({ author, createdAt, onDelete, isOwner }: PostHeaderProps) {
   const locale = useLocale();
 
   const date = new Date(createdAt).toLocaleDateString(locale, {
@@ -26,13 +29,16 @@ export default function PostHeader({ author, createdAt }: PostHeaderProps) {
         <p className="truncate font-bold">{author.username}</p>
         <p className="text-xs text-slate-500">{date}</p>
       </div>
+        {isOwner && (
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label="Supprimer le post"
+            className="shrink-0 cursor-pointer rounded-full p-1.5 text-red-600 transition-colors hover:bg-red-50 hover:text-red-700"
+          >
+            <Trash2 size={16} />
+          </button>
+        )}
     </header>
   );
 }
-
-{/* 
-    Attention pour le multilingue :
-    Rajouter dans les headerProp un param locale: string;
-    c'est la ou on va mettre fr-FR ou en-US     
-    chercher plus en detail ?? 
-*/}

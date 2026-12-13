@@ -52,6 +52,7 @@ export default async function FeedPage() {
         <main className="bg-slate-100">
         <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
             <h1 className="font-bold text-2xl">{t('recentPosts')}</h1>
+            <div className="flex flex-col gap-6 w-full">
             {posts.length > 0 ? posts.map((p: Post) => (
               <div key={p.id}>
                 <PostCard post={p} myId={me.id} />
@@ -59,6 +60,7 @@ export default async function FeedPage() {
             )) : (
               <h2>{t('noPosts')}</h2>
             )}
+        </div>
         </div>
         </main>
     );

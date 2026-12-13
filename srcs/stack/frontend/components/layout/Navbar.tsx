@@ -24,10 +24,10 @@ export default async function Navbar() {
   ];
 
   return (
-    <nav className="flex items-center justify-center gap-10 bg-brand px-6 py-3 text-white ">
+    <nav className="flex w-full items-center justify-between bg-brand px-4 py-3 text-white sm:justify-center sm:gap-10 sm:px-6">
       {links.map(({ href, label, Icon }) => (
-        <Link key={href} href={href} aria-label={label} className="hover:opacity-70">
-          <Icon size={32} />
+        <Link key={href} href={href} aria-label={label} className="shrink-0 hover:opacity-70">
+          <Icon className="h-6 w-6 sm:h-8 sm:w-8" />
         </Link>
       ))}
     <CreatePostModal me={me}/>

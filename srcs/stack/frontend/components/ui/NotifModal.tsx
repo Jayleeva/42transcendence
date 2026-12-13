@@ -113,7 +113,7 @@ export default function NotificationsModal() {
         aria-label={t('openNotifications')}
         className="relative cursor-pointer hover:opacity-70"
       >
-        <Bell size={32} />
+        <Bell className="h-6 w-6 sm:h-8 sm:w-8"/>
             {totalCount > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
                 {totalCount}

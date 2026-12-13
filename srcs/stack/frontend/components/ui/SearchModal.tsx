@@ -74,7 +74,7 @@ export default function SearchModal() {
         aria-label={t('search')}
         className="cursor-pointer hover:opacity-70"
       >
-        <Search size={32} />
+        <Search className="h-6 w-6 sm:h-8 sm:w-8" />
       </button>
 
       {/* Fenêtre modal pop-up */}
