@@ -52,13 +52,12 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
         const last20Coms = cursor.data.comments;
         console.log ("last 20 coms = ", last20Coms);
         coms = coms.concat(last20Coms);
-
-        const normalized = coms.map((c:CommentItemProps) => ({
-        ...c,
-        isOwner: c.isOwner ?? c.author?.id === myId,
-        }));
-        setComments(normalized);
       }
+      const normalized = coms.map((c:CommentItemProps) => ({
+      ...c,
+      isOwner: c.isOwner ?? c.author?.id === myId,
+      }));
+      setComments(normalized);
     }; getComments();
 
     if (!confirmDeleteId) return;
