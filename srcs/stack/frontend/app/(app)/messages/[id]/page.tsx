@@ -11,6 +11,7 @@ import NotFound from '@/app/not-found';
 import { formatTime } from '@/utils/functions/formatTime';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
+import LoadMore from '@/components/ui/LoadMore';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Messages.[Id].Page');
@@ -64,18 +65,39 @@ export default async function Page({
   };
 
  // trouver le moyen de centrer le scroll sur le dernier message (non lu?)
-  return (
+  // return (
+  //   <>
+  //     <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
+  //       <Avatar size="sm" src={other.avatar} alt={other.username}/>
+  //       <h1 className="font-semibold text-brand">{other.username}</h1>
+  //     </header>
+
+  //     <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
+  //       {msgs.map((m: any) => (
+  //         <ChatBubble message={m.content} time={formatTime(m.time, locale)} isOwn={m.sender === myId ? true : false} />
+  //       ))}
+  //     </div>
+
+  //     <MessageInput convId={convId} />
+  //   </>
+  // );
+
+  // test 
+    return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
-        <Avatar size="sm" src={other.avatar} alt={other.username}/>
+        <Avatar size="sm" src={other.avatar} alt={other.username} />
         <h1 className="font-semibold text-brand">{other.username}</h1>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
-        {msgs.map((m: any) => (
-          <ChatBubble message={m.content} time={formatTime(m.time, locale)} isOwn={m.sender === myId ? true : false} />
-        ))}
-      </div>
+      <LoadMore
+        convId={convId}
+        myId={myId}
+        locale={locale}
+        initialMessages={messagesData.data.messages}
+        initialCursor={messagesData.data.nextCursor}
+        initialHasMore={messagesData.data.hasMore}
+      />
 
       <MessageInput convId={convId} />
     </>
