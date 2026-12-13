@@ -8,17 +8,20 @@ import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
+import { StudentCardProps } from '../features/StudentCard';
 
 // les props pour le composant 
 type FriendsModalProps = {
   open: boolean;
+  owner: string;
+  isOwner: boolean;
   onClose: () => void; // fonction pour fermer modal
   friends: UserSummary[]; // le tableau qui va contenir tous les amis
   onRemove: (friend: UserSummary) => void; // fonction pour retirer un friend
   isOnline?: boolean;
 };
 
-export default function FriendsModal({ open, onClose, friends, onRemove, isOnline }: FriendsModalProps) {
+export default function FriendsModal({ open, owner, isOwner, onClose, friends, onRemove, isOnline }: FriendsModalProps) {
   const t = useTranslations('Components.Ui.FriendsModal');
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
@@ -47,7 +50,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title={t('title')}>
+    <Modal open={open} onClose={handleClose} title={isOwner ? t('title') : `Amis de ${owner}`}>
       <SearchBar
         value={query}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -93,6 +96,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                 </span>
                 </Link>
 
+                {isOwner ?? (
                 <button
                   type="button"
                   onClick={() => handleRemoveClick(friend)}
@@ -109,6 +113,7 @@ export default function FriendsModal({ open, onClose, friends, onRemove, isOnlin
                 >
                   {isConfirming ? t('confirmDelete') : <UserMinus size={20} />}
                 </button>
+                )}
               </li>
             );
           })
