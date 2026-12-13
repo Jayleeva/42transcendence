@@ -3,6 +3,12 @@ import { PrismaService } from '../prisma/prisma.service';
 import { RealtimeGateway } from '../realtime/realtime.gateway';
 import { NotificationType } from '../generated/prisma/client';
 
+type NotificationTargets = {
+  postId?: string;
+  petPhotoId?: string;
+  commentId?: string;
+};
+
 @Injectable()
 export class NotificationService {
   private readonly logger = new Logger(NotificationService.name);
@@ -16,6 +22,7 @@ export class NotificationService {
     userId: string,
     actorId: string | null,
     type: NotificationType,
+    targets: NotificationTargets = {},
   ) {
     // Prevent self-notifications
     if (userId === actorId) {
@@ -29,6 +36,9 @@ export class NotificationService {
           userId,
           actorId,
           type,
+          postId: targets.postId,
+          petPhotoId: targets.petPhotoId,
+          commentId: targets.commentId,
         },
         include: {
           actor: {
@@ -38,6 +48,11 @@ export class NotificationService {
               firstname: true,
               lastname: true,
               avatar: true,
+            },
+          },
+          petPhoto: {
+            select: {
+              petId: true,
             },
           },
         },
@@ -66,6 +81,11 @@ export class NotificationService {
             firstname: true,
             lastname: true,
             avatar: true,
+          },
+        },
+        petPhoto: {
+          select: {
+            petId: true,
           },
         },
       },

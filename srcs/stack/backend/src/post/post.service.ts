@@ -220,6 +220,7 @@ export class PostService {
         post.authorId,
         userId,
         NotificationType.POST_LIKE,
+        { postId: id },
       );
     }
 
@@ -251,6 +252,7 @@ export class PostService {
       post.authorId,
       userId,
       NotificationType.COMMENT,
+      { postId: id, commentId: comment.id },
     );
 
     return comment;
