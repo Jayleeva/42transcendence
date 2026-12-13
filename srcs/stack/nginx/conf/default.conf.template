@@ -38,7 +38,7 @@ server {
 	
 	#--- WebSocket connections ---
     location /socket.io/ {
-        proxy_pass http://backend:8000/;
+        proxy_pass http://backend:8000;
 
         # WebSocket protocol upgrade
         proxy_http_version 1.1;
