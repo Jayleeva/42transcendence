@@ -96,7 +96,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 </span>
                 </Link>
 
-                {isOwner ?? (
+                {isOwner &&
                 <button
                   type="button"
                   onClick={() => handleRemoveClick(friend)}
@@ -113,7 +113,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 >
                   {isConfirming ? t('confirmDelete') : <UserMinus size={20} />}
                 </button>
-                )}
+                }
               </li>
             );
           })
