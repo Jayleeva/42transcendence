@@ -68,7 +68,7 @@ export default function UserMenu() {
       </button>
 
       {open && (
-        <ul className="absolute left-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-black shadow-lg">
+        <ul className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-black shadow-lg">
           <li>
             <Link href="/profile-student" onClick={() => setOpen(false)} className={itemClass}>
               {t('myProfile')}
