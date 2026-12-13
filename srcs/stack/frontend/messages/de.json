@@ -741,6 +741,45 @@
         "COMMENT_NOT_OWNER": "Du bist nicht der Autor dieses Kommentars.",
         "NOTIFICATION_NOT_FOUND": "Die Benachrichtigung wurde nicht gefunden.",
         "CONTENT_TOO_LONG": "Der Inhalt ist zu lang.",
-        "POST_EMPTY": "Der Beitrag muss mindestens Text oder ein Bild enthalten."
+        "POST_EMPTY": "Der Beitrag muss mindestens Text oder ein Bild enthalten.",
+        "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist falsch.",
+        "UNIQUE_CONSTRAINT_VIOLATION": "Diese Daten werden bereits verwendet.",
+
+        "OAUTH_NOT_CONFIGURED": "Der 42-Anmeldedienst ist nicht konfiguriert.",
+        "OAUTH_INVALID_STATE": "Der Anmeldeversuch ist abgelaufen oder ungültig.",
+        "OAUTH_PROVIDER_ERROR": "Bei der Anmeldung mit 42 ist ein Fehler aufgetreten.",
+        "OAUTH_MISSING_CODE": "Autorisierungscode fehlt.",
+        "OAUTH_LINK_SESSION_INVALID": "Deine Sitzung ist abgelaufen oder ungültig.",
+        "OAUTH_TOKEN_EXCHANGE_FAILED": "Das Authentifizierungstoken konnte nicht abgerufen werden.",
+        "OAUTH_PROFILE_FETCH_FAILED": "Dein 42-Profil konnte nicht abgerufen werden.",
+        "OAUTH_ALREADY_LINKED": "Dein Lauzanimo-Konto ist bereits mit einem 42-Konto verknüpft.",
+        "OAUTH_INVALID_RESPONSE": "Ungültige Antwort des 42-Anmeldedienstes.",
+        "OAUTH_INVALID_PROFILE": "Das 42-Profil ist unvollständig oder ungültig.",
+        "OAUTH_PROVIDER_UNAVAILABLE": "Der 42-Anmeldedienst ist vorübergehend nicht verfügbar.",
+
+        "SEARCH_INVALID_TYPE": "Ungültiger Datentyp der Suchanfrage.",
+        "TAKE_INVALID_TYPE": "Ungültiger Datentyp des Paginierungslimits.",
+        "TAKE_TOO_SMALL": "Das Paginierungslimit muss mindestens 1 betragen.",
+        "TAKE_TOO_LARGE": "Das Paginierungslimit darf 50 nicht überschreiten.",
+        "SKIP_INVALID_TYPE": "Ungültiger Datentyp des Paginierungsversatzes.",
+        "SKIP_NEGATIVE": "Der Paginierungsversatz darf nicht negativ sein.",
+        "CURSOR_INVALID": "Ungültiger Paginierungscursor.",
+
+        "ID_INVALID_FORMAT": "Ungültiges ID-Format.",
+        "RECEIVER_ID_REQUIRED": "Empfänger-ID erforderlich.",
+        "RECEIVER_ID_INVALID": "Ungültige Empfänger-ID.",
+        "FRIEND_REQUEST_ID_INVALID": "Ungültige Freundschaftsanfrage-ID.",
+        "USER_ID_INVALID": "Ungültige Benutzer-ID.",
+        "CONVERSATION_ID_INVALID": "Ungültige Unterhaltungs-ID.",
+        "NOTIFICATION_ID_INVALID": "Ungültige Benachrichtigungs-ID.",
+
+        "BIO_INVALID_TYPE": "Ungültiger Datentyp der Biografie.",
+        "PET_NAME_INVALID_TYPE": "Ungültiger Datentyp des Haustiernamens.",
+        "RACE_INVALID_TYPE": "Ungültiger Datentyp der Rasse.",
+        "MESSAGE_CONTENT_INVALID_TYPE": "Ungültiger Datentyp des Nachrichteninhalts.",
+        "CONTENT_INVALID_TYPE": "Ungültiger Datentyp des Inhalts.",
+
+        "INVALID_UPLOAD": "Die hochgeladene Datei ist ungültig.",
+        "CONVERSATION_CREATION_CONFLICT": "Die Unterhaltung konnte nicht erstellt werden. Bitte versuche es erneut."
     }
 }
