@@ -11,6 +11,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 
 export type Photo = {
@@ -31,6 +32,7 @@ type PhotoGalleryProps = {
 
 export default function PhotoGallery({petName, petId, isOwner = false, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const t = useTranslations('Components.Features.PhotoGallery');
+    const tErrors = useTranslations('Errors');
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -89,7 +91,7 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     formData.append("photo", selectedFile);
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
     if (!response.ok) {
-        alert(JSON.stringify(response.data.errors));
+        alert(translateErrors(response.data?.errors, tErrors));
         if (response.status === 404) {
             return (NotFound());
         }
@@ -141,7 +143,7 @@ const handleDeleteClick = async () => {
 
   const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}`, "DELETE");
   if (!response.ok) {
-    alert(JSON.stringify(response.data.errors));
+    alert(translateErrors(response.data?.errors, tErrors));
     if (response.status === 404) {
       return (NotFound());
     }

@@ -7,6 +7,7 @@ import { requireCurrentUser } from "@/lib/getMe";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { redirect } from "next/navigation";
 import { getTranslations } from 'next-intl/server';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Feed.Page');
@@ -18,6 +19,7 @@ export async function generateMetadata() {
 
 export default async function FeedPage() {
   const t = await getTranslations('App.(App).Feed.Page');
+  const tErrors = await getTranslations('Errors');
   const me = await requireCurrentUser();
   const lastPostsData = await callApiWithCookie("/api/posts", "GET");
   console.log("lastpostdata =", JSON.stringify(lastPostsData));
@@ -26,7 +28,9 @@ export default async function FeedPage() {
       redirect('/login');
     //if (lastPostsData.status === 400)
       // CURSOR_INVALID Bad request ? reload la page sans curseur?
-    alert(JSON.stringify(lastPostsData.data.errors)); // ?
+    return (
+      <p>{translateErrors(lastPostsData.data?.errors, tErrors)}</p>
+    );
   }
 
   let posts = lastPostsData.data.posts;

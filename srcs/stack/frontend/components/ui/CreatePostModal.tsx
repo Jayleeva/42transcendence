@@ -11,6 +11,7 @@ import { redirect } from 'next/navigation';
 import BadRequest from '@/app/bad-request';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 // code en dur ici pour test 
 //const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
@@ -18,6 +19,7 @@ import { useTranslations } from 'next-intl';
 export default function CreatePostModal({me} : {me: UserSummary}) {
   //const router = useRouter();
   const t = useTranslations('Components.Ui.CreatePostModal');
+  const tErrors = useTranslations('Errors');
   const formRef = useRef<HTMLFormElement>(null);
 
   const [open, setOpen] = useState(false);
@@ -69,7 +71,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
       if (response.status === 401)
         redirect('/login');
       if (response.status === 400)
-        alert(response.data.errors); // invalid file?
+        alert(translateErrors(response.data?.errors, tErrors)); // invalid file?
     }
 
     setIsSubmitting(false);

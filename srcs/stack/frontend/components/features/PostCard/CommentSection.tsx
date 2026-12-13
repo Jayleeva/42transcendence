@@ -12,6 +12,7 @@ import { redirect } from 'next/navigation';
 import CommentItem, { CommentItemProps } from './CommentItem';
 import BadRequest from '@/app/bad-request';
 import { useTranslations } from 'next-intl';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export type CommentSectionProps = {
   postId: string;
@@ -21,6 +22,7 @@ export type CommentSectionProps = {
 
 export default function CommentSection({ postId, myId, onAdd }: CommentSectionProps) {
   const t = useTranslations('Components.Features.PostCard.CommentSection');
+  const tErrors = useTranslations('Errors');
   const [text, setText] = useState('');
   const [comments, setComments] = useState<CommentItemProps[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -80,7 +82,7 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
 
     const response = await callApiWithCookie(`/api/posts/${postId}/comments/${commentId}`, "DELETE");
     if (!response.ok) {
-      alert(JSON.stringify(response.data.errors));
+      alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 404) {
         return (NotFound());
       }
@@ -101,7 +103,7 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
 
     const response = await callApiWithCookie(`/api/posts/${postId}/comments`, "POST", {content: clean});
     if (!response.ok) {
-        alert(JSON.stringify(response.data.errors));
+        alert(translateErrors(response.data?.errors, tErrors));
         if (response.status === 401) {
             redirect('/login');
         }

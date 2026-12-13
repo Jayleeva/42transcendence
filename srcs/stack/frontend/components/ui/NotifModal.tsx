@@ -9,6 +9,7 @@ import BadRequest from '@/app/bad-request';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 import { UserSummary } from '@/utils/types/UserSummary';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 interface Notification {
   id: number;
@@ -30,6 +31,7 @@ export type FriendRequest = {
 export default function NotificationsModal() {
   //const router = useRouter();
   const t = useTranslations('Components.Ui.NotifModal');
+  const tErrors = useTranslations('Errors');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const open = () => dialogRef.current?.showModal();
   const close = () => dialogRef.current?.close();
@@ -69,7 +71,7 @@ export default function NotificationsModal() {
       alert(t('friendRequestAccepted'));
     }
     else {
-      alert(JSON.stringify(acceptR.data.errors));
+      alert(translateErrors(acceptR.data?.errors, tErrors));
       if (acceptR.status === 401)
           redirect('/login');
       if (acceptR.status === 404) //, 404, 403, 409)
@@ -91,7 +93,7 @@ export default function NotificationsModal() {
       alert(t('friendRequestRefused'));
     }
     else {
-      alert(JSON.stringify(refuseR.data.errors));
+      alert(translateErrors(refuseR.data?.errors, tErrors));
       if (refuseR.status === 401)
           redirect('/login');
       if (refuseR.status === 404)

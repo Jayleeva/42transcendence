@@ -14,6 +14,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 import { UserSummary } from '@/utils/types/UserSummary';
+import { translateErrors } from '@/utils/functions/translateErrors';
 //import { useRouter } from 'next/router';
 
 export type StudentCardProps = {
@@ -36,6 +37,7 @@ export default function StudentCard({
   onRemoveFriend, 
   }: StudentCardProps) {
   const t = useTranslations('Components.Features.StudentCard');
+  const tErrors = useTranslations('Errors');
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
@@ -111,7 +113,7 @@ export default function StudentCard({
       alert(t('friendRequestSent'));
     }
     else {
-      alert(JSON.stringify(request.data.errors));
+      alert(translateErrors(request.data?.errors, tErrors));
       if (request.status === 401)
         redirect('/login');
       if (request.status === 404)
@@ -134,7 +136,7 @@ export default function StudentCard({
         alert(t('friendRequestCancelled'));
       }
       else {
-        alert(JSON.stringify(cancel.data.errors));
+        alert(translateErrors(cancel.data?.errors, tErrors));
         if (cancel.status === 401)
           redirect('/login');
         if (cancel.status === 404)
@@ -155,7 +157,7 @@ export default function StudentCard({
       window.dispatchEvent(new CustomEvent('friend-removed'));
     }
     else {
-      alert(JSON.stringify(deleteF.data.errors));
+      alert(translateErrors(deleteF.data?.errors, tErrors));
       if (deleteF.status === 401)
         redirect('/login');
       if (deleteF.status === 404)
