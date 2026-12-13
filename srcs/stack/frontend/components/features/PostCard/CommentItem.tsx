@@ -1,5 +1,6 @@
 import Avatar from '@/components/ui/Avatar';
 import { Trash2 } from 'lucide-react';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 
 export type CommentItemProps = {
   id: string;
@@ -16,7 +17,7 @@ export default function CommentItem({ author, content, isOwner, confirmingDelete
 
   return (
     <li className="flex items-start gap-3">
-      <Avatar size="sm" src={author.avatar} alt={author.username}>
+      <Avatar size="sm" src={getImageUrl(author.avatar)} alt={author.username}>
         {author.username.charAt(0).toUpperCase()}
       </Avatar>
 

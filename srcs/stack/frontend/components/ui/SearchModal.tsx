@@ -9,6 +9,7 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 //import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
+import { getImageUrl } from '@/utils/functions/getImageUrl';
 
 // 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
@@ -113,7 +114,7 @@ export default function SearchModal() {
                         onClick={close}
                         className="flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-brand/10"
                       >
-                        <Avatar size="sm" alt={displayName}>
+                        <Avatar size="sm" src={getImageUrl(r.avatar)} alt={displayName}>
                           {displayName.charAt(0).toUpperCase()}
                         </Avatar>
                         <span className="flex-1 truncate font-medium">

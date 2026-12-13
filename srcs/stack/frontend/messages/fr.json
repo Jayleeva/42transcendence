@@ -585,7 +585,8 @@
                 "confirmDelete": "Supprimer ?",
                 "noResults": "Aucun résultat",
                 "confirmRemoveFriend": "Confirmer la suppression de {username}",
-                "removeFriend": "Supprimer {username} de mes amis"
+                "removeFriend": "Supprimer {username} de mes amis",
+                "friendsOf": "Les amis de {username}"
             },
             "NotifModal": {
                 "notifications": "Notifications",
