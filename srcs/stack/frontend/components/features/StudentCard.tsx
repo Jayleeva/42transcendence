@@ -14,6 +14,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 import { UserSummary } from '@/utils/types/UserSummary';
+import { useSocket } from '@/websocket/socketContext';
 //import { useRouter } from 'next/router';
 
 export type StudentCardProps = {
@@ -37,6 +38,7 @@ export default function StudentCard({
   }: StudentCardProps) {
   const t = useTranslations('Components.Features.StudentCard');
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
+  const { socket } = useSocket();
   const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
@@ -62,6 +64,7 @@ export default function StudentCard({
       }
 
       const friends: UserSummary[] = friendsRes?.data ?? [];
+      console.log("1. Liste initiale reçue de l'API :", friends);
       setFriendList(friends);
 
       // 2. Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
@@ -89,6 +92,30 @@ export default function StudentCard({
       window.removeEventListener('friend-removed', getFriendshipData);
     } 
   }, [isOwner, id, refreshKey]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handlePresenceChanged = ({
+      userId,
+      isOnline,
+    }: {
+      userId: string;
+      isOnline: boolean;
+    }) => {
+      console.log("2. Événement Socket reçu :", { userId, isOnline });
+      setFriendList((prevFriends) =>
+        prevFriends.map((friend) =>
+          friend.id === userId ? { ...friend, isOnline } : friend
+        )
+      );
+    };
+
+    socket.on('presenceChanged', handlePresenceChanged);
+    return () => {
+      socket.off('presenceChanged', handlePresenceChanged);
+    };
+  }, [socket]);
 
   const buttonStyle =
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
@@ -182,6 +209,7 @@ export default function StudentCard({
     redirect(`/messages/${conv.data.id}`)
   }
 
+  console.log("Liste mise à jour :", friendList)
   return (
   <>
   <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-4 sm:p-6 shadow-sm">

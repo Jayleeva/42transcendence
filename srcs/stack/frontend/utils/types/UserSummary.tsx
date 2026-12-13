@@ -8,4 +8,5 @@ export type UserSummary = {
   bio?: string;
   createdAt?: string;
   email?: string;
+  isOnline?: boolean;
 }

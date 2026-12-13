@@ -23,11 +23,9 @@ type FriendsModalProps = {
 
 export default function FriendsModal({ open, owner, isOwner, onClose, friends, onRemove }: FriendsModalProps) {
   const t = useTranslations('Components.Ui.FriendsModal');
-  const { socket, isConnected } = useSocket();
-  console.log("is connected = ", isConnected);
+
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
-
   
   // on clean d'abord puis on filtre
   const search = query.trim().toLowerCase();
@@ -84,7 +82,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 >
                 <div 
                 className={`rounded-full transition-shadow ${
-                isConnected
+                friend.isOnline
                     ? "ring-2 ring-green-500 ring-offset-2"
                     : ""
                 }`}

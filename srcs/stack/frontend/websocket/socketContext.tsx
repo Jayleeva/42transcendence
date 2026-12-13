@@ -19,11 +19,6 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [isConnected, setIsConnected] = useState(socket.connected);
 
   useEffect(() => {
-    // 1. Démarrer la connexion (le navigateur enverra le cookie de session à ce moment)
-    console.log("Provider monté")
-    socket.connect();
-
-    // 2. Écouter l'état de la connexion
     const onConnect = () => {
       console.log("✅ Connecté !");
       setIsConnected(true);
@@ -40,7 +35,13 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     socket.on('disconnect', onDisconnect);
     socket.on('connect_error', onConnectError);
 
-    // 3. Nettoyage quand le composant est démonté
+    if (!socket.connected) {
+      console.log("Provider monté");
+      socket.connect();
+    } else {
+      setIsConnected(true); // Synchronise si déjà connecté
+    }
+
     return () => {
       socket.off('connect', onConnect);
       socket.off('disconnect', onDisconnect);
