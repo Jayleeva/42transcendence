@@ -652,5 +652,95 @@
                 "saveChanges": "Save changes"
             }
         }
+    },
+
+    "Errors": {
+        "FIRSTNAME_INVALID_TYPE": "Invalid first name type",
+        "FIRSTNAME_REQUIRED": "First name is required",
+        "FIRSTNAME_TOO_LONG": "First name is too long",
+
+        "LASTNAME_INVALID_TYPE": "Invalid last name type",
+        "LASTNAME_REQUIRED": "Last name is required",
+        "LASTNAME_TOO_LONG": "Last name is too long",
+
+        "USERNAME_INVALID_TYPE": "Invalid username type",
+        "USERNAME_REQUIRED": "Username is required",
+        "USERNAME_INVALID_LENGTH": "Invalid username length",
+        "USERNAME_INVALID_FORMAT": "Invalid username format",
+
+        "EMAIL_REQUIRED": "Email is required",
+        "EMAIL_INVALID_FORMAT": "Invalid email format",
+
+        "PASSWORD_INVALID_TYPE": "Invalid password type",
+        "PASSWORD_REQUIRED": "Password is required",
+        "PASSWORD_TOO_SHORT": "Password is too short",
+        "PASSWORD_TOO_LONG": "Password is too long",
+        "PASSWORD_NOT_SET": "No local password set (42 OAuth)",
+
+        "BIRTHDATE_REQUIRED": "Date of birth is required",
+        "BIRTHDATE_INVALID_FORMAT": "Invalid date of birth format",
+        "BIRTHDATE_TOO_YOUNG": "You must be at least 18 years old",
+        "BIRTHDATE_IN_FUTURE": "Date of birth cannot be in the future",
+        "BIRTHDATE_ALREADY_SET": "Date of birth has already been set",
+        "INVALID_FILE_TYPE": "File format not allowed",
+        "FILE_TOO_LARGE": "File is too large (maximum 10 MB)",
+        "FILE_REQUIRED": "Please select a file",
+
+        "INVALID_PET_TAG": "This pet cannot be tagged in the post",
+        "INVALID_CREDENTIALS": "Incorrect email or password",
+        "NOT_AUTHENTICATED": "Please log in",
+        "FORBIDDEN": "Action not allowed",
+
+        "USER_NOT_FOUND": "User not found",
+        "POST_NOT_FOUND": "Post not found",
+        "PET_NOT_FOUND": "Pet not found",
+        "COMMENT_NOT_FOUND": "Comment not found",
+        "CONVERSATION_NOT_FOUND": "Conversation not found",
+        "MESSAGE_NOT_FOUND": "Message not found",
+
+        "USERNAME_ALREADY_EXISTS": "Username already in use",
+        "EMAIL_ALREADY_EXISTS": "Email already in use",
+        "ALREADY_LIKED": "You have already liked this content",
+
+        "INTERNAL_SERVER_ERROR": "An error occurred. Please try again.",
+
+        "OAUTH_EMAIL_ALREADY_REGISTERED": "Your 42 email address is already associated with a Lauzanimo account",
+        "OAUTH_SESSION_CONFLICT": "You are already logged into another Lauzanimo account",
+        "OAUTH_ACCESS_DENIED": "Access denied",
+        "OAUTH_ACCOUNT_ALREADY_LINKED": "This 42 account is already associated with a Lauzanimo account",
+
+        "PET_NAME_REQUIRED": "Pet name is required",
+        "PET_NAME_TOO_LONG": "The pet's name must not exceed 30 characters",
+        "SPECIES_INVALID": "Species is missing or invalid",
+        "RACE_TOO_LONG": "The breed must not exceed 50 characters",
+        "PET_NOT_OWNER": "You are not the owner of this pet",
+
+        "BIO_TOO_LONG": "The biography must not exceed 300 characters",
+
+        "SEARCH_TOO_LONG": "The search query must not exceed 50 characters",
+
+        "CANNOT_FRIEND_YOURSELF": "You cannot add yourself as a friend",
+        "FRIEND_REQUEST_FORBIDDEN": "Action not allowed on this request",
+        "FRIEND_REQUEST_NOT_FOUND": "Friend request not found",
+        "FRIENDSHIP_NOT_FOUND": "Friendship not found",
+        "ALREADY_FRIENDS": "You are already friends",
+        "FRIEND_REQUEST_ALREADY_EXISTS": "A friend request is already pending",
+        "FRIENDSHIP_ALREADY_EXISTS": "A friendship already exists",
+        "FRIEND_REQUEST_NOT_PENDING": "This friend request is not pending",
+        "FRIEND_REQUEST_NO_LONGER_PENDING": "This friend request has been modified or deleted",
+
+        "PHOTO_LIMIT_REACHED": "The limit of 28 photos has been reached.",
+        "PHOTO_NOT_FOUND": "The photo does not exist.",
+        "CANNOT_MESSAGE_YOURSELF": "You cannot start a conversation with yourself.",
+        "MESSAGE_CONTENT_REQUIRED": "The message cannot be empty.",
+        "MESSAGE_CONTENT_TOO_LONG": "The message must not exceed 2,000 characters.",
+        "NOT_FRIENDS": "You must be friends to exchange messages.",
+        "CONVERSATION_FORBIDDEN": "You no longer have access to this conversation.",
+        "POST_NOT_OWNER": "You are not the author of this post.",
+        "COMMENT_EMPTY": "The comment cannot be empty.",
+        "COMMENT_NOT_OWNER": "You are not the author of this comment.",
+        "NOTIFICATION_NOT_FOUND": "Notification not found.",
+        "CONTENT_TOO_LONG": "The content is too long.",
+        "POST_EMPTY": "The post must contain at least some text or an image."
     }
 }
