@@ -43,12 +43,12 @@ export default function PetCard({
   const ownerProfileLink = `/users/${ownerID}`;
   console.log("isOwner = ", isOwner);
   return (
- <div className="flex items-center gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-6 shadow-sm">
-  <div className="w-1/4 flex justify-center shrink-0">
+ <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-4 sm:p-6 shadow-sm">
+  <div className="flex justify-center shrink-0">
         <Avatar src={avatarUrl} alt={typeLabel} />
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 text-sm text-slate-600">
+      <div className="flex flex-1 flex-col items-center sm:items-start gap-2 text-sm text-slate-600 w-full min-w-0">
         <p className="font-semibold text-black">{typeLabel}</p>
         {race && <p><span className="font-bold text-black">{t('race')}</span> {race}</p>}
         {birthDate && <p><span className="font-bold text-black">{t('birthDate')}</span> {date}</p>}
