@@ -6,6 +6,7 @@ RUN npm install
 RUN npm install lucide-react
 RUN npm install date-fns react-day-picker
 RUN npm install next-intl
+RUN npm install socket.io-client
 
 COPY . .
 RUN npm run build
