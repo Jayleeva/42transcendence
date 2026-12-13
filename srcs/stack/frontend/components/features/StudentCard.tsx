@@ -98,6 +98,7 @@ export default function StudentCard({
 
   const handleRemove = async (friendToRemove: UserSummary) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
+    deleteFriend(friendToRemove.id);
     onRemoveFriend?.(friendToRemove);
   };
 
