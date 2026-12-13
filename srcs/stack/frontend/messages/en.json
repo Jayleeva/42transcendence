@@ -741,6 +741,45 @@
         "COMMENT_NOT_OWNER": "You are not the author of this comment.",
         "NOTIFICATION_NOT_FOUND": "Notification not found.",
         "CONTENT_TOO_LONG": "The content is too long.",
-        "POST_EMPTY": "The post must contain at least some text or an image."
+        "POST_EMPTY": "The post must contain at least some text or an image.",
+        "INVALID_CURRENT_PASSWORD": "The current password is incorrect.",
+        "UNIQUE_CONSTRAINT_VIOLATION": "This data is already in use.",
+
+        "OAUTH_NOT_CONFIGURED": "The 42 login service is not configured.",
+        "OAUTH_INVALID_STATE": "The login attempt has expired or is invalid.",
+        "OAUTH_PROVIDER_ERROR": "An error occurred while logging in with 42.",
+        "OAUTH_MISSING_CODE": "Authorisation code is missing.",
+        "OAUTH_LINK_SESSION_INVALID": "Your session has expired or is invalid.",
+        "OAUTH_TOKEN_EXCHANGE_FAILED": "Failed to retrieve the authentication token.",
+        "OAUTH_PROFILE_FETCH_FAILED": "Unable to retrieve your 42 profile.",
+        "OAUTH_ALREADY_LINKED": "Your Lauzanimo account is already linked to a 42 account.",
+        "OAUTH_INVALID_RESPONSE": "Invalid response from the 42 login service.",
+        "OAUTH_INVALID_PROFILE": "The 42 profile is incomplete or invalid.",
+        "OAUTH_PROVIDER_UNAVAILABLE": "The 42 login service is temporarily unavailable.",
+
+        "SEARCH_INVALID_TYPE": "Invalid search query type.",
+        "TAKE_INVALID_TYPE": "Invalid pagination limit type.",
+        "TAKE_TOO_SMALL": "The pagination limit must be at least 1.",
+        "TAKE_TOO_LARGE": "The pagination limit must not exceed 50.",
+        "SKIP_INVALID_TYPE": "Invalid pagination offset type.",
+        "SKIP_NEGATIVE": "The pagination offset cannot be negative.",
+        "CURSOR_INVALID": "Invalid pagination cursor.",
+
+        "ID_INVALID_FORMAT": "Invalid identifier format.",
+        "RECEIVER_ID_REQUIRED": "Recipient identifier is required.",
+        "RECEIVER_ID_INVALID": "Invalid recipient identifier.",
+        "FRIEND_REQUEST_ID_INVALID": "Invalid friend request identifier.",
+        "USER_ID_INVALID": "Invalid user identifier.",
+        "CONVERSATION_ID_INVALID": "Invalid conversation identifier.",
+        "NOTIFICATION_ID_INVALID": "Invalid notification identifier.",
+
+        "BIO_INVALID_TYPE": "Invalid biography type.",
+        "PET_NAME_INVALID_TYPE": "Invalid pet name type.",
+        "RACE_INVALID_TYPE": "Invalid breed type.",
+        "MESSAGE_CONTENT_INVALID_TYPE": "Invalid message content type.",
+        "CONTENT_INVALID_TYPE": "Invalid content type.",
+
+        "INVALID_UPLOAD": "The uploaded file is invalid.",
+        "CONVERSATION_CREATION_CONFLICT": "Unable to create the conversation. Please try again."
     }
 }
