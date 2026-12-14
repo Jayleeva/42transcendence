@@ -567,6 +567,10 @@
                 "removeFriend": "{username} aus meiner Freundesliste entfernen",
                 "friendsOf": "Freunde von {username}"
             },
+            "LoadMore": {
+                "Loading": "Wird geladen...",
+                "showMore": "Mehr anzeigen"
+            },
             "NotifModal": {
                 "notifications": "Benachrichtigungen",
                 "pendingRequests": "Offene Anfragen",

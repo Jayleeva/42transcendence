@@ -6,6 +6,8 @@ import ChatBubble from '@/components/features/ChatBubble';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
+import { useTranslations } from 'next-intl';
+
 
 type Message = {
   id: string;
@@ -36,6 +38,7 @@ export default function MessageList({
   const [cursor, setCursor] = useState<string | null>(initialCursor);
   const [hasMore, setHasMore] = useState<boolean>(initialHasMore);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const t = useTranslations('Components.Ui.LoadMore');
 
   // Si tt chargé, si en cours, ou si pas de cursor on stop
   async function handleLoadMore() {
@@ -70,7 +73,7 @@ export default function MessageList({
             onClick={handleLoadMore}
             disabled={isLoading}
           >
-            {isLoading ? 'Chargement...' : 'Afficher plus'}
+            {isLoading ? t('Loading') : t('showMore')}
           </Button>
         </div>
       )}

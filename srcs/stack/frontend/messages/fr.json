@@ -588,6 +588,10 @@
                 "removeFriend": "Supprimer {username} de mes amis",
                 "friendsOf": "Les amis de {username}"
             },
+            "LoadMore": {
+                "Loading": "Chargement...",
+                "showMore": "Afficher plus"
+            },
             "NotifModal": {
                 "notifications": "Notifications",
                 "pendingRequests": "Demandes en attente",
