@@ -7,10 +7,14 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma, Status } from '../generated/prisma/client';
+import { RealtimeGateway } from '../realtime/realtime.gateway';
 
 @Injectable()
 export class MessagingService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly realtimeGateway: RealtimeGateway,
+  ) {}
 
   private async checkConversationAccess(
     userId: string,
@@ -422,12 +426,25 @@ export class MessagingService {
       return message;
     });
 
-    // Format the message for the frontend
-    return {
+    // Format the message for the frontend.
+    const formattedMessage = {
       id: message.id,
       content: message.content,
       sender: message.senderId,
       time: message.createdAt,
     };
+
+    // Build the real-time event payload.
+    const payload = {
+      conversationId,
+      message: formattedMessage,
+    };
+
+    // Notify all conversation members.
+    for (const member of conversation.members) {
+      this.realtimeGateway.emitToUser(member.userId, 'newMessage', payload);
+    }
+
+    return formattedMessage;
   }
 }

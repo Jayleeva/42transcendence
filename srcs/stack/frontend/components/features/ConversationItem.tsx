@@ -3,17 +3,18 @@
 import Link from 'next/link';
 import Avatar from '@/components/ui/Avatar';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
+import { UserSummary } from '@/utils/types/UserSummary';
 
 export type ConversationItemProps = {
   id: string | number;
-  username: string;
-  avatarUrl?: string | null;
+  other: UserSummary;
+  isOnline: boolean;
   time?: string;
-  isOnline?: boolean;
   hasUnreadMessages?: boolean;
 };
 
-export default function ConversationItem({ id, username, avatarUrl, time, isOnline = false, hasUnreadMessages = false }: ConversationItemProps) {
+export default function ConversationItem({ id, other, isOnline, time, hasUnreadMessages }: ConversationItemProps) {
+  console.log("[conv] ", other.username, " isOnline = ", isOnline);
   return (
     <Link
       href={`/messages/${id}`}
@@ -23,13 +24,13 @@ export default function ConversationItem({ id, username, avatarUrl, time, isOnli
     >
       <div
         className={`rounded-full transition-shadow ${
-          isOnline
+        isOnline
             ? "ring-2 ring-green-500 ring-offset-2"
             : ""
         }`}
       >
-        <Avatar src={getImageUrl(avatarUrl)} alt={username} size="sm">
-          {username.charAt(0).toUpperCase()}
+        <Avatar src={getImageUrl(other.avatar)} alt={other.username} size="sm">
+          {other.username.charAt(0).toUpperCase()}
         </Avatar>
       </div>
 
@@ -38,7 +39,7 @@ export default function ConversationItem({ id, username, avatarUrl, time, isOnli
           hasUnreadMessages ? "font-bold text-slate-900" : "font-medium"
         }`}
       >
-        {username}
+        {other.username}
       </span>
 
       {time && (
