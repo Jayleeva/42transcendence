@@ -9,12 +9,12 @@ import CreatePostModal from "../ui/CreatePostModal";
 import { redirect } from "next/navigation";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { requireCurrentUser } from "@/lib/getMe";
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 export default async function Navbar() {
   const t = await getTranslations('Components.Layout.Navbar');
   const me = await requireCurrentUser();
-
+  const locale = await getLocale();
   // tableau pour creer les boutons
   // url de dest, texte descrip, l'icone ( importé de lucide-react )
 
@@ -31,7 +31,7 @@ export default async function Navbar() {
         </Link>
       ))}
     <CreatePostModal me={me}/>
-    <NotifModal />
+    <NotifModal locale={locale}/>
     <SearchModal />
     <UserMenu />
     </nav>
