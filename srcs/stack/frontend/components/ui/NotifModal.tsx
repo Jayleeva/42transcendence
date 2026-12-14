@@ -92,7 +92,7 @@ export default function NotificationsModal(locale: any) {
           ? ' a aimé une photo de votre animal.'
           : '';
 
-      const url = notif.type === 'PET_PHOTO_LIKE' ? `/pet/${notif.petPhoto}` : '/profile-student';
+      const url = notif.type === 'PET_PHOTO_LIKE' ? `/pet/${notif.petPhoto.petId}` : '/profile-student';
       const targetId = notif.type === 'PET_PHOTO_LIKE' ? notif.petPhotoId : notif.postId;
 
       return {
@@ -298,6 +298,11 @@ export default function NotificationsModal(locale: any) {
               <div className="space-y-3">
                 {notifications && notifications.length > 0 ? (
                   notifications.map((notif) => (
+                    <Link 
+                    href={notif.redir.url}
+                    onClick={close}
+                    className="group flex min-w-0 flex-1 items-center gap-3"
+                    >
                     <div key={notif.id} className="rounded-lg bg-gray-50 p-3 text-sm">
                       <Avatar size="sm" src={notif.actor.avatar} alt={notif.actor.username}>
                         {notif.actor.username.charAt(0).toUpperCase()}
@@ -305,6 +310,7 @@ export default function NotificationsModal(locale: any) {
                       <p className="text-gray-900">{notif.text}</p>
                       <span className="text-xs text-gray-400">{notif.createdAt}</span>
                     </div>
+                    </Link>
                   ))
                 ) : (
                   <p className="text-center text-sm text-gray-500">{t('noNotifications')}</p>

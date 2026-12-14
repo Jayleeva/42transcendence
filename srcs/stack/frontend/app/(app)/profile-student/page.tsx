@@ -59,7 +59,7 @@ export default async function Page() {
       
       <h2 className="font-display text-3xl font-bold pt-4">{t('pets')}</h2>
       <div className="flex flex-wrap gap-2 w-full">
-        {petsData.data.map((i:any) => (
+        {petsData.data.map((i: any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} avatarUrl={getImageUrl(i.avatar)}/>
           </div>
@@ -72,7 +72,7 @@ export default async function Page() {
 
       <div className="flex flex-col gap-6 w-full">
         {posts.map((i:any) => (
-          <div key={i.id}>
+          <div key={i.id} id={`post-${i.id}`}>
             <PostCard myId={me.id} post={i} bordered={true}/>
           </div>
         ))}
