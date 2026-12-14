@@ -10,6 +10,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { redirect } from "next/navigation";
 import { getTranslations } from 'next-intl/server';
+import BackButton from "@/components/ui/BackButton";
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).Users.[Id].Page');
@@ -67,7 +68,9 @@ export default async function Page({
   }
 
   return (
-    <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
+    <main className="px-4 pt-4">
+      <BackButton />
+      <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard 
         id={userData.data.id} 
         username={userData.data.username } 
@@ -103,6 +106,7 @@ export default async function Page({
       ) : (
         <p className="text-gray-500 italic">{t('noPosts')}</p>
       )}
+      </div>
     </main>
   );
 }

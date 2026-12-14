@@ -11,6 +11,7 @@ import { requireCurrentUser } from "@/lib/getMe";
 import { getTranslations } from 'next-intl/server';
 import NotFound from "@/app/not-found";
 import BadRequest from "@/app/bad-request";
+import BackButton from "@/components/ui/BackButton";
 
 
 export async function generateMetadata() {
@@ -54,7 +55,9 @@ export default async function Page() {
 
 
   return (
-    <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
+    <main className="px-4 pt-4">
+      <BackButton />
+      <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
       <StudentCard id={me.id} username={me.username } avatarUrl={getImageUrl(me.avatar)} bio={me.bio} myId={me.id}/>
       
       <h2 className="font-display text-3xl font-bold pt-4">{t('pets')}</h2>
@@ -76,6 +79,7 @@ export default async function Page() {
             <PostCard myId={me.id} post={i} bordered={true}/>
           </div>
         ))}
+      </div>
       </div>
     </main>
   );
