@@ -77,7 +77,7 @@ export default async function Page({
 
       <h1 className="font-display text-3xl font-bold pt-4">{t('pets')}</h1> 
       {pets && pets.length > 0 ? (
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="flex flex-wrap gap-2 w-full">
         {pets.map((i:any) => (
           <div key={i.id}>
             <MiniPetCard id={i.id} name={i.name} avatarUrl={i.avatar} />
