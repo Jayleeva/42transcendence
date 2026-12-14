@@ -10,7 +10,7 @@ import NotFound from '@/app/not-found';
 import { formatTime } from '@/utils/functions/formatTime';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
-import LoadMore, { Message, MessageListProps } from '@/components/ui/LoadMore';
+import LoadMore from '@/components/ui/LoadMore';
 
 
 export async function generateMetadata() {
@@ -35,6 +35,7 @@ export default async function Page({
   const myId = me.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
+  console.log("messagedData = ", messagesData);
   if (!convData.ok || !messagesData.ok) {
     if (convData.status === 401 || messagesData.status === 401)
       redirect('/login');
@@ -52,7 +53,6 @@ export default async function Page({
         <h1 className="font-semibold text-brand">{other.username}</h1>
       </header>
 
-      
       <LoadMore
         convId={convId}
         myId={myId}
