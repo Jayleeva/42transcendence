@@ -37,14 +37,14 @@ export default function ConversationList({ initialConversations }: ConversationL
 
     const newMessage = ({
         userId,
-        time,
+        time,   // lastmessage? createdAt?
     }: {
         userId: string;
-        time: string;
+        time: string; // lastmessage? createdAt?
     }) => {
         setConvList((prev) =>
             prev.map((conv) =>
-               conv.other.id === userId ? { ...conv, time } : conv
+               conv.other.id === userId ? { ...conv, time } : conv // lastmessage? createdAt?
             )
         );
     };

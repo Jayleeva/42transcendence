@@ -7,14 +7,14 @@ import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 
-type Message = {
+export type Message = {
   id: string;
   content: string;
   time: string;
   sender: string;
 };
 
-type MessageListProps = {
+export type MessageListProps = {
   convId: string;
   myId: string;
   locale: string;
