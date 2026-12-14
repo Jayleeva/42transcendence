@@ -76,6 +76,7 @@ Everyone assessed which position they were willing to assume and voted for their
 ## Tools
 - Miro
 - Notion
+- Figma
 
 ## Communication medium
 Discord server.
@@ -205,11 +206,19 @@ Conceptualized the API and endpoints. Co-coded the authentication part.
 
 ## mlaffita
 ### Breakdown of contribution
-Designed the frontend's visuals on Figma. Created custom components. Coded the actual pages.
+* **UI/UX Design & Branding:** Designed the entire visual identity on Figma, including the logo, color palette, typography, and global layout architecture.
+* **Frontend Architecture:** Structured the application's page hierarchy, navigation flow, and overall site organization.
+* **Frontend Development:** Developed all user-facing pages from scratch, ensuring full responsiveness across desktop, tablet, and mobile devices.
 
 ### Specific modules / features / components
+- Visual identity
 - Framework frontend
+- Reusable Components
+- Responsive Layouts
+
 ### Specific challenges
+* **Cross-Device Responsiveness:** Adapting complex page layouts to fit various screen sizes without breaking the UI or losing readability.
+* **Design-to-Code Consistency:** Translating Figma mockups into actual pages, maintainable code while keeping components modular and reusable.
 
 ## mrosset
 ### Breakdown of contribution
