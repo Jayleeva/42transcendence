@@ -72,6 +72,7 @@ export class UserController {
     return this.userService.removeAvatar(userId);
   }
 
+  //Delete account, then end session + clear cookie
   @Delete('me')
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteMe(

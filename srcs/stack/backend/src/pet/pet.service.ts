@@ -136,6 +136,7 @@ export class PetService {
     }
   }
 
+  //Same order as User -> save new avatar so a new file, update DB and delete the old file
   async updateAvatar(userId: string, id: string, buffer: Buffer) {
     const pet = await this.assertOwner(userId, id);
 
@@ -154,6 +155,7 @@ export class PetService {
         select: petSelect,
       });
     } catch (error) {
+      //db failed so delete new file
       await this.storage.remove(avatar);
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -163,10 +165,12 @@ export class PetService {
       }
       throw error;
     }
+    //delete old file only when db is updated
     await this.storage.remove(pet.avatar);
     return updated;
   }
 
+  //Same order as User -> delete DB first and after the file
   async removeAvatar(userId: string, id: string): Promise<void> {
     const pet = await this.assertOwner(userId, id);
     if (!pet.avatar) return;
@@ -210,6 +214,7 @@ export class PetService {
       await this.storage.remove(image);
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
+        //foreign key (pet deleted)
         error.code === 'P2003'
       ) {
         throw petNotFound();
@@ -218,6 +223,7 @@ export class PetService {
     }
   }
 
+  //For the gallery, newest first 
   async findPhotos(userId: string, id: string) {
     const pet = await this.prisma.pet.findUnique({
       where: { id },
@@ -271,6 +277,7 @@ export class PetService {
     await this.storage.remove(photo.image);
   }
 
+  //Like twice keep a single like
   async likePhoto(userId: string, id: string, photoId: string) {
     const photo = await this.assertPhotoOfPet(id, photoId);
 
@@ -315,7 +322,7 @@ export class PetService {
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code == 'P2025'
+        error.code === 'P2025'
       ) {
         throw petNotFound();
       }

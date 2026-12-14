@@ -115,11 +115,14 @@ export class PostService {
     private readonly notificationService: NotificationService,
   ) {}
 
+  //Create a post with a text, a image or both
   async create(userId: string, dto: CreatePostDto, image?: Buffer) {
+    // "" or " " become null, so no text. || does it.
     const content = dto.content?.trim() || null;
     if (!content && !image) {
       throw postEmpty();
     }
+    //Post Id generated first so the image folder can use it
     const postId = randomUUID();
     const folder = `users/${userId}/posts/${postId}`;
     const saved = image
@@ -151,6 +154,7 @@ export class PostService {
       });
       return toPost(post);
     } catch (error) {
+    //if insert fail delete the image
       if (saved) {
         await this.storage.removeDir(folder);
       }
@@ -169,6 +173,7 @@ export class PostService {
     return toPost(post);
   }
 
+  //Post of one user (like for the profil post)
   async findByAuthor(userId: string, authorId: string, cursor?: string) {
     const author = await this.prisma.user.findUnique({
       where: { id: authorId },
@@ -180,6 +185,7 @@ export class PostService {
     return this.findPage(userId, { authorId }, cursor);
   }
 
+  //My post and posts of accepted friends
   async findFeed(userId: string, cursor?: string) {
     const friendIds = await this.findFriendIds(userId);
     return this.findPage(
@@ -189,6 +195,7 @@ export class PostService {
     );
   }
 
+  //Delete my post and the like/comment on cascade and after the folder
   async remove(userId: string, id: string): Promise<void> {
     await this.assertAuthor(userId, id);
 
@@ -197,7 +204,8 @@ export class PostService {
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2025'
+        //P2025: post already deleted by antother request
+        error.code === 'P2025' 
       ) {
         throw postNotFound();
       }
@@ -206,11 +214,13 @@ export class PostService {
     await this.storage.removeDir(`users/${userId}/posts/${id}`);
   }
 
+  //Like twice keep a single like
   async like(userId: string, id: string) {
     const post = await this.assertPostExists(id);
 
     const result = await this.prisma.postLike.createMany({
       data: { authorId: userId, postId: id },
+      //No errors if already liked
       skipDuplicates: true,
     });
 
@@ -222,7 +232,6 @@ export class PostService {
         NotificationType.POST_LIKE,
       );
     }
-
     return this.likeState(id, true);
   }
 
@@ -256,6 +265,7 @@ export class PostService {
     return comment;
   }
 
+  //Older first, paginated by cursor
   async findComments(id: string, cursor?: string) {
     await this.assertPostExists(id);
     if (cursor) {
@@ -270,11 +280,14 @@ export class PostService {
     const comments = await this.prisma.comment.findMany({
       where: { postId: id },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      //One extra row tell us if there is a next page
       take: PAGE_SIZE + 1,
       cursor: cursor ? { id: cursor } : undefined,
+      //skip the cursor itselft bc already sent int the previous page
       skip: cursor ? 1 : 0,
       select: commentSelect,
     });
+    // 21 rows received = there is a next page; we send only 20
     const hasMore = comments.length > PAGE_SIZE;
     const page = comments.slice(0, PAGE_SIZE);
     return {
@@ -316,6 +329,7 @@ export class PostService {
     }
   }
 
+  //Shared pagination for feed and profile, newest in first
   private async findPage(
     userId: string,
     where: Prisma.PostWhereInput,
@@ -332,6 +346,7 @@ export class PostService {
     }
     const posts = await this.prisma.post.findMany({
       where,
+      //id break ties when tow posts have the same createdAt
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: PAGE_SIZE + 1,
       cursor: cursor ? { id: cursor } : undefined,
