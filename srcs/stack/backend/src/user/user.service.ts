@@ -95,13 +95,6 @@ export class UserService {
     return user;
   }
 
-  findById(id: string) {
-    return this.prisma.user.findUnique({
-      where: { id },
-      select: publicUserSelect,
-    });
-  }
-
   findByEmailWithPassword(email: string) {
     return this.prisma.user.findUnique({
       where: { email },
