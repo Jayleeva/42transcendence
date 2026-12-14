@@ -295,93 +295,28 @@ Understanding HashiCorp Vault and how it shaped the stack.
 
 As Tech Lead, I was responsible for backend architecture, API design, technical decisions and frontend-backend coordination.
 
-I designed the initial API endpoint catalog, which evolved throughout development according to the application's requirements. I implemented the authentication, remote authentication, WebSocket, friendship, private messaging and notification systems.
+I designed the initial API endpoint and error code catalogs, implemented the backend authentication, remote authentication, WebSocket, friendship, private messaging and notification systems, and contributed to technical integration, code review, testing and debugging.
 
-I also contributed to technical integration, code review, testing, debugging and the documentation of the entire API.
+I also produced the complete bilingual API technical documentation.
 
 ### Specific modules / features / components
 
-**Backend architecture and API design**
-
-- Designed the initial REST API endpoint catalog and defined frontend-backend communication contracts.
-- Established conventions for request and response formats, HTTP status codes, validation and error handling.
-- Created the initial API error code catalog and maintained it collaboratively with the other backend developer throughout development.
-- Defined technical approaches and coordinated backend integration.
-
-**Authentication and session management**
-
-- Designed and implemented registration, login, logout, password management and authentication guards.
-- Implemented server-side authentication using `express-session`, `connect-pg-simple`, PostgreSQL and secure HTTP-only cookies.
-- Implemented Argon2id password hashing, session regeneration and session invalidation.
-
-**Remote authentication**
-
-- Designed and implemented the 42 OAuth 2.0 authorization code flow.
-- Handled OAuth state validation, token exchange, profile retrieval, account creation and account conflicts.
-- Implemented backend support for linking existing accounts to 42 accounts.
-- Integrated remote authentication with the existing session-based authentication system.
-
-**WebSockets and online presence**
-
-- Designed and implemented the real-time communication architecture using Socket.IO.
-- Developed a custom adapter sharing HTTP session middleware with WebSocket connections.
-- Implemented connection authentication, origin validation, targeted event delivery and session validity checks.
-- Implemented online presence management across multiple simultaneous connections and real-time presence updates between friends.
-
-**Friendship system**
-
-- Designed and implemented friendship management, including sending, accepting, declining and cancelling friend requests.
-- Implemented friends list retrieval, friendship removal and associated access control rules.
-- Integrated real-time friendship updates and online presence information.
-
-**Private messaging**
-
-- Designed and implemented conversation management, persistent message storage and paginated message history.
-- Implemented conversation membership checks and friendship-based messaging permissions.
-- Integrated real-time message delivery and online presence information.
-- Defined client-side synchronization and unread message indicator behavior.
-
-**Notification system**
-
-- Designed and implemented the persistent notification system and its real-time delivery through WebSockets.
-- Implemented notification retrieval and read status management.
-- Integrated notification generation into friendship, post like, pet photo like and comment operations across the backend modules.
-
-**Testing and technical integration**
-
-- Tested authentication, session persistence, protected endpoints and real-time communication.
-- Investigated and resolved backend integration issues involving Docker, Prisma, PostgreSQL, cookies and reverse proxy configuration.
-- Reviewed backend behavior and addressed inconsistencies between frontend and backend implementations.
-
-**Technical documentation**
-
-- Created the initial API endpoint and error code catalogs.
-- Produced comprehensive technical documentation in English and French, covering the entire REST API, authentication, session management, validation rules, error codes and WebSocket communication.
-- Reviewed the documentation against the final backend implementation to ensure technical accuracy.
-
-The complete API technical documentation is available in [English](DOC/api/API_EN.md) and [French](DOC/api/API_FR.md).
+- **Backend architecture and API design:** Initial REST API endpoint catalog, communication contracts, standardized validation and error handling, and collaborative maintenance of the error code catalog.
+- **Authentication and session management:** Registration, login, logout, password management, Argon2id password hashing, persistent server-side sessions, session regeneration and invalidation.
+- **Remote authentication:** 42 OAuth 2.0 integration, secure authorization flow, account creation, conflict handling and backend account linking.
+- **WebSockets and online presence:** Custom Socket.IO adapter, shared HTTP and WebSocket authentication, connection tracking, session validity checks, targeted event delivery and online presence management.
+- **Friendship system:** Friend request management, friends list, friendship removal, access control and real-time updates.
+- **Private messaging:** Conversation management, persistent messages, paginated history, friendship-based permissions, real-time delivery and definition of client-side synchronization behavior.
+- **Notification system:** Persistent notifications, read status management, real-time delivery infrastructure and integration into friendship, post like, pet photo like and comment operations.
+- **Technical integration:** Backend testing, debugging, code review and frontend-backend integration.
+- **Technical documentation:** Comprehensive English and French API documentation, reviewed against the actual backend implementation.
 
 ### Specific challenges
 
-**Authentication in a containerized architecture**
-
-Implementing persistent authentication required coordinating PostgreSQL session storage, secure cookies, reverse proxy configuration and authentication middleware across multiple services.
-
-**Real-time communication and session security**
-
-Sharing authentication between HTTP and WebSocket connections required a custom Socket.IO adapter. Session-specific rooms and periodic session validity checks were implemented to prevent invalidated sessions from maintaining authenticated connections.
-
-**Online presence and messaging consistency**
-
-Managing multiple simultaneous connections required tracking active connections per user. Combining persistent REST resources with targeted WebSocket events ensured consistent access control, message history and real-time updates.
-
-**External authentication and account management**
-
-Integrating 42 OAuth required handling different deployment environments, account conflicts, account linking and security considerations while maintaining compatibility with standard authentication.
-
-**Technical coordination and documentation**
-
-Maintaining consistent API contracts throughout development required adapting the initial endpoint catalog, resolving integration issues and reviewing the final backend implementation to produce accurate technical documentation.
+- **Authentication and session security:** Coordinating persistent sessions, secure cookies and reverse proxy configuration across containerized services, while integrating standard and remote authentication.
+- **Real-time communication:** Sharing HTTP sessions with WebSocket connections through a custom adapter, handling session invalidation and managing online presence across multiple simultaneous connections.
+- **Social interactions and data consistency:** Combining persistent REST resources with targeted WebSocket events while maintaining access control, friendship-based permissions and consistent application state.
+- **Technical coordination and documentation:** Adapting API contracts to evolving requirements, resolving integration issues and ensuring consistency between the backend implementation, frontend expectations and technical documentation.
 
 ## mlaffita
 ### Breakdown of contribution
