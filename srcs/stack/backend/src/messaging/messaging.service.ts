@@ -7,10 +7,16 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { Prisma, Status } from '../generated/prisma/client';
+import { RealtimeGateway } from '../realtime/realtime.gateway';
+import { PresenceService } from '../realtime/presence.service';
 
 @Injectable()
 export class MessagingService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly realtimeGateway: RealtimeGateway,
+    private readonly presenceService: PresenceService,
+  ) {}
 
   private async checkConversationAccess(
     userId: string,
@@ -46,6 +52,37 @@ export class MessagingService {
     }
 
     return conversation;
+  }
+
+  private async getFriendIds(userId: string): Promise<Set<string>> {
+    const friendships = await this.prisma.friendship.findMany({
+      where: {
+        status: Status.ACCEPTED,
+        OR: [{ requesterId: userId }, { receiverId: userId }],
+      },
+      select: {
+        requesterId: true,
+        receiverId: true,
+      },
+    });
+
+    return new Set(
+      friendships.map((friendship) =>
+        friendship.requesterId === userId
+          ? friendship.receiverId
+          : friendship.requesterId,
+      ),
+    );
+  }
+
+  // Format status for the frontend
+  private getMemberPresence(
+    memberId: string,
+    friendIds: Set<string>,
+  ): boolean | null {
+    return friendIds.has(memberId)
+      ? this.presenceService.isOnline(memberId)
+      : null;
   }
 
   async createConversation(userId: string, receiverId: string) {
@@ -206,6 +243,9 @@ export class MessagingService {
       },
     });
 
+    // Retrieve accepted friends for presence visibility.
+    const friendIds = await this.getFriendIds(userId);
+
     // Format conversations for the frontend
     return conversations.map((conversation) => {
       const lastMessage = conversation.messages[0];
@@ -214,7 +254,10 @@ export class MessagingService {
         id: conversation.id,
         createdAt: conversation.createdAt,
         updatedAt: conversation.updatedAt,
-        members: conversation.members.map((member) => member.user),
+        members: conversation.members.map((member) => ({
+          ...member.user,
+          isOnline: this.getMemberPresence(member.user.id, friendIds),
+        })),
         lastMessage: lastMessage
           ? {
               id: lastMessage.id,
@@ -266,6 +309,9 @@ export class MessagingService {
       },
     });
 
+    // Retrieve accepted friends for presence visibility.
+    const friendIds = await this.getFriendIds(userId);
+
     // Format conversation details for the frontend
     const lastMessage = conversation.messages[0];
 
@@ -273,7 +319,10 @@ export class MessagingService {
       id: conversation.id,
       createdAt: conversation.createdAt,
       updatedAt: conversation.updatedAt,
-      members: conversation.members.map((member) => member.user),
+      members: conversation.members.map((member) => ({
+        ...member.user,
+        isOnline: this.getMemberPresence(member.user.id, friendIds),
+      })),
       lastMessage: lastMessage
         ? {
             id: lastMessage.id,
@@ -422,12 +471,25 @@ export class MessagingService {
       return message;
     });
 
-    // Format the message for the frontend
-    return {
+    // Format the message for the frontend.
+    const formattedMessage = {
       id: message.id,
       content: message.content,
       sender: message.senderId,
       time: message.createdAt,
     };
+
+    // Build the real-time event payload.
+    const payload = {
+      conversationId,
+      message: formattedMessage,
+    };
+
+    // Notify all conversation members.
+    for (const member of conversation.members) {
+      this.realtimeGateway.emitToUser(member.userId, 'newMessage', payload);
+    }
+
+    return formattedMessage;
   }
 }

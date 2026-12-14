@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { UserMinus } from 'lucide-react';
 import Link from 'next/link';
 import Modal from '@/components/ui/Modal';
@@ -9,6 +9,7 @@ import SearchBar from '@/components/ui/SearchBar';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
 import { StudentCardProps } from '../features/StudentCard';
+import { useSocket } from '@/websocket/socketContext';
 
 // les props pour le composant 
 type FriendsModalProps = {
@@ -18,14 +19,14 @@ type FriendsModalProps = {
   onClose: () => void; // fonction pour fermer modal
   friends: UserSummary[]; // le tableau qui va contenir tous les amis
   onRemove: (friend: UserSummary) => void; // fonction pour retirer un friend
-  isOnline?: boolean;
 };
 
-export default function FriendsModal({ open, owner, isOwner, onClose, friends, onRemove, isOnline }: FriendsModalProps) {
+export default function FriendsModal({ open, owner, isOwner, onClose, friends, onRemove }: FriendsModalProps) {
   const t = useTranslations('Components.Ui.FriendsModal');
+
   const [query, setQuery] = useState('');
   const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
-
+  
   // on clean d'abord puis on filtre
   const search = query.trim().toLowerCase();
   const filtered = search
@@ -50,7 +51,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
   };
 
   return (
-    <Modal open={open} onClose={handleClose} title={isOwner ? t('title') : t('friendsOf', { username: owner })}>
+    <Modal open={open} onClose={handleClose} title={isOwner ? t('title') : `Amis de ${owner}`}>
       <SearchBar
         value={query}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -81,7 +82,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 >
                 <div 
                 className={`rounded-full transition-shadow ${
-                isOnline
+                friend.isOnline
                     ? "ring-2 ring-green-500 ring-offset-2"
                     : ""
                 }`}
@@ -96,7 +97,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 </span>
                 </Link>
 
-                {isOwner &&
+                {isOwner && (
                 <button
                   type="button"
                   onClick={() => handleRemoveClick(friend)}
@@ -113,7 +114,7 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
                 >
                   {isConfirming ? t('confirmDelete') : <UserMinus size={20} />}
                 </button>
-                }
+                )}
               </li>
             );
           })

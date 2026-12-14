@@ -656,5 +656,134 @@
                 "saveChanges": "Änderungen speichern"
             }
         }
+    },
+
+    "Errors": {
+        "FIRSTNAME_INVALID_TYPE": "Ungültiger Datentyp für den Vornamen",
+        "FIRSTNAME_REQUIRED": "Vorname erforderlich",
+        "FIRSTNAME_TOO_LONG": "Vorname zu lang",
+
+        "LASTNAME_INVALID_TYPE": "Ungültiger Datentyp für den Nachnamen",
+        "LASTNAME_REQUIRED": "Nachname erforderlich",
+        "LASTNAME_TOO_LONG": "Nachname zu lang",
+
+        "USERNAME_INVALID_TYPE": "Ungültiger Datentyp für den Benutzernamen",
+        "USERNAME_REQUIRED": "Benutzername erforderlich",
+        "USERNAME_INVALID_LENGTH": "Ungültige Länge des Benutzernamens",
+        "USERNAME_INVALID_FORMAT": "Ungültiges Format des Benutzernamens",
+
+        "EMAIL_REQUIRED": "E-Mail-Adresse erforderlich",
+        "EMAIL_INVALID_FORMAT": "Ungültiges E-Mail-Format",
+
+        "PASSWORD_INVALID_TYPE": "Ungültiger Datentyp für das Passwort",
+        "PASSWORD_REQUIRED": "Passwort erforderlich",
+        "PASSWORD_TOO_SHORT": "Passwort zu kurz",
+        "PASSWORD_TOO_LONG": "Passwort zu lang",
+        "PASSWORD_NOT_SET": "Kein lokales Passwort festgelegt (42 OAuth)",
+
+        "BIRTHDATE_REQUIRED": "Geburtsdatum erforderlich",
+        "BIRTHDATE_INVALID_FORMAT": "Ungültiges Geburtsdatumsformat",
+        "BIRTHDATE_TOO_YOUNG": "Du musst mindestens 18 Jahre alt sein",
+        "BIRTHDATE_IN_FUTURE": "Das Geburtsdatum darf nicht in der Zukunft liegen",
+        "BIRTHDATE_ALREADY_SET": "Das Geburtsdatum wurde bereits angegeben",
+        "INVALID_FILE_TYPE": "Dateiformat nicht erlaubt",
+        "FILE_TOO_LARGE": "Datei zu gross (maximal 10 MB)",
+        "FILE_REQUIRED": "Bitte wähle eine Datei aus",
+
+        "INVALID_PET_TAG": "Dieses Haustier kann im Beitrag nicht markiert werden",
+        "INVALID_CREDENTIALS": "E-Mail-Adresse oder Passwort falsch",
+        "NOT_AUTHENTICATED": "Bitte melde dich an",
+        "FORBIDDEN": "Aktion nicht erlaubt",
+
+        "USER_NOT_FOUND": "Benutzer nicht gefunden",
+        "POST_NOT_FOUND": "Beitrag nicht gefunden",
+        "PET_NOT_FOUND": "Haustier nicht gefunden",
+        "COMMENT_NOT_FOUND": "Kommentar nicht gefunden",
+        "CONVERSATION_NOT_FOUND": "Unterhaltung nicht gefunden",
+        "MESSAGE_NOT_FOUND": "Nachricht nicht gefunden",
+
+        "USERNAME_ALREADY_EXISTS": "Benutzername bereits vergeben",
+        "EMAIL_ALREADY_EXISTS": "E-Mail-Adresse bereits vergeben",
+        "ALREADY_LIKED": "Dir gefällt dieser Inhalt bereits",
+
+        "INTERNAL_SERVER_ERROR": "Ein Fehler ist aufgetreten. Bitte versuche es erneut.",
+
+        "OAUTH_EMAIL_ALREADY_REGISTERED": "Deine 42-E-Mail-Adresse ist bereits mit einem Lauzanimo-Konto verknüpft",
+        "OAUTH_SESSION_CONFLICT": "Du bist bereits bei einem anderen Lauzanimo-Konto angemeldet",
+        "OAUTH_ACCESS_DENIED": "Zugriff verweigert",
+        "OAUTH_ACCOUNT_ALREADY_LINKED": "Dieses 42-Konto ist bereits mit einem Lauzanimo-Konto verknüpft",
+
+        "PET_NAME_REQUIRED": "Name des Haustiers erforderlich",
+        "PET_NAME_TOO_LONG": "Der Name des Haustiers darf maximal 30 Zeichen enthalten",
+        "SPECIES_INVALID": "Tierart fehlt oder ist ungültig",
+        "RACE_TOO_LONG": "Die Rasse darf maximal 50 Zeichen enthalten",
+        "PET_NOT_OWNER": "Du bist nicht der Besitzer dieses Haustiers",
+
+        "BIO_TOO_LONG": "Die Biografie darf maximal 300 Zeichen enthalten",
+
+        "SEARCH_TOO_LONG": "Die Suchanfrage darf maximal 50 Zeichen enthalten",
+
+        "CANNOT_FRIEND_YOURSELF": "Du kannst dich nicht selbst als Freund hinzufügen",
+        "FRIEND_REQUEST_FORBIDDEN": "Aktion für diese Anfrage nicht erlaubt",
+        "FRIEND_REQUEST_NOT_FOUND": "Freundschaftsanfrage nicht gefunden",
+        "FRIENDSHIP_NOT_FOUND": "Freundschaft nicht gefunden",
+        "ALREADY_FRIENDS": "Ihr seid bereits befreundet",
+        "FRIEND_REQUEST_ALREADY_EXISTS": "Eine Freundschaftsanfrage ist bereits offen",
+        "FRIENDSHIP_ALREADY_EXISTS": "Eine Freundschaft besteht bereits",
+        "FRIEND_REQUEST_NOT_PENDING": "Diese Freundschaftsanfrage ist nicht offen",
+        "FRIEND_REQUEST_NO_LONGER_PENDING": "Diese Freundschaftsanfrage wurde geändert oder gelöscht",
+
+        "PHOTO_LIMIT_REACHED": "Das Limit von 28 Fotos wurde erreicht.",
+        "PHOTO_NOT_FOUND": "Das Foto existiert nicht.",
+        "CANNOT_MESSAGE_YOURSELF": "Du kannst keine Unterhaltung mit dir selbst beginnen.",
+        "MESSAGE_CONTENT_REQUIRED": "Die Nachricht darf nicht leer sein.",
+        "MESSAGE_CONTENT_TOO_LONG": "Die Nachricht darf maximal 2'000 Zeichen enthalten.",
+        "NOT_FRIENDS": "Ihr müsst befreundet sein, um Nachrichten auszutauschen.",
+        "CONVERSATION_FORBIDDEN": "Du hast keinen Zugriff mehr auf diese Unterhaltung.",
+        "POST_NOT_OWNER": "Du bist nicht der Autor dieses Beitrags.",
+        "COMMENT_EMPTY": "Der Kommentar darf nicht leer sein.",
+        "COMMENT_NOT_OWNER": "Du bist nicht der Autor dieses Kommentars.",
+        "NOTIFICATION_NOT_FOUND": "Die Benachrichtigung wurde nicht gefunden.",
+        "CONTENT_TOO_LONG": "Der Inhalt ist zu lang.",
+        "POST_EMPTY": "Der Beitrag muss mindestens Text oder ein Bild enthalten.",
+        "INVALID_CURRENT_PASSWORD": "Das aktuelle Passwort ist falsch.",
+        "UNIQUE_CONSTRAINT_VIOLATION": "Diese Daten werden bereits verwendet.",
+
+        "OAUTH_NOT_CONFIGURED": "Der 42-Anmeldedienst ist nicht konfiguriert.",
+        "OAUTH_INVALID_STATE": "Der Anmeldeversuch ist abgelaufen oder ungültig.",
+        "OAUTH_PROVIDER_ERROR": "Bei der Anmeldung mit 42 ist ein Fehler aufgetreten.",
+        "OAUTH_MISSING_CODE": "Autorisierungscode fehlt.",
+        "OAUTH_LINK_SESSION_INVALID": "Deine Sitzung ist abgelaufen oder ungültig.",
+        "OAUTH_TOKEN_EXCHANGE_FAILED": "Das Authentifizierungstoken konnte nicht abgerufen werden.",
+        "OAUTH_PROFILE_FETCH_FAILED": "Dein 42-Profil konnte nicht abgerufen werden.",
+        "OAUTH_ALREADY_LINKED": "Dein Lauzanimo-Konto ist bereits mit einem 42-Konto verknüpft.",
+        "OAUTH_INVALID_RESPONSE": "Ungültige Antwort des 42-Anmeldedienstes.",
+        "OAUTH_INVALID_PROFILE": "Das 42-Profil ist unvollständig oder ungültig.",
+        "OAUTH_PROVIDER_UNAVAILABLE": "Der 42-Anmeldedienst ist vorübergehend nicht verfügbar.",
+
+        "SEARCH_INVALID_TYPE": "Ungültiger Datentyp der Suchanfrage.",
+        "TAKE_INVALID_TYPE": "Ungültiger Datentyp des Paginierungslimits.",
+        "TAKE_TOO_SMALL": "Das Paginierungslimit muss mindestens 1 betragen.",
+        "TAKE_TOO_LARGE": "Das Paginierungslimit darf 50 nicht überschreiten.",
+        "SKIP_INVALID_TYPE": "Ungültiger Datentyp des Paginierungsversatzes.",
+        "SKIP_NEGATIVE": "Der Paginierungsversatz darf nicht negativ sein.",
+        "CURSOR_INVALID": "Ungültiger Paginierungscursor.",
+
+        "ID_INVALID_FORMAT": "Ungültiges ID-Format.",
+        "RECEIVER_ID_REQUIRED": "Empfänger-ID erforderlich.",
+        "RECEIVER_ID_INVALID": "Ungültige Empfänger-ID.",
+        "FRIEND_REQUEST_ID_INVALID": "Ungültige Freundschaftsanfrage-ID.",
+        "USER_ID_INVALID": "Ungültige Benutzer-ID.",
+        "CONVERSATION_ID_INVALID": "Ungültige Unterhaltungs-ID.",
+        "NOTIFICATION_ID_INVALID": "Ungültige Benachrichtigungs-ID.",
+
+        "BIO_INVALID_TYPE": "Ungültiger Datentyp der Biografie.",
+        "PET_NAME_INVALID_TYPE": "Ungültiger Datentyp des Haustiernamens.",
+        "RACE_INVALID_TYPE": "Ungültiger Datentyp der Rasse.",
+        "MESSAGE_CONTENT_INVALID_TYPE": "Ungültiger Datentyp des Nachrichteninhalts.",
+        "CONTENT_INVALID_TYPE": "Ungültiger Datentyp des Inhalts.",
+
+        "INVALID_UPLOAD": "Die hochgeladene Datei ist ungültig.",
+        "CONVERSATION_CREATION_CONFLICT": "Die Unterhaltung konnte nicht erstellt werden. Bitte versuche es erneut."
     }
 }

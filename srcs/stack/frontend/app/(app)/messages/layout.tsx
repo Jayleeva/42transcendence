@@ -1,35 +1,42 @@
 // le layout specifique pour la messagerie avec les 2 colonnes 
-
-import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
+import { ConversationItemProps } from '@/components/features/ConversationItem';
+import ConversationList from '@/components/layout/ConversationList';
 import SearchBar from '@/components/ui/SearchBar';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
-
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 import { redirect } from 'next/navigation';
 
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
-    const t = await getTranslations('App.(App).Messages.Layout');
-    const locale = await getLocale();
+  const t = await getTranslations('App.(App).Messages.Layout');
+  const locale = await getLocale();
 
   const me = await requireCurrentUser();
-  const convData = await callApiWithCookie("/api/conversations", "GET");
-  if (!convData.ok) {
-    if (convData.status === 401)
-      redirect('/login');
-  }
   const myId = me.id;
 
-  const conversations : ConversationItemProps[] = [];
-  for (const conv of convData.data) {
-    const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
-    const isOnline = _isOnline();
-    const hasUnreadMessages = _hasUnreadMessages();
-    const time = conv.lastMessage ? formatTime(conv.lastMessage.time, locale) : formatTime(conv.createdAt, locale);
-    const formatedConv = {id: conv.id, username: other.username, avatarUrl: other.avatar, time: time, isOnline : isOnline, hasUnreadMessages: hasUnreadMessages};
-    conversations.push(formatedConv);
+  const convData = await callApiWithCookie('/api/conversations', 'GET');
+  if (!convData.ok) {
+    if (convData.status === 401) {
+      redirect('/login');
+    }
   }
+  console.log("convData = ", convData.data);
+
+  const initialConversations: ConversationItemProps[] = (convData.data ?? []).map((conv: any) => {
+    const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
+    return {
+      id: conv.id,
+      other,
+      isOnline: other.isOnline ?? false,
+      hasUnreadMessages: conv.hasUnreadMessages ?? false,
+      time: conv.lastMessage
+        ? formatTime(conv.lastMessage.time, locale)
+        : formatTime(conv.createdAt, locale),
+      lastMessageId: conv.lastMessage?.id ? String(conv.lastMessage.id) : null,
+      lastMessageSenderId: conv.lastMessage?.sender ? String(conv.lastMessage.sender) : null,
+    };
+  });
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
@@ -37,11 +44,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       <aside className="flex min-h-0 flex-col gap-4">
         <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
 
-        <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
-          {conversations.map((c: ConversationItemProps) => (
-            <ConversationItem key={c.id} id={c.id} username={c.username} avatarUrl={c.avatarUrl} time={c.time} isOnline={c.isOnline} hasUnreadMessages={c.hasUnreadMessages} />
-          ))}
-        </nav>
+        <ConversationList initialConversations={initialConversations} myId={myId} locale={locale} />
       </aside>
 
       {/* COLONNE DROITE : 2/3 */}
@@ -52,13 +55,6 @@ export default async function MessagesLayout({ children }: { children: React.Rea
   );
 }
 
-function _hasUnreadMessages() {
-  return false;
-}
-
-function _isOnline() {
-  return false;
-}
 
 {/* 
 
