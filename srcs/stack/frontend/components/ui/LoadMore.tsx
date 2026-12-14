@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ChatBubble from '@/components/features/ChatBubble';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
+import { useEffect, useRef, useState } from 'react';
+import { socket } from '@/websocket/socketService';
+import { useSocket } from '@/websocket/socketContext';
 
 export type Message = {
   id: string;
@@ -32,10 +34,50 @@ export default function MessageList({
   initialHasMore,
 }: MessageListProps) {
   const router = useRouter();
+  const { socket } = useSocket();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [cursor, setCursor] = useState<string | null>(initialCursor);
   const [hasMore, setHasMore] = useState<boolean>(initialHasMore);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const isPaginationRef = useRef(false);
+
+  // Défilement automatique vers le bas au chargement et à l'arrivée d'un nouveau message
+  // (bloqué si l'utilisateur clique sur "Afficher plus" pour ne pas le renvoyer en bas)
+  useEffect(() => {
+    if (isPaginationRef.current) {
+      isPaginationRef.current = false;
+      return;
+    }
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
+
+  // Écoute des nouveaux messages en direct via WebSocket
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleNewMessage = (payload: {
+      conversationId: string;
+      message: Message;
+    }) => {
+      // On ignore les messages des autres conversations
+      if (String(payload.conversationId) !== String(convId)) return;
+
+      setMessages((prev) => {
+        // Évite les doublons
+        if (prev.some((m) => String(m.id) === String(payload.message.id))) {
+          return prev;
+        }
+        return [...prev, payload.message];
+      });
+    };
+
+    socket.on('newMessage', handleNewMessage);
+
+    return () => {
+      socket.off('newMessage', handleNewMessage);
+    };
+  }, [socket, convId]);
 
   // Si tt chargé, si en cours, ou si pas de cursor on stop
   async function handleLoadMore() {
@@ -55,6 +97,7 @@ export default function MessageList({
 
     // On prend anciens mess recu et on les mets avant ceux deja affcihes
     // MAJ cursor et has more pour le back
+    isPaginationRef.current = true;
     setMessages((prev) => [...res.data.messages, ...prev]);
     setCursor(res.data.nextCursor);
     setHasMore(res.data.hasMore);
@@ -83,6 +126,8 @@ export default function MessageList({
           isOwn={m.sender === myId}
         />
       ))}
+      {/* Repère invisible tout en bas pour le scroll automatique */}
+      <div ref={bottomRef} />
     </div>
   );
 }

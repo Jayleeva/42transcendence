@@ -42,7 +42,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       <aside className="flex min-h-0 flex-col gap-4">
         <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
 
-        <ConversationList initialConversations={initialConversations} />
+        <ConversationList initialConversations={initialConversations} myId={myId} locale={locale} />
       </aside>
 
       {/* COLONNE DROITE : 2/3 */}
