@@ -527,6 +527,9 @@
                 "home": "Startseite",
                 "messages": "Nachrichten"
             },
+            "PostList": {
+                "noPosts": "Noch keine Beiträge."
+            },
             "UserMenu": {
                 "accountMenu": "Kontomenü",
                 "myProfile": "Mein Profil",

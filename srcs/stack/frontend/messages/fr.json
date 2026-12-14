@@ -547,6 +547,9 @@
                 "home": "Accueil",
                 "messages": "Messages"
             },
+            "PostList": {
+                "noPosts": "Aucun post pour le moment."
+            },
             "UserMenu": {
                 "accountMenu": "Menu du compte",
                 "myProfile": "Mon profil",
