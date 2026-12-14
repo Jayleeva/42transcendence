@@ -572,6 +572,9 @@
                 "showMore": "Show more"
             },
             "NotifModal": {
+                "postLiked": " liked your post.",
+                "comment": " commented on your post.",
+                "petPhotoLike": " liked a photo of your pet.",
                 "notifications": "Notifications",
                 "pendingRequests": "Pending requests",
                 "noNotifications": "No notifications.",

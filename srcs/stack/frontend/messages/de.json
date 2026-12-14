@@ -572,6 +572,9 @@
                 "showMore": "Mehr anzeigen"
             },
             "NotifModal": {
+                "postLiked": " gefällt Ihr Beitrag.",
+                "comment": " hat Ihren Beitrag kommentiert.",
+                "petPhotoLike": " gefällt ein Foto Ihres Haustiers.",
                 "notifications": "Benachrichtigungen",
                 "pendingRequests": "Offene Anfragen",
                 "noNotifications": "Keine Benachrichtigungen.",

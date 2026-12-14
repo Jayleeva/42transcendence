@@ -593,6 +593,9 @@
                 "showMore": "Afficher plus"
             },
             "NotifModal": {
+                "postLiked": " a aimé votre publication",
+                "comment": " a commenté votre publication",
+                "petPhotoLike": " a aimé une photo de votre animal.",
                 "notifications": "Notifications",
                 "pendingRequests": "Demandes en attente",
                 "noNotifications": "Aucune notification.",
