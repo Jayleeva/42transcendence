@@ -75,7 +75,22 @@ export default function NotificationsModal(locale: any) {
         console.log("notifications = ", notifRes?.data);
         const formattedNotif = (notifRes?.data ?? []).map((notif: any) => {
           const action = notif.type === "COMMENT" ? " a commenté votre publication." : notif.type === "POST_LIKE" ? " a aimé votre publication." : notif.type === "PET_PHOTO_LIKE" ? " a aimé une photo de votre animal." : "";
-          const url = notif.type === "PET_PHOTO_LIKE" ? `/pet/${notif.petPhoto}` : '/profile-student' ;
+          let url = "/profile-student";
+
+          switch (notif.type) {
+            case "POST_LIKE":
+            case "COMMENT":
+              if (notif.postId) url = `/profile-student#post-${notif.postId}`;
+              break;
+
+            case "PET_PHOTO_LIKE":
+              if (notif.petPhoto?.petId) url = `/pet/${notif.petPhoto.petId}`;
+              break;
+
+            case "FRIEND_ACCEPTED":
+              if (notif.actorId) url = `/users/${notif.actorId}`;
+              break;
+          }
           const targetId = notif.type === "PET_PHOTO_LIKE" ? notif.petPhotoId : notif.postId; 
           const redir = {url, targetId};
           const text = notif.actor.username + action;

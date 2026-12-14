@@ -55,25 +55,37 @@ export default async function Page() {
 
   return (
     <main className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={me.id} username={me.username } avatarUrl={getImageUrl(me.avatar)} bio={me.bio} myId={me.id}/>
-      
-      <h2 className="font-display text-3xl font-bold pt-4">{t('pets')}</h2>
+      <StudentCard
+        id={me.id}
+        username={me.username}
+        avatarUrl={getImageUrl(me.avatar)}
+        bio={me.bio}
+        myId={me.id}
+      />
+
+      <h2 className="font-display text-3xl font-bold pt-4">{t("pets")}</h2>
       <div className="flex flex-wrap gap-2 w-full">
-        {petsData.data.map((i:any) => (
+        {petsData.data.map((i: any) => (
           <div key={i.id}>
-            <MiniPetCard id={i.id} name={i.name} avatarUrl={getImageUrl(i.avatar)}/>
+            <MiniPetCard
+              id={i.id}
+              name={i.name}
+              avatarUrl={getImageUrl(i.avatar)}
+            />
           </div>
         ))}
-      <AddPetCard />
+        <AddPetCard />
       </div>
 
-      <h2 className="font-display text-3xl font-bold pt-4">{t('latestPosts')}</h2>
+      <h2 className="font-display text-3xl font-bold pt-4">
+        {t("latestPosts")}
+      </h2>
       {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
 
       <div className="flex flex-col gap-6 w-full">
-        {posts.map((i:any) => (
-          <div key={i.id}>
-            <PostCard myId={me.id} post={i} bordered={true}/>
+        {posts.map((i: any) => (
+          <div key={i.id} id={`post-${i.id}`}>
+            <PostCard myId={me.id} post={i} bordered={true} />
           </div>
         ))}
       </div>
