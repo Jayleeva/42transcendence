@@ -1,3 +1,4 @@
+// New component 
 'use client';
 
 import { useState } from 'react';
@@ -8,9 +9,9 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 
 type PostListProps = {
   myId: string;
-  initialPosts: Post[];
-  initialCursor: string | null;
-  initialHasMore: boolean;
+  initialPosts: Post[]; // les 20 posts
+  initialCursor: string | null; // repere de pagination
+  initialHasMore: boolean; 
   noPostsText: string;
 };
 
@@ -22,9 +23,9 @@ export default function PostList({
   noPostsText,
 }: PostListProps) {
   const router = useRouter();
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
-  const [cursor, setCursor] = useState<string | null>(initialCursor);
-  const [hasMore, setHasMore] = useState<boolean>(initialHasMore);
+  const [posts, setPosts] = useState<Post[]>(initialPosts); // liste des post affiches
+  const [cursor, setCursor] = useState<string | null>(initialCursor); // repere de pagination
+  const [hasMore, setHasMore] = useState<boolean>(initialHasMore); 
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   async function handleLoadMore() {
@@ -33,6 +34,7 @@ export default function PostList({
     setIsLoading(true);
     const res = await callApiWithCookie(`/api/posts?cursor=${cursor}`, 'GET');
 
+    // check si erreur supplemetaires a mettre ?
     if (!res.ok) {
       if (res.status === 401) router.push('/login');
       setIsLoading(false);

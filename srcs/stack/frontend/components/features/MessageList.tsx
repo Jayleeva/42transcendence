@@ -1,8 +1,9 @@
+// Le fichier qui etait a l'origine loadMore, et sur lequel la logique API a ete ajoutee
+
 'use client';
 
 import { useRouter } from 'next/navigation';
 import ChatBubble from '@/components/features/ChatBubble';
-import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -46,14 +47,15 @@ export default function MessageList({
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
-  
+  // Stocke les dimensions exactes juste avant une pagination
   const scrollSnapshotRef = useRef<{ scrollHeight: number; scrollTop: number } | null>(null);
 
-
+  // S'exécute SYNCHRONEMENT avant l'affichage à l'écran (évite tout saut sur Firefox)
   useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    // Cas 1 : On vient de charger d'anciens messages ("Afficher plus")
     if (scrollSnapshotRef.current) {
       const { scrollHeight: prevHeight, scrollTop: prevTop } = scrollSnapshotRef.current;
       const heightDiff = container.scrollHeight - prevHeight;
@@ -62,12 +64,14 @@ export default function MessageList({
       return;
     }
 
+    // Cas 2 : Premier chargement ou nouveau message reçu
     bottomRef.current?.scrollIntoView({
       behavior: isFirstRender.current ? 'instant' : 'smooth',
     });
     isFirstRender.current = false;
   }, [messages]);
 
+  // Écoute des nouveaux messages en direct via WebSocket
   useEffect(() => {
     if (!socket) return;
 
@@ -107,6 +111,7 @@ export default function MessageList({
       return;
     }
 
+    // On capture la position exacte JUSTE AVANT de modifier l'état React
     if (containerRef.current) {
       scrollSnapshotRef.current = {
         scrollHeight: containerRef.current.scrollHeight,
