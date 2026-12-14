@@ -1,16 +1,14 @@
 // la page de conversation entre 2 users
+
 import Avatar from '@/components/ui/Avatar';
-import ChatBubble from '@/components/features/ChatBubble';
 import MessageInput from '@/components/features/MessageInput';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
 import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
-//import { MdFormatListNumbered } from 'react-icons/md';
-import { formatTime } from '@/utils/functions/formatTime';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
-import LoadMore from '@/components/ui/LoadMore';
+import MessageList from '@/components/features/MessageList';
 
 
 export async function generateMetadata() {
@@ -53,7 +51,7 @@ export default async function Page({
         <h1 className="font-semibold text-brand">{other.username}</h1>
       </header>
 
-      <LoadMore
+      <MessageList
         convId={convId}
         myId={myId}
         locale={locale}

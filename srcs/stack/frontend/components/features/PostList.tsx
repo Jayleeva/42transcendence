@@ -1,0 +1,67 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import PostCard, { type Post } from '@/components/features/PostCard/PostCard';
+import LoadMoreButton from '@/components/ui/LoadMoreButton';
+import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+
+type PostListProps = {
+  myId: string;
+  initialPosts: Post[];
+  initialCursor: string | null;
+  initialHasMore: boolean;
+  noPostsText: string;
+};
+
+export default function PostList({
+  myId,
+  initialPosts,
+  initialCursor,
+  initialHasMore,
+  noPostsText,
+}: PostListProps) {
+  const router = useRouter();
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [cursor, setCursor] = useState<string | null>(initialCursor);
+  const [hasMore, setHasMore] = useState<boolean>(initialHasMore);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  async function handleLoadMore() {
+    if (!hasMore || isLoading || !cursor) return;
+
+    setIsLoading(true);
+    const res = await callApiWithCookie(`/api/posts?cursor=${cursor}`, 'GET');
+
+    if (!res.ok) {
+      if (res.status === 401) router.push('/login');
+      setIsLoading(false);
+      return;
+    }
+
+    setPosts((prev) => [...prev, ...res.data.posts]);
+    setCursor(res.data.nextCursor);
+    setHasMore(res.data.hasMore);
+    setIsLoading(false);
+  }
+
+  return (
+    <div className="flex flex-col gap-6 w-full">
+      {posts.length > 0 ? (
+        posts.map((p: Post) => (
+          <div key={p.id}>
+            <PostCard post={p} myId={myId} />
+          </div>
+        ))
+      ) : (
+        <h2>{noPostsText}</h2>
+      )}
+
+      <LoadMoreButton
+        hasMore={hasMore}
+        isLoading={isLoading}
+        onLoadMore={handleLoadMore}
+      />
+    </div>
+  );
+}
