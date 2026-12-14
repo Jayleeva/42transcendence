@@ -15,9 +15,19 @@ export default function ConversationList({ initialConversations }: ConversationL
   const [convList, setConvList] = useState<ConversationItemProps[]>(initialConversations);
 
   useEffect(() => {
-    setConvList(initialConversations);
+    setConvList((prevList) => {
+      const onlineStatusMap = new Map(
+        prevList.map((conv) => [conv.other.id, conv.isOnline])
+      );
+      return initialConversations.map((serverConv) => ({
+        ...serverConv,
+        isOnline: onlineStatusMap.has(serverConv.other.id)
+          ? onlineStatusMap.get(serverConv.other.id)!
+          : serverConv.isOnline,
+      }));
+    });
   }, [initialConversations]);
-
+  
   useEffect(() => {
     if (!socket) return;
 

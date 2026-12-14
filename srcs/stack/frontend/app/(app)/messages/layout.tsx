@@ -21,14 +21,15 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       redirect('/login');
     }
   }
+  console.log("convData = ", convData.data);
 
   const initialConversations: ConversationItemProps[] = (convData.data ?? []).map((conv: any) => {
     const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
     return {
       id: conv.id,
       other,
-      isOnline: conv.isOnline ?? false,
-      hasUnreadMessages: conv.hasUnreadMessages ?? false,
+      isOnline: other.isOnline,
+      hasUnreadMessages: conv.hasUnreadMessages,
       time: conv.lastMessage
         ? formatTime(conv.lastMessage.time, locale)
         : formatTime(conv.createdAt, locale),

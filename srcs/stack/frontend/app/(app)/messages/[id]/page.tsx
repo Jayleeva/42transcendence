@@ -11,7 +11,7 @@ import { formatTime } from '@/utils/functions/formatTime';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import LoadMore, { Message, MessageListProps } from '@/components/ui/LoadMore';
-import { useEffect, useState } from 'react';
+//import { useEffect, useState } from 'react';
 import { socket } from '@/websocket/socketService';
 
 export async function generateMetadata() {
@@ -32,12 +32,22 @@ export default async function Page({
 
   const me = await requireCurrentUser();
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
-  const [msgList, setMsgList] = useState<MessageListProps>();
+  //const [msgList, setMsgList] = useState<MessageListProps>();
 
   const myId = me.id;
   const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
+      const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
+      if (!convData.ok || !messagesData.ok) {
+        if (convData.status === 401 || messagesData.status === 401)
+          redirect('/login');
+        if (convData.status === 404 || messagesData.status === 404)
+          return (NotFound());
+        if (convData.status === 400 || messagesData.status === 400)
+          return (BadRequest()); // RECEIVER_ID_REQUIRED / INVALID, CANNOT MESSAGE YOURSELF,CONVERSATION ID INVALID, MESSAGE CONTENT REQUIRED - INVALID, MESSAGE CONTENT TOO LONG
+        // if 403
+      }
 
-  useEffect( () => {
+  /*useEffect( () => {
     const getMsgs = async () => {
       const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
       if (!convData.ok || !messagesData.ok) {
@@ -53,7 +63,7 @@ export default async function Page({
     };getMsgs();
   })
 
-  /*useEffect(() => {
+  useEffect(() => {
     if (!socket) return;
 
     const newMessage = ({
@@ -84,14 +94,14 @@ export default async function Page({
       </header>
 
       
-      {msgList && (<LoadMore
+      <LoadMore
         convId={convId}
         myId={myId}
         locale={locale}
-        initialMessages={msgList.initialMessages}
-        initialCursor={msgList.initialCursor}
-        initialHasMore={msgList.initialHasMore}
-      />)}
+        initialMessages={messagesData.data.messages}
+        initialCursor={messagesData.data.nextCursor}
+        initialHasMore={messagesData.data.hasMore}
+      />
 
       <MessageInput convId={convId} />
     </>
