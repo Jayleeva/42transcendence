@@ -92,8 +92,8 @@ export default async function FeedPage() {
 
   return (
     <main className="bg-slate-100">
-      <div className="flex flex-col items-start justify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-        <h1 className="font-bold text-2xl">{t('recentPosts')}</h1>
+      <div className="flex flex-col items-start justify-center gap-6 px-6 pt-12 pb-20 md:pb-12  min-h-screen max-w-2xl mx-auto">
+        <h1 className="w-full text-center font-bold text-2xl">{t('recentPosts')}</h1>
         <PostList
           myId={me.id}
           initialPosts={lastPostsData.data.posts}

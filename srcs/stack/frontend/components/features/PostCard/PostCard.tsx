@@ -27,7 +27,7 @@ export default function PostCard({ myId, post, bordered = false }: { myId:string
 
   return (
     <article 
-    className={`w-full max-w-xl rounded-2xl bg-white text-black shadow-md ${bordered ? 'border border-slate-200' : ''}`}>
+    className={`w-full rounded-2xl bg-white text-black shadow-md ${bordered ? 'border border-slate-200' : ''}`}>
       <PostHeader author={post.author} createdAt={post.createdAt} />
       <PostContent post={post} />
       <PostActions
