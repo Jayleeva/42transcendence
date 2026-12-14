@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import { useSocket } from '@/websocket/socketContext';
+import { Preahvihear } from 'next/font/google';
+import { readSegmentCacheEntryForNavigation } from 'next/dist/client/components/segment-cache/cache';
 
 interface ConversationListProps {
   initialConversations: ConversationItemProps[];
@@ -33,9 +35,25 @@ export default function ConversationList({ initialConversations }: ConversationL
       );
     };
 
+    const newMessage = ({
+        userId,
+        time,
+    }: {
+        userId: string;
+        time: string;
+    }) => {
+        setConvList((prev) =>
+            prev.map((conv) =>
+               conv.other.id === userId ? { ...conv, time } : conv
+            )
+        );
+    };
+
     socket.on('presenceChanged', handlePresenceChanged);
+    socket.on('newMessage', newMessage);
     return () => {
       socket.off('presenceChanged', handlePresenceChanged);
+      socket.off('newMessage', newMessage);
     };
   }, [socket]);
 
