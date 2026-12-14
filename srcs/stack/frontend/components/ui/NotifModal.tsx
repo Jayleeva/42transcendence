@@ -14,6 +14,7 @@ import Avatar from './Avatar';
 import Link from 'next/link';
 import { socket } from '@/websocket/socketService';
 import { useSocket } from '@/websocket/socketContext';
+import { Amiko } from 'next/font/google';
 
 type Redir = {
   url: string;
@@ -83,16 +84,28 @@ export default function NotificationsModal(locale: any) {
  // Formatage d'une notification (REST ou WebSocket)
   const formatNotification = useCallback(
     (notif: any): Notification => {
-      const action =
-        notif.type === 'COMMENT'
-          ? ' a commenté votre publication.'
-          : notif.type === 'POST_LIKE'
-          ? ' a aimé votre publication.'
-          : notif.type === 'PET_PHOTO_LIKE'
-          ? ' a aimé une photo de votre animal.'
-          : '';
+    let action = " a";
+    let url = "/profile-student";
+      switch (notif.type) {
+        case "POST_LIKE":
+          if (notif.postId) url = `/profile-student#post-${notif.postId}`;
+          action = " a aimé votre publication.";
+          break;
+        case "COMMENT":
+          if (notif.postId) url = `/profile-student#post-${notif.postId}`;
+          action = " a commenté votre publication.";
+          break;
 
-      const url = notif.type === 'PET_PHOTO_LIKE' ? `/pet/${notif.petPhoto.petId}` : '/profile-student';
+        case "PET_PHOTO_LIKE":
+          if (notif.petPhoto?.petId) url = `/pet/${notif.petPhoto.petId}`;
+          action = " a aimé une photo de votre animal.";
+          break;
+
+        case "FRIEND_ACCEPTED":
+          if (notif.actorId) url = `/users/${notif.actorId}`;
+          action = " a accepté votre demande d'ami.";
+          break;
+      }
       const targetId = notif.type === 'PET_PHOTO_LIKE' ? notif.petPhotoId : notif.postId;
 
       return {
