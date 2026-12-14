@@ -28,11 +28,13 @@ export default async function MessagesLayout({ children }: { children: React.Rea
     return {
       id: conv.id,
       other,
-      isOnline: other.isOnline,
-      hasUnreadMessages: conv.hasUnreadMessages,
+      isOnline: other.isOnline ?? false,
+      hasUnreadMessages: conv.hasUnreadMessages ?? false,
       time: conv.lastMessage
         ? formatTime(conv.lastMessage.time, locale)
         : formatTime(conv.createdAt, locale),
+      lastMessageId: conv.lastMessage?.id ? String(conv.lastMessage.id) : null,
+      lastMessageSenderId: conv.lastMessage?.sender ? String(conv.lastMessage.sender) : null,
     };
   });
 

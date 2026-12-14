@@ -9,8 +9,10 @@ export type ConversationItemProps = {
   id: string | number;
   other: UserSummary;
   isOnline: boolean;
-  time?: string;
   hasUnreadMessages?: boolean;
+  time?: string;
+  lastMessageId?: string;
+  lastMessageSenderId?: string;
 };
 
 export default function ConversationItem({ id, other, isOnline, time, hasUnreadMessages }: ConversationItemProps) {
