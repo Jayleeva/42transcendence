@@ -37,7 +37,7 @@ export default async function Page({
 
   if (!petData.ok) {
     if (petData.status === 401) redirect('/login');
-    if (petData.status === 404) notFound(); // ✅ Affiche la 404 plein écran
+    if (petData.status === 404) notFound();
     if (petData.status === 400) redirect('/400');
     
   }
