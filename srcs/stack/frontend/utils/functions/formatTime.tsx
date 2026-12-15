@@ -1,10 +1,17 @@
-export function formatTime(time: string | Date, locale: string): string | undefined {
+export function formatTime(time: string | Date, locale: string, alwaysShowDate = false): string | undefined {
     const date = new Date(time);
     const now = new Date();
-    const isToday = date.toDateString() === now.toDateString();
+    const timeZone = 'Europe/Zurich';
 
-    if (isToday) {
-      return date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    const isToday = date.toLocaleDateString(locale, { timeZone }) ===
+                    now.toLocaleDateString(locale, { timeZone });
+
+    if (isToday && !alwaysShowDate) {
+      return date.toLocaleTimeString(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone,
+      });
     }
 
     return date.toLocaleDateString(locale, {
@@ -12,5 +19,6 @@ export function formatTime(time: string | Date, locale: string): string | undefi
       month: 'short',
       hour: '2-digit',
       minute: '2-digit',
+      timeZone,
     });
-  }
+}

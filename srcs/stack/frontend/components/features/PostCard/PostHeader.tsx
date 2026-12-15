@@ -14,11 +14,14 @@ type PostHeaderProps = {
 export default function PostHeader({ author, createdAt, onDelete, isOwner }: PostHeaderProps) {
   const locale = useLocale();
 
-  const date = new Date(createdAt).toLocaleDateString(locale, {
+const date = new Date(createdAt).toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  });
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Zurich',
+});
 
   return (
     <header className="flex items-center gap-3 p-4">
