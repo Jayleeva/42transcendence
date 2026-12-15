@@ -45,12 +45,23 @@ make
 ### How to use the frameworks
 - https://nextjs.org/docs
 - https://nextjs.org/learn/dashboard-app
+- https://docs.nestjs.com/
+- https://www.typescriptlang.org/docs/
+
+### Authentication & Security
+- https://expressjs.com/en/resources/middleware/session/
+- https://www.npmjs.com/package/connect-pg-simple
+- https://github.com/ranisalt/node-argon2
+- https://oauth.net/2/
+- https://api.intra.42.fr/apidoc
 
 ### Tools
 - https://socket.io/fr/get-started/chat
 - https://brm.io/matter-js/
 - https://ably.com/topic/socketio-vs-websocket
 - https://openclassrooms.com/en/courses/1733551-gerez-votre-serveur-linux-et-ses-services/5236081-mettez-en-place-un-reverse-proxy-avec-nginx
+- https://docs.nestjs.com/websockets/gateways
+- https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API
 
 ### Database
 - https://www.postgresql.org/docs/16/index.html
