@@ -6,6 +6,10 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 export default function NotFound() {
+    return <NotFoundContent />;
+}
+
+function NotFoundContent() {
     const t = useTranslations('App.NotFound');
 
     return (

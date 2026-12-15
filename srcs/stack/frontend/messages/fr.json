@@ -813,6 +813,7 @@
         "CONTENT_INVALID_TYPE": "Type de contenu invalide.",
 
         "INVALID_UPLOAD": "Le fichier envoyé est invalide.",
-        "CONVERSATION_CREATION_CONFLICT": "Impossible de créer la conversation. Veuillez réessayer."
+        "CONVERSATION_CREATION_CONFLICT": "Impossible de créer la conversation. Veuillez réessayer.",
+        "CURRENT_PASSWORD_REQUIRED": "Le mot de passe actuel est obligatoire."
     }
 }

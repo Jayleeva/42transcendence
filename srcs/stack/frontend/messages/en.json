@@ -789,6 +789,7 @@
         "CONTENT_INVALID_TYPE": "Invalid content type.",
 
         "INVALID_UPLOAD": "The uploaded file is invalid.",
-        "CONVERSATION_CREATION_CONFLICT": "Unable to create the conversation. Please try again."
+        "CONVERSATION_CREATION_CONFLICT": "Unable to create the conversation. Please try again.",
+        "CURRENT_PASSWORD_REQUIRED": "The current password is required."
     }
 }

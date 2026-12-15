@@ -789,6 +789,7 @@
         "CONTENT_INVALID_TYPE": "Ungültiger Datentyp des Inhalts.",
 
         "INVALID_UPLOAD": "Die hochgeladene Datei ist ungültig.",
-        "CONVERSATION_CREATION_CONFLICT": "Die Unterhaltung konnte nicht erstellt werden. Bitte versuche es erneut."
+        "CONVERSATION_CREATION_CONFLICT": "Die Unterhaltung konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "CURRENT_PASSWORD_REQUIRED": "Das aktuelle Passwort ist erforderlich."
     }
 }
