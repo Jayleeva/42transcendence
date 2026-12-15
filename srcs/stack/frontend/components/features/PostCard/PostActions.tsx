@@ -27,6 +27,7 @@ export default function PostActions({
 
   const t = useTranslations('Components.Features.PostCard.PostActions');
 
+
   const [likeState, setLikeState] = useState({
     liked: likedByMe ?? false,
     count: likeCount ?? 0,

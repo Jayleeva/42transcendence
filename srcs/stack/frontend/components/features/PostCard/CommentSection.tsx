@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import { Send } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
@@ -15,9 +16,10 @@ export type CommentSectionProps = {
   postId: string;
   myId: string;
   onAdd?: (text: string) => void;
+  onCommentCountChange: Dispatch<SetStateAction<number>>;
 };
 
-export default function CommentSection({ postId, myId, onAdd }: CommentSectionProps) {
+export default function CommentSection({ postId, myId, onAdd, onCommentCountChange }: CommentSectionProps) {
   const t = useTranslations('Components.Features.PostCard.CommentSection');
   const tErrors = useTranslations('Errors');
   const router = useRouter();
@@ -127,6 +129,7 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
       setDeletingId(null);
       return;
     }
+    onCommentCountChange((prev) => Math.max(0, prev - 1));
     setComments((prev) => prev.filter((c) => c.id !== commentId));
     setDeletingId(null);
   };
@@ -159,6 +162,7 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
       deleting: false,
     };
 
+    onCommentCountChange((prev) => prev + 1);
     setComments((prev) => [...prev, newComment]);
 
     onAdd?.(clean);

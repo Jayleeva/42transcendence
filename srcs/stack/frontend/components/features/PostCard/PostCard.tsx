@@ -23,6 +23,8 @@ export default function PostCard({ myId, post, onDelete, bordered = false }: { m
 
   const [showComments, setShowComments] = useState(false);
   const isOwner = post.author.id === myId ? true: false;
+  const [commentCount, setCommentCount] = useState(post.commentCount);
+
 
   return (
     <article 
@@ -33,11 +35,11 @@ export default function PostCard({ myId, post, onDelete, bordered = false }: { m
         postId={post.id}
         likedByMe={post.likedByMe}
         likeCount={post.likeCount}
-        commentsCount={post.commentCount}
+        commentsCount={commentCount}
         onToggleComments={() => setShowComments((v) => !v)
         }
       />
-        {showComments && <CommentSection postId={post.id} myId={myId} />}
+        {showComments && <CommentSection postId={post.id} myId={myId} onCommentCountChange={setCommentCount}/>}
     </article>
   );
 }
