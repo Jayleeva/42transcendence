@@ -6,9 +6,7 @@ export async function callApiWithCookie(path: string, _method: string, arg?: str
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get('transcendence.sid')?.value;
-    if(!path.startsWith('/api/'))
-        return null;
-    const fullUrl = `http://backend:8000${path}`;
+    const fullUrl = path.startsWith('http') ? path : `http://backend:8000${path}`;
 
     // 1. Préparation des headers (on ajoute le Cookie uniquement s'il existe déjà)
     const headers: Record<string, string> = {
@@ -36,9 +34,11 @@ export async function callApiWithCookie(path: string, _method: string, arg?: str
 
     // 3. Si le backend renvoie un cookie de session (ex: lors du /login), on le sauvegarde dans le navigateur !
     const setCookieHeader = response.headers.get('set-cookie');
+    console.log("[DEBUG COOKIE] En-tête brut reçu du backend :", setCookieHeader);
 
     if (setCookieHeader) {
       const match = setCookieHeader.match(/transcendence\.sid=([^;]+)/);
+      console.log("[DEBUG COOKIE] Résultat du match :", match ? match : "Aucun match");
 
       if (match && match[1]) {
         cookieStore.set('transcendence.sid', decodeURIComponent(match[1]), { // 👈 Sans decodeURIComponent pour garder la valeur exacte
@@ -47,6 +47,7 @@ export async function callApiWithCookie(path: string, _method: string, arg?: str
           sameSite: 'lax',
           secure: true,
         });
+        console.log("[DEBUG COOKIE] Cookie enregistré avec succès dans cookieStore !");
       }
     }
 
