@@ -142,7 +142,7 @@ export default function CommentSection({ postId, myId, onAdd }: CommentSectionPr
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');
-      } else if (response.status === 404 || response.status === 400) {
+      } else if (response.status === 404) {
         setErrorStatus(response.status);
       }
       return;
