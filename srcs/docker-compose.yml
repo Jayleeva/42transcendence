@@ -30,8 +30,6 @@ services:
       MODSEC_AUDIT_LOG: "/var/log/modsecurity/audit/audit.log"
       MODSEC_AUDIT_LOG_PARTS: "ABIJFHZ"
       ALLOWED_METHODS: "GET HEAD POST OPTIONS PATCH DELETE"
-    env_file:
-      - .env
     volumes:
       - certs_data:/app/vault_shared:ro
       - modsec_logs:/var/log/modsecurity/audit
@@ -93,7 +91,7 @@ services:
     networks:
       - backend-network
     ports:
-      - 5433:5432
+      - "127.0.0.1:5433:5432"
     env_file:
       - .env
     environment:
@@ -119,7 +117,7 @@ services:
     networks:
       - vault-network
     ports:
-      - 8200:8200
+      - "127.0.0.1:8200:8200"
     env_file:
       - .env
     volumes:
