@@ -52,7 +52,8 @@
                 "Page": {
                     "title": "Profile",
                     "pets": "Pets",
-                    "latestPosts": "Latest posts"
+                    "latestPosts": "Latest posts",
+                    "noPosts": "No posts yet."
                 }
             },
             "Users": {

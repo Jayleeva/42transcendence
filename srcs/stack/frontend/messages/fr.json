@@ -55,7 +55,8 @@
                 "Page": {
                     "title": "Profil",
                     "pets": "Animaux",
-                    "latestPosts": "Derniers posts"
+                    "latestPosts": "Derniers posts",
+                    "noPosts": "Aucun post pour le moment."
                 }
             },
 
