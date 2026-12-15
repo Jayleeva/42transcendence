@@ -3,17 +3,20 @@
 
 import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
-import Link from 'next/link';
+import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
+import { notFound, redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import { useTranslations } from 'next-intl';
+import NotFound from '@/app/not-found';
+import BadRequest from '@/app/bad-request';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useSocket } from '@/websocket/socketContext';
-import { useRouter } from 'next/navigation';
+//import { useRouter } from 'next/router';
 
 export type StudentCardProps = {
   id: string;
@@ -23,6 +26,8 @@ export type StudentCardProps = {
   myId: string;
   onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
 };
+
+//const router = useRouter();
 
 export default function StudentCard({ 
   id, 
@@ -34,8 +39,6 @@ export default function StudentCard({
   }: StudentCardProps) {
   const t = useTranslations('Components.Features.StudentCard');
   const tErrors = useTranslations('Errors');
-  const router = useRouter(); 
-
   const [isFriendsOpen, setIsFriendsOpen] = useState(false);
   const { socket } = useSocket();
   const [friendList, setFriendList] = useState<UserSummary[]>([]);
@@ -52,19 +55,14 @@ export default function StudentCard({
       // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
       if (!friendsRes.ok) {
-        if (friendsRes.status === 401) {
-          router.push('/login');
-          return;
-        }
+        if (friendsRes.status === 401)
+          redirect('/login');
         if (friendsRes.status === 404) {
-          router.push('/404');
-          return;
+          return (NotFound());
         }
         if (friendsRes.status === 400) {
-          router.push('/400');
-          return;
+          return (BadRequest());
         }
-        return;
       }
 
       const friends: UserSummary[] = friendsRes?.data ?? [];
@@ -125,7 +123,7 @@ export default function StudentCard({
     'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs transition-colors bg-brand text-white hover:opacity-90';
 
   const pendingButtonStyle =
-    'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 cursor-not-allowed';
+    'inline-flex items-center gap-1.5 w-max rounded-xl px-4 py-1 font-normal text-xs bg-slate-200 text-slate-500 ';
 
   const handleRemove = async (friendToRemove: UserSummary) => {
     setFriendList((prev) => prev.filter((f) => f.id !== friendToRemove.id));
@@ -143,18 +141,13 @@ export default function StudentCard({
     }
     else {
       alert(translateErrors(request.data?.errors, tErrors));
-      if (request.status === 401) {
-        router.push('/login');
-        return;
-      }
-      if (request.status === 404) {
-        router.push('/404');
-        return;
-      }
-      if (request.status === 400) {
-        router.push('/400');
-        return;
-      }
+      if (request.status === 401)
+        redirect('/login');
+      if (request.status === 404)
+        return (NotFound());
+      if (request.status === 400)
+        return (BadRequest()); // remplacer par Bad request
+      // if 409 : message is already friend
     }
   }
 
@@ -171,18 +164,14 @@ export default function StudentCard({
       }
       else {
         alert(translateErrors(cancel.data?.errors, tErrors));
-        if (cancel.status === 401) {
-          router.push('/login');
-          return;
-        }
-        if (cancel.status === 404) {
-          router.push('/404');
-          return;
-        }
-        if (cancel.status === 400) {
-          router.push('/400');
-          return;
-        }
+        if (cancel.status === 401)
+          redirect('/login');
+        if (cancel.status === 404)
+          return (NotFound());
+        if (cancel.status === 400)
+          return (BadRequest());
+        // if 409 demande pas en attente (du coup bouton n'est pas dispo. Nécessaire?)
+        // if 403 ?
       }
     }
   }
@@ -196,44 +185,33 @@ export default function StudentCard({
     }
     else {
       alert(translateErrors(deleteF.data?.errors, tErrors));
-      if (deleteF.status === 401) {
-        router.push('/login');
-        return;
-      }
-      if (deleteF.status === 404) {
-        router.push('/404');
-        return;
-      }
-      if (deleteF.status === 400) {
-        router.push('/400');
-        return;
-      }
+      if (deleteF.status === 401)
+        redirect('/login');
+      if (deleteF.status === 404)
+        return (NotFound());
+      if (deleteF.status === 400)
+        return (BadRequest()); // remplacer par Bad request
+      // if 409 ?
+      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
     }
   }
 
-  async function messageFriend() {
-    const conv = await callApiWithCookie("/api/conversations/", "POST", { receiverId: id });
+  async function messageFriend(){
+    const conv = await callApiWithCookie("/api/conversations/", "POST", {receiverId:id});
     if (!conv.ok) {
-      if (conv.status === 401) {
-        router.push('/login');
-        return;
-      }
-      if (conv.status === 404) {
-        router.push('/404');
-        return;
-      }
-      if (conv.status === 400) {
-        router.push('/400');
-        return;
-      }
-      return;
+      if (conv.status === 401)
+        redirect('/login');
+      // if 404 : devrait juste en recréer du coup non?
+      if (conv.status === 400 )
+        return (BadRequest());
+      // if 403 notfriends? (du coup bouton n'est pas dispo. Nécessaire?)
+      // if 409 : échec au bout de plusieurs tentatives (conflit de concurrence), j'affiche quoi?
     }
     console.log("conv = ", conv.data);
-    router.push(`/messages/${conv.data.id}`);
+    redirect(`/messages/${conv.data.id}`)
   }
 
   console.log("Liste mise à jour :", friendList)
-
   return (
   <>
   <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-4 sm:p-6 shadow-sm">
@@ -311,11 +289,8 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
   console.log("requests = ", requests);
   if (!requests.ok) {
-    if (requests.status === 401) {
-      window.location.href = '/login';
-      return undefined;
-    }
-    return undefined;
+    if (requests.status === 401)
+          redirect('/login');
   }
 
   const requestsArray: FriendRequest[] = [
@@ -331,4 +306,3 @@ async function getPendingRequest(id: string): Promise<FriendRequest | undefined>
 
   return res;
 }
-
