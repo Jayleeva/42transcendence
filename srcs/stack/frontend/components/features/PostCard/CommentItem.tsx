@@ -16,7 +16,7 @@ export type CommentItemProps = {
 export default function CommentItem({ author, content, isOwner, confirmingDelete, deleting, onDelete }: CommentItemProps) {
 
   return (
-    <li className="flex items-start gap-3">
+    <div className="flex items-start gap-3">
       <Avatar size="sm" src={getImageUrl(author.avatar)} alt={author.username}>
         {author.username.charAt(0).toUpperCase()}
       </Avatar>
@@ -43,6 +43,6 @@ export default function CommentItem({ author, content, isOwner, confirmingDelete
           </button>
         )}
       </div>
-    </li>
+    </div>
   );
 }
