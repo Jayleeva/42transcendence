@@ -10,7 +10,9 @@ export async function callApiWithCookie(path: string, _method: string, arg?: unk
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get('transcendence.sid')?.value;
-    const fullUrl = path.startsWith('http') ? path : `http://backend:8000${path}`;
+    if(!path.startsWith('/api/'))
+        return {ok: false, status: 400, data: null};
+    const fullUrl = `http://backend:8000${path}`;
 
     const headers: Record<string, string> = {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
