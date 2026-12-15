@@ -22,7 +22,7 @@ services:
       SERVER_NAME: "${DOMAIN_NAME}"
       SSL_CERT_FILE: "/etc/nginx/ssl/transcendence.crt"
       SSL_CERT_KEY_FILE: "/etc/nginx/ssl/transcendence.key"
-      MODSEC_RULE_ENGINE: "DetectionOnly"
+      MODSEC_RULE_ENGINE: "On"
       BLOCKING_PARANOIA: "2"
       ANOMALY_INBOUND: "5"
       ANOMALY_OUTBOUND: "4"
