@@ -1,4 +1,4 @@
-// test de page erreur 404 personnalisée 
+// Page erreur 400 personnalisée 
 
 import BackButton from "@/components/ui/BackButton"
 import Link from "next/dist/client/link";
@@ -38,3 +38,9 @@ export default function BadRequest() {
         </main>
     );
 }
+
+{/* 
+    t.rich : pour detecter les balises ds les trad
+    La fonction (chunks) => <Link href="/">{chunks}</Link> récupère le texte
+    et le met ds le composant link souligné (peu importe la langue du user)
+*/}

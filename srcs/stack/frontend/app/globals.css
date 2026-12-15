@@ -1,4 +1,4 @@
-/* Below test minimal (j'ai remplace tt ce qui avait ete genere automatiquement par Next.js) */
+/* Style global (couleur, font etc...) */
 
 @import "tailwindcss";
 
@@ -16,12 +16,3 @@ body {
   color: black;
   font-family: Arial, Helvetica, sans-serif;
 }
-
-
-/* Mode sombre automatique
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-} */

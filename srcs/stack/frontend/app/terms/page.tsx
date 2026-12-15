@@ -1,4 +1,4 @@
-// terms and condition page
+// Terms and condition page
 
 import BackButton from '@/components/ui/BackButton';
 import { useTranslations } from 'next-intl';

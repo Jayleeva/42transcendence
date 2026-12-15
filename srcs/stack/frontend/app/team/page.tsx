@@ -1,4 +1,5 @@
-// contact page
+// Team page
+
 import {useTranslations} from 'next-intl';
 import {getTranslations} from 'next-intl/server';
 import BackButton from '@/components/ui/BackButton';
@@ -40,7 +41,7 @@ export default function Page() {
         <p> {t('Introduction')}</p>
         </div>
 
-{/* Tableau de l'équipe */}
+      {/* Tableau de l'équipe */}
       <div className="mt-12 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
         <table className="w-full text-left border-collapse">
           <thead>

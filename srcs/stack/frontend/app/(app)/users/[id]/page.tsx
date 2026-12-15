@@ -1,4 +1,4 @@
-// page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
+// Page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
 
 import NotFound from "@/app/not-found";
 import MiniPetCard from "@/components/features/MiniPetCard";

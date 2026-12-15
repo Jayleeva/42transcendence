@@ -15,7 +15,6 @@ import Avatar from './Avatar';
 import Link from 'next/link';
 import { socket } from '@/websocket/socketService';
 import { useSocket } from '@/websocket/socketContext';
-import { Amiko } from 'next/font/google';
 
 type Redir = {
   url: string;
@@ -327,17 +326,19 @@ export default function NotificationsModal(locale: any) {
                 {notifications && notifications.length > 0 ? (
                   notifications.map((notif) => (
                     <Link 
-                      href={notif.redir.url}
-                      onClick={close}
-                      className="group flex min-w-0 flex-1 items-center gap-3"
+                    key={notif.id}
+                    href={notif.redir.url}
+                    onClick={close}
+                    className="group flex w-full items-center gap-3 rounded-lg bg-gray-50 p-3 text-sm transition hover:bg-gray-100"
                     >
-                      <div key={notif.id} className="rounded-lg bg-gray-50 p-3 text-sm">
-                        <Avatar size="sm" src={notif.actor.avatar} alt={notif.actor.username}>
-                          {notif.actor.username.charAt(0).toUpperCase()}
-                        </Avatar>
-                        <p className="text-gray-900">{getNotificationText(notif)}</p>
-                        <span className="text-xs text-gray-400">{notif.createdAt}</span>
-                      </div>
+                    <Avatar size="sm" src={notif.actor.avatar} alt={notif.actor.username}>
+                      {notif.actor.username.charAt(0).toUpperCase()}
+                    </Avatar>
+
+                      <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="text-gray-900">{getNotificationText(notif)}</p>
+                      <span className="mt-0.5 text-xs text-gray-400">{notif.createdAt}</span>
+                    </div>
                     </Link>
                   ))
                 ) : (
