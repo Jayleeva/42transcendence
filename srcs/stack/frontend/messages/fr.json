@@ -451,7 +451,8 @@
             "Form": {
                 "EditPasswordForm": {
                     "success": "Mot de passe modifié !",
-                    "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe."
+                    "passwordMismatch": "La confirmation ne correspond pas au nouveau mot de passe.",
+                    "passwordChangeUnavailable": "Vous ne pouvez pas modifier votre mot de passe avec l'authentification 42."
                 },
                 "Form": {
                     "success": "Données enregistrées !"

@@ -438,7 +438,8 @@
             "Form": {
                 "EditPasswordForm": {
                     "success": "Passwort geändert!",
-                    "passwordMismatch": "Die Bestätigung stimmt nicht mit dem neuen Passwort überein."
+                    "passwordMismatch": "Die Bestätigung stimmt nicht mit dem neuen Passwort überein.",
+                    "passwordChangeUnavailable": "Bei der Authentifizierung über 42 kannst du dein Passwort nicht ändern."
                 },
                 "Form": {
                     "success": "Daten gespeichert!"

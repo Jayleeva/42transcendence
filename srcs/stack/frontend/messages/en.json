@@ -438,7 +438,8 @@
             "Form": {
                 "EditPasswordForm": {
                     "success": "Password changed!",
-                    "passwordMismatch": "The confirmation does not match the new password."
+                    "passwordMismatch": "The confirmation does not match the new password.",
+                    "passwordChangeUnavailable": "You cannot change your password when using 42 authentication."
                 },
                 "Form": {
                     "success": "Data saved!"

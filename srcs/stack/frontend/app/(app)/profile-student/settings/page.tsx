@@ -26,7 +26,7 @@ export default async function Page() {
   if (!userData.ok) {
     redirect('/login');
   }
-  const meData = await callApiWithCookie('/api/users/me', 'GET');
+  const meData = await callApiWithCookie('/api/auth/me', 'GET');
   if (!meData.ok) {
     if (meData.status === 401)
           redirect('/login');
@@ -44,7 +44,7 @@ export default async function Page() {
         {/* Formulaire de changement de mot de passe*/}
         <section className="flex flex-col gap-4">
           <h2 className="font-bold">{t('changePassword')}</h2>
-          <EditPasswordForm />
+          <EditPasswordForm disabled={meData.data?.hasPassword !== true} />
         </section>
 
         <DeleteButton endpoint='/api/users/me' url='/login'/>
