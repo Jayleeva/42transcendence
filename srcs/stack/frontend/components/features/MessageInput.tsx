@@ -1,15 +1,16 @@
 // la ou on tape le gtexte pour envoyer les mess 
 'use client';
 
-import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
 import { redirect } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export default function MessageInput( {convId}: {convId: string}) {
   const t = useTranslations('Components.Features.MessageInput');
+  const tErrors = useTranslations('Errors');
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -18,13 +19,12 @@ export default function MessageInput( {convId}: {convId: string}) {
     const content = formData.get('content');
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
+      alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401)
         redirect('/login');
       if (response.status === 404)
         return (NotFound());
-      if (response.status === 400)
-        return (BadRequest()); 
-      // if 403
+      return;
     }
     form.reset();
   }
