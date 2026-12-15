@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 //import { useRouter } from 'next/router';
@@ -47,7 +47,8 @@ export type FriendRequest = {
 }
 
 
-export default function NotificationsModal(locale: any) {
+export default function NotificationsModal() {
+  const locale = useLocale();
   //const router = useRouter();
   const t = useTranslations('Components.Ui.NotifModal');
   const tErrors = useTranslations('Errors');
@@ -113,10 +114,10 @@ export default function NotificationsModal(locale: any) {
         type: notif.type,
         redir: { url, targetId },
         read: notif.read,
-        createdAt: formatTime(notif.createdAt, locale) ?? '',
+        createdAt: notif.createdAt,
       };
     },
-    [locale]
+    []
   );
 
   // Déduplication par ID et ajout en tête de liste (ordre déjà géré par le backend)
@@ -361,7 +362,7 @@ export default function NotificationsModal(locale: any) {
 
                       <div className="flex min-w-0 flex-1 flex-col">
                       <p className="text-gray-900">{getNotificationText(notif)}</p>
-                      <span className="mt-0.5 text-xs text-gray-400">{notif.createdAt}</span>
+                      <span className="mt-0.5 text-xs text-gray-400">{formatTime(notif.createdAt, locale)}</span>
                     </div>
                     </Link>
                   ))
