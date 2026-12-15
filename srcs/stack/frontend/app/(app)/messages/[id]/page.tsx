@@ -1,4 +1,4 @@
-// la page de conversation entre 2 users
+// Page de messagerie (partie conversation entre 2 users)
 
 import Avatar from '@/components/ui/Avatar';
 import MessageInput from '@/components/features/MessageInput';

@@ -1,4 +1,4 @@
-// messagerie generale ? avec les user connectes et conversation ouvertes
+// Page de messagerie (avec accueil pour selectionner une conversation)
 
 import ChatBubble from "@/components/features/ChatBubble";
 import { useTranslations } from 'next-intl';

@@ -12,6 +12,8 @@ import { getTranslations } from 'next-intl/server';
 import NotFound from "@/app/not-found";
 import BadRequest from "@/app/bad-request";
 import BackButton from "@/components/ui/BackButton";
+import PostList from "@/components/features/PostList";
+import { translateErrors } from "@/utils/functions/translateErrors";
 
 
 export async function generateMetadata() {
@@ -24,36 +26,23 @@ export async function generateMetadata() {
 
 export default async function Page() {
   const t = await getTranslations('App.(App).ProfileStudent.Page');
+  const tErrors = await getTranslations('Errors');
+  let errorStatus = 200;
   const me = await requireCurrentUser();
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
   const postsData = await callApiWithCookie(`/api/users/${me.id}/posts`, 'GET');
+
   if (!petsData.ok || !postsData.ok) {
     if (petsData.status === 401 || postsData.status === 401)
       redirect('/login');
-    if (postsData.status === 404)
-      return (NotFound());
+    if (postsData.status === 404) errorStatus = 404;
+    return (
+    <p>{translateErrors(postsData.data?.errors, tErrors)}</p>
+    );
   }
 
-  let posts = postsData.data.posts;
-  let cursor = postsData;
-  console.log("cursor.data = ", cursor.data);
+  if (errorStatus === 404) return <NotFound />;
   
-  while (cursor.data.hasMore) {
-    cursor = await callApiWithCookie(`/api/users/${me.id}/posts?cursor=${postsData.data.nextCursor}`, "GET");
-    if (!cursor.ok) {
-      if (cursor.status === 401)
-        redirect('/login');
-      if (cursor.status === 404)
-        return (NotFound());
-      if (cursor.status === 400)
-        return (BadRequest());
-    }
-    const last20Posts = cursor.data.posts;
-    console.log ("last 20 posts = ", last20Posts);
-    posts = posts.concat(last20Posts);
-  }
-
-
   return (
     <main className="px-4 pt-4">
       <BackButton />
@@ -71,15 +60,14 @@ export default async function Page() {
       </div>
 
       <h2 className="font-display text-3xl font-bold pt-4">{t('latestPosts')}</h2>
-      {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
-
-      <div className="flex flex-col gap-6 w-full">
-        {posts.map((i:any) => (
-          <div key={i.id}>
-            <PostCard myId={me.id} post={i} bordered={true}/>
-          </div>
-        ))}
-      </div>
+        <PostList
+          endpoint={`/api/users/${me.id}/posts`}
+          myId={me.id}
+          initialPosts={postsData.data.posts}
+          initialCursor={postsData.data.nextCursor}
+          initialHasMore={postsData.data.hasMore}
+          noPostsText={t('noPosts')}
+        />
       </div>
     </main>
   );

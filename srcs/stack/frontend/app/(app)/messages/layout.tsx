@@ -1,4 +1,5 @@
-// le layout specifique pour la messagerie avec les 2 colonnes 
+// le layout specifique pour la messagerie avec les 2 colonnes
+
 import { ConversationItemProps } from '@/components/features/ConversationItem';
 import ConversationList from '@/components/layout/ConversationList';
 import SearchBar from '@/components/ui/SearchBar';
@@ -40,10 +41,10 @@ export default async function MessagesLayout({ children }: { children: React.Rea
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
+      
       {/* COLONNE GAUCHE : 1/3 */}
       <aside className="flex min-h-0 flex-col gap-4">
         <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
-
         <ConversationList initialConversations={initialConversations} myId={myId} locale={locale} />
       </aside>
 
@@ -58,16 +59,19 @@ export default async function MessagesLayout({ children }: { children: React.Rea
 
 {/* 
 
-    h-[calc(100dvh-7rem)] = 100% de la hauteur de la fenetre et on eleve 7 rem 
-    navbar et footer ? 
+    h-[calc(100dvh-7rem)] = 100% de la hauteur de la fenetre et 
+    on eleve 7 rem pour la navbar et footer 
+    hauteur dynamique egale a la hauteur totale de l'ecran visible
+
+    max-w-7xl : Limite la largeur maximale à 80rem
 
     min-h-0 = astuce pour que ds le conteneur, ca force le defilement scroll interne
     et pas toute la page web du coup
 
-    Attention ici : le responsive est moyennement geré
-    check si on fait disparaitre la colonne de gauche, mais du coup comment on accede aux conv ? 
-    check comment faire un truc clean 
+    grid-cols-1 md:grid-cols-3 : 1 colonne sur mobile, 3 colonnes sur desktop
 
-    maybe : utiliser usePathname() ??? j'ai pas compris comment for now
+    3 col car 1/3 et 2/3
+    1 col est la aside : occupe 1 part
+    autre col section md:col-span-2 fusionne et occupe 2 parts 
 
 */}
