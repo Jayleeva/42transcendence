@@ -2,26 +2,22 @@
 
 # Description
 ## What was asked
-Create a web app that can handle multiple clients at a time.
+Design and develop a full-stack web application capable of handling multiple simultaneous users, while meeting a set of technical and functional requirements defined by the 42 curriculum.
 
-Its exact form and purpose was up to us.
-
-(Proposition : The goal of ft_transcendence is to design and develop a full-stack web application capable of handling multiple simultaneous users, while meeting a set of technical and functional requirements defined by the 42 curriculum.
-
-The concept, architecture and features of the application were chosen by the team.)
+The concept, architecture and features of the application were up to and chosen by us.
 
 ## What we did
-A social platform to share pictures of 42 students' pets.
+Lauzanimo: a social platform dedicated to the pets of 42 students!
 
-(Proposition : Lauzanimo is a social networking platform dedicated to the pets of 42 students.
+Users can create their own profiles and add cards of their pets, share pictures and posts, interact through likes and comments, add friends and communicate through real-time private messaging.
 
-Users can create personal profiles, register their pets, share pictures and posts, interact through likes and comments, add friends and communicate through real-time private messaging.
-
-The project also integrates secure session-based authentication, OAuth 2.0 authentication through 42, a custom design system, multilingual support and server-side image processing.)
+The project also integrates secure session-based authentication, OAuth 2.0 authentication through 42, a custom design system, multilingual support and server-side image processing.
 
 # Instructions
-Make sure you have Google Chrome installed. This project isn't fully compatible with other browsers.
+## Prerequisites
+The project is fully compatible with at least Chrome, Firefox, and Edge. Use one of these browsers.
 
+## Installation
 Clone this repository:
 ```
 git clone git@github.com:Jayleeva/42transcendence
@@ -35,6 +31,7 @@ Compile and launch it with:
 make
 ```
 
+## Use
 
 
 # Resources
@@ -66,9 +63,7 @@ make
 - https://next-intl.dev/docs/getting-started
 
 ## AI use
-AI was heavily used to understand HashiCorp Vault, how it works, and most importantly, how to implement it. Once this became clearer, we rewrote our own code and used more traditional sources such as the official documentation to make sure we did understand it properly.
-
-AI was also used as a technical assistant during development, particularly for exploring technical solutions, understanding concepts, reviewing code, debugging and troubleshooting. It also assisted with the writing, structuring and english translation of the API documentation.
+AI was used as a technical assistant during development, particularly for exploring technical solutions, understanding concepts, reviewing code, debugging and troubleshooting. It also assisted with the writing, structuring and english translation of the API documentation.
 
 Technical decisions, code integration and functional testing remained the responsibility of the developers.
 
@@ -98,9 +93,9 @@ Discord server.
 # Technical Stack
 |Feature|Techno|Reason|
 |---|---|---|
-|Frontend|NextJS|Easier for beginners than Angular and more modern than React; works with Tailwind CSS; uses Typescript. (Proposition : Provides a structured React framework with TypeScript and Tailwind CSS support.)|
-|Backend|NestJS|Has similarities with C++; facilitates auth, upload and websockets; uses Typescript. (Provides a modular architecture with TypeScript and simplifies the implementation of REST APIs, authentication, file uploads and WebSockets.)|
-|Database|PostgreSQL|Well documented and more suited than MySQL for what we chose to do. (Proposition : Well documented and suited to the relational structure of our application.)|
+|Frontend|NextJS|Provides a structured React framework with TypeScript and Tailwind CSS support.)|
+|Backend|NestJS|Has similarities with C++.Provides a modular architecture with TypeScript and simplifies the implementation of REST APIs, authentication, file uploads and WebSockets.|
+|Database|PostgreSQL|Well documented and suited to the relational structure of our application.|
 |Styling solution|Tailwind CSS|Allows to inject styling in a readable way, avoiding multiple files.|
 |ORM|Prisma|Facilitates relation between backend and DB.|
 |Containers|Docker|Familiar and works fine.|
@@ -225,6 +220,7 @@ We also understood that there was no offered module specifically for notificatio
 
 ## How each was implemented
 
+### Translation
 We chose `next-intl` because it integrates easily with `Next.js` and supports both Server and Client Components. It also provides pluralization, dynamic translations and locale management.
 
 ### Backend framework and REST API
@@ -282,7 +278,13 @@ The REST endpoints, authentication mechanisms, request and response formats, val
 # Individual Contributions
 ## cyglardo
 ### Breakdown of contribution
-Created the stack. Implemented HashiCorp Vault.
+As Project Owner, I was responsible for the global vision of the project, thinking of what would work better for our users, prioritizing the features and checking that the overall work was progressing.
+
+I created the stack: its structure in the arborescence, the entrypoint scripts, the Dockerfiles and the docker-compose.yml are initially of my making (some have been edited by colleagues along the way). I also made the first version of the nginx configuration file, which was then modified for the WAF module.
+
+I implemented HashiCorp Vault into the project in order to add a layer of security to it. 
+
+I then tackled a task that proved to be far greater than I originally thought: connecting the front to the back, using the endpoints that Llabatut and Mtaramar created, and incorporating their responses into the components that Mlaffita coded, so that the buttons actually clicked, and that the website displayed actual data it actually stored. I did that for every endpoints, and contrary to my original belief, it *was* different everytime.
 
 ### Specific modules / features / components
 - Cybersecurity: HashiCorp Vault
@@ -365,7 +367,10 @@ The complete technical documentation of the Lauzanimo API is available in both E
 - [French documentation](DOC/api/API_FR.md)
 
 The documentation covers REST API endpoints, authentication, session management, request and response formats, validation rules, error codes, image management and real-time communication through WebSockets.
+
 ## Usage
+Lauzanimo is made for 42 students or allumni to create a profile for themselves and cards for their pets, add photos of said pets in their respective gallery, add each other as friends, send each other private messages, and share posts related to their pets for their friends to see. It is a place to celebrate our faithful companions together!
+
 ## Known limitations
 
 ### Private messaging
