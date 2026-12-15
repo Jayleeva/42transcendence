@@ -1,11 +1,15 @@
-// Page erreur 400 personnalisée 
+// Page erreur 400 personnalisée
 
-import BackButton from "@/components/ui/BackButton"
-import Link from "next/dist/client/link";
+import BackButton from "@/components/ui/BackButton";
+import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 export default function BadRequest() {
+    return <BadRequestContent />;
+}
+
+function BadRequestContent() {
     const t = useTranslations('App.BadRequest');
 
     return (
