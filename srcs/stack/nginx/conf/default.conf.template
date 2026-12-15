@@ -8,6 +8,7 @@ server {
 
 	# server name
 	server_name ${SERVER_NAME};
+	client_max_body_size 12m;
 
 	location / {
 		proxy_pass "http://frontend:3000/";
@@ -27,7 +28,6 @@ server {
 
 	# --- REQUÊTES API pour le backend---
 	location /api/ {
-		client_max_body_size 12m;
 		proxy_pass "http://backend:8000";
 		proxy_set_header Host $host;
 		proxy_set_header X-Forwarded-Host $host;
