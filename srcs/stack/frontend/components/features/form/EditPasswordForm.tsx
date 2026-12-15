@@ -20,13 +20,16 @@ export default function EditPasswordForm()
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 
-        const formData = new FormData(event.currentTarget);
+        const form = event.currentTarget;
+        const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
         console.log("Donnees : ", JSON.stringify(data));
 
         if (data.confPassword === data.newPassword) {
-            delete data.confPassword;
-            const response = await callApiWithCookie("api/auth/password", "PATCH", JSON.stringify(data));
+            //delete data.confPassword;
+            const currentP = formData.get('currentPassword');
+            const newP = formData.get('newPassword');
+            const response = await callApiWithCookie("/api/auth/password", "PATCH", {currentPassword : currentP, newPassword: newP});
 
             console.log(response);
             if (response.ok) {
