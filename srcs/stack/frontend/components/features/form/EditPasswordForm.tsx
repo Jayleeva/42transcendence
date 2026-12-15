@@ -1,7 +1,5 @@
 "use client"
 
-import BadRequest from "@/app/400/page";
-import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
@@ -9,12 +7,14 @@ import { useTranslations } from 'next-intl';
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
 import { redirect } from "next/navigation";
 import { translateErrors } from '@/utils/functions/translateErrors';
+import { useRouter } from "next/navigation";
 
 export default function EditPasswordForm()
 {
     const t = useTranslations('Components.Features.Form.EditPasswordForm');
     const tForm = useTranslations('Utils.Types.EditPasswordForm');
     const tErrors = useTranslations('Errors');
+    const router = useRouter();
     const fields = editPasswordFormFields(tForm);
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -26,7 +26,6 @@ export default function EditPasswordForm()
         console.log("Donnees : ", JSON.stringify(data));
 
         if (data.confPassword === data.newPassword) {
-            //delete data.confPassword;
             const currentP = formData.get('currentPassword');
             const newP = formData.get('newPassword');
             const response = await callApiWithCookie("/api/auth/password", "PATCH", {currentPassword : currentP, newPassword: newP});
@@ -34,13 +33,22 @@ export default function EditPasswordForm()
             console.log(response);
             if (response.ok) {
                 alert(t('success'));
+                form.reset(); 
             }
-            else {
+else {
                 alert(translateErrors(response.data?.errors, tErrors));
-                if (response.status === 401)
-                    redirect('/login');
-                if (response.status === 400)
-                    return (BadRequest()); // remplacer par Bad Request
+                if (response.status === 401) {
+                    router.push('/login'); // 🔧 Remplacé redirect('/login')
+                    return;
+                }
+                if (response.status === 404) { // 🔧 Ajout du cas 404 par sécurité
+                    router.push('/404');
+                    return;
+                }
+                if (response.status === 400) {
+                    router.push('/400'); // 🔧 Remplacé return (BadRequest())
+                    return;
+                }
             }
         }
         else
