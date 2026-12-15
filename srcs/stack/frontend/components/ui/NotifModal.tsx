@@ -133,6 +133,18 @@ export default function NotificationsModal(locale: any) {
     [formatNotification]
   );
 
+  // Déduplication par ID et ajout en tête de liste pour les demandes d'amis
+  const mergeRequests = useCallback(
+    (existing: FriendRequest[], incomingRaw: FriendRequest[]): FriendRequest[] => {
+      const existingIds = new Set(existing.map((r) => String(r.id)));
+
+      const newItems = incomingRaw.filter((raw) => !existingIds.has(String(raw.id)));
+
+      return [...newItems, ...existing];
+    },
+    []
+  );
+
   // Récupération des notifications via REST
   const fetchNotifications = useCallback(async () => {
     const notifRes = await callApiWithCookie('/api/notifications', 'GET');
@@ -143,20 +155,22 @@ export default function NotificationsModal(locale: any) {
     setNotifications((prev) => mergeNotifications(prev, notifRes?.data ?? []));
   }, [mergeNotifications]);
 
+  // Récupération des demandes d'amis via REST (remplace la liste complète pour gérer créations, refus et annulations)
+  const fetchRequests = useCallback(async () => {
+    const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
+    if (!requestsRes.ok) {
+      if (requestsRes.status === 401) redirect('/login');
+      return;
+    }
+    setRequests(requestsRes?.data?.received ?? []);
+  }, []);
+
+
   // Chargement initial
   useEffect(() => {
-    const getRequests = async () => {
-      const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
-      if (!requestsRes.ok) {
-        if (requestsRes.status === 401) redirect('/login');
-        return;
-      }
-      setRequests(requestsRes?.data?.received ?? []);
-    };
-
-    getRequests();
+    fetchRequests();
     fetchNotifications();
-  }, [fetchNotifications]);
+  }, [fetchRequests, fetchNotifications]);
 
   // Écoute WebSocket en direct + resynchronisation après reconnexion
   useEffect(() => {
@@ -174,18 +188,28 @@ export default function NotificationsModal(locale: any) {
       }
     };
 
+    const handleFriendRequestChanged = () => {
+      // 1. Actualise la liste des demandes reçues (création, refus, annulation, acceptation)
+      fetchRequests();
+      // 2. Préviens le reste de l'app (ex: liste d'amis) qu'un changement a eu lieu
+      window.dispatchEvent(new CustomEvent('friend-added'));
+    };
+
     const handleReconnect = () => {
       fetchNotifications();
+      fetchRequests();
     };
 
     socket.on('newNotification', handleNewNotification);
+    socket.on('friendRequestChanged', handleFriendRequestChanged);
     socket.on('connect', handleReconnect);
 
     return () => {
       socket.off('newNotification', handleNewNotification);
+      socket.off('friendRequestChanged', handleFriendRequestChanged);
       socket.off('connect', handleReconnect);
     };
-  }, [socket, mergeNotifications, fetchNotifications, activeTab]);
+  }, [socket, mergeNotifications, fetchNotifications, fetchRequests, activeTab]);
 
   const onRemoveRequest = (request: FriendRequest) => {
     setRequests((prev) => prev.filter((r) => r.id !== request.id));
