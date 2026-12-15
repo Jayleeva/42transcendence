@@ -7,6 +7,7 @@ import NotFound from "@/app/not-found";
 //import { useRouter } from "next/router";
 import { redirect } from "next/navigation";
 import { useTranslations } from 'next-intl';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 interface DeleteProps {
   endpoint: string;
@@ -15,6 +16,7 @@ interface DeleteProps {
 
 export default function DeleteButton( {endpoint, url } : DeleteProps) {
   const t = useTranslations('Components.Ui.DeleteButton');
+  const tErrors = useTranslations('Errors');
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ export default function DeleteButton( {endpoint, url } : DeleteProps) {
         redirect(url);
     }
     else {
-      alert(JSON.stringify(response.data.errors));
+      alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401)
         redirect('/login');
       if (response.status === 404)

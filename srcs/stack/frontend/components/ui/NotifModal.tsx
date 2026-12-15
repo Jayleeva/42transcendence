@@ -9,6 +9,7 @@ import BadRequest from '@/app/bad-request';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 import { UserSummary } from '@/utils/types/UserSummary';
+import { translateErrors } from '@/utils/functions/translateErrors';
 import { formatTime } from '@/utils/functions/formatTime';
 import Avatar from './Avatar';
 import Link from 'next/link';
@@ -48,6 +49,7 @@ export type FriendRequest = {
 export default function NotificationsModal(locale: any) {
   //const router = useRouter();
   const t = useTranslations('Components.Ui.NotifModal');
+  const tErrors = useTranslations('Errors');
   const { socket } = useSocket();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -201,7 +203,7 @@ export default function NotificationsModal(locale: any) {
       onRemoveRequest(request);
       alert(t('friendRequestAccepted'));
     } else {
-      alert(JSON.stringify(acceptR.data.errors));
+      alert(translateErrors(acceptR.data?.errors, tErrors));
       if (acceptR.status === 401) redirect('/login');
       if (acceptR.status === 404) return NotFound();
       if (acceptR.status === 400) return BadRequest();
@@ -215,7 +217,7 @@ export default function NotificationsModal(locale: any) {
       onRemoveRequest(request);
       alert(t('friendRequestRefused'));
     } else {
-      alert(JSON.stringify(refuseR.data.errors));
+      alert(translateErrors(refuseR.data?.errors, tErrors));
       if (refuseR.status === 401) redirect('/login');
       if (refuseR.status === 404) return NotFound();
       if (refuseR.status === 400) return BadRequest();

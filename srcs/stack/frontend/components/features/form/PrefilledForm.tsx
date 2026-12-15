@@ -15,6 +15,7 @@ import NotFound from '@/app/not-found';
 import BadRequest from '@/app/bad-request';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import Input from '@/components/ui/Input';
+import { translateErrors } from '@/utils/functions/translateErrors';
 //import { useRouter } from 'next/router';
 
 
@@ -60,6 +61,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     initialData,
 }: FormProps<T>) {
     const t = useTranslations('Components.Features.Form.PrefilledForm');
+    const tErrors = useTranslations('Errors');
 
     // --- États du formulaire ---
     const [formData, setFormData] = useState<T>(() =>
@@ -112,7 +114,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
         formData.append("avatar", tempFile);
         const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
         if (!response.ok) {
-            alert(JSON.stringify(response.data.errors));
+            alert(translateErrors(response.data?.errors, tErrors));
             if (response.status === 401) {
                 redirect('/login');
             }
@@ -180,7 +182,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 if (response.status === 404) { // comment ca?
                     return (NotFound());
                 }
-                alert(JSON.stringify(response.data?.errors || "Erreur lors de la suppression"));
+                alert(translateErrors(response.data?.errors, tErrors));
                 setIsConfirmingRemove(false);
                 return;
             }
@@ -239,7 +241,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             }
         }
         else {
-            alert(JSON.stringify(response.data.errors));
+            alert(translateErrors(response.data?.errors, tErrors));
             if (response.status === 401)
                 redirect('/login');
             /*if (response.status === 400 || response.status === 409) {

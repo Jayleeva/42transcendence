@@ -8,6 +8,7 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
 import { redirect } from "next/navigation";
 import { useTranslations } from 'next-intl';
+import { translateErrors } from '@/utils/functions/translateErrors';
 //import { useRouter } from "next/router";
 
 
@@ -29,6 +30,7 @@ interface FormProps {
 export default function Form({fields, conf, url, toSave}: FormProps)
 {
     const t = useTranslations('Components.Features.Form.Form');
+    const tErrors = useTranslations('Errors');
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         //const router = useRouter();
 
@@ -50,7 +52,7 @@ export default function Form({fields, conf, url, toSave}: FormProps)
             }
         }
         else {
-            alert(JSON.stringify(response.data.errors));
+            alert(translateErrors(response.data?.errors, tErrors));
             if (!toSave && response.status === 401) // besoin de préciser !toSave?
                 redirect('/login');
             /*if (response.status === 400 || response.status === 409) {
@@ -58,7 +60,7 @@ export default function Form({fields, conf, url, toSave}: FormProps)
             }*/
         }
     };
-    
+
     return (
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
             <div className="flex flex-col gap-4">

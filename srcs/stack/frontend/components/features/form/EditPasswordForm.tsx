@@ -8,11 +8,13 @@ import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { useTranslations } from 'next-intl';
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
 import { redirect } from "next/navigation";
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export default function EditPasswordForm()
 {
     const t = useTranslations('Components.Features.Form.EditPasswordForm');
     const tForm = useTranslations('Utils.Types.EditPasswordForm');
+    const tErrors = useTranslations('Errors');
     const fields = editPasswordFormFields(tForm);
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -31,7 +33,7 @@ export default function EditPasswordForm()
                 alert(t('success'));
             }
             else {
-                alert(JSON.stringify(response.data.errors));
+                alert(translateErrors(response.data?.errors, tErrors));
                 if (response.status === 401)
                     redirect('/login');
                 if (response.status === 400)

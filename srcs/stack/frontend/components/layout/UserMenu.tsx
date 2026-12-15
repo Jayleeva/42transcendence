@@ -9,11 +9,13 @@ import { useTranslations } from 'next-intl';
 import NotFound from '@/app/not-found';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 
 export default function UserMenu() {
   //const router = useRouter();
   const t = useTranslations('Components.Layout.UserMenu');
+  const tErrors = useTranslations('Errors');
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -45,7 +47,7 @@ export default function UserMenu() {
       redirect('/');
     }
     else {
-      alert(JSON.stringify(response.data.errors));
+      alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401)
         redirect('/login');
       if (response.status === 500)
