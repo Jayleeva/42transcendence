@@ -57,9 +57,15 @@ export class AuthService {
     return { userId: user.id };
   }
 
-  // Retrieve the currently authenticated user's public account information.
+  // Retrieve the authenticated user's account and authentication information.
   async getMe(userId: string) {
-    return this.userService.findMyself(userId);
+    const user = await this.userService.findMyself(userId);
+    const credentials = await this.userService.findByIdWithPassword(userId);
+
+    return {
+      ...user,
+      hasPassword: Boolean(credentials?.password),
+    };
   }
 
   // Hash a plaintext password using Argon2id and a random salt.
@@ -79,10 +85,10 @@ export class AuthService {
     const user = await this.userService.findByIdWithPassword(userId);
 
     if (!user) {
-    throw new UnauthorizedException({
-      statusCode: 401,
-      errors: [{ code: 'NOT_AUTHENTICATED' }],
-    });
+      throw new UnauthorizedException({
+        statusCode: 401,
+        errors: [{ code: 'NOT_AUTHENTICATED' }],
+      });
     }
 
     if (!user.password) {
@@ -92,7 +98,10 @@ export class AuthService {
       });
     }
 
-    const isValid = await this.verifyPassword(user.password, dto.currentPassword);
+    const isValid = await this.verifyPassword(
+      user.password,
+      dto.currentPassword,
+    );
 
     if (!isValid) {
       throw new UnauthorizedException({
@@ -106,7 +115,7 @@ export class AuthService {
     await this.userService.updatePassword(userId, hashedPassword);
   }
 
-  async exchange42Code(code: string, redirectUri: string,): Promise<string> {
+  async exchange42Code(code: string, redirectUri: string): Promise<string> {
     const clientId = process.env.FT_CLIENT_ID;
     const clientSecret = process.env.FT_CLIENT_SECRET;
 
@@ -264,10 +273,7 @@ export class AuthService {
     );
   }
 
-  async link42User(
-    userId: string,
-    providerAccountId: string,
-  ) {
+  async link42User(userId: string, providerAccountId: string) {
     return this.userService.link42Account(userId, providerAccountId);
   }
 }
