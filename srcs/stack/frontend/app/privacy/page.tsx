@@ -1,4 +1,4 @@
-// privacy page
+// Privacy page
 
 import BackButton from '@/components/ui/BackButton';
 import { useTranslations } from 'next-intl';
@@ -305,3 +305,7 @@ export default function PrivacyPolicyPage() {
     </main>
   );
 }
+
+{/* 
+  leading-relaxed : augment l'interline pour que ce soit plus facile a lire
+*/}

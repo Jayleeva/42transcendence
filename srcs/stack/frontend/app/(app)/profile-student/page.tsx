@@ -58,7 +58,12 @@ export default async function Page() {
     <main className="px-4 pt-4">
       <BackButton />
       <div className="flex flex-col items-start item-centerjustify-center gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-      <StudentCard id={me.id} username={me.username } avatarUrl={getImageUrl(me.avatar)} bio={me.bio} myId={me.id}/>
+      <StudentCard 
+        id={me.id} 
+        username={me.username } 
+        avatarUrl={getImageUrl(me.avatar)} 
+        bio={me.bio} 
+        myId={me.id}/>
       
       <h2 className="font-display text-3xl font-bold pt-4">{t('pets')}</h2>
       <div className="flex flex-wrap gap-2 w-full">
@@ -71,7 +76,6 @@ export default async function Page() {
       </div>
 
       <h2 className="font-display text-3xl font-bold pt-4">{t('latestPosts')}</h2>
-      {/* ici c'est les mockpost comme sur le feed, a connecter avec le back later*/}
 
       <div className="flex flex-col gap-6 w-full">
         {posts.map((i:any) => (

@@ -1,4 +1,4 @@
-// page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
+// Page des autres utilisateurs ( consulter uniquement, on peut pas modif ou ajouter de photo )
 
 import BadRequest from "@/app/bad-request";
 import NotFound from "@/app/not-found";

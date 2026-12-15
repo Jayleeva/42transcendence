@@ -38,3 +38,9 @@ export default function NotFound() {
         </main>
     );
 }
+
+{/* 
+    t.rich : pour detecter les balises ds les trad
+    La fonction (chunks) => <Link href="/">{chunks}</Link> récupère le texte
+    et le met ds le composant link souligné (peu importe la langue du user)
+*/}

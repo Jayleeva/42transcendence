@@ -1,4 +1,4 @@
-// la structure globale ( police, onglet etc ...)
+// Layout general du site
 
 import '@/app/globals.css';
 import Footer from '@/components/layout/Footer';

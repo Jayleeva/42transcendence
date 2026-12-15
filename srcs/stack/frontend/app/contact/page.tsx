@@ -1,4 +1,4 @@
-// contact page
+// Contact page
 
 import BackButton from '@/components/ui/BackButton';
 import Image from 'next/image';
@@ -17,20 +17,24 @@ export default function Page() {
   return (
     <main className="min-h-screen px-6 py-12 md:px-8 max-w-7xl mx-auto">
       <BackButton />
-      <h1 className="font-display text-8xl font-bold text-brand text-center">
-        {t('title')}
-      </h1>
-                <h1>
-                    <Image
-                        src="/contact_bird.webp"
-                        alt="404 Error"
-                        width={200}
-                        height={100}
-                        priority
-                        className="items-center justify-center mx-auto"
-                    />
-                </h1>
+
+        <h1 className="font-display text-8xl font-bold text-brand text-center">
+          {t('title')}
+        </h1>
+
+        <h1>
+            <Image
+                src="/contact_bird.webp"
+                alt="404 Error"
+                width={200}
+                height={100}
+                priority
+                className="items-center justify-center mx-auto"
+            />
+        </h1>
+
       <br />
+
       <div className="text-center text-lg"> 
         <p>{t('description')}</p>
         <p className="font-bold">info@lauzanimo.com</p>
@@ -42,13 +46,13 @@ export default function Page() {
         <br />
         <br />
         <div className="mx-auto w-full md:w-1/2 rounded-[20px] overflow-hidden shadow-[10px_10px_0_0_#3e7d9e]">          
-          <iframe 
-            src={t('src')}
-            className="w-full h-96 border-0 map-iframe" 
-            loading="lazy" 
-            referrerPolicy="no-referrer-when-downgrade" 
-            title={t('mapTitle')}
-          ></iframe>
+            <iframe 
+              src={t('src')}
+              className="w-full h-96 border-0 map-iframe" 
+              loading="lazy" 
+              referrerPolicy="no-referrer-when-downgrade" 
+              title={t('mapTitle')}>
+            </iframe>
         </div>
       </div>
     </main>

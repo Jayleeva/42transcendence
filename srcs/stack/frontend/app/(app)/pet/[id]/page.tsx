@@ -1,6 +1,4 @@
-// la page de profil d'un pet, avec ses infos et ses posts
-// ici on mettra une condition ds le code pour differencier si c'est le pet de l'user ou pas 
-// ( pour pouvoir modifier ou pas les infos du pet )
+// Page de profil d'un pet, avec ses infos et ses posts
 
 import BadRequest from '@/app/bad-request';
 import NotFound from '@/app/not-found';
@@ -48,22 +46,23 @@ export default async function Page({
     <main className="px-4 pt-4">
       <BackButton />
       <div className="flex flex-col gap-6 px-6 py-12 min-h-screen max-w-2xl mx-auto">
-    <h1 className="font-display text-6xl font-bold text-center">{petData.data.name} </h1>
-      <PetCard 
-        id={petData.data.id} 
-        type={petData.data.type} 
-        race={petData.data.race} 
-        avatarUrl={getImageUrl(petData.data.avatar)} 
-        birthDate={petData.data.birthDate} 
-        bio={petData.data.bio} 
-        isOwner={isOwner}
-        ownerID={petData.data.owner.id}
-        ownerUsername={petData.data.owner.username} >
-      </PetCard>
-    <h2 className="font-display text-3xl font-bold pt-4">{t('photoGallery')}</h2>
-    <PhotoGallery petName={petData.data.name} petId={petData.data.id} isOwner={isOwner} />
-    {/* <PetList pets={petData?.pets} isOwner={petData?.isOwner} /> */}
-    </div>
+        <h1 className="font-display text-6xl font-bold text-center">{petData.data.name} </h1>
+
+          <PetCard 
+            id={petData.data.id} 
+            type={petData.data.type} 
+            race={petData.data.race} 
+            avatarUrl={getImageUrl(petData.data.avatar)} 
+            birthDate={petData.data.birthDate} 
+            bio={petData.data.bio} 
+            isOwner={isOwner}
+            ownerID={petData.data.owner.id}
+            ownerUsername={petData.data.owner.username} >
+          </PetCard>
+
+        <h2 className="font-display text-3xl font-bold pt-4">{t('photoGallery')}</h2>
+        <PhotoGallery petName={petData.data.name} petId={petData.data.id} isOwner={isOwner} />
+      </div>
     </main>
   );
 }

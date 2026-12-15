@@ -1,4 +1,4 @@
-// ici la page d'accueil de l'application ( landing page , se connecter ou creer un compte)
+// Page d'accueil de l'application ( landing page , se connecter ou creer un compte)
 
 import Image from 'next/image';
 import Link from 'next/link';

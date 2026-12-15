@@ -1,4 +1,4 @@
-// la structure spe pour la nav bar
+// Structure pour la nav bar
 
 import Navbar from '@/components/layout/Navbar';
 import { SocketProvider } from '@/websocket/socketContext';
