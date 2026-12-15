@@ -10,7 +10,7 @@ import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { requireCurrentUser } from "@/lib/getMe";
 import { getTranslations } from 'next-intl/server';
 import NotFound from "@/app/not-found";
-import BadRequest from "@/app/bad-request";
+import BadRequest from "@/app/400/page";
 import BackButton from "@/components/ui/BackButton";
 import PostList from "@/components/features/PostList";
 import { translateErrors } from "@/utils/functions/translateErrors";

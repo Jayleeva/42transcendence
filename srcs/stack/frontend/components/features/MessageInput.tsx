@@ -1,7 +1,7 @@
 // la ou on tape le gtexte pour envoyer les mess 
 'use client';
 
-import BadRequest from "@/app/bad-request";
+import BadRequest from "@/app/400/page";
 import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";

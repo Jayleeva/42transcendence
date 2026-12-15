@@ -12,7 +12,7 @@ import Textarea from '@/components/ui/Textarea';
 import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 import NotFound from '@/app/not-found';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import Input from '@/components/ui/Input';
 import { translateErrors } from '@/utils/functions/translateErrors';

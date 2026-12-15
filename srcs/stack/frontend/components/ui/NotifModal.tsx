@@ -5,7 +5,7 @@ import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useTranslations } from 'next-intl';
 import NotFound from '@/app/not-found';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 import { UserSummary } from '@/utils/types/UserSummary';

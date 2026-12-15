@@ -11,7 +11,7 @@ import { FriendRequest } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import { useTranslations } from 'next-intl';
 import NotFound from '@/app/not-found';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { translateErrors } from '@/utils/functions/translateErrors';

@@ -8,7 +8,7 @@ import MiniButton from '@/components/ui/MiniButton';
 import { useTranslations } from "next-intl";
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 //import { useRouter } from 'next/router';
 import { redirect } from 'next/navigation';
 import { translateErrors } from '@/utils/functions/translateErrors';

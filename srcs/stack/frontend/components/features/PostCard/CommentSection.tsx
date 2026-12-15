@@ -5,7 +5,7 @@ import { Send } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import NotFound from '@/app/not-found';
 import { useRouter } from 'next/navigation';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 import CommentItem, { CommentItemProps } from './CommentItem';
 import LoadMoreButton from '@/components/ui/LoadMoreButton'; 
 import { useTranslations } from 'next-intl';

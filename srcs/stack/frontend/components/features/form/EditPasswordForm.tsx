@@ -1,6 +1,6 @@
 "use client"
 
-import BadRequest from "@/app/bad-request";
+import BadRequest from "@/app/400/page";
 import NotFound from "@/app/not-found";
 import Input from "@/components/ui/Input";
 import MiniButton from "@/components/ui/MiniButton";
