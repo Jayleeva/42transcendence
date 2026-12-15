@@ -12,12 +12,12 @@ import BadRequest from '@/app/bad-request';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
+import { useRouter, usePathname } from 'next/navigation';
 
-// code en dur ici pour test 
-//const FAKE_AUTHOR = { username: 'Melody', avatarUrl: null };
-//
+
 export default function CreatePostModal({me} : {me: UserSummary}) {
-  //const router = useRouter();
+  const router = useRouter();
+  const pathname = usePathname();
   const t = useTranslations('Components.Ui.CreatePostModal');
   const tErrors = useTranslations('Errors');
   const formRef = useRef<HTMLFormElement>(null);
@@ -68,15 +68,27 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
     const response = await callApiWithCookie("/api/posts", "POST", formData);
     console.log("response post =", JSON.stringify(response));
     if (!response.ok) {
-      if (response.status === 401)
-        redirect('/login');
-      if (response.status === 400)
-        alert(translateErrors(response.data?.errors, tErrors)); // invalid file?
+      setIsSubmitting(false);
+      if (response.status === 401) {
+        router.push('/login');
+        return;
+      }
+      if (response.status === 400) {
+        alert(translateErrors(response.data?.errors, tErrors));
+        return;
+      }
+      return;
     }
 
     setIsSubmitting(false);
     handleClose();
-    redirect('/feed');
+
+    if (pathname.endsWith('/feed')) {
+      router.refresh();
+    } else {
+      router.push('/feed');
+      router.refresh(); // Force l'actualisation du cache Next.js en arrivant sur la page
+    }
   };
 
   return (

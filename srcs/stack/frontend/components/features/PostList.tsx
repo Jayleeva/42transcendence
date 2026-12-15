@@ -2,7 +2,7 @@
 // THIS IS THE NEW POST LIST !!!
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PostCard, { type Post } from '@/components/features/PostCard/PostCard';
 import LoadMoreButton from '@/components/ui/LoadMoreButton';
@@ -28,6 +28,12 @@ export default function PostList({
   const [cursor, setCursor] = useState<string | null>(initialCursor); // repere de pagination
   const [hasMore, setHasMore] = useState<boolean>(initialHasMore); 
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+    useEffect(() => {
+    setPosts(initialPosts);
+    setCursor(initialCursor);
+    setHasMore(initialHasMore);
+  }, [initialPosts, initialCursor, initialHasMore]);
 
   async function handleLoadMore() {
     if (!hasMore || isLoading || !cursor) return;
