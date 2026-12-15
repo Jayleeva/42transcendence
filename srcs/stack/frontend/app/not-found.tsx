@@ -9,7 +9,7 @@ export default function NotFound() {
     const t = useTranslations('App.NotFound');
 
     return (
-        <main className="flex min-h-screen w-full flex-col px-6 py-12 md:px-8 max-w-7xl mx-auto">
+        <main data-hide-footer className="flex min-h-screen w-full flex-col px-6 py-12 md:px-8 max-w-7xl mx-auto">
             <BackButton />
             <div>
                 <h1>
