@@ -10,13 +10,10 @@ import { petTypes } from "@/lib/petTypes";
 import { FieldProps } from '@/utils/types/FieldProps';
 import Textarea from '@/components/ui/Textarea';
 import { useTranslations } from 'next-intl';
-import { redirect } from 'next/navigation';
-import NotFound from '@/app/not-found';
-import BadRequest from '@/app/400/page';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import Input from '@/components/ui/Input';
 import { translateErrors } from '@/utils/functions/translateErrors';
-//import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 
 
 type MiniButtonProps = {
@@ -51,7 +48,6 @@ function buildState<T extends Record<string, any>>(
     return state as T;
 }
 
-//const router = useRouter();
 
 export default function PrefilledForm<T extends Record<string, any>>({
     fields,
@@ -79,6 +75,8 @@ export default function PrefilledForm<T extends Record<string, any>>({
     const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
     const [isConfirmingRemove, setIsConfirmingRemove] = useState(false);
     const avatarEndpoint = endpoint + "/avatar";
+
+    const router = useRouter();
 
     useEffect(() => {
         if (initialData != null) {
@@ -114,19 +112,20 @@ export default function PrefilledForm<T extends Record<string, any>>({
         formData.append("avatar", tempFile);
         const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
         if (!response.ok) {
-            alert(translateErrors(response.data?.errors, tErrors));
-            if (response.status === 401) {
-                redirect('/login');
-            }
-            if (response.status === 400) {
-                return (BadRequest()); // remplacer par Bad request ? "file required" ? 
-            }   
-            if (response.status === 413) {
-                // format pas autorise
-            }   
-            if (response.status === 415) {
-                // 415 n'est pas dans le catalogue
-            }
+          alert(translateErrors(response.data?.errors, tErrors));
+          if (response.status === 401) {
+            router.push('/login');
+            return;
+          }
+          if (response.status === 404) {
+            router.push('/404');
+            return;
+          }
+          if (response.status === 400) {
+            router.push('/400');
+            return;
+          }
+          return;
         }
         const serverAvatarPath = response.data?.avatar || response.data?.url;
         if (serverAvatarPath) {
@@ -176,13 +175,19 @@ export default function PrefilledForm<T extends Record<string, any>>({
             formData.append("avatar", avatarUrl);
             const response = await callApiWithCookie(avatarEndpoint, "DELETE", formData);
             if (!response.ok) {
-                if (response.status === 401) {
-                    redirect('/login');
-                }
-                if (response.status === 404) { // comment ca?
-                    return (NotFound());
-                }
                 alert(translateErrors(response.data?.errors, tErrors));
+                if (response.status === 401) {
+                    router.push('/login'); 
+                    return;
+                }
+                if (response.status === 404) {
+                    router.push('/404');
+                    return;
+                }
+                if (response.status === 400) {
+                    router.push('/400');
+                    return;
+                }
                 setIsConfirmingRemove(false);
                 return;
             }
@@ -237,17 +242,19 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setFormData(buildState<T>(fields, response.data));
             alert(t('success'));
             if (url) {
-                redirect(url);
+                router.push(url); 
             }
         }
         else {
             alert(translateErrors(response.data?.errors, tErrors));
-            if (response.status === 401)
-                redirect('/login');
-            /*if (response.status === 400 || response.status === 409) {
-                reprendre chaque erreur et afficher dans le front
-            }*/
-            
+            if (response.status === 401) {
+                router.push('/login');
+                return;
+            }
+            if (response.status === 404) { 
+                router.push('/404');
+                return;
+            }
         }
     }
     const bioField = fields.find((field) => field.id === "bio");
