@@ -3,47 +3,51 @@
 import Avatar from '@/components/ui/Avatar';
 import MessageInput from '@/components/features/MessageInput';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect } from 'next/navigation';
-import BadRequest from '@/app/bad-request';
-import NotFound from '@/app/not-found';
+import { redirect, notFound } from 'next/navigation'; // ✅ Import officiel Next.js
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import MessageList from '@/components/features/MessageList';
 
-
 export async function generateMetadata() {
-    const t = await getTranslations('App.(App).Messages.[Id].Page');
+  const t = await getTranslations('App.(App).Messages.[Id].Page');
 
-    return {
-        title: t('metadataTitle'),
-    };
+  return {
+    title: t('metadataTitle'),
+  };
 }
 
 export default async function Page({
   params,
-  }: {
-  params: Promise<{ 'id': string }>;
-  }) {
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const locale = await getLocale();
-  const { 'id': convId } = await params;
+  const { id: convId } = await params;
 
   const me = await requireCurrentUser();
-  const convData = await callApiWithCookie(`/api/conversations/${convId}`, "GET");
+  const convData = await callApiWithCookie(`/api/conversations/${convId}`, 'GET');
+
+  
+  if (!convData.ok) {
+    if (convData.status === 401) redirect('/login');
+    if (convData.status === 404) notFound(); 
+    if (convData.status === 400) redirect('/400'); 
+  }
+
+  const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, 'GET');
+
+  if (!messagesData.ok) {
+    if (messagesData.status === 401) redirect('/login');
+    if (messagesData.status === 404) notFound();
+    if (messagesData.status === 400) redirect('/400');
+  }
 
   const myId = me.id;
-  const other = convData.data.members[0].id !== myId ? convData.data.members[0] : convData.data.members[1];
-  const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, "GET");
-  console.log("messagedData = ", messagesData);
-  if (!convData.ok || !messagesData.ok) {
-    if (convData.status === 401 || messagesData.status === 401)
-      redirect('/login');
-    if (convData.status === 404 || messagesData.status === 404)
-      return (NotFound());
-    if (convData.status === 400 || messagesData.status === 400)
-      return (BadRequest()); // RECEIVER_ID_REQUIRED / INVALID, CANNOT MESSAGE YOURSELF,CONVERSATION ID INVALID, MESSAGE CONTENT REQUIRED - INVALID, MESSAGE CONTENT TOO LONG
-    // if 403
-  }
-  
+  const other =
+    convData.data.members[0].id !== myId
+      ? convData.data.members[0]
+      : convData.data.members[1];
+
   return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
@@ -64,3 +68,4 @@ export default async function Page({
     </>
   );
 }
+
