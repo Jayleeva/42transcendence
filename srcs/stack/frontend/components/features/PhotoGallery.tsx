@@ -7,10 +7,7 @@ import Modal from '@/components/ui/Modal';
 import MiniButton from '@/components/ui/MiniButton';
 import { useTranslations } from "next-intl";
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import NotFound from '@/app/not-found';
-import BadRequest from '@/app/400/page';
-//import { useRouter } from 'next/router';
-import { redirect } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { translateErrors } from '@/utils/functions/translateErrors';
 
 
@@ -33,6 +30,7 @@ type PhotoGalleryProps = {
 export default function PhotoGallery({petName, petId, isOwner = false, onDeletePhoto, onToggleLike, }: PhotoGalleryProps) {
     const t = useTranslations('Components.Features.PhotoGallery');
     const tErrors = useTranslations('Errors');
+
     const [selected, setSelected] = useState<Photo | null>(null);
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [uploadOpen, setUploadOpen] = useState(false);
@@ -40,15 +38,25 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
     const [photoList, setPhotoList] = useState<Photo[]>([]);
+    const router = useRouter();
 
     useEffect(() => {
     const getPhotoList = async () => {
       const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
-      if (!photosData.ok) {
-        if (photosData.status === 404)
-          return (NotFound());
-        if (photosData.status === 400)
-          return (BadRequest());
+     if (!photosData.ok) {
+        if (photosData.status === 401) {
+          router.push('/login');
+          return;
+        }
+        if (photosData.status === 404) {
+          router.push('/404');
+          return;
+        }
+        if (photosData.status === 400) {
+          router.push('/400');
+          return;
+        }
+        return;
       }
 
       const formattedPhotos = photosData.data.map((photo: any) => ({
@@ -58,7 +66,8 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
       console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
       setPhotoList(formattedPhotos);
     }; getPhotoList();
-  }, [petId]);
+  }, [petId, router]);
+
     // pour le compteru de like
     const [likeState, setLikeState] = useState<
       Record<string | number, { liked: boolean; count: number }>
@@ -83,6 +92,7 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     }
     };
 
+    {/* (e: React.FormEvent<HTMLFormElement>) a tester si jamais pas ok*/}
   const handleUploadSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedFile) return;
@@ -90,19 +100,25 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const formData = new FormData();
     formData.append("photo", selectedFile);
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
+
     if (!response.ok) {
-        alert(translateErrors(response.data?.errors, tErrors));
-        if (response.status === 404) {
-            return (NotFound());
-        }
-        if (response.status === 400) {
-            return (BadRequest()); //  "file required" ? 
-        }   
-        //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
-        if (response.status === 413) {
-              // format pas autorise
-        }
+      alert(translateErrors(response.data?.errors, tErrors));
+      if (response.status === 401) {
+        router.push('/login');
         return;
+      }
+      if (response.status === 404) {
+        router.push('/404');
+        return;
+      }
+      if (response.status === 400) {
+        router.push('/400');
+        return;
+      }
+      if (response.status === 413) {
+        // format pas autorise
+      }
+      return;
     }
 
     console.log("response.data = ", response.data);
@@ -126,7 +142,7 @@ const handleCloseUpload = () => {
     setSelectedFile(null);
 };
 
-// fermature de la modal de photo 
+// fermeture de la modal de photo 
 const handleCloseSelected = () => {
   setSelected(null);
   setIsConfirmingDelete(false);
@@ -142,16 +158,22 @@ const handleDeleteClick = async () => {
   }
 
   const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}`, "DELETE");
-  if (!response.ok) {
-    alert(translateErrors(response.data?.errors, tErrors));
-    if (response.status === 404) {
-      return (NotFound());
+    if (!response.ok) {
+      alert(translateErrors(response.data?.errors, tErrors));
+      if (response.status === 401) {
+        router.push('/login');
+        return;
+      }
+      if (response.status === 404) {
+        router.push('/404');
+        return;
+      }
+      if (response.status === 400) {
+        router.push('/400');
+        return;
+      }
+      return; 
     }
-    if (response.status === 400) {
-      return (BadRequest()); //  "file required" ? 
-    }   
-    //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
-  }
   setPhotoList((prev) => prev.filter((p) => p.id !== selected.id));
   onDeletePhoto?.(selected);
   handleCloseSelected();
@@ -171,13 +193,19 @@ const handleDeleteClick = async () => {
     const method = liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
     if (!response.ok) {
-      if (response.status === 401)
-        redirect('/login');
-      if (response.status === 404) {
-        return (NotFound());
+      if (response.status === 401) {
+        router.push('/login');
+        return;
       }
-      if (response.status === 400)
-        return (BadRequest());
+      if (response.status === 404) {
+        router.push('/404');
+        return;
+      }
+      if (response.status === 400) {
+        router.push('/400');
+        return;
+      }
+      return;
     }
     onToggleLike?.(selected, !liked); 
   };
