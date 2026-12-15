@@ -22,6 +22,7 @@ type Redir = {
   targetId: string; 
 }
 
+
 interface Notification {
   id: string;
   actor: UserSummary;
@@ -34,9 +35,9 @@ interface Notification {
   type: string; // action
   createdAt: string;
   updatedAt?: string;
-  text: string;
   redir: Redir;
 }
+
 
 export type FriendRequest = {
   id: string;
@@ -45,6 +46,7 @@ export type FriendRequest = {
   status: string;
   createdAt: string;
 }
+
 
 export default function NotificationsModal(locale: any) {
   //const router = useRouter();
@@ -83,29 +85,24 @@ export default function NotificationsModal(locale: any) {
   const unreadNotifCount = notifications.filter((n) => !n.read).length;
   const totalCount = (unreadNotifCount ?? 0) + (requests?.length ?? 0);
 
- // Formatage d'une notification (REST ou WebSocket)
+  // Formatage d'une notification (REST ou WebSocket)
   const formatNotification = useCallback(
     (notif: any): Notification => {
-    let action = " a";
-    let url = "/profile-student";
+      let url = "/profile-student";
       switch (notif.type) {
         case "POST_LIKE":
           if (notif.postId) url = `/profile-student#post-${notif.postId}`;
-          action = t('postLiked');
           break;
         case "COMMENT":
           if (notif.postId) url = `/profile-student#post-${notif.postId}`;
-          action = t('comment');
           break;
 
         case "PET_PHOTO_LIKE":
           if (notif.petPhoto?.petId) url = `/pet/${notif.petPhoto.petId}`;
-          action = t('petPhotoLike');
           break;
 
         case "FRIEND_ACCEPTED":
           if (notif.actorId) url = `/users/${notif.actorId}`;
-          action = t('friendRequestAccepted');
           break;
       }
       const targetId = notif.type === 'PET_PHOTO_LIKE' ? notif.petPhotoId : notif.postId;
@@ -115,7 +112,6 @@ export default function NotificationsModal(locale: any) {
         actor: notif.actor,
         actorId: notif.actorId,
         type: notif.type,
-        text: `${notif.actor.username}${action}`,
         redir: { url, targetId },
         read: notif.read,
         createdAt: formatTime(notif.createdAt, locale) ?? '',
@@ -167,17 +163,17 @@ export default function NotificationsModal(locale: any) {
   useEffect(() => {
     if (!socket) return;
 
-  const handleNewNotification = (notif: any) => {
-    const isModalOpenOnNotifs =
-      dialogRef.current?.open && activeTab === 'notifications';
+    const handleNewNotification = (notif: any) => {
+      const isModalOpenOnNotifs =
+        dialogRef.current?.open && activeTab === 'notifications';
 
-    const formattedNotif = isModalOpenOnNotifs ? { ...notif, read: true } : notif;
-    setNotifications((prev) => mergeNotifications(prev, [formattedNotif]));
+      const formattedNotif = isModalOpenOnNotifs ? { ...notif, read: true } : notif;
+      setNotifications((prev) => mergeNotifications(prev, [formattedNotif]));
 
-    if (isModalOpenOnNotifs) {
-      callApiWithCookie('/api/notifications/read-all', 'PATCH');
-    }
-  };
+      if (isModalOpenOnNotifs) {
+        callApiWithCookie('/api/notifications/read-all', 'PATCH');
+      }
+    };
 
     const handleReconnect = () => {
       fetchNotifications();
@@ -221,6 +217,23 @@ export default function NotificationsModal(locale: any) {
       if (refuseR.status === 401) redirect('/login');
       if (refuseR.status === 404) return NotFound();
       if (refuseR.status === 400) return BadRequest();
+    }
+  };
+
+  const getNotificationText = (notif: Notification) => {
+    const username = notif.actor.username;
+
+    switch (notif.type) {
+      case "POST_LIKE":
+        return t('postLiked', { username });
+      case "COMMENT":
+        return t('comment', { username });
+      case "PET_PHOTO_LIKE":
+        return t('petPhotoLike', { username });
+      case "FRIEND_ACCEPTED":
+        return t('friendAcceptedNotification', { username });
+      default:
+        return username;
     }
   };
 
@@ -314,17 +327,17 @@ export default function NotificationsModal(locale: any) {
                 {notifications && notifications.length > 0 ? (
                   notifications.map((notif) => (
                     <Link 
-                    href={notif.redir.url}
-                    onClick={close}
-                    className="group flex min-w-0 flex-1 items-center gap-3"
+                      href={notif.redir.url}
+                      onClick={close}
+                      className="group flex min-w-0 flex-1 items-center gap-3"
                     >
-                    <div key={notif.id} className="rounded-lg bg-gray-50 p-3 text-sm">
-                      <Avatar size="sm" src={notif.actor.avatar} alt={notif.actor.username}>
-                        {notif.actor.username.charAt(0).toUpperCase()}
-                      </Avatar>
-                      <p className="text-gray-900">{notif.text}</p>
-                      <span className="text-xs text-gray-400">{notif.createdAt}</span>
-                    </div>
+                      <div key={notif.id} className="rounded-lg bg-gray-50 p-3 text-sm">
+                        <Avatar size="sm" src={notif.actor.avatar} alt={notif.actor.username}>
+                          {notif.actor.username.charAt(0).toUpperCase()}
+                        </Avatar>
+                        <p className="text-gray-900">{getNotificationText(notif)}</p>
+                        <span className="text-xs text-gray-400">{notif.createdAt}</span>
+                      </div>
                     </Link>
                   ))
                 ) : (
