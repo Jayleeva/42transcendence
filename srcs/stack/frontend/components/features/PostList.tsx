@@ -78,10 +78,12 @@ export default function PostList({
       alert(JSON.stringify(response.data.errors));
       if (response.status === 404) setErrorStatus(404);
       if (response.status === 400) setErrorStatus(400);
-      //if 403 not owner? (du coup bouton n'est pas dispo. Nécessaire?)
+      setDeletingId(null);
+      return;
     }
     setPosts((prev) => prev.filter((p) => p.id !== postId));
     setDeletingId(null);
+    router.refresh();
   };
 
   if (errorStatus === 404) return <NotFound />;
