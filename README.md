@@ -122,7 +122,7 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 (Proposition : préciser entre parenthèses le rôle de chacun pour les fonctionnalités sur lesquelles plusieurs personnes ont travaillé (backend, frontend, database, etc.), afin de mieux refléter la répartition des contributions et de faciliter la lecture pour les évaluateurs.)
 |Feature|Student|Brief description|
 |---|---|---|
-|WAF|mtaramar||
+|WAF|mtaramar|Every request is inspected by ModSecurity and the OWASP Core Rule Set before reaching the application. Attacks such as SQL injection or XSS are blocked.|
 |Vault|cyglardo|The secrets are centralized, isolated and encrypted for max. security.|
 |ORM|mrosset|The database is migrated easily through Prisma.|
 |Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must use valid credentials in order to log in. They can create an account in order to do so.|
@@ -271,6 +271,40 @@ Notifications are generated for accepted friend requests, post likes, pet photo 
 
 Notification generation is separated from the main business operation so that a notification failure does not cause the original action to fail.
 
+### Image upload and storage
+
+Images are received with Multer (10 MiB, one file, image types only, SVG refused). Sharp reads the real format from the file's bytes, refuses unsupported formats, applies the EXIF orientation, resizes the image, removes metadata and re-encodes it as WebP.
+
+Each file gets a random UUID name and is stored in a dedicated Docker volume. Nginx serves the images directly, read-only, with no directory listing. A new file is deleted if the database update fails, and an old file is only removed once the database is updated.
+
+### User profiles and search
+
+Profile updates are partial and validated by DTOs. The birth date can only be set once: the update only matches a user whose birth date is still empty. Users must be at least 18.
+
+The user search looks for the text in the username, first name and last name, case-insensitively, excludes the current user, and uses offset pagination.
+
+Deleting an account removes the user and all of their sessions in a single transaction. Their related data is removed by database cascades, and their image folder is deleted from disk.
+
+### Pets and gallery
+
+Each pet belongs to one owner. Every write route first checks that the pet exists, then that the current user owns it. On update, a missing field is kept and.
+
+Each pet has a gallery of up to 28 photos, listed newest first. The limit is checked before the image is processed, to avoid useless work. Deleting a pet removes its photos and their likes by cascade, then its folder on disk.
+
+### Posts, feed and comments
+
+A post contains text, one image, or both, an empty post is refused. The image goes through the same Sharp pipeline as the gallery.
+
+The feed shows the current user's posts and those of their accepted friends. The feed, a user's posts and a post's comments use cursor pagination with 20 items per page: the backend fetches 21 items to know whether another page exists.
+
+Posts are sorted newest first and comments oldest first, with the id as a tie-breaker when two items share the same date. Comment content is trimmed, so a comment made only of spaces is refused. Only its author can delete a post or a comment. Deleting a post removes its comments and likes by cascade, then its image if the post have one.
+
+### Likes
+
+Post likes and pet photo likes work the same way. A unique constraint (one like per user and item), combined with `createMany` and `skipDuplicates`, makes liking idempotent: liking twice keeps a single like and does not fail. Unliking uses `deleteMany`, which also succeeds when there was no like.
+
+A notification is only sent when a new like is actually created.
+
 ### API technical documentation
 
 The REST endpoints, authentication mechanisms, request and response formats, validation rules, error codes and WebSocket events are documented in the [API technical documentation](DOC/api/API_EN.md).
@@ -350,14 +384,25 @@ Maintaining team alignment, organizing and managing effective team meetings, coo
 
 ## mtaramar
 ### Breakdown of contribution
-Co-coded the authentication part. Implemented WAF.
+As Security Lead, I was responsible for protecting user data, access permissions and the application's entry point.
+
+I implemented a large part of the REST API: the user, pet, image upload and post modules and standardized error codes.
+On the infrastructure side, I configured the Web Application Firewall (ModSecurity with the OWASP Core Rule Set) in Nginx.
+I also contributed to technical integration, testing and debugging.
 
 ### Specific modules / features / components
-- Cybersecurity: WAF.
+- **WAF:** ModSecurity and OWASP CRS in Nginx, paranoia level 2, audit log analysis, targeted rule exclusions and proof tests.
+- **User management:** profile create and update, user search with pagination, avatar upload and removal, account deletion.
+- **Pets and gallery:** pet profiles, pet avatars, photo gallery and photo likes/unlikes.
+- **Image upload system:** Multer upload limits, Sharp validation and processing, UUID file names.
+- **Posts:** Posts with text and/or one image only, feed and per-user posts with cursor pagination, likes/unlike, comments and comment deletion.
+- **Infrastructure hardening:** Postgres and Vault ports bound to localhost, secrets removed from the Nginx container, upload size limits aligned between Nginx, Next.js and the backend.
 
 ### Specific challenges
-
-# Other relevant information
+- **Tuning the WAF without breaking the app:** paranoia level 2 produced false positives on normal requests (a post starting with "Post" looked like a Unix command). Each one had to be traced in the audit logs and fixed with the narrowest possible exclusion, instead of lowering the protection level.
+- **Keeping files and database consistent:** an image lives both on disk and in the database, so every upload, replacement and deletion follows a strict order.
+- **Safe image handling:** never trusting the file name or MIME type sent by the client, re-encoding every image so that fake or malicious files are never stored, and blocking path traversal.
+- **Pagination:** cursor pagination for the feed and comments, which stays stable while new posts arrive, and offset pagination for the user search.
 
 ## API Documentation
 
