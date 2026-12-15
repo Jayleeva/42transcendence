@@ -26,16 +26,21 @@ export default function DeleteButton( {endpoint, url } : DeleteProps) {
         router.push(url); // modif ici
     }
     else {
-      alert(translateErrors(response.data?.errors, tErrors));
-      if (response.status === 401)
-        router.push('/login');
-      if (response.status === 404)
-        window.location.href = '/404';
-      // if 403 pas owner (du coup bouton n'est pas dispo. Nécessaire?) 
-      //if (response.status === 409)
-        // reprendre chaque erreur et afficher dans le front
-    }
-  }
+          alert(translateErrors(response.data?.errors, tErrors));
+          if (response.status === 401) {
+            router.push('/login');
+            return;
+          }
+          if (response.status === 404) {
+            router.push('/404');
+            return;
+          }
+          if (response.status === 400) {
+            router.push('/400');
+            return;
+          }
+        }
+      };
     return (
         <div>
              <MiniButton onClick={handleDelete} type="button" variant="primary">{t('delete')}</MiniButton>
