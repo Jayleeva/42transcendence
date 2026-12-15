@@ -4,10 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Bell, X, UserCheck, UserX } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useTranslations } from 'next-intl';
-import NotFound from '@/app/not-found';
-import BadRequest from '@/app/400/page';
-//import { useRouter } from 'next/router';
-import { redirect } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { formatTime } from '@/utils/functions/formatTime';
@@ -48,7 +45,7 @@ export type FriendRequest = {
 
 
 export default function NotificationsModal(locale: any) {
-  //const router = useRouter();
+  const router = useRouter();
   const t = useTranslations('Components.Ui.NotifModal');
   const tErrors = useTranslations('Errors');
   const { socket } = useSocket();
@@ -64,7 +61,8 @@ export default function NotificationsModal(locale: any) {
     // 2. Appel API en arrière-plan
     const res = await callApiWithCookie('/api/notifications/read-all', 'PATCH');
     if (!res.ok && res.status === 401) {
-      redirect('/login');
+      close();
+      router.push('/login');
     }
   };
 
@@ -137,7 +135,10 @@ export default function NotificationsModal(locale: any) {
   const fetchNotifications = useCallback(async () => {
     const notifRes = await callApiWithCookie('/api/notifications', 'GET');
     if (!notifRes.ok) {
-      if (notifRes.status === 401) redirect('/login');
+      if (notifRes.status === 401) {
+        close();
+        router.push('/login');
+      }
       return;
     }
     setNotifications((prev) => mergeNotifications(prev, notifRes?.data ?? []));
@@ -148,7 +149,10 @@ export default function NotificationsModal(locale: any) {
     const getRequests = async () => {
       const requestsRes = await callApiWithCookie('/api/friend-requests', 'GET');
       if (!requestsRes.ok) {
-        if (requestsRes.status === 401) redirect('/login');
+        if (requestsRes.status === 401) {
+          close();
+          router.push('/login');
+        }
         return;
       }
       setRequests(requestsRes?.data?.received ?? []);
@@ -191,7 +195,7 @@ export default function NotificationsModal(locale: any) {
     setRequests((prev) => prev.filter((r) => r.id !== request.id));
   };
 
-  const acceptRequest = async (request: FriendRequest) => {
+const acceptRequest = async (request: FriendRequest) => {
     const acceptR = await callApiWithCookie(`/api/friend-requests/${request.id}`, 'PATCH');
     if (acceptR.ok) {
       window.dispatchEvent(new CustomEvent('friend-added'));
@@ -199,9 +203,21 @@ export default function NotificationsModal(locale: any) {
       alert(t('friendRequestAccepted'));
     } else {
       alert(translateErrors(acceptR.data?.errors, tErrors));
-      if (acceptR.status === 401) redirect('/login');
-      if (acceptR.status === 404) return NotFound();
-      if (acceptR.status === 400) return BadRequest();
+      if (acceptR.status === 401) {
+        close();
+        router.push('/login');
+        return;
+      }
+      if (acceptR.status === 404) {
+        close();
+        router.push('/404');
+        return;
+      }
+      if (acceptR.status === 400) {
+        close();
+        router.push('/400');
+        return;
+      }
     }
   };
 
@@ -213,9 +229,21 @@ export default function NotificationsModal(locale: any) {
       alert(t('friendRequestRefused'));
     } else {
       alert(translateErrors(refuseR.data?.errors, tErrors));
-      if (refuseR.status === 401) redirect('/login');
-      if (refuseR.status === 404) return NotFound();
-      if (refuseR.status === 400) return BadRequest();
+      if (refuseR.status === 401) {
+        close();
+        router.push('/login');
+        return;
+      }
+      if (refuseR.status === 404) {
+        close();
+        router.push('/404');
+        return;
+      }
+      if (refuseR.status === 400) {
+        close();
+        router.push('/400');
+        return;
+      }
     }
   };
 
