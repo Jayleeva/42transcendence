@@ -9,6 +9,7 @@ import NotFound from '@/app/not-found';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import MessageList from '@/components/features/MessageList';
+import Link from 'next/link';
 
 
 export async function generateMetadata() {
@@ -43,12 +44,17 @@ export default async function Page({
       return (BadRequest()); // RECEIVER_ID_REQUIRED / INVALID, CANNOT MESSAGE YOURSELF,CONVERSATION ID INVALID, MESSAGE CONTENT REQUIRED - INVALID, MESSAGE CONTENT TOO LONG
     // if 403
   }
-  
+
   return (
     <>
       <header className="flex items-center gap-3 border-b border-brand px-6 py-4">
         <Avatar size="sm" src={other.avatar} alt={other.username} />
-        <h1 className="font-semibold text-brand">{other.username}</h1>
+        <Link
+          href={`/users/${other.id}`}
+          className="font-semibold text-brand hover:underline"
+        >
+          {other.username}
+        </Link>
       </header>
 
       <MessageList
