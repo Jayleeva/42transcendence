@@ -1,4 +1,5 @@
 // New component 
+// THIS IS THE NEW POST LIST !!!
 'use client';
 
 import { useState } from 'react';
