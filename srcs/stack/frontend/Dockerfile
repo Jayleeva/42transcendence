@@ -11,5 +11,5 @@ RUN npm install socket.io-client
 COPY . .
 RUN npm run build
 EXPOSE 3000
-CMD ["npm", "run", "dev"]
+CMD ["npm", "run", "start"]
 # remplacer dev par start quand prêt
