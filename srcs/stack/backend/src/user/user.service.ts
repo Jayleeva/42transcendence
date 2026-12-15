@@ -13,6 +13,7 @@ import { AVATAR_RESIZE, StorageService } from '../storage/storage.service';
 
 const MIN_AGE = 18;
 
+//no email
 const publicUserSelect = {
   id: true,
   username: true,
@@ -24,6 +25,7 @@ const publicUserSelect = {
   createdAt: true,
 } as const;
 
+// same + email only for /users/me
 const privateUserSelect = {
   id: true,
   username: true,
@@ -43,6 +45,7 @@ export class UserService {
     private readonly storage: StorageService,
   ) {}
 
+  //Search by username, first and lastname. Not myself
   searchUsers(currentUserId: string, query: SearchUserDto) {
     const where: Prisma.UserWhereInput = { id: { not: currentUserId } };
 
@@ -90,13 +93,6 @@ export class UserService {
       });
     }
     return user;
-  }
-
-  findById(id: string) {
-    return this.prisma.user.findUnique({
-      where: { id },
-      select: publicUserSelect,
-    });
   }
 
   findByEmailWithPassword(email: string) {
@@ -173,6 +169,7 @@ export class UserService {
         });
       }
       data.birthDate = date;
+      //update only if birthdate is still null
       where.birthDate = null;
     }
     try {
@@ -196,6 +193,7 @@ export class UserService {
     }
   }
 
+  //Save new avatar so a new file, update DB and delete the old file
   async updateAvatar(id: string, buffer: Buffer) {
     const user = await this.prisma.user.findUnique({
       where: { id },
@@ -230,6 +228,7 @@ export class UserService {
     return updated;
   }
 
+  //delete DB first and after the file
   async removeAvatar(id: string): Promise<void> {
     const user = await this.prisma.user.findUnique({
       where: { id },
@@ -246,6 +245,7 @@ export class UserService {
     await this.storage.remove(user.avatar);
   }
 
+  //Delete user data and after their files
   async deleteAccount(id: string) {
     try {
       await this.prisma.$transaction([
@@ -257,7 +257,7 @@ export class UserService {
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code == 'P2025'
+        error.code === 'P2025'
       ) {
         throw new NotFoundException({
           statusCode: 404,
@@ -317,6 +317,7 @@ export class UserService {
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
+        //Unique
         error.code === 'P2002'
       ) {
         throw new ConflictException({

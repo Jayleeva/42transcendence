@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       allowedOrigins: ["localhost:3000", "192.168.4.233:3000", "lauzanimo.ch:8443"],
+      // Images go through Server Actions (1 MB by default)
+      bodySizeLimit: '12mb',
     },
   },
   images: {

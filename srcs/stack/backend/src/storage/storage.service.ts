@@ -7,7 +7,9 @@ import { invalidFileType } from '../upload/upload.options';
 
 const ALLOWED_FORMATS = ['jpeg', 'png', 'webp', 'tiff', 'heif'];
 const PUBLIC_PREFIX = '/uploads/';
+//512x512 square cropped to fill
 export const AVATAR_RESIZE = { width: 512, height: 512, fit: 'cover' } as const;
+//max 1080px, ratio kept && never enlarged
 export const PHOTO_RESIZE = {
   width: 1080,
   height: 1080,
@@ -20,6 +22,7 @@ export type SavedImage = { url: string; width: number; height: number };
 export class StorageService {
   private readonly root = path.resolve(process.env.UPLOAD_DIR ?? 'uploads');
 
+  //save image return only URL (avatar and pet)
   async saveImage(
     buffer: Buffer,
     folder: string,
@@ -30,6 +33,7 @@ export class StorageService {
     return saved.url;
   }
 
+  //save has wepb with randomUuid, return url + final size
   async saveImageWithSize(
     buffer: Buffer,
     folder: string,
@@ -49,6 +53,7 @@ export class StorageService {
     };
   }
 
+  //Delete one file
   async remove(url: string | null | undefined): Promise<void> {
     if (!url?.startsWith(PUBLIC_PREFIX)) return;
     await rm(this.resolveInside(url.slice(PUBLIC_PREFIX.length)), {
@@ -60,6 +65,7 @@ export class StorageService {
     await rm(this.resolveInside(folder), { recursive: true, force: true });
   }
 
+  //Block path thant would leave uplaod folder
   private resolveInside(relative: string): string {
     const absolute = path.resolve(this.root, relative);
     if (!absolute.startsWith(this.root + path.sep)) {
@@ -68,6 +74,7 @@ export class StorageService {
     return absolute;
   }
 
+  //Check the real format, rotate, resize and convert
   private async toWebp(
     buffer: Buffer,
     field: string,
@@ -75,6 +82,7 @@ export class StorageService {
   ) {
     try {
       const image = sharp(buffer);
+      //here sharp read the magic bytes for find real format
       const { format, compression } = await image.metadata();
 
       const allowed = format !== undefined && ALLOWED_FORMATS.includes(format);

@@ -30,7 +30,9 @@ export class PostController {
   constructor(private readonly postService: PostService) {}
 
   @Post('posts')
+  //Multer errors in team format
   @UseFilters(new UploadExceptionFilter('image'))
+  //Multipart form: image + 1 text field
   @UseInterceptors(FileInterceptor('image', imageUploadOptions('image', 1)))
   create(
     @CurrentUserId() userId: string,
