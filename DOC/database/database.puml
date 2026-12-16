@@ -57,8 +57,8 @@ rectangle Post #DDEBFA [
 
 rectangle PostImage #DDEBFA [
 <b>POST IMAGE</b>
-|= id |= image |= createdAt |= updatedAt |= postId |
-| <i>UUID</i> | <i>String</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> |
+|= id |= image |= width |= height |= createdAt |= updatedAt |= postId |
+| <i>UUID</i> | <i>String</i> | <i>Int</i> | <i>Int</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> |
 ]
 
 
@@ -76,12 +76,6 @@ rectangle Comment #FCE8F1 [
 rectangle PostLike #FFF3CD [
 <b>POST LIKE</b>
 |= id |= createdAt |= updatedAt |= authorId |= postId |
-| <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> |
-]
-
-rectangle CommentLike #FFF3CD [
-<b>COMMENT LIKE</b>
-|= id |= createdAt |= updatedAt |= authorId |= commentId |
 | <i>UUID</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> |
 ]
 
@@ -117,23 +111,8 @@ rectangle Message #E8E0F5 [
 
 rectangle Notification #FADBD8 [
 <b>NOTIFICATION</b>
-|= id |= read |= type |= createdAt |= updatedAt |= userId |= actorId |
-| <i>UUID</i> | <i>Boolean</i> | <i>NotificationType</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID?</i> |
-]
-
-
-' ==================== ACHIEVEMENTS ====================
-
-rectangle Achievement #D6EAF8 [
-<b>ACHIEVEMENT</b>
-|= id |= name |= description |= image |= createdAt |= updatedAt |
-| <i>UUID</i> | <i>String UNIQUE</i> | <i>String</i> | <i>String?</i> | <i>DateTime</i> | <i>DateTime</i> |
-]
-
-rectangle UserAchievement #D6EAF8 [
-<b>USER ACHIEVEMENT</b>
-|= id |= unlockedAt |= userId |= achievementId |
-| <i>UUID</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID</i> |
+|= id |= read |= type |= createdAt |= updatedAt |= userId |= actorId |= postId |= petPhotoId |= commentId |
+| <i>UUID</i> | <i>Boolean</i> | <i>NotificationType</i> | <i>DateTime</i> | <i>DateTime</i> | <i>UUID</i> | <i>UUID?</i> | <i>UUID?</i> | <i>UUID?</i> | <i>UUID?</i> |
 ]
 
 
@@ -153,7 +132,7 @@ Pet "1" --> "0..*" PetPhoto : petId\nCASCADE
 ' User / Post
 User "1" --> "0..*" Post : authorId\nCASCADE
 
-' Pet / Post (implicit many-to-many)
+' Pet / Post - implicit many-to-many
 Pet "0..*" -- "0..*" Post : pets
 
 ' Post / Images
@@ -167,10 +146,6 @@ Post "1" --> "0..*" Comment : postId\nCASCADE
 User "1" --> "0..*" PostLike : authorId\nCASCADE
 Post "1" --> "0..*" PostLike : postId\nCASCADE
 
-' Comment Likes
-User "1" --> "0..*" CommentLike : authorId\nCASCADE
-Comment "1" --> "0..*" CommentLike : commentId\nCASCADE
-
 ' Pet Photo Likes
 User "1" --> "0..*" PetPhotoLike : authorId\nCASCADE
 PetPhoto "1" --> "0..*" PetPhotoLike : petPhotoId\nCASCADE
@@ -182,13 +157,14 @@ User "1" --> "0..*" ConversationMember : userId\nCASCADE
 Conversation "1" --> "0..*" Message : conversationId\nCASCADE
 User "1" --> "0..*" Message : senderId\nCASCADE
 
-' Notifications
+' Notifications - recipient / actor
 User "1" --> "0..*" Notification : userId\nCASCADE
 User "0..1" --> "0..*" Notification : actorId\nCASCADE
 
-' Achievements
-User "1" --> "0..*" UserAchievement : userId\nCASCADE
-Achievement "1" --> "0..*" UserAchievement : achievementId\nCASCADE
+' Notification targets
+Post "0..1" --> "0..*" Notification : postId\nCASCADE
+PetPhoto "0..1" --> "0..*" Notification : petPhotoId\nCASCADE
+Comment "0..1" --> "0..*" Notification : commentId\nCASCADE
 
 
 ' ==================== CONSTRAINTS ====================
@@ -204,11 +180,6 @@ note bottom of PostLike
 (authorId, postId)
 end note
 
-note bottom of CommentLike
-<b>UNIQUE</b>
-(authorId, commentId)
-end note
-
 note bottom of PetPhotoLike
 <b>UNIQUE</b>
 (authorId, petPhotoId)
@@ -219,11 +190,6 @@ note bottom of ConversationMember
 (conversationId, userId)
 end note
 
-note bottom of UserAchievement
-<b>UNIQUE</b>
-(userId, achievementId)
-end note
-
 
 ' ==================== ENUMS ====================
 
@@ -231,7 +197,6 @@ note bottom of Friendship
 <b>Status</b>
 PENDING
 ACCEPTED
-BLOCKED
 end note
 
 note bottom of Pet
@@ -256,11 +221,9 @@ note bottom of Notification
 FRIEND_REQUEST
 FRIEND_ACCEPTED
 POST_LIKE
-COMMENT_LIKE
 PET_PHOTO_LIKE
 COMMENT
 MESSAGE
-ACHIEVEMENT
 end note
 
 @enduml
