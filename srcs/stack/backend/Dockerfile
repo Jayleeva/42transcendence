@@ -16,8 +16,6 @@ WORKDIR /framework
 COPY --from=builder /framework ./
 
 RUN chmod +x ./backend_script.sh
-#RUN chmod +x ./docker-entrypoint.sh
 
 EXPOSE 8000
 CMD ["./backend_script.sh"]
-#CMD ["./docker-entrypoint.sh"]
