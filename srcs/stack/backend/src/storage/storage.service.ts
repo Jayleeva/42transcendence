@@ -5,7 +5,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { invalidFileType } from '../upload/upload.options';
 
-const ALLOWED_FORMATS = ['jpeg', 'png', 'webp', 'tiff', 'heif'];
+const ALLOWED_FORMATS = ['jpeg', 'png', 'webp', 'tiff', 'heif', 'gif'];
 const PUBLIC_PREFIX = '/uploads/';
 //512x512 square cropped to fill
 export const AVATAR_RESIZE = { width: 512, height: 512, fit: 'cover' } as const;
