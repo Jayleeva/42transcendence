@@ -74,7 +74,7 @@ export default function MessageInput({
       content: content,
     });
     setIsSubmitting(false);
-
+    
     if (!response.ok) {
       if (response.status === 403) {
         setIsFriend(false);

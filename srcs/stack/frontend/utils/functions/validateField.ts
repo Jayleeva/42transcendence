@@ -1,4 +1,6 @@
 export function validateMessage(content: string): string | null {
+    if (!content.trim())
+        return 'MESSAGE_CONTENT_REQUIRED';
     if (content.trim().length > 2000)
         return 'MESSAGE_CONTENT_TOO_LONG';
 
