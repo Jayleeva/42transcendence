@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useRouter } from 'next/navigation';
 import { translateErrors } from '@/utils/functions/translateErrors';
+import { validateImage } from '@/utils/functions/validateImage';
 
 
 export type Photo = {
@@ -74,20 +75,24 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const getLike = (photo: Photo) =>
       likeState[photo.id] ?? { liked: photo.likedByMe ?? false, count: photo.likeCount ?? 0 };
 
-    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (previewUrl) URL.revokeObjectURL(previewUrl); // Libère la mémoire précédente
 
-    if (file) {
-        setSelectedFile(file);
-        setSelectedFileName(file.name);
-        setPreviewUrl(URL.createObjectURL(file));
-      } else {
-        setSelectedFile(null);
-        setSelectedFileName(null);
-        setPreviewUrl(null);
+    if (previewUrl) URL.revokeObjectURL(previewUrl); //Libère la mémoir précèdente
+    setSelectedFile(null);
+    setSelectedFileName(null);
+    setPreviewUrl(null);
+    if (!file) return;
+    const error = validateImage(file);
+    if (error) {
+        alert(tErrors(error));
+        e.target.value = '';
+        return;
     }
-    };
+    setSelectedFile(file);
+    setSelectedFileName(file.name);
+    setPreviewUrl(URL.createObjectURL(file));
+};
 
   const handleUploadSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -344,7 +349,7 @@ const handleDeleteClick = async () => {
                     id="photo-upload"
                     name="photo"
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp,image/tiff,image/avif,image/gif"
                     required
                     onChange={handleFileChange}
                     className="sr-only"

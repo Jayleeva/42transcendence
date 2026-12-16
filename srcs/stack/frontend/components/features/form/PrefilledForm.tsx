@@ -14,6 +14,7 @@ import { getImageUrl } from '@/utils/functions/getImageUrl';
 import Input from '@/components/ui/Input';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useRouter } from 'next/navigation';
+import { validateImage } from '@/utils/functions/validateImage';
 
 
 type MiniButtonProps = {
@@ -88,14 +89,17 @@ export default function PrefilledForm<T extends Record<string, any>>({
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (tempPreview) URL.revokeObjectURL(tempPreview);
-
-        if (file) {
-            setTempFile(file);
-            setTempPreview(URL.createObjectURL(file));
-        } else {
-            setTempFile(null);
-            setTempPreview(undefined);
+        setTempFile(null);
+        setTempPreview(undefined);
+        if (!file) return;
+        const error = validateImage(file);
+        if (error) {
+            alert(tErrors(error));
+            e.target.value = '';
+            return;
         }
+        setTempFile(file);
+        setTempPreview(URL.createObjectURL(file));
     };
 
     const handleConfirmPhoto = async () => {
@@ -350,7 +354,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             <input
                                 id="user-photo-upload"
                                 type="file"
-                                accept="image/*"
+                                accept="image/jpeg,image/png,image/webp,image/tiff,image/avif,image/gif"
                                 onChange={handleFileChange}
                                 className="hidden"
                             />
