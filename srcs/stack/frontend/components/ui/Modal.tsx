@@ -19,8 +19,6 @@ type ModalProps = {
 export default function Modal({ open, onClose, title, size = 'md', children }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  // ce composant est contrôlé par le parent : c’est lui qui possède l’état open et qui passe onClose.
-  // Le useEffect ouvre ou ferme le <dialog> quand open change
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -53,17 +51,3 @@ export default function Modal({ open, onClose, title, size = 'md', children }: M
     </dialog>
   );
 }
-
-{/* 
-    balise HTML native <dialog> pour gérer l'affichage,
-
-    use effect va surveiller les changements de la prop
-    Si open est true appel la methode showModal
-    Si false appel la methode close
-
-    onClose={onClose} avec touche echap
-    onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    Si l'utilisateur clique en dehors de la fenêtre modale, onClose est appelé pour fermer le modal.
-
-
-*/}

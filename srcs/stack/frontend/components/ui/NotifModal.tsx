@@ -22,13 +22,13 @@ type Redir = {
 interface Notification {
   id: string;
   actor: UserSummary;
-  actorId: string; // pas nécessaire
-  commentId?: string; // post commenté
-  petPhoto?: string; // en réalité petId
-  petPhotoId?: string;  // aimé
-  postId?: string; // aimé
+  actorId: string; 
+  commentId?: string;
+  petPhoto?: string;
+  petPhotoId?: string;
+  postId?: string
   read: boolean;
-  type: string; // action
+  type: string;
   createdAt: string;
   updatedAt?: string;
   redir: Redir;
@@ -53,13 +53,9 @@ export default function NotificationsModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const markAllAsRead = async () => {
-    // Inutile d'appeler l'API s'il n'y a aucune notification non lue
     if (unreadNotifCount === 0) return;
 
-    // 1. Mise à jour optimiste immédiate (le badge rouge disparaît sans attendre le réseau)
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-
-    // 2. Appel API en arrière-plan
     const res = await callApiWithCookie('/api/notifications/read-all', 'PATCH');
     if (!res.ok && res.status === 401) {
       close();
@@ -165,7 +161,7 @@ export default function NotificationsModal() {
       return;
     }
     setRequests(requestsRes?.data?.received ?? []);
-  }, []);
+  }, [mergeRequests]);
 
 
   // Chargement initial
@@ -174,7 +170,7 @@ export default function NotificationsModal() {
     fetchNotifications();
   }, [fetchRequests, fetchNotifications]);
 
-  // Écoute WebSocket en direct + resynchronisation après reconnexion
+ 
   useEffect(() => {
     if (!socket) return;
 
@@ -191,9 +187,8 @@ export default function NotificationsModal() {
     };
 
     const handleFriendRequestChanged = () => {
-      // 1. Actualise la liste des demandes reçues (création, refus, annulation, acceptation)
       fetchRequests();
-      // 2. Préviens le reste de l'app (ex: liste d'amis) qu'un changement a eu lieu
+      // Préviens le reste de l'app (ex: liste d'amis) qu'un changement a eu lieu
       window.dispatchEvent(new CustomEvent('friend-added'));
     };
 
@@ -224,22 +219,17 @@ const acceptRequest = async (request: FriendRequest) => {
       onRemoveRequest(request);
       alert(t('friendRequestAccepted'));
     } else {
+      // 400 et 409 ne redirigent pas par choix
       alert(translateErrors(acceptR.data?.errors, tErrors));
       if (acceptR.status === 401) {
         close();
         router.push('/login');
-        return;
       }
       if (acceptR.status === 404) {
         close();
         router.push('/404');
-        return;
       }
-      if (acceptR.status === 400) {
-        close();
-        router.push('/400');
-        return;
-      }
+      return;
     }
   };
 
@@ -250,6 +240,7 @@ const acceptRequest = async (request: FriendRequest) => {
       onRemoveRequest(request);
       alert(t('friendRequestRefused'));
     } else {
+      // 409 et 403 ne redirigent pas par choix
       alert(translateErrors(refuseR.data?.errors, tErrors));
       if (refuseR.status === 401) {
         close();
@@ -288,7 +279,6 @@ const acceptRequest = async (request: FriendRequest) => {
 
   return (
     <>
-      {/* Bouton déclencheur + badge sur l'icône avec nbr total de notif non lues */}
       <button
         type="button"
         onClick={open}
@@ -350,7 +340,7 @@ const acceptRequest = async (request: FriendRequest) => {
               )}
             </button>
 
-            {/* Tab de friedn request */}
+            {/* Tab de friend request */}
             <button
               type="button"
               onClick={() => setActiveTab('requests')}

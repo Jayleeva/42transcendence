@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import PostCard, { type Post } from '@/components/features/PostCard/PostCard';
 import LoadMoreButton from '@/components/ui/LoadMoreButton';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
+import { translateErrors } from '@/utils/functions/translateErrors';
+import { useTranslations } from "next-intl";
 
 type PostListProps = {
   endpoint: string;
@@ -30,6 +32,8 @@ export default function PostList({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const t = useTranslations('Components.Features.PhotoGallery');
+  const tErrors = useTranslations('Errors');
 
   useEffect(() => {
     setPosts(initialPosts);
@@ -41,11 +45,12 @@ export default function PostList({
     if (!hasMore || isLoading || !cursor) return;
 
     setIsLoading(true);
-    const res = await callApiWithCookie(`${endpoint}?cursor=${cursor}`, 'GET');
-
+    const res = await callApiWithCookie(`${endpoint}?cursor=${cursor}`, 'GET')
     if (!res.ok) {
-      if (res.status === 401) router.push('/login');
+      alert(translateErrors(res.data.errors, tErrors));
       setIsLoading(false);
+      if (res.status === 401) router.push('/login');
+      if (res.status === 400) router.push('/400');
       return;
     }
 
@@ -68,8 +73,9 @@ export default function PostList({
 
     const response = await callApiWithCookie(`/api/posts/${postId}`, 'DELETE');
     if (!response.ok) {
+      // 403 ne redirige pas par choix
       alert(JSON.stringify(response.data.errors));
-      if (response.status === 403) {
+      if (response.status === 401) {
         router.push('/login');
         return;
       }

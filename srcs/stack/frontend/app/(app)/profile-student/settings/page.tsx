@@ -9,6 +9,7 @@ import { StudentProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import EditPasswordForm from '@/components/features/form/EditPasswordForm';
 import DeleteButton from '@/components/ui/DeleteButton';
 import { getTranslations } from 'next-intl/server';
+import notFound from '@/app/not-found';
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).ProfileStudent.Settings.Page');
@@ -24,12 +25,17 @@ export default async function Page() {
   const userData = await callApiWithCookie('/api/users/me', 'GET');
 
   if (!userData.ok) {
-    redirect('/login');
+    if (userData.status === 401)
+      redirect('/login');
+    if (userData.status === 404)
+      notFound();
   }
   const meData = await callApiWithCookie('/api/auth/me', 'GET');
   if (!meData.ok) {
     if (meData.status === 401)
-          redirect('/login');
+      redirect('/login');
+    if (meData.status === 404)
+    notFound();
   }
   return (
     <main className="flex flex-1 flex-col px-4 pt-4 pb-20">

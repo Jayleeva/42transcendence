@@ -37,13 +37,12 @@ export default function UserMenu() {
   const handleLogout = async () => {
     setOpen(false);
     const response = await callApiWithCookie('/api/auth/logout', 'POST');
-    console.log(response);
     if (response.ok) {
       cookieStore.delete({name:'transcendence.sid', path: '/'});
       redirect('/');
     }
     else {
-      alert(translateErrors(response.data?.errors, tErrors));
+      return;
     } 
   };
 

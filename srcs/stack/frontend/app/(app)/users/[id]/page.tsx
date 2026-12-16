@@ -35,15 +35,15 @@ export default async function Page({
   const postsData = await callApiWithCookie(`/api/users/${userId}/posts`, 'GET');
   
   if (!userData.ok || !petsData.ok || !postsData.ok) {
+    const errors = userData.data?.errors || petsData.data?.errors || postsData.data?.errors;
+    alert(translateErrors(errors, tErrors));
     if (userData.status === 401 || petsData.status === 401 || postsData.status === 401)
       redirect('/login');
     if (userData.status === 404 || petsData.status === 404 || postsData.status === 404)
       notFound();
     if (userData.status === 400 || petsData.status === 400 || postsData.status === 400)
-      redirect('/400');
-
-    const errors = userData.data?.errors || petsData.data?.errors || postsData.data?.errors;
-    return <p>{translateErrors(errors, tErrors)}</p>;
+      redirect('/400');    
+    return ;
   }
 
   const pets = petsData.data;

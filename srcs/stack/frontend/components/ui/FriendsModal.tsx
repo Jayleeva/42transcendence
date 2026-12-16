@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { UserMinus } from 'lucide-react';
 import Link from 'next/link';
 import Modal from '@/components/ui/Modal';
@@ -8,39 +8,33 @@ import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
-import { StudentCardProps } from '../features/StudentCard';
-import { useSocket } from '@/websocket/socketContext';
 
-// les props pour le composant 
 type FriendsModalProps = {
   open: boolean;
   owner: string;
   isOwner: boolean;
-  onClose: () => void; // fonction pour fermer modal
-  friends: UserSummary[]; // le tableau qui va contenir tous les amis
-  onRemove: (friend: UserSummary) => void; // fonction pour retirer un friend
+  onClose: () => void;
+  friends: UserSummary[];
+  onRemove: (friend: UserSummary) => void;
 };
 
 export default function FriendsModal({ open, owner, isOwner, onClose, friends, onRemove }: FriendsModalProps) {
   const t = useTranslations('Components.Ui.FriendsModal');
 
   const [query, setQuery] = useState('');
-  const [confirmingId, setConfirmingId] = useState<string | number | null>(null); // pour la conf
+  const [confirmingId, setConfirmingId] = useState<string | number | null>(null);
   
-  // on clean d'abord puis on filtre
   const search = query.trim().toLowerCase();
   const filtered = search
     ? friends.filter((f) => f.username.toLowerCase().includes(search))
     : friends;
 
-  // on vide la query avant de fermer 
   const handleClose = () => {
     setQuery('');
     setConfirmingId(null);
     onClose();
   };
 
-  // pour la conf de suppression 
   const handleRemoveClick = (friend: UserSummary) => {
     if (confirmingId === friend.id) {
       onRemove(friend);
@@ -69,7 +63,6 @@ export default function FriendsModal({ open, owner, isOwner, onClose, friends, o
             return (
               <li
                 key={friend.id}
-                // Réinitialise la confirmation si la souris quitte la ligne
                 onMouseLeave={() => {
                   if (isConfirming) setConfirmingId(null);
                 }}

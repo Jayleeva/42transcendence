@@ -8,6 +8,8 @@ import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect, notFound } from 'next/navigation';
 import BackButton from '@/components/ui/BackButton';
+import { useTranslations } from "next-intl";
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Pet.[Id].Page');
@@ -23,16 +25,18 @@ export default async function Page({
   params: Promise<{ 'id': string }>;
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Page');
-
+  const tErrors = useTranslations('Errors');
   const { 'id': petId } = await params;
   
   const me = await requireCurrentUser();
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
 
   if (!petData.ok) {
+    alert(translateErrors(petData.data?.errors, tErrors));
     if (petData.status === 401) redirect('/login');
     if (petData.status === 404) notFound();
     if (petData.status === 400) redirect('/400');
+    return;
   }
 
   const isOwner = petData.data.owner.id === me.id ? true : false;

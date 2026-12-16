@@ -6,14 +6,11 @@ import { Search } from 'lucide-react';
 import Avatar from '@/components/ui/Avatar';
 import SearchBar from '@/components/ui/SearchBar';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-//import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 
-// 1. Retrait du mot-clé "async" ici (obligatoire pour un 'use client')
 export default function SearchModal() {
-  //const router = useRouter();
   const t = useTranslations('Components.Ui.SearchModal');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
@@ -33,7 +30,6 @@ export default function SearchModal() {
     const value = e.target.value;
     setQuery(value);
 
-    // 2. On utilise directement "value" (et non "search" qui a un train de retard)
     const cleanSearch = value.trim().toLowerCase();
 
     if (!cleanSearch) {
@@ -55,11 +51,9 @@ export default function SearchModal() {
           );
           setResults(filtered);
         } else {
-          console.error('Format inattendu reçu du backend :', data);
           setResults([]);
         }
       } catch (error) {
-        console.error('Erreur lors de la recherche :', error);
         setResults([]);
       }
     });
@@ -103,7 +97,6 @@ export default function SearchModal() {
             <ul className="mt-4 max-h-80 overflow-y-auto">
               {results.length > 0 ? (
                 results.map((r) => {
-                  // 4. Adaptation aux vraies propriétés renvoyées par /api/users
                   const displayName = r.username || t('user');
                   const userHref = r.href || `/users/${r.id}`;
 
