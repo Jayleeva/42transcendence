@@ -8,7 +8,6 @@ import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
 import { getTranslations } from 'next-intl/server';
 import { redirect, notFound } from 'next/navigation';
-import { useTranslations } from "next-intl";
 import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
@@ -25,7 +24,7 @@ export default async function Page({
   params: Promise<{ 'id': string }>;
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
-  const tErrors = useTranslations('Errors');
+  const tErrors = await getTranslations('Errors');
   const tForm = await getTranslations('Utils.Types.PetForm');
   const tPetTypes = await getTranslations('Lib.PetTypes');
 

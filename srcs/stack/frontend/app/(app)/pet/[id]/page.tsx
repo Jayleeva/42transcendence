@@ -8,7 +8,6 @@ import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
 import { redirect, notFound } from 'next/navigation';
 import BackButton from '@/components/ui/BackButton';
-import { useTranslations } from "next-intl";
 import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
@@ -25,7 +24,7 @@ export default async function Page({
   params: Promise<{ 'id': string }>;
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Page');
-  const tErrors = useTranslations('Errors');
+  const tErrors =  await getTranslations('Errors');
   const { 'id': petId } = await params;
   
   const me = await requireCurrentUser();
