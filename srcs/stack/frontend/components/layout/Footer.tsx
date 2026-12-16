@@ -16,7 +16,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-100 px-6 py-3 text-sm text-slate-600 fixed bottom-0 inset-x-0">
+    <footer className="fixed bottom-0 inset-x-0 z-50 border-t border-slate-200 bg-slate-100 px-6 py-3 text-sm text-slate-600">
       <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
         {links.map(({ href, label }) => (
           <li key={href}>

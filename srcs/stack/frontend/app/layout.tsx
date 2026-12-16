@@ -29,7 +29,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={dongle.variable}>
-      <body>
+      <body className="pb-18 md:pb-12">
         <NextIntlClientProvider>
           {children}
           <Footer />
