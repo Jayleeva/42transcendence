@@ -127,6 +127,7 @@ The database is structured around several main entities:
 The schema includes one-to-one, one-to-many and many-to-many relationships. UUIDs, primary and foreign keys, unique constraints and cascading deletions are used to ensure data integrity and consistency.
 
 The following Entity-Relationship Diagram (ERD) illustrates the database structure, including tables, relationships, key fields and data types.
+![alt text](<Structure tables DB.png>)
 
 # Features List
 
