@@ -8,11 +8,12 @@ import { translateErrors } from '@/utils/functions/translateErrors';
 import { useState } from 'react';
 import { validateMessage } from '@/utils/functions/validateField';
 
-export default function MessageInput( {convId}: {convId: string}) {
+export default function MessageInput( {convId, noMoreFriends}: {convId: string, noMoreFriends: boolean}) {
   const t = useTranslations('Components.Features.MessageInput');
   const tErrors = useTranslations('Errors');
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [disabled, setDisabled] = useState<boolean>(noMoreFriends);
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,8 +23,10 @@ export default function MessageInput( {convId}: {convId: string}) {
 
     const validationError = validateMessage(content);
     setError(validationError);
-
-    if (validationError || !content.trim()) return;
+    
+    if (validationError || !content.trim()) {
+      setDisabled(true);
+      return;}
 
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
@@ -40,6 +43,7 @@ export default function MessageInput( {convId}: {convId: string}) {
     form.reset();
     setError(null);
   }
+
 
   return (
     <form onSubmit={handleSubmit} className="px-4 pb-4 pt-2">
@@ -59,7 +63,7 @@ export default function MessageInput( {convId}: {convId: string}) {
       />
         <button
           type="submit"
-          disabled={!!error}
+          disabled={disabled}
           aria-label={t('sendButton')}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:opacity-80"
         >
