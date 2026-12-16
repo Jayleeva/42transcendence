@@ -404,7 +404,13 @@ const acceptRequest = async (request: FriendRequest) => {
                       className="flex items-center justify-between rounded-lg border border-gray-100 p-3"
                     >
                       <div>
-                        <p className="font-medium text-gray-900">{req.requester.username}</p>
+                      <Link
+                        href={`/users/${req.requester.id}`}
+                        onClick={close}
+                        className="font-medium text-gray-900 hover:underline"
+                      >
+                        {req.requester.username}
+                      </Link>
                       </div>
                       <div className="flex gap-2">
                         <button
