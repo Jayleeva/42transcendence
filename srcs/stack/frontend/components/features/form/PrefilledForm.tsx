@@ -68,9 +68,10 @@ export default function PrefilledForm<T extends Record<string, any>>({
 
     // --- États de la modale & avatar ---
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState<string | undefined >(() => getImageUrl(initialData?.avatar));
+    const [avatarUrl, setAvatarUrl] = useState<string | undefined>(() => getImageUrl(initialData?.avatar));
     const [tempFile, setTempFile] = useState<File | null>(null);
-    const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
+    const [tempPreview, setTempPreview] = useState<string | undefined>(undefined);
+    const [isAvatarRemoved, setIsAvatarRemoved] = useState(false);
     const [isConfirmingRemove, setIsConfirmingRemove] = useState(false);
     const avatarEndpoint = endpoint + "/avatar";
 
@@ -98,42 +99,48 @@ export default function PrefilledForm<T extends Record<string, any>>({
     };
 
     const handleConfirmPhoto = async () => {
-    if (tempPreview && tempFile) {
-        if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-        setAvatarUrl(tempPreview);
-        setIsAvatarRemoved(false); // On annule la suppression si une nouvelle photo est choisie
-        const formData = new FormData();
-        formData.append("avatar", tempFile);
-        const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
-        if (!response.ok) {
-          alert(translateErrors(response.data?.errors, tErrors));
-          if (response.status === 401) {
-            router.push('/login');
-            return;
-          }
-          if (response.status === 404) {
-            router.push('/404');
-            return;
-          }
-          if (response.status === 400) {
-            router.push('/400');
-            return;
-          }
-          return;
+        if (tempPreview && tempFile) {
+            const formData = new FormData();
+            formData.append("avatar", tempFile);
+
+            const response = await callApiWithCookie(avatarEndpoint, "POST", formData);
+
+            if (!response.ok) {
+                alert(translateErrors(response.data?.errors, tErrors));
+
+                URL.revokeObjectURL(tempPreview);
+                setTempFile(null);
+                setTempPreview(undefined);
+
+                if (response.status === 401) {
+                    router.push('/login');
+                    return;
+                }
+                if (response.status === 404) {
+                    router.push('/404');
+                    return;
+                }
+                return;
+            }
+
+            const serverAvatarPath = response.data?.avatar || response.data?.url;
+
+            if (avatarUrl && avatarUrl.startsWith('blob:'))
+                URL.revokeObjectURL(avatarUrl);
+
+            if (serverAvatarPath) {
+                URL.revokeObjectURL(tempPreview);
+                setAvatarUrl(getImageUrl(serverAvatarPath));
+            } else {
+                setAvatarUrl(tempPreview);
+            }
+
+            setIsAvatarRemoved(false);
         }
-        const serverAvatarPath = response.data?.avatar || response.data?.url;
-        if (serverAvatarPath) {
-            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-            URL.revokeObjectURL(tempPreview);
-            setAvatarUrl(getImageUrl(serverAvatarPath));
-        } else {
-            if (avatarUrl && avatarUrl.startsWith('blob:')) URL.revokeObjectURL(avatarUrl);
-            setAvatarUrl(tempPreview);
-        }
-    }
-    setIsModalOpen(false);
-    setTempFile(null);
-    setTempPreview(undefined);
+
+        setIsModalOpen(false);
+        setTempFile(null);
+        setTempPreview(undefined);
     };
 
     const handleRemoveAvatar = async () => {
@@ -157,7 +164,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             if (!response.ok) {
                 alert(translateErrors(response.data?.errors, tErrors));
                 if (response.status === 401) {
-                    router.push('/login'); 
+                    router.push('/login');
                     return;
                 }
                 if (response.status === 404) {
@@ -172,11 +179,12 @@ export default function PrefilledForm<T extends Record<string, any>>({
                 return;
             }
         }
+
         setAvatarUrl(undefined);
         setIsAvatarRemoved(false);
         setIsConfirmingRemove(false);
     };
-    
+
     const handleCloseModal = () => {
         if (tempPreview) URL.revokeObjectURL(tempPreview);
         setIsModalOpen(false);
@@ -218,7 +226,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             setFormData(buildState<T>(fields, response.data));
             alert(t('success'));
             if (url) {
-                router.push(url); 
+                router.push(url);
             }
         }
         else {
@@ -230,6 +238,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
             return;
         }
     }
+
     const bioField = fields.find((field) => field.id === "bio");
     const bioPlaceholder = bioField?.placeholder;
 
@@ -248,21 +257,21 @@ export default function PrefilledForm<T extends Record<string, any>>({
                             {t('addOrEdit')}
                         </MiniButton>
 
-                {avatarUrl && (
-                    <button
-                        type="button"
-                        onClick={handleRemoveAvatar}
-                        onMouseLeave={() => setIsConfirmingRemove(false)}
-                        onBlur={() => setIsConfirmingRemove(false)}
-                        className={`cursor-pointer rounded-xl px-4 py-1 text-xs transition-colors ${
-                            isConfirmingRemove
-                                ? 'bg-red-800 font-semibold text-white'
-                                : 'bg-red-700 font-normal text-white hover:bg-red-800'
-                        }`}
-                    >
-                        {isConfirmingRemove ? t('confirmDelete') : t('delete')}
-                    </button>
-                )}
+                        {avatarUrl && (
+                            <button
+                                type="button"
+                                onClick={handleRemoveAvatar}
+                                onMouseLeave={() => setIsConfirmingRemove(false)}
+                                onBlur={() => setIsConfirmingRemove(false)}
+                                className={`cursor-pointer rounded-xl px-4 py-1 text-xs transition-colors ${
+                                    isConfirmingRemove
+                                        ? 'bg-red-800 font-semibold text-white'
+                                        : 'bg-red-700 font-normal text-white hover:bg-red-800'
+                                }`}
+                            >
+                                {isConfirmingRemove ? t('confirmDelete') : t('delete')}
+                            </button>
+                        )}
                     </div>
                 </section>
 
