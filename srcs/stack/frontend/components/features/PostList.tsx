@@ -101,7 +101,7 @@ export default function PostList({
           </div>
         ))
       ) : (
-        <h2>{noPostsText}</h2>
+        <h2 className="text-gray-500 italic" >{noPostsText}</h2>
       )}
 
       <LoadMoreButton

@@ -56,7 +56,7 @@
                     "title": "Profil",
                     "pets": "Animaux",
                     "latestPosts": "Derniers posts",
-                    "noPosts": "Aucun post pour le moment."
+                    "noPosts": "Aucune publication pour le moment."
                 }
             },
 
@@ -67,7 +67,7 @@
                         "pets": "Animaux",
                         "noPets": "Aucun animal enregistré pour le moment.",
                         "latestPosts": "Derniers posts",
-                        "noPosts": "Aucun post pour le moment."
+                        "noPosts": "Aucune publication pour le moment."
                     }
                 }
             }
