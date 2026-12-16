@@ -38,9 +38,3 @@ export default async function RootLayout({
     </html>
   );
 }
-
-/* 
-dongle.variable est une classe générée par Next qui définit 
-la variable CSS --font-dongle sur toute la page. 
-C’est elle que @theme inline relie ensuite à font-display.
-*/

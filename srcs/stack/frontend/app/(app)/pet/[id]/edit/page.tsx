@@ -26,12 +26,10 @@ export default async function Page({
   const tForm = await getTranslations('Utils.Types.PetForm');
   const tPetTypes = await getTranslations('Lib.PetTypes');
 
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   const endpoint = `/api/pets/${petId}`;
   const url = `/pet/${petId}`;
 
-  // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(endpoint, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
 

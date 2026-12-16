@@ -3,7 +3,7 @@
 import Avatar from '@/components/ui/Avatar';
 import MessageInput from '@/components/features/MessageInput';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect, notFound } from 'next/navigation'; // ✅ Import officiel Next.js
+import { redirect, notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import MessageList from '@/components/features/MessageList';

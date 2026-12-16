@@ -43,26 +43,20 @@ export default function Form({fields, conf, url, toSave}: FormProps)
 
         console.log(response);
 
-if (response.ok) {
+        if (response.ok) {
             if (toSave)
                 alert(t('success'));
             if (url) {
-                router.push(url); // 🔧 Remplacé redirect(url)
+                router.push(url);
             }
-        } else {
+        }
+        else {
+            // 401 et 400 ne causent pas de redirections
             alert(translateErrors(response.data?.errors, tErrors));
-            if (!toSave && response.status === 401) {
-                router.push('/login');
-                return;
-            }
-            if (response.status === 404) { 
+            if (response.status === 404) {
                 router.push('/404');
-                return;
             }
-            if (response.status === 400) {
-                router.push('/400');
-                return;
-            }
+            return;
         }
     };
 

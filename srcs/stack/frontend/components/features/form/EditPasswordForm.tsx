@@ -5,7 +5,6 @@ import MiniButton from "@/components/ui/MiniButton";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { useTranslations } from 'next-intl';
 import { editPasswordFormFields } from "@/utils/types/editPasswordForm";
-import { redirect } from "next/navigation";
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useRouter } from "next/navigation";
 
@@ -34,20 +33,13 @@ export default function EditPasswordForm({ disabled = false }: { disabled?: bool
                 alert(t('success'));
                 form.reset(); 
             }
-else {
+            else {
+                // 401 et 400 ne causent pas de redirections
                 alert(translateErrors(response.data?.errors, tErrors));
-                if (response.status === 401) {
-                    router.push('/login'); // 🔧 Remplacé redirect('/login')
-                    return;
-                }
-                if (response.status === 404) { // 🔧 Ajout du cas 404 par sécurité
+                if (response.status === 404) {
                     router.push('/404');
-                    return;
                 }
-                if (response.status === 400) {
-                    router.push('/400'); // 🔧 Remplacé return (BadRequest())
-                    return;
-                }
+                return;
             }
         }
         else

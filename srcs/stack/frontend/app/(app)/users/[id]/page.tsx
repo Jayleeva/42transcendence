@@ -43,7 +43,6 @@ export default async function Page({
       redirect('/400');
 
     const errors = userData.data?.errors || petsData.data?.errors || postsData.data?.errors;
-
     return <p>{translateErrors(errors, tErrors)}</p>;
   }
 

@@ -24,13 +24,10 @@ export default async function Page({
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Page');
 
-  // 1. On attend la résolution de params et on extrait 'user-id' dans la variable userId
   const { 'id': petId } = await params;
   
   const me = await requireCurrentUser();
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
-
-  console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
 
   if (!petData.ok) {
     if (petData.status === 401) redirect('/login');

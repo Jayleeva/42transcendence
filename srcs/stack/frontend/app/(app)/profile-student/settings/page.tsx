@@ -41,7 +41,6 @@ export default async function Page() {
 
         <PrefilledForm<StudentProfileFormState> fields={detailedProfileFormFields(tForm)} miniconf={detailedProfileConf(tForm)} endpoint={"/api/users/me"} initialData={userData.data} />
 
-        {/* Formulaire de changement de mot de passe*/}
         <section className="flex flex-col gap-4">
           <h2 className="font-bold">{t('changePassword')}</h2>
           <EditPasswordForm disabled={meData.data?.hasPassword !== true} />
