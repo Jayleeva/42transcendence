@@ -163,10 +163,9 @@ export default function StudentCard({
     }
   }
 
-  async function manageRequest(isReceiver:boolean, requestId:string | null) {
+  async function manageRequest(requestId:string | null) {
     if (!requestId) return;
-    if (isReceiver) {
-    }
+
     else {
       const cancel = await callApiWithCookie(`/api/friend-requests/${requestId}`, "DELETE");
       if (cancel.ok) {
@@ -280,7 +279,7 @@ export default function StudentCard({
                 </button>
               ) : isPending ? (
                 <button 
-                  onClick={() => manageRequest(isReceiver, requestId)} className={pendingButtonStyle}>
+                  onClick={() => manageRequest(requestId)} className={pendingButtonStyle}>
                   <Clock className="w-3.5 h-3.5" />
                     <span>{t('manageFriendRequest')}</span>
                 </button>

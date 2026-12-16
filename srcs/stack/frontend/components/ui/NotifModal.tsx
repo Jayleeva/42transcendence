@@ -423,6 +423,7 @@ const acceptRequest = async (request: FriendRequest) => {
                         </button>
                       </div>
                     </div>
+
                   ))
                 ) : (
                   <p className="text-center text-sm text-gray-500">{t('noPendingRequests')}</p>
