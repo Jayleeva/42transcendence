@@ -40,15 +40,12 @@ export default function StudentCard({
   const [friendList, setFriendList] = useState<UserSummary[]>([]);
   const [isFriend, setIsFriend] = useState<boolean>(false);
   const [isPending, setIsPending] = useState<boolean>(false);
-  const [isReceiver, setIsReceiver] = useState(false); 
   const [requestId, setRequestId] = useState<string | null>(null);
-  const [refreshKey, setRefreshKey] = useState(0);
 
   const isOwner = myId === id ? true : false;
 
   useEffect(() => {
     const getFriendshipData = async () => {
-      // 1. Récupérer la liste d'amis du profil affiché (pour le propriétaire ET les visiteurs)
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
       if (!friendsRes.ok) {
         if (friendsRes.status === 401) {
@@ -70,7 +67,7 @@ export default function StudentCard({
       console.log("1. Liste initiale reçue de l'API :", friends);
       setFriendList(friends);
 
-      // 2. Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
+      // Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
       if (!isOwner) {
         const alreadyFriend = friends.some((f) => f.id === myId);
         setIsFriend(alreadyFriend);
@@ -82,7 +79,6 @@ export default function StudentCard({
         } else {
           setIsPending(true);
           setRequestId(req.id);
-          setIsReceiver(req.receiver.id === id);
         }
       }
     }; getFriendshipData();
@@ -94,7 +90,7 @@ export default function StudentCard({
       window.removeEventListener('friend-added', getFriendshipData);
       window.removeEventListener('friend-removed', getFriendshipData);
     } 
-  }, [isOwner, id, refreshKey]);
+  }, [isOwner, id]);
 
   useEffect(() => {
     if (!socket) return;
@@ -141,19 +137,12 @@ export default function StudentCard({
       alert(t('friendRequestSent'));
     }
     else {
+      // 400 et 409 ne redirigent pas par choix
       alert(translateErrors(request.data?.errors, tErrors));
-      if (request.status === 401) {
-        router.push('/login');
-        return;
-      }
       if (request.status === 404) {
         router.push('/404');
-        return;
       }
-      if (request.status === 400) {
-        router.push('/400');
-        return;
-      }
+      return;
     }
   }
 
@@ -168,19 +157,18 @@ export default function StudentCard({
         alert(t('friendRequestCancelled'));
       }
       else {
+        // 409 ne redirige pas par choix
         alert(translateErrors(cancel.data?.errors, tErrors));
-        if (cancel.status === 401) {
+        if (cancel.status === 403) {
           router.push('/login');
-          return;
         }
         if (cancel.status === 404) {
           router.push('/404');
-          return;
         }
         if (cancel.status === 400) {
           router.push('/400');
-          return;
         }
+        return;
       }
     }
   }
@@ -194,44 +182,31 @@ export default function StudentCard({
     }
     else {
       alert(translateErrors(deleteF.data?.errors, tErrors));
-      if (deleteF.status === 401) {
-        router.push('/login');
-        return;
-      }
       if (deleteF.status === 404) {
         router.push('/404');
-        return;
       }
       if (deleteF.status === 400) {
         router.push('/400');
-        return;
       }
+      return;
     }
   }
-  // 409 + ...
+
 
   async function messageFriend(){
     const conv = await callApiWithCookie("/api/conversations/", "POST", {receiverId:id});
     if (!conv.ok) {
-      if (conv.status === 401) {
-        router.push('/login');
-        return;
-      }
+      // 400, 403, et 409 ne redirigent pas par choix
+      alert(translateErrors(conv.data?.errors, tErrors));
       if (conv.status === 404) {
         router.push('/404');
         return;
       }
-      if (conv.status === 400) {
-        router.push('/400');
-        return;
-      }
       return;
     }
-    console.log("conv = ", conv.data);
     router.push(`/messages/${conv.data.id}`);
   }
 
-  console.log("Liste mise à jour :", friendList)
   return (
   <>
   <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-6 w-full max-w-2xl bg-white border-brand border-3 rounded-2xl p-4 sm:p-6 shadow-sm">
@@ -258,7 +233,6 @@ export default function StudentCard({
         {bio}
       </p>
 
-      {/* Le conditionnel est ici */ }
       <div className="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-2">
             {isOwner ? (
               <Link href="/profile-student/settings" className={buttonStyle}>
