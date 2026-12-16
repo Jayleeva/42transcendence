@@ -35,8 +35,12 @@ export default function Form({fields, conf, url, toSave}: FormProps)
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 
-        const formData = new FormData(event.currentTarget);
-        const data = Object.fromEntries(formData.entries());
+        const form = event.currentTarget;
+        const formData = new FormData(form);
+
+        const data = Object.fromEntries(
+        [...formData.entries()].filter(([, value]) => value !== '')
+        );
 
         const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
         if (response.ok) {
