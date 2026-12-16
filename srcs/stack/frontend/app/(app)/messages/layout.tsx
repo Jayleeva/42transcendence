@@ -22,7 +22,8 @@ export default async function MessagesLayout({ children }: { children: React.Rea
   }
 
   const initialConversations: ConversationItemProps[] = (convData.data ?? []).map((conv: any) => {
-    const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];
+     const other = conv.members.find((m: any) => m.id !== myId);
+    if (!other) return null;
     return {
       id: conv.id,
       other,
