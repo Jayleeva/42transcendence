@@ -15,6 +15,17 @@ import Input from '@/components/ui/Input';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useRouter } from 'next/navigation';
 import { validateImage } from '@/utils/functions/validateImage';
+import {
+    validateFirstname,
+    validateLastname,
+    validateUsername,
+    validatePetName,
+    validateRace,
+    validateBio,
+    validateUserBirthDate,
+    validatePetBirthDate,
+    validateSpecies
+} from '@/utils/functions/validateField';
 
 
 type MiniButtonProps = {
@@ -31,6 +42,7 @@ interface FormProps<T extends Record<string, any>> {
     url?: string;
     initialData?: Partial<T> | null;
 }
+
 
 function buildState<T extends Record<string, any>>(
     fields: FieldProps[],
@@ -65,6 +77,43 @@ export default function PrefilledForm<T extends Record<string, any>>({
         buildState<T>(fields, initialData)
     );
     const [savedData, setSavedData] = useState<Partial<T> | null | undefined>(initialData);
+
+    const validate = (field: FieldProps, value: string): string | null => {
+        if (field.disabled)
+            return null;
+
+        switch (field.name) {
+            case 'firstname':
+                return validateFirstname(value);
+            case 'lastname':
+                return validateLastname(value);
+            case 'username':
+                return validateUsername(value);
+            case 'name':
+                return validatePetName(value);
+            case 'species':
+                return validateSpecies(value, (field.options ?? petTypes).map(option => option.value));
+            case 'race':
+                return validateRace(value);
+            case 'bio':
+                return validateBio(value);
+            case 'birthDate':
+                return endpoint === '/api/users/me'
+                    ? validateUserBirthDate(value)
+                    : validatePetBirthDate(value);
+            default:
+                return null;
+        }
+    };
+
+    const errors = Object.fromEntries(
+        fields.map(field => [
+            field.name,
+            validate(field, String(formData[field.name] ?? ''))
+        ])
+    );
+
+    const hasErrors = Object.values(errors).some(error => !!error);
 
     // --- États de la modale & avatar ---
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -195,7 +244,7 @@ export default function PrefilledForm<T extends Record<string, any>>({
     };
 
     // --- Gestion des champs ---
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({
             ...prev,
@@ -207,7 +256,14 @@ export default function PrefilledForm<T extends Record<string, any>>({
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
+        if (hasErrors) return;
+
         const submittedFormData = new FormData(event.currentTarget);
+
+        if (fields.some(field =>
+            !!validate(field, String(submittedFormData.get(field.name) ?? ''))
+        )) return;
+
         const data: Record<string, any> = {};
         submittedFormData.forEach((value, key) => {
             data[key] = value === '' ? null : value;
@@ -282,8 +338,15 @@ export default function PrefilledForm<T extends Record<string, any>>({
                     id="bio"
                     name="bio"
                     placeholder={bioPlaceholder}
-                    lastValue={savedData?.bio ?? initialData?.bio ?? null}
+                    lastValue={savedData?.bio ?? null}
+                    onChange={handleChange}
                 />
+
+                {errors.bio && (
+                    <p className="mt-1 text-sm text-red-500">
+                        {tErrors(errors.bio)}
+                    </p>
+                )}
 
                 <h2 className="font-bold">{t('generalInformation')}</h2>
                 <div className="flex flex-col gap-4">
@@ -300,13 +363,16 @@ export default function PrefilledForm<T extends Record<string, any>>({
                                         value={formData[field.name] ?? ''}
                                         onChange={handleChange}
                                         options={field.options ?? petTypes}
+                                        disabled={field.disabled}
                                     />
                                 ) : field.as === 'textarea' ? (
                                     <Textarea
                                         id={field.id}
                                         name={field.name}
                                         placeholder={field.placeholder ?? ''}
-                                        lastValue={formData[field.name] ?? ''}
+                                        lastValue={savedData?.[field.name] ?? ''}
+                                        onChange={handleChange}
+                                        disabled={field.disabled}
                                     />
                                 ) : (
                                     <Input
@@ -325,12 +391,22 @@ export default function PrefilledForm<T extends Record<string, any>>({
                                         }
                                     />
                                 )}
+
+                                {errors[field.name] && (
+                                    <p className="mt-1 text-sm text-red-500">
+                                        {tErrors(errors[field.name]!)}
+                                    </p>
+                                )}
                             </div>
                         ))}
                 </div>
 
                 <section className="flex flex-col items-start gap-4">
-                    <MiniButton type={miniconf.type} variant={miniconf.variant}>
+                    <MiniButton
+                        type={miniconf.type}
+                        variant={miniconf.variant}
+                        disabled={hasErrors}
+                    >
                         {miniconf.name}
                     </MiniButton>
                 </section>

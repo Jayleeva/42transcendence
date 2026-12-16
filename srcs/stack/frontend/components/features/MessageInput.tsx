@@ -5,17 +5,25 @@ import { Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { translateErrors } from '@/utils/functions/translateErrors';
+import { useState } from 'react';
+import { validateMessage } from '@/utils/functions/validateField';
 
 export default function MessageInput( {convId}: {convId: string}) {
   const t = useTranslations('Components.Features.MessageInput');
   const tErrors = useTranslations('Errors');
   const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const content = formData.get('content');
+    const content = String(formData.get('content') ?? '');
+
+    const validationError = validateMessage(content);
+    setError(validationError);
+
+    if (validationError || !content.trim()) return;
 
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
@@ -30,6 +38,7 @@ export default function MessageInput( {convId}: {convId: string}) {
       return;
     }
     form.reset();
+    setError(null);
   }
 
   return (
@@ -45,10 +54,12 @@ export default function MessageInput( {convId}: {convId: string}) {
         type="text"
         placeholder={t('textMessage')}
         autoComplete="off"
+        onChange={(e) => setError(validateMessage(e.target.value))}
         className="w-full bg-transparent px-5 py-3 focus:outline-none"
       />
         <button
           type="submit"
+          disabled={!!error}
           aria-label={t('sendButton')}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:opacity-80"
         >
@@ -56,6 +67,12 @@ export default function MessageInput( {convId}: {convId: string}) {
         </button>
 
       </div>
+
+      {error && (
+        <p className="mt-1 text-sm text-red-500">
+          {tErrors(error)}
+        </p>
+      )}
     </form>
   );
 }

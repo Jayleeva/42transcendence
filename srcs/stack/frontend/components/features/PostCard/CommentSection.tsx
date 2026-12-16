@@ -9,6 +9,7 @@ import CommentItem, { CommentItemProps } from './CommentItem';
 import LoadMoreButton from '@/components/ui/LoadMoreButton'; 
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
+import { validateComment } from '@/utils/functions/validateField';
 
 export type CommentSectionProps = {
   postId: string;
@@ -23,6 +24,7 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
   const router = useRouter();
 
   const [text, setText] = useState('');
+  const error = validateComment(text);
   const [comments, setComments] = useState<CommentItemProps[]>([]);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -120,7 +122,7 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
     e.preventDefault();
 
     const clean = text.trim();
-    if (!clean) return;
+    if (!clean || error) return;
 
     const response = await callApiWithCookie(`/api/posts/${postId}/comments`, 'POST', { content: clean });
     if (!response.ok) {
@@ -195,12 +197,18 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
         <button
           type="submit"
           aria-label={t('sendComment')}
-          disabled={!text.trim()}
+          disabled={!text.trim() || !!error}
           className="cursor-pointer rounded-full p-2 text-white bg-brand hover:bg-brand/80 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Send size={20} />
         </button>
       </form>
+
+      {error && (
+        <p className="mt-1 text-sm text-red-500">
+          {tErrors(error)}
+        </p>
+      )}
     </section>
   );
 }

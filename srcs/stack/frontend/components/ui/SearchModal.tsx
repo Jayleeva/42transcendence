@@ -9,11 +9,14 @@ import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { useTranslations } from 'next-intl';
 import { redirect } from 'next/navigation';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
+import { validateSearch } from '@/utils/functions/validateField';
 
 export default function SearchModal() {
   const t = useTranslations('Components.Ui.SearchModal');
+  const tErrors = useTranslations('Errors');
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState('');
+  const error = validateSearch(query);
   const [results, setResults] = useState<any[]>([]);
   const [isPending, startTransition] = useTransition();
 
@@ -32,7 +35,7 @@ export default function SearchModal() {
 
     const cleanSearch = value.trim().toLowerCase();
 
-    if (!cleanSearch) {
+    if (!cleanSearch || validateSearch(value)) {
       setResults([]);
       return;
     }
@@ -89,11 +92,17 @@ export default function SearchModal() {
             aria-label={t('searchUser')}
           />
 
-          {isPending && (
+          {error && (
+            <p className="mt-2 px-3 text-sm text-red-500">
+              {tErrors(error)}
+            </p>
+          )}
+
+          {isPending && !error && (
             <p className="mt-2 px-3 text-sm text-slate-500">{t('loading')}</p>
           )}
 
-          {search && !isPending && (
+          {search && !isPending && !error && (
             <ul className="mt-4 max-h-80 overflow-y-auto">
               {results.length > 0 ? (
                 results.map((r) => {

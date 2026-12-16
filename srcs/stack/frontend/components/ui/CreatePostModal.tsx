@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useRouter, usePathname } from 'next/navigation';
 import { validateImage } from '@/utils/functions/validateImage';
+import { validatePost } from '@/utils/functions/validateField';
 
 
 export default function CreatePostModal({me} : {me: UserSummary}) {
@@ -23,6 +24,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
 
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
+  const error = validatePost(text);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,7 +57,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
     e.target.value = '';// permet de re-choisir le même fichier
   };
 
-  const canSubmit = (text.trim() !== '' || file !== null) && !isSubmitting;
+  const canSubmit = (text.trim() !== '' || file !== null) && !isSubmitting && !error;
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -118,6 +120,12 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
             placeholder={t('placeholder')}
             aria-label={t('postContent')}
           />
+
+          {error && (
+            <p className="text-sm text-red-500">
+              {tErrors(error)}
+            </p>
+          )}
 
           {preview && (
             <div className="relative">
