@@ -139,7 +139,7 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |ORM|mrosset|The database is migrated easily through Prisma.|
 |Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must use valid credentials in order to log in. They can create an account in order to do so.|
 |RemoteAuth|llabatut|Users can log in using their 42 account through OAuth 2.0|
-|Session management| |User authentication is maintained through server-side sessions and secure cookies.|
+|Session management|llabatut|User authentication is maintained through server-side sessions and secure cookies.|
 |Disconnection|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can log out.|
 |Profile page|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can view profiles and edit their own. They can upload an avatar.|
 |Password management| |Users can change their password from their account settings.|
@@ -176,59 +176,45 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |Web|Custom-made design system|mlaffita, cyglardo|1|
 |Web|(File upload and management system)|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1| * pas vraiment fileupload, plutôt custom imageupload *
 |Accessibility and Internationalization|Support for multiple languages|mrosset|1|
-|Accessibility and Internationalization|(Support for additional browsers)|mlaffita|1|
+|Accessibility and Internationalization|Support for additional browsers|mlaffita|1|
 |User management|Standard user management and authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
 |User management|Remote authentication|llabatut|1|
 |Cybersecurity|Implement WAF/ModSecurity (hardened) + HashiCorp Vault for secrets|cyglardo, mtaramar|2|
 |Module of choice|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |Module of choice|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
 |Module of choice|Notifications|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
-|**Total points**| | |**17**| 
+|**Total points**| | |**18**| 
 
 ## Justification
-Using frameworks is the professionnal way of doing things: we "loose" some time understanding how it works, but we gain time by not having to reinvent what was already invented. We did use Next.js for the front and Nest.js for the back.
+__Frameworks__ : Using frameworks allowed us to benefit from established tools and focus on the application's functionality rather than reinventing existing solutions. We chose Next.js for the frontend and NestJS for the backend, providing a structured full-stack architecture based on TypeScript.
 
-(Proposition : Using frameworks allowed us to benefit from established tools and focus on the application's functionality rather than reinventing existing solutions. We chose Next.js for the frontend and NestJS for the backend, providing a structured full-stack architecture based on TypeScript.)
+__WebSockets__ : Using WebSockets allows for instant updates, which are particularly relevant for a social platform. Our application uses Socket.IO to provide real-time private messaging, notifications, friendship updates and online presence. Connections are authenticated through the same server-side sessions as the REST API, and events are broadcast to the relevant users.
 
-Using WebSockets allows for instant updates, which are particularly relevant for a social platform. Our application uses Socket.IO to provide real-time private messaging, notifications, friendship updates and online presence. Connections are authenticated through the same server-side sessions as the REST API, and events are broadcast to the relevant users.
+__User interactions__ : User interactions are essential to a social platform. Our users can view each other's profiles, manage friendships, exchange private messages, share posts and interact through likes and comments.
 
-User interactions is mandatory for a "social" platform. Our users can indeed chat which each other (as long as they're friends), view each other's profiles, and add each other as friend.
+__Notification system__ : We implemented toast notifications to provide immediate feedback on user actions, including the creation, modification and deletion of resources. This allows users to receive clear confirmations and error messages without interrupting their navigation.
 
-(Proposition : User interactions are essential to a social platform. Our users can view each other's profiles, manage friendships, exchange private messages, share posts and interact through likes and comments.)
+__ORM__ : Using an ORM simplifies database management, provides type-safe queries and improves maintainability. We chose Prisma.
 
-We first understood the notification system as "notify users when other users did something related to them", which we implemented using websockets, as it makes sense for a social platform. We later realized that what the module intended was toast notifications. We do have some toast notifications: confirmations that modifications of profiles (users' and pets') have been saved. Right now, we don't have toast notifications for creation and deletion: we intend to make some for the creation and deletion of posts. !!!
+__Custom-made design system__ : __Custom-made design system__ : Creating our own components made sense for two reasons: their educational value and reusability. We followed consistent design guidelines, including a color palette, typography and icons from a single library. We created more than 10 reusable components to ensure visual consistency across the application. We also designed custom illustrations for several pages, including the 404, 400 and contact pages.
 
-Using an ORM actually simplifies the management of the database and is more professionnal. We did use Prisma.
+__File upload__ : Since the goal of our platform is to share pictures of pets, an image upload and management system was essential. Uploaded images are validated on the server, with a maximum file size of 10 MiB. Sharp is used to validate image formats, resize images, remove metadata and convert them to WebP. Each image is assigned a unique UUID-based filename and stored in a dedicated Docker volume. Only authorized owners can delete their images.
 
-Making our own components made sense for two reasons: for its learning value and its reusability. We did follow a graphic chart that includes a color palette and a typography(!!! est-ce qu'on devait faire nos propres fonts?); the icons used all come from the same library (!!! est-ce qu'on devait les faire nous?). We did create more than 10 reusable components (!!!). We also made custom illustrations for some pages (404, 400, contact !!!). 
+__Multiple Languages__ : Supporting multiple languages allows for a bigger audience, which makes sense for a social platform. We followed the i18n method, using next-intl for the translations so that the website can be displayed in French, English, or German.
 
-Since the goal of our platform is the sharing of pets' pictures, a file upload and management system was mandatory. Even if we don't allow for any type of files to be uploaded, we do offer the possibility to upload pictures. The pictures are validated by both client and server sides (!!!), there's a preview, the upload is fast enough that there's no need for a progress indicator, there's a max size at 10 mb, the pictures are passed through Sharp in order to both avoid fake files and erase metadata, they're given an uuid, they're stored in a dedicated volume only accessible to the backend, and only their owners can delete them.
+__Additionnal browsers__ : Supporting additional browsers allows us to reach a wider audience. Using established web frameworks helped us ensure compatibility across different browsers.
 
-(Proposition : Since the goal of our platform is to share pictures of pets, an image upload and management system was essential. Uploaded images are validated on the server, with a maximum file size of 10 MiB. Sharp is used to validate image formats, resize images, remove metadata and convert them to WebP. Each image is assigned a unique UUID-based filename and stored in a dedicated Docker volume, with read-only access for Nginx. Only authorized owners can delete their images.)
+__User management__ : Standard user management and authentication are essential to a social platform. Users can create an account and log in using their credentials or their 42 account. Passwords are hashed using Argon2id, and authentication relies on server-side sessions stored in PostgreSQL and secure HTTP-only cookies. Protected API endpoints require an authenticated session and return a 401 Unauthorized response otherwise. Users can manage their profiles, change their password if they have a password-based account, upload an avatar, manage friendships and view their friends' online status.
 
-Supporting multiple languages allows for a bigger audience, which makes sense for a social platform. We followed the i18n method, using next-intl for the translations so that the website can be displayed in French, English, or German.
+__Remote authentication__ : Remote authentication made sense for our project since it targets 42 students. We integrated the 42 OAuth 2.0 authorization code flow, allowing users to authenticate using their existing 42 account without providing their 42 credentials to our application.
 
-Same for the support for additionnal browsers. Using frameworks greatly simplified this, as the responsive aspect is handled by them directly.
+__WAF/ModSecurity__ : We chose to use ModSecurity and HashiCorp Vault to become more familiar with professional security practices for web applications and to protect our users' data. All environment variables, whether sensitive or not, are injected into Vault during the build phase. The source file is then deleted and never committed to Git. Dedicated credentials are created exclusively for services requiring access to Vault, in this case the backend. The TLS certificate and its private key are generated by Vault. ModSecurity is integrated into Nginx to provide an additional layer of protection against common web attacks.
 
-Having standard user management and authentication is mandatory for a social platform. Our website is indeed accessible only through authentication, either by creating an account directly on it and login with that, or by using the remote authentication from 42. If not authenticated, each API call will end up with a 401 status and redirect on the login page. Users can update their profile, upload an avatar, add each other as friends and see each other's online status, and they have a profile page displaying the information they gave.
+__Custom gallery__ : Our custom gallery feature allows users to upload and share public pictures of their pets. Images are validated on the server, with a maximum file size of 10 MiB. They are processed using Sharp to validate their format, remove metadata and convert them to WebP. Each image is assigned a unique UUID-based filename and stored in a dedicated Docker volume, with read-write access for the backend and read-only access for Nginx. Only their owners can delete them. Users can also interact with these pictures through likes. We consider this feature a custom minor module worth 1 point.
 
-(Proposition : Standard user management and authentication are essential to a social platform. Users can create an account and log in using their credentials or their 42 account. Passwords are hashed using Argon2id, and authentication relies on server-side sessions stored in PostgreSQL and secure HTTP-only cookies.
+__Custom posts__ : As none of the proposed modules specifically covers the creation and sharing of posts, we implemented this feature as a custom module. Our users can create posts, either simple texts or captioned pictures, and share them on the platform for their friends to see on their feed, or anyone on their profile page. People can like and comment those. We see it as a minor module, worth 1 point.
 
-Protected API endpoints require an authenticated session and return a 401 Unauthorized response otherwise. Users can manage their profiles, change their password if they have a password-based account, upload an avatar, manage friendships and view their friends' online status.)
-
-Remote authentication made sense for our project, since we're targetting 42's students. We did implement it.
-
-(Proposition : Remote authentication made sense for our project since it targets 42 students. We integrated the 42 OAuth 2.0 authorization code flow, allowing users to authenticate using their existing 42 account without providing their 42 credentials to our application.)
-
-We chose to use WAF and HashiCorp Vault in order to get more familiar with professional ways of protecting webapps, and in a concern to protect our users' data. All environment variable, secret or not, are injected into Vault during the building phase, and the file that was read in order to do that is then deleted and never, ever pushed on git. Special credentials are created strictly for the services that need to access them: here, only the backend. The certificate and its key are created by Vault and only Nginx is given access to it. WAF is implemented (!!!).
-
-We know that we can't pretend to the "File upload" minor module, however, we consider that our "gallery" feature is close enough: users can upload public pictures, which are validated by both client and server sides (!!!), there's a preview, the upload is fast enough that there's no need for a progress indicator, there's a max size at 10 mb, the pictures are passed through Sharp in order to both avoid fake files and erase metadata, they're given an uuid, they're stored in a dedicated volume only accessible to the backend, and only their owners can delete them. Plus, people can like the pictures. We think it deserves 1 point.
-
-In our understanding, there was no offered module that encapsulated the "post" feature. Our users can create posts, either simple texts or captioned pictures, and share them on the platform for their friends to see on their feed, or anyone on their profile page. People can like and comment those. We see it as a minor module, worth 1 point.
-
-We also understood that there was no offered module specifically for notifications as we made them. We do have the toasts ones, but in addition to that, we implemented notifications for likes, comments, and friend requests - using websockets, as it made sense for a social platform. We think it is worth 1 point.
-
-(Proposition : In addition to toast notifications, we implemented a persistent notification system for social interactions, including post likes, pet photo likes, comments and accepted friend requests. Notifications are stored in the database and delivered in real time through WebSockets. Users can retrieve their notification history and mark notifications as read individually or collectively.)
+__Custom notifications__ : In addition to toast notifications, we implemented a persistent notification system for social interactions, including post likes, pet photo likes, comments and accepted friend requests. Notifications are stored in the database and delivered in real time through WebSockets. Users can retrieve their notification history and mark notifications as read individually or collectively.
 
 ## How each was implemented
 
