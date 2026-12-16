@@ -1,195 +1,509 @@
-import "dotenv/config";
-import { PrismaClient, Species } from "../src/generated/prisma/client";
+import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
-const adapter = new PrismaPg({
-	connectionString: process.env.DATABASE_URL!,
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error("DATABASE_URL is not defined");
+}
+
+const pool = new Pool({
+  connectionString,
 });
 
-const prisma = new PrismaClient({
-	adapter,
-});
+const adapter = new PrismaPg(pool);
+const prisma = new PrismaClient({ adapter });
 
-async function main()
-{
-	// ==================== USERS ====================
+async function main() {
+  console.log("🌱 Starting seed...");
 
-	const alice = await prisma.user.create({
-		data: {
-			lastname: "Dupont",
-			firstname: "Alice",
-			username: "alice",
-			email: "alice@test.com",
-			bio: "Cat lover and 42 student",
-		},
-	});
+  // =========================================================
+  // CLEAN DATABASE
+  // =========================================================
 
-	const bob = await prisma.user.create({
-		data: {
-			lastname: "Martin",
-			firstname: "Bob",
-			username: "bob",
-			email: "bob@test.com",
-			bio: "Dogs, code and coffee",
-		},
-	});
+  console.log("🧹 Cleaning database...");
 
-	const charlie = await prisma.user.create({
-		data: {
-			lastname: "Bernard",
-			firstname: "Charlie",
-			username: "charlie",
-			email: "charlie@test.com",
-		},
-	});
+  await prisma.notification.deleteMany();
+  await prisma.message.deleteMany();
+  await prisma.conversationMember.deleteMany();
+  await prisma.conversation.deleteMany();
 
-	// ==================== PETS ====================
+  await prisma.petPhotoLike.deleteMany();
+  await prisma.postLike.deleteMany();
 
-	const luna = await prisma.pet.create({
-		data: {
-			name: "Luna",
-			species: Species.CAT,
-			race: "European",
-			bio: "Professional sleeper",
-			ownerId: alice.id,
-		},
-	});
+  await prisma.comment.deleteMany();
+  await prisma.postImage.deleteMany();
 
-	const rocky = await prisma.pet.create({
-		data: {
-			name: "Rocky",
-			species: Species.DOG,
-			race: "Labrador",
-			bio: "Always ready for a walk",
-			ownerId: bob.id,
-		},
-	});
+  // Disconnect implicit many-to-many Pet <-> Post relations
+  // automatically when posts/pets are deleted.
+  await prisma.post.deleteMany();
 
-	const cookie = await prisma.pet.create({
-		data: {
-			name: "Cookie",
-			species: Species.BUNNY,
-			ownerId: charlie.id,
-		},
-	});
+  await prisma.petPhoto.deleteMany();
+  await prisma.pet.deleteMany();
 
-	// ==================== PET PHOTOS ====================
+  await prisma.oAuthAccount.deleteMany();
+  await prisma.friendship.deleteMany();
+  await prisma.user.deleteMany();
 
-	await prisma.petPhoto.create({
-		data: {
-			image: "/uploads/pets/luna-1.jpg",
-			petId: luna.id,
-		},
-	});
+  console.log("✅ Database cleaned");
 
-	await prisma.petPhoto.create({
-		data: {
-			image: "/uploads/pets/rocky-1.jpg",
-			petId: rocky.id,
-		},
-	});
+  // =========================================================
+  // USERS
+  // =========================================================
 
-	// ==================== POSTS ====================
+  console.log("👤 Creating users...");
 
-	const postAlice = await prisma.post.create({
-		data: {
-			content: "Luna discovered my keyboard today!",
-			authorId: alice.id,
-			pets: {
-				connect: {
-					id: luna.id,
-				},
-			},
-		},
-	});
+  const alice = await prisma.user.create({
+    data: {
+      firstname: "Alice",
+      lastname: "Martin",
+      username: "alice",
+      email: "alice@example.com",
+      password: "hashed_password_alice",
+      bio: "Passionnée par les animaux 🐾",
+      birthDate: new Date("1995-04-12"),
+    },
+  });
 
-	const postBob = await prisma.post.create({
-		data: {
-			content: "Morning walk with Rocky 🐕",
-			authorId: bob.id,
-			pets: {
-				connect: {
-					id: rocky.id,
-				},
-			},
-		},
-	});
+  const bob = await prisma.user.create({
+    data: {
+      firstname: "Bob",
+      lastname: "Dupont",
+      username: "bob",
+      email: "bob@example.com",
+      password: "hashed_password_bob",
+      bio: "Toujours accompagné de mon chien.",
+      birthDate: new Date("1992-08-25"),
+    },
+  });
 
-	// ==================== POST IMAGE ====================
+  const charlie = await prisma.user.create({
+    data: {
+      firstname: "Charlie",
+      lastname: "Bernard",
+      username: "charlie",
+      email: "charlie@example.com",
+      password: "hashed_password_charlie",
+      bio: "Team chats 🐱",
+      birthDate: new Date("1998-01-15"),
+    },
+  });
 
-	await prisma.postImage.create({
-		data: {
-			image: "/uploads/posts/rocky-walk.jpg",
-			postId: postBob.id,
-		},
-	});
+  const diana = await prisma.user.create({
+    data: {
+      firstname: "Diana",
+      lastname: "Robert",
+      username: "diana",
+      email: "diana@example.com",
+      password: "hashed_password_diana",
+      bio: "J'adore découvrir vos animaux !",
+      birthDate: new Date("1996-11-03"),
+    },
+  });
 
-	// ==================== COMMENTS ====================
+  // =========================================================
+  // OAUTH
+  // =========================================================
 
-	const commentBob = await prisma.comment.create({
-		data: {
-			content: "Luna is adorable!",
-			authorId: bob.id,
-			postId: postAlice.id,
-		},
-	});
+  console.log("🔐 Creating OAuth account...");
 
-	await prisma.comment.create({
-		data: {
-			content: "She clearly wants to learn programming.",
-			authorId: charlie.id,
-			postId: postAlice.id,
-		},
-	});
+  await prisma.oAuthAccount.create({
+    data: {
+      provider: "42",
+      providerAccountId: "42-alice-001",
+      userId: alice.id,
+    },
+  });
 
-	// ==================== LIKES ====================
+  // =========================================================
+  // FRIENDSHIPS
+  // =========================================================
 
-	await prisma.postLike.create({
-		data: {
-			authorId: bob.id,
-			postId: postAlice.id,
-		},
-	});
+  console.log("🤝 Creating friendships...");
 
-	await prisma.postLike.create({
-		data: {
-			authorId: charlie.id,
-			postId: postAlice.id,
-		},
-	});
+  await prisma.friendship.create({
+    data: {
+      requesterId: alice.id,
+      receiverId: bob.id,
+      status: "ACCEPTED",
+    },
+  });
 
-	await prisma.commentLike.create({
-		data: {
-			authorId: alice.id,
-			commentId: commentBob.id,
-		},
-	});
+  await prisma.friendship.create({
+    data: {
+      requesterId: charlie.id,
+      receiverId: alice.id,
+      status: "ACCEPTED",
+    },
+  });
 
-	await prisma.petLike.create({
-		data: {
-			authorId: alice.id,
-			petId: rocky.id,
-		},
-	});
+  await prisma.friendship.create({
+    data: {
+      requesterId: diana.id,
+      receiverId: alice.id,
+      status: "PENDING",
+    },
+  });
 
-	// ==================== FRIENDSHIP ====================
+  // =========================================================
+  // PETS
+  // =========================================================
 
-	await prisma.friendship.create({
-		data: {
-			requesterId: alice.id,
-			receiverId: bob.id,
-			status: "ACCEPTED",
-		},
-	});
+  console.log("🐾 Creating pets...");
 
-	console.log("Seed completed!");
+  const nala = await prisma.pet.create({
+    data: {
+      name: "Nala",
+      species: "CAT",
+      race: "Européen",
+      birthDate: new Date("2021-05-10"),
+      bio: "Grande spécialiste des siestes.",
+      avatar: "/uploads/pets/nala-avatar.jpg",
+      ownerId: alice.id,
+    },
+  });
+
+  const rocky = await prisma.pet.create({
+    data: {
+      name: "Rocky",
+      species: "DOG",
+      race: "Labrador",
+      birthDate: new Date("2020-09-18"),
+      bio: "Toujours prêt pour une promenade.",
+      avatar: "/uploads/pets/rocky-avatar.jpg",
+      ownerId: bob.id,
+    },
+  });
+
+  const simba = await prisma.pet.create({
+    data: {
+      name: "Simba",
+      species: "CAT",
+      race: "Maine Coon",
+      birthDate: new Date("2022-02-03"),
+      bio: "Le roi de la maison.",
+      avatar: "/uploads/pets/simba-avatar.jpg",
+      ownerId: charlie.id,
+    },
+  });
+
+  // =========================================================
+  // PET PHOTOS
+  // =========================================================
+
+  console.log("📷 Creating pet photos...");
+
+  const nalaPhoto = await prisma.petPhoto.create({
+    data: {
+      image: "/uploads/pets/nala-1.jpg",
+      petId: nala.id,
+    },
+  });
+
+  const rockyPhoto = await prisma.petPhoto.create({
+    data: {
+      image: "/uploads/pets/rocky-1.jpg",
+      petId: rocky.id,
+    },
+  });
+
+  const simbaPhoto = await prisma.petPhoto.create({
+    data: {
+      image: "/uploads/pets/simba-1.jpg",
+      petId: simba.id,
+    },
+  });
+
+  // =========================================================
+  // POSTS
+  // =========================================================
+
+  console.log("📝 Creating posts...");
+
+  const postAlice = await prisma.post.create({
+    data: {
+      content: "Nala profite tranquillement de son après-midi 😸",
+      authorId: alice.id,
+
+      pets: {
+        connect: [{ id: nala.id }],
+      },
+
+      images: {
+        create: [
+          {
+            image: "/uploads/posts/nala-afternoon.jpg",
+            width: 1200,
+            height: 800,
+          },
+        ],
+      },
+    },
+  });
+
+  const postBob = await prisma.post.create({
+    data: {
+      content: "Belle promenade avec Rocky aujourd'hui 🐕",
+      authorId: bob.id,
+
+      pets: {
+        connect: [{ id: rocky.id }],
+      },
+
+      images: {
+        create: [
+          {
+            image: "/uploads/posts/rocky-walk.jpg",
+            width: 1080,
+            height: 1350,
+          },
+        ],
+      },
+    },
+  });
+
+  const postCharlie = await prisma.post.create({
+    data: {
+      content: "Simba surveille son royaume.",
+      authorId: charlie.id,
+
+      pets: {
+        connect: [{ id: simba.id }],
+      },
+
+      images: {
+        create: [
+          {
+            image: "/uploads/posts/simba-home.jpg",
+            width: 1600,
+            height: 900,
+          },
+        ],
+      },
+    },
+  });
+
+  // =========================================================
+  // COMMENTS
+  // =========================================================
+
+  console.log("💬 Creating comments...");
+
+  const bobComment = await prisma.comment.create({
+    data: {
+      content: "Elle est adorable !",
+      authorId: bob.id,
+      postId: postAlice.id,
+    },
+  });
+
+  const aliceComment = await prisma.comment.create({
+    data: {
+      content: "Rocky a l'air super heureux !",
+      authorId: alice.id,
+      postId: postBob.id,
+    },
+  });
+
+  // =========================================================
+  // POST LIKES
+  // =========================================================
+
+  console.log("❤️ Creating post likes...");
+
+  await prisma.postLike.create({
+    data: {
+      authorId: bob.id,
+      postId: postAlice.id,
+    },
+  });
+
+  await prisma.postLike.create({
+    data: {
+      authorId: charlie.id,
+      postId: postAlice.id,
+    },
+  });
+
+  await prisma.postLike.create({
+    data: {
+      authorId: alice.id,
+      postId: postBob.id,
+    },
+  });
+
+  // =========================================================
+  // PET PHOTO LIKES
+  // =========================================================
+
+  console.log("❤️ Creating pet photo likes...");
+
+  await prisma.petPhotoLike.create({
+    data: {
+      authorId: bob.id,
+      petPhotoId: nalaPhoto.id,
+    },
+  });
+
+  await prisma.petPhotoLike.create({
+    data: {
+      authorId: alice.id,
+      petPhotoId: rockyPhoto.id,
+    },
+  });
+
+  await prisma.petPhotoLike.create({
+    data: {
+      authorId: diana.id,
+      petPhotoId: simbaPhoto.id,
+    },
+  });
+
+  // =========================================================
+  // CONVERSATION
+  // =========================================================
+
+  console.log("✉️ Creating conversation...");
+
+  const conversation = await prisma.conversation.create({
+    data: {
+      members: {
+        create: [
+          {
+            userId: alice.id,
+          },
+          {
+            userId: bob.id,
+          },
+        ],
+      },
+    },
+  });
+
+  // =========================================================
+  // MESSAGES
+  // =========================================================
+
+  console.log("💬 Creating messages...");
+
+  await prisma.message.create({
+    data: {
+      content: "Salut Bob ! Comment va Rocky ?",
+      senderId: alice.id,
+      conversationId: conversation.id,
+    },
+  });
+
+  await prisma.message.create({
+    data: {
+      content: "Salut Alice ! Il va très bien 😊",
+      senderId: bob.id,
+      conversationId: conversation.id,
+    },
+  });
+
+  await prisma.message.create({
+    data: {
+      content: "On se fait une balade avec les animaux bientôt ?",
+      senderId: alice.id,
+      conversationId: conversation.id,
+    },
+  });
+
+  // =========================================================
+  // NOTIFICATIONS
+  // =========================================================
+
+  console.log("🔔 Creating notifications...");
+
+  // Diana sent Alice a friend request
+  await prisma.notification.create({
+    data: {
+      type: "FRIEND_REQUEST",
+      userId: alice.id,
+      actorId: diana.id,
+      read: false,
+    },
+  });
+
+  // Alice accepted Charlie's friend request
+  await prisma.notification.create({
+    data: {
+      type: "FRIEND_ACCEPTED",
+      userId: charlie.id,
+      actorId: alice.id,
+      read: true,
+    },
+  });
+
+  // Bob liked Alice's post
+  await prisma.notification.create({
+    data: {
+      type: "POST_LIKE",
+      userId: alice.id,
+      actorId: bob.id,
+      postId: postAlice.id,
+      read: false,
+    },
+  });
+
+  // Bob liked Nala's photo
+  await prisma.notification.create({
+    data: {
+      type: "PET_PHOTO_LIKE",
+      userId: alice.id,
+      actorId: bob.id,
+      petPhotoId: nalaPhoto.id,
+      read: false,
+    },
+  });
+
+  // Bob commented on Alice's post
+  await prisma.notification.create({
+    data: {
+      type: "COMMENT",
+      userId: alice.id,
+      actorId: bob.id,
+      commentId: bobComment.id,
+      read: false,
+    },
+  });
+
+  // Message notification
+  await prisma.notification.create({
+    data: {
+      type: "MESSAGE",
+      userId: bob.id,
+      actorId: alice.id,
+      read: false,
+    },
+  });
+
+  console.log("✅ Seed completed successfully!");
+  console.log("");
+  console.log("Created:");
+  console.log("  4 users");
+  console.log("  1 OAuth account");
+  console.log("  3 friendships");
+  console.log("  3 pets");
+  console.log("  3 pet photos");
+  console.log("  3 posts");
+  console.log("  2 comments");
+  console.log("  3 post likes");
+  console.log("  3 pet photo likes");
+  console.log("  1 conversation");
+  console.log("  3 messages");
+  console.log("  6 notifications");
 }
 
 main()
-	.catch((error) => {
-		console.error(error);
-		process.exit(1);
-	})
-	.finally(async () => {
-		await prisma.$disconnect();
-	});
+  .catch((error) => {
+    console.error("❌ Seed failed:");
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+    await pool.end();
+  });
