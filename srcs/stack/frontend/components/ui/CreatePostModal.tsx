@@ -11,6 +11,7 @@ import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useRouter, usePathname } from 'next/navigation';
+import { validateImage } from '@/utils/functions/validateImage';
 
 
 export default function CreatePostModal({me} : {me: UserSummary}) {
@@ -42,10 +43,16 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selected = e.target.files?.[0];
     if (!selected) return;
+    const error = validateImage(selected);
+    if (error) {
+        alert(tErrors(error));
+        e.target.value = '';
+        return;
+    }
     if (preview) URL.revokeObjectURL(preview);
     setFile(selected);
     setPreview(URL.createObjectURL(selected));
-    e.target.value = ''; // permet de re-choisir le même fichier
+    e.target.value = '';// permet de re-choisir le même fichier
   };
 
   const canSubmit = (text.trim() !== '' || file !== null) && !isSubmitting;
@@ -138,7 +145,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
             {file ? t('changePhoto') : t('addPhoto')}
             <input
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp,image/tiff,image/avif,image/gif"
               onChange={handleFileChange}
               className="hidden"
             />
