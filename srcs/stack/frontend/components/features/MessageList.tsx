@@ -39,6 +39,8 @@ export default function MessageList({
   initialHasMore,
 }: MessageListProps) {
   const router = useRouter();
+  const tErrors = useTranslations('Errors');
+  
   const { socket } = useSocket();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [cursor, setCursor] = useState<string | null>(initialCursor);
@@ -99,7 +101,7 @@ export default function MessageList({
   }, [socket, convId]);
 
   async function handleLoadMore() {
-    const tErrors = useTranslations('Errors');
+  
     if (!hasMore || isLoading || !cursor) return;
 
     setIsLoading(true);
