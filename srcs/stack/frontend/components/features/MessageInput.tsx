@@ -5,32 +5,80 @@ import { Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { translateErrors } from '@/utils/functions/translateErrors';
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { validateMessage } from '@/utils/functions/validateField';
+import { useSocket } from '@/websocket/socketContext';
 
-export default function MessageInput( {convId, noMoreFriends}: {convId: string, noMoreFriends: boolean}) {
+interface MessageInputProps {
+  convId: string;
+  myId: string | number;
+  otherUserId: string | number;
+  initialIsFriend: boolean;
+}
+
+export default function MessageInput({
+  convId,
+  myId,
+  otherUserId,
+  initialIsFriend,
+}: MessageInputProps) {
   const t = useTranslations('Components.Features.MessageInput');
   const tErrors = useTranslations('Errors');
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
-  const [disabled, setDisabled] = useState<boolean>(noMoreFriends);
+  const { socket } = useSocket();
 
-  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  const [error, setError] = useState<string | null>(null);
+  const [isFriend, setIsFriend] = useState<boolean>(initialIsFriend);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+  const checkFriendship = useCallback(async () => {
+    const friendsRes = await callApiWithCookie(`/api/users/${myId}/friends`, 'GET');
+    if (friendsRes.ok) {
+      const friendsList = friendsRes.data ?? [];
+      const stillFriends = friendsList.some((friend: any) => friend.id === otherUserId);
+      setIsFriend(stillFriends);
+    }
+  }, [myId, otherUserId]);
+
+  useEffect(() => {
+    if (!socket) return;
+
+    socket.on('friendRequestChanged', checkFriendship);
+    socket.on('connect', checkFriendship);
+
+    return () => {
+      socket.off('friendRequestChanged', checkFriendship);
+      socket.off('connect', checkFriendship);
+    };
+  }, [socket, checkFriendship]);
+
+  const isDisabled = !isFriend || isSubmitting || Boolean(error);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!isFriend) return;
+
     const form = event.currentTarget;
     const formData = new FormData(form);
     const content = String(formData.get('content') ?? '');
 
     const validationError = validateMessage(content);
     setError(validationError);
-    
-    if (validationError || !content.trim()) {
-      setDisabled(true);
-      return;}
 
-    const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
+    if (validationError || !content.trim()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {
+      content: content,
+    });
+    setIsSubmitting(false);
+
     if (!response.ok) {
-      // 400 ne redirige pas par choix
+      if (response.status === 403) {
+        setIsFriend(false);
+      }
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');
@@ -40,10 +88,10 @@ export default function MessageInput( {convId, noMoreFriends}: {convId: string, 
       }
       return;
     }
+
     form.reset();
     setError(null);
   }
-
 
   return (
     <form onSubmit={handleSubmit} className="px-4 pb-4 pt-2">
@@ -52,24 +100,24 @@ export default function MessageInput( {convId, noMoreFriends}: {convId: string, 
       </label>
 
       <div className="flex items-center rounded-full border-2 border-brand bg-white pr-2">
-      <input
-        id="message"
-        name="content"
-        type="text"
-        placeholder={t('textMessage')}
-        autoComplete="off"
-        onChange={(e) => setError(validateMessage(e.target.value))}
-        className="w-full bg-transparent px-5 py-3 focus:outline-none"
-      />
+        <input
+          id="message"
+          name="content"
+          type="text"
+          disabled={!isFriend}
+          placeholder={t('textMessage')}
+          autoComplete="off"
+          onChange={(e) => setError(validateMessage(e.target.value))}
+          className="w-full bg-transparent px-5 py-3 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        />
         <button
           type="submit"
-          disabled={disabled}
+          disabled={isDisabled}
           aria-label={t('sendButton')}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:opacity-80"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Send size={20} />
         </button>
-
       </div>
 
       {error && (

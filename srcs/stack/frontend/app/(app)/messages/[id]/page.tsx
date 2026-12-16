@@ -7,10 +7,7 @@ import { redirect, notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import MessageList from '@/components/features/MessageList';
-//import { useTranslations } from "next-intl";
-import { translateErrors } from '@/utils/functions/translateErrors';
 import Link from 'next/link';
-import { useSocket } from '@/websocket/socketContext';
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).Messages.[Id].Page');
@@ -25,33 +22,24 @@ export default async function Page({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { socket } = useSocket();
-  const tErrors = await getTranslations('Errors');
   const locale = await getLocale();
   const { id: convId } = await params;
-
-  const [noMoreFriends, setNoMoreFriends] = useState<boolean>(false);
 
   const me = await requireCurrentUser();
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, 'GET');
   if (!convData.ok) {
-    // 403 ne redirige pas par choix
-    alert(translateErrors(convData.data?.errors, tErrors));
     if (convData.status === 401) redirect('/login');
-    if (convData.status === 404) notFound(); 
-    if (convData.status === 400) redirect('/400'); 
-    return;
+    if (convData.status === 404) notFound();
+    if (convData.status === 400) redirect('/400');
+    return null;
   }
 
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, 'GET');
-  
   if (!messagesData.ok) {
-    // 403 ne redirige pas par choix
-    alert(translateErrors(messagesData.data?.errors, tErrors));
     if (messagesData.status === 401) redirect('/login');
     if (messagesData.status === 404) notFound();
     if (messagesData.status === 400) redirect('/400');
-    return ;
+    return null;
   }
 
   const myId = me.id;
@@ -60,19 +48,10 @@ export default async function Page({
       ? convData.data.members[0]
       : convData.data.members[1];
 
-  useEffect(() => {
-    if (!socket) return;
-
-    const handleFriendRequestChanged = () => {
-      setNoMoreFriends(!noMoreFriends);
-    }
-
-    socket.on('friendRequestChanged', handleFriendRequestChanged);
-
-    return () => {
-      socket.off('friendRequestChanged', handleFriendRequestChanged);
-    }
-  });
+  // Vérification initiale : est-ce que `other` est toujours dans ma liste d'amis ?
+  const friendsRes = await callApiWithCookie(`/api/users/${myId}/friends`, 'GET');
+  const friendsList = friendsRes.ok ? (friendsRes.data ?? []) : [];
+  const initialIsFriend = friendsList.some((friend: any) => friend.id === other.id);
 
   return (
     <>
@@ -95,16 +74,12 @@ export default async function Page({
         initialHasMore={messagesData.data.hasMore}
       />
 
-      <MessageInput convId={convId} noMoreFriends={noMoreFriends} />
+      <MessageInput
+        convId={convId}
+        myId={myId}
+        otherUserId={other.id}
+        initialIsFriend={initialIsFriend}
+      />
     </>
   );
 }
-
-function useEffect(arg0: () => void) {
-  throw new Error('Function not implemented.');
-}
-
-function useState<T>(arg0: boolean): [any, any] {
-  throw new Error('Function not implemented.');
-}
-
