@@ -137,30 +137,30 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |WAF|mtaramar|Every request is inspected by ModSecurity and the OWASP Core Rule Set before reaching the application. Attacks such as SQL injection or XSS are blocked.|
 |Vault|cyglardo|The secrets are centralized, isolated and encrypted for max. security.|
 |ORM|mrosset|The database is migrated easily through Prisma.|
-|Authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users must use valid credentials in order to log in. They can create an account in order to do so.|
+|Authentication|cyglardo, llabatut|Users must use valid credentials in order to log in. They can create an account in order to do so.|
 |RemoteAuth|llabatut|Users can log in using their 42 account through OAuth 2.0|
 |Session management|llabatut|User authentication is maintained through server-side sessions and secure cookies.|
-|Disconnection|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can log out.|
-|Profile page|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can view profiles and edit their own. They can upload an avatar.|
-|Password management| |Users can change their password from their account settings.|
-|User search| | Users can search for other users by username, first name or last name.
-|Friends requests|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can send, accept, decline and cancel friend requests.|
-|Friends system| |Users can manage their friendships, view their friends list and remove existing friends.
-|Online presence| |Users can see their friends' online status in real time.|
-|Private messages|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can exchange private messages with their friends in real time and access their conversation history.|
-|Real-time communication| |WebSockets enable instant messaging, notifications, friendship updates and online presence.|
-|Pet profiles|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can create and edit profiles for their pets on their own profile. They can upload avatars for each pets.|
-|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|	Users can upload, view, like and delete pictures in their pets' galleries,|
-|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can create posts, with or without pictures.|
-|Comment|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can comment posts.|
-|Like|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can like/unlike posts and gallery pictures.|
-|Feed|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can view their own and their friends' latest posts.|
-|Pagination| |Posts, comments and messages are loaded progressively .
-|Image upload and processing| |Uploaded images are validated, resized and converted to WebP on the server.|
-|Data deletion|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users can delete their profile, their avatar, their pets, their gallery photos, their posts, their comments.|
-|Notifications|cyglardo, llabatut, mlaffita, mrosset, mtaramar|Users receive real-time notifications for likes, comments and accepted friend requests.|
-|Notification management| |Users can mark individual notifications or all notifications as read.|
-|Toast notifications| |Users receive visual feedback on their actions.|
+|Disconnection|cyglardo, llabatut|Users can log out.|
+|Profile page|cyglardo, mlaffita, mrosset, mtaramar|Users can view profiles and edit their own. They can upload an avatar.|
+|Password management|cyglardo, llabatut, mrosset |Users can change their password from their account settings.|
+|User search|mtaramar| Users can search for other users by username, first name or last name.
+|Friends requests|cyglardo, llabatut|Users can send, accept, decline and cancel friend requests.|
+|Friends system|llabatut|Users can manage their friendships, view their friends list and remove existing friends.
+|Online presence|llabatut|Users can see their friends' online status in real time.|
+|Private messages|cyglardo, llabatut|Users can exchange private messages with their friends in real time and access their conversation history.|
+|Real-time communication|cyglardo, llabatut|WebSockets enable instant messaging, notifications, friendship updates and online presence.|
+|Pet profiles|mtaramar|Users can create and edit profiles for their pets on their own profile. They can upload avatars for each pets.|
+|Gallery|cyglardo, mlaffita, mtaramar|	Users can upload, view, like and delete pictures in their pets' galleries,|
+|Post|cyglardo, mlaffita, mtaramar|Users can create posts, with or without pictures.|
+|Comment|mtaramar|Users can comment posts.|
+|Like|mtaramar|Users can like/unlike posts and gallery pictures.|
+|Feed|cyglardo, mlaffita, mtaramar|Users can view their own and their friends' latest posts.|
+|Pagination|llabatut, mtaramar|Posts, comments and messages are loaded progressively .
+|Image upload and processing|mtaramar|Uploaded images are validated, resized and converted to WebP on the server.|
+|Data deletion|mtaramar|Users can delete their profile, their avatar, their pets, their gallery photos, their posts, their comments.|
+|Notifications|cyglardo, llabatut|Users receive real-time notifications for likes, comments and accepted friend requests.|
+|Notification management|llabatut|Users can mark individual notifications or all notifications as read.|
+|Toast notifications|cyglardo|Users receive visual feedback on their actions.|
 |Backbutton|cyglardo, mlaffita|Users can retrace their route on the app via a backbutton.| !!!
 |Footer|mlaffita|Users can read the politics and general conditions, get info on the team and on how to contact them, from anywhere in the app.|
 |Translation|mrosset|Users can display the app in French, English, and German.|
@@ -174,15 +174,14 @@ The following Entity-Relationship Diagram (ERD) illustrates the database structu
 |Web|Notification system|cyglardo, llabatut, mlaffita|1|
 |Web|ORM for database|mrosset|1|
 |Web|Custom-made design system|mlaffita, cyglardo|1|
-|Web|(File upload and management system)|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1| * pas vraiment fileupload, plutôt custom imageupload *
 |Accessibility and Internationalization|Support for multiple languages|mrosset|1|
 |Accessibility and Internationalization|Support for additional browsers|mlaffita|1|
 |User management|Standard user management and authentication|cyglardo, llabatut, mlaffita, mrosset, mtaramar|2|
 |User management|Remote authentication|llabatut|1|
 |Cybersecurity|Implement WAF/ModSecurity (hardened) + HashiCorp Vault for secrets|cyglardo, mtaramar|2|
-|Module of choice|Gallery|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
-|Module of choice|Post|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
-|Module of choice|Notifications|cyglardo, llabatut, mlaffita, mrosset, mtaramar|1|
+|Module of choice|Gallery|cyglardo, mlaffita, mrosset, mtaramar|1|
+|Module of choice|Post|cyglardo, mlaffita, mrosset, mtaramar|1|
+|Module of choice|Notifications|cyglardo, llabatut|1|
 |**Total points**| | |**18**| 
 
 ## Justification
@@ -437,7 +436,6 @@ Lauzanimo is made for 42 students or allumni to create a profile for themselves 
 ### Authentication
 
 - Linking an existing account to a 42 account is supported by the backend but is not currently available through the user interface.
-## Licence & credits
 
 
 
