@@ -2,15 +2,13 @@
 
 import { ConversationItemProps } from '@/components/features/ConversationItem';
 import ConversationList from '@/components/layout/ConversationList';
-import SearchBar from '@/components/ui/SearchBar';
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getLocale } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { formatTime } from '@/utils/functions/formatTime';
 import { redirect } from 'next/navigation';
 
 export default async function MessagesLayout({ children }: { children: React.ReactNode }) {
-  const t = await getTranslations('App.(App).Messages.Layout');
   const locale = await getLocale();
 
   const me = await requireCurrentUser();
@@ -44,7 +42,6 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       
       {/* COLONNE GAUCHE : 1/3 */}
       <aside className="flex min-h-0 flex-col gap-4">
-        <SearchBar placeholder={t('searchUser')} aria-label="Rechercher une personne" />
         <ConversationList initialConversations={initialConversations} myId={myId} locale={locale} />
       </aside>
 

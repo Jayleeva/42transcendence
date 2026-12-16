@@ -5,6 +5,8 @@ import ConversationItem, { ConversationItemProps } from '@/components/features/C
 import { useSocket } from '@/websocket/socketContext';
 import { useParams, useRouter } from 'next/navigation';
 import { formatTime } from '@/utils/functions/formatTime';
+import SearchBar from '@/components/ui/SearchBar';
+import { useTranslations } from 'next-intl';
 
 interface ConversationListProps {
   initialConversations: ConversationItemProps[];
@@ -27,6 +29,13 @@ export default function ConversationList({ initialConversations, myId, locale }:
   const params = useParams<{ id?: string }>();
   const { socket } = useSocket();
   const [convList, setConvList] = useState<ConversationItemProps[]>(initialConversations);
+
+  const t = useTranslations('App.(App).Messages.Layout');
+  const [search, setSearch] = useState('');
+
+  const filteredConversations = convList.filter((c) =>
+    c.other.username.toLowerCase().includes(search.toLowerCase())
+  );
 
   const convListRef = useRef(convList);
   convListRef.current = convList;
@@ -54,7 +63,7 @@ export default function ConversationList({ initialConversations, myId, locale }:
     }
   };
 
- useEffect(() => {
+  useEffect(() => {
     const lastReadMap = getLastReadMap();
     const isFirstVisitOnBrowser = Object.keys(lastReadMap).length === 0;
 
@@ -103,7 +112,6 @@ export default function ConversationList({ initialConversations, myId, locale }:
     });
   }, [initialConversations, myId]);
 
-
   useEffect(() => {
     if (!params?.id) return;
     const activeId = String(params.id);
@@ -142,7 +150,7 @@ export default function ConversationList({ initialConversations, myId, locale }:
     const handleNewMessage = ({ conversationId, message }: NewMessagePayload)=> {
         const targetId = String(conversationId);
         const isFromMe = String(message.sender) === String(myId);
-        const isCurrentlyOpen =  String(params?.id) === targetId;
+        const isCurrentlyOpen = String(params?.id) === targetId;
         const formattedTime = formatTime(message.time, locale);
 
         if (isFromMe || isCurrentlyOpen) {
@@ -160,7 +168,7 @@ export default function ConversationList({ initialConversations, myId, locale }:
             if (targetIndex === -1) {
                 return prev;
             }
-        
+
         const updatedConv: ConversationItemProps = {
           ...prev[targetIndex],
           time: formattedTime,
@@ -184,17 +192,26 @@ export default function ConversationList({ initialConversations, myId, locale }:
   }, [socket, myId, params?.id, locale, router]);
 
   return (
-    <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
-      {convList.map((c) => (
-        <ConversationItem
-          key={c.id}
-          id={c.id}
-          other={c.other}
-          time={c.time}
-          isOnline={c.isOnline}
-          hasUnreadMessages={c.hasUnreadMessages}
-        />
-      ))}
-    </nav>
+    <>
+      <SearchBar
+        placeholder={t('searchUser')}
+        aria-label={t('searchUser')}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <nav aria-label="Conversations" className="min-h-0 flex-1 overflow-y-auto rounded-lg bg-slate-100">
+        {filteredConversations.map((c) => (
+          <ConversationItem
+            key={c.id}
+            id={c.id}
+            other={c.other}
+            time={c.time}
+            isOnline={c.isOnline}
+            hasUnreadMessages={c.hasUnreadMessages}
+          />
+        ))}
+      </nav>
+    </>
   );
 }
