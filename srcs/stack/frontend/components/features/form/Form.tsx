@@ -37,12 +37,8 @@ export default function Form({fields, conf, url, toSave}: FormProps)
 
         const formData = new FormData(event.currentTarget);
         const data = Object.fromEntries(formData.entries());
-        console.log("Donnees : ", JSON.stringify(data));
 
         const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
-
-        console.log(response);
-
         if (response.ok) {
             if (toSave)
                 alert(t('success'));

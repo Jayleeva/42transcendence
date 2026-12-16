@@ -56,20 +56,3 @@ export default function ConversationItem({ id, other, isOnline, time, hasUnreadM
     </Link>
   );
 }
-
-{/* 
-    Le composant ici est un link qui renvoi via id dynamique : href={`/messages/${id}`}
-
-    si jamais pas de photo :  {username.charAt(0).toUpperCase()} pour la premiere lettre ? 
-    A garder ou alors juste le "?" comme els autres pages
-
-    Pour le user name, utiliser flex-1 pour prendre tout l'espace dispo 
-    Va pousser l'heure tout a doite
-
-    pour l heure affichage conditionnel avec && 
-    shrink-0 pour pas que l'heure se deforme 
-
-    -> Est ce qu'on ajoute un indicateur de message non lu ? 
-    -> UN petit rond bleu a droite de l'heure ?
-    
-    */}

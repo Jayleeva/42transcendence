@@ -5,14 +5,10 @@ import { useEffect, useState } from 'react';
 import Avatar from '@/components/ui/Avatar';
 import Link from 'next/dist/client/link';
 import { Users, Mail, Clock } from 'lucide-react';
-import { notFound, redirect } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { FriendRequest } from '../ui/NotifModal';
 import FriendsModal from '../ui/FriendsModal';
 import { useTranslations } from 'next-intl';
-import NotFound from '@/app/not-found';
-import BadRequest from '@/app/bad-request';
-import { convertSegmentPathToStaticExportFilename } from 'next/dist/shared/lib/segment-cache/segment-value-encoding';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { translateErrors } from '@/utils/functions/translateErrors';
 import { useSocket } from '@/websocket/socketContext';
@@ -24,10 +20,8 @@ export type StudentCardProps = {
   avatarUrl?: string | null;
   bio?: string | null;
   myId: string;
-  onRemoveFriend?: (friend: UserSummary) => void; // synchronisation avec le back ? a check
+  onRemoveFriend?: (friend: UserSummary) => void; 
 };
-
-//const router = useRouter();
 
 export default function StudentCard({ 
   id, 

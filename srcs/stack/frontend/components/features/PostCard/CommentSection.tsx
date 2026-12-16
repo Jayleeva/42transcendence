@@ -27,7 +27,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  // Pour utilisation de loading more
   const [cursor, setCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -42,18 +41,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
         return;
       }
 
-    /* 
-      Pour Cynthia :
-      router.push('/login') est plus safe que redirect('/login') car redirect ne fonctionne pas côté client.
-      le return NotFound() ne fonctionne pas côté client non plus, donc on ne peut pas les utiliser ici.
-      j'ai remplace par seterrorstatus(404) qui affiche notre 404 perso
-    */
-
-    /* 
-      On supprime ici la boucle while.
-      Deplacé dasn le bouton LoadMoreButton    
-    */
-
       const normalized = commentsData.data.comments.map((c: CommentItemProps) => ({
         ...c,
         isOwner: c.isOwner ?? c.author?.id === myId,
@@ -67,7 +54,7 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
     getComments();
   }, [postId, myId, router]);
 
-  /* Juste deplacé ds un use effect separe */
+
   useEffect(() => {
     if (!confirmDeleteId) return;
     const timer = setTimeout(() => setConfirmDeleteId(null), 3000);
@@ -112,10 +99,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
     setConfirmDeleteId(null);
     setDeletingId(commentId);
 
-    /* 
-      Suppression des return NotFound() et return BadRequest() car ne fonctionne pas avec composant on click
-      Place a la fin. On utilise error status et les 2 conditions avant le return principal
-    */
     const response = await callApiWithCookie(`/api/posts/${postId}/comments/${commentId}`, 'DELETE');
     if (!response.ok) {
       alert(translateErrors(response.data?.errors, tErrors));
@@ -152,8 +135,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
       }
       return;
     }
-
-    console.log("response.data = ", response.data);
 
     const newComment: CommentItemProps = {
       id: response.data.id,

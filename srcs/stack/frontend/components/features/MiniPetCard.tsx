@@ -1,7 +1,5 @@
 // Mini Pet Card juste pour profil user 
 
-// toute la carte dvient un link. Comme ca pas beoins de bouton, de Onclic etc 
-
 import Link from 'next/link';
 import Avatar from '@/components/ui/Avatar';
 
@@ -25,10 +23,6 @@ export default function MiniPetCard({ id, name, avatarUrl }: PetCardProps) {
   );
 }
 
-
-// line-clamp-2 ( sur 2 lignes ) pour le nom du pet, si c'est trop long ca coupe et met sur 2 ligen 
-// break-word va couper le mot pour le mettre a la ligen 
-
 {/* 
     MINI PET CARD
     aspect-[2/3]  pour format carte a jouer
@@ -39,4 +33,7 @@ export default function MiniPetCard({ id, name, avatarUrl }: PetCardProps) {
     trnsition, pour que les ombres etc ca soir un peu plus fluide
     hover:-translate-y-1 : Au survol de la souris, déplace le composant de 4px vers le haut (effet de lévitation). 
     Le signe - indique un déplacement négatif sur l'axe Y.
+  
+    line-clamp-2 ( sur 2 lignes ) pour le nom du pet, si c'est trop long ca coupe et met sur 2 ligen 
+    break-word va couper le mot pour le mettre a la ligne 
 */}

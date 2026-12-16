@@ -1,5 +1,3 @@
-// la ou on tape le texte pour envoyer les messages
-
 'use client';
 
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
@@ -21,17 +19,13 @@ export default function MessageInput( {convId}: {convId: string}) {
 
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
+      // 400 ne redirige pas par choix
+      alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');
-        return;
       }
       if (response.status === 404) {
         router.push('/404');
-        return;
-      }
-      if (response.status === 400) {
-        router.push('/400');
-        return;
       }
       return;
     }
@@ -65,6 +59,3 @@ export default function MessageInput( {convId}: {convId: string}) {
     </form>
   );
 }
-
-// sr-only = screen reader 
-// donc invisible mais juste pour l'accessibilité

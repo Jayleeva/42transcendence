@@ -63,17 +63,14 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
       ...photo,
       src: photo.image,
       }));
-      console.log("formattedPhotos = ", JSON.stringify(formattedPhotos));
       setPhotoList(formattedPhotos);
     }; getPhotoList();
   }, [petId, router]);
 
-    // pour le compteru de like
     const [likeState, setLikeState] = useState<
       Record<string | number, { liked: boolean; count: number }>
     >({});
 
-    // état courant d'une photo 
     const getLike = (photo: Photo) =>
       likeState[photo.id] ?? { liked: photo.likedByMe ?? false, count: photo.likeCount ?? 0 };
 
@@ -92,7 +89,6 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     }
     };
 
-    {/* (e: React.FormEvent<HTMLFormElement>) a tester si jamais pas ok*/}
   const handleUploadSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedFile) return;
@@ -102,26 +98,14 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
 
     if (!response.ok) {
+      // 400 et 413 est juste affiche dans l'alerte
       alert(translateErrors(response.data?.errors, tErrors));
-      if (response.status === 401) {
-        router.push('/login');
-        return;
-      }
       if (response.status === 404) {
         router.push('/404');
-        return;
-      }
-      if (response.status === 400) {
-        router.push('/400');
-        return;
-      }
-      if (response.status === 413) {
-        // format pas autorise
       }
       return;
     }
 
-    console.log("response.data = ", response.data);
     const newPhoto: Photo = {
         id: response.data.id,
         src: response.data.image,
@@ -179,7 +163,6 @@ const handleDeleteClick = async () => {
   handleCloseSelected();
 };
 
-  // NOUVELLE VERSION POUR CONPTEUR DE LIKE
   const handleToggleLike = async () => {
     if (!selected) return;
 
@@ -193,10 +176,6 @@ const handleDeleteClick = async () => {
     const method = liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
     if (!response.ok) {
-      if (response.status === 401) {
-        router.push('/login');
-        return;
-      }
       if (response.status === 404) {
         router.push('/404');
         return;
@@ -251,7 +230,7 @@ const handleDeleteClick = async () => {
                 );
               })}
 
-              {/* Bouton de add pic pour proprio JUSQUA 28 pic */}
+              {/* Bouton de add pic pour proprio JUSQU'A 28 pic */}
               {isOwner && photoList.length < 28 && (
                 <button
                   type="button"
@@ -264,7 +243,7 @@ const handleDeleteClick = async () => {
               )}
             </div>
 
-            {/* Mess pour proprio si limite atteinte*/}
+            {/* Message si isOwner et la limite est atteinte*/}
             {isOwner && photoList.length >= 28 && (
               <p className="mt-3 text-center text-xs font-medium text-slate-500">
                 {t('photoLimitReached')}
@@ -296,7 +275,7 @@ const handleDeleteClick = async () => {
               </div>
 
               <div className="flex flex-col items-center justify-center gap-3">
-                {/* modif like visible pour tout le monde, propriétaire also */}
+                {/* modif like visible pour tout le monde, propriétaire aussi */}
                 <div className="inline-flex items-center gap-2">
                   <button
                     type="button"

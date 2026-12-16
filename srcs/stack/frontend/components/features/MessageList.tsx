@@ -47,10 +47,10 @@ export default function MessageList({
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
-  // Stocke les dimensions exactes juste avant une pagination
+  // Stocke les dimensions avant une pagination
   const scrollSnapshotRef = useRef<{ scrollHeight: number; scrollTop: number } | null>(null);
 
-  // S'exécute SYNCHRONEMENT avant l'affichage à l'écran (évite tout saut sur Firefox)
+  // S'exécute avant l'affichage à l'écran (évite les sauts sur Firefox)
   useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -71,7 +71,6 @@ export default function MessageList({
     isFirstRender.current = false;
   }, [messages]);
 
-  // Écoute des nouveaux messages en direct via WebSocket
   useEffect(() => {
     if (!socket) return;
 

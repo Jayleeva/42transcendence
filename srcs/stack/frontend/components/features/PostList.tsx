@@ -1,5 +1,3 @@
-// New component 
-// THIS IS THE NEW POST LIST !!!
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -71,7 +69,7 @@ export default function PostList({
     const response = await callApiWithCookie(`/api/posts/${postId}`, 'DELETE');
     if (!response.ok) {
       alert(JSON.stringify(response.data.errors));
-      if (response.status === 401) {
+      if (response.status === 403) {
         router.push('/login');
         return;
       }

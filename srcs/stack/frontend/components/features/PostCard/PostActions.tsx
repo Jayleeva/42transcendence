@@ -34,7 +34,7 @@ export default function PostActions({
   })
 
 const handleToggleLike = async () => {
-    const previousState = { ...likeState }; // 🔧 Sauvegarde propre de l'état avant mise à jour optimiste
+    const previousState = { ...likeState };
 
     setLikeState({
       liked: !previousState.liked,
@@ -45,16 +45,16 @@ const handleToggleLike = async () => {
     const response = await callApiWithCookie(`/api/posts/${postId}/like`, method);
 
     if (!response.ok) {
-      setLikeState(previousState); // 🔧 Restaure l'ancien état en cas d'échec
+      setLikeState(previousState);
       if (response.status === 401) {
-        router.push('/login'); // 🔧 Remplacé redirect('/login')
+        router.push('/login');
         return;
       }
       if (response.status === 404) {
-        router.push('/404'); // 🔧 Remplacé return (NotFound())
+        router.push('/404');
         return;
       }
-      if (response.status === 400) { // 🔧 Ajout du cas 400
+      if (response.status === 400) {
         router.push('/400');
         return;
       }

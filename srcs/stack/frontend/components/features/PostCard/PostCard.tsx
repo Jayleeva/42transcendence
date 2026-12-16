@@ -1,11 +1,11 @@
-// Le composant global qui assemble tout
+// Le composant global qui assemble toute la card
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import PostHeader from './PostHeader';
 import PostContent from './PostContent';
 import PostActions from './PostActions';
-import CommentSection, { CommentSectionProps } from './CommentSection';
+import CommentSection from './CommentSection';
 
 export type Post = {
   id: string;
