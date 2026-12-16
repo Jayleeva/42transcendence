@@ -4,11 +4,10 @@ import BackButton from '@/components/ui/BackButton';
 import PrefilledForm from '@/components/features/form/PrefilledForm';
 import { petEditFormConf, petFormFields } from '@/utils/types/PetForm';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import NotFound from '@/app/not-found';
 import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
 import { getTranslations } from 'next-intl/server';
-import { redirect } from 'next/navigation';
+import { redirect, notFound } from 'next/navigation';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
@@ -35,12 +34,12 @@ export default async function Page({
   // 2. On injecte userId directement dans l'URL de l'API
   const petData = await callApiWithCookie(endpoint, 'GET');
   console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
+
   if (!petData.ok) {
-    if (petData.status === 401)
-          redirect('/login');
-    if (petData.status === 404) {
-      return (NotFound());
-    }
+    if (petData.status === 401) redirect('/login');
+    if (petData.status === 404) notFound();
+    if (petData.status === 400) redirect('/400');
+    
   }
 
   return (

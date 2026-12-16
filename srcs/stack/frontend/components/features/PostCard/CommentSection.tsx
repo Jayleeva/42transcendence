@@ -4,9 +4,7 @@ import { useEffect, useState } from 'react';
 import { Dispatch, SetStateAction } from 'react';
 import { Send } from 'lucide-react';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import NotFound from '@/app/not-found';
 import { useRouter } from 'next/navigation';
-import BadRequest from '@/app/bad-request';
 import CommentItem, { CommentItemProps } from './CommentItem';
 import LoadMoreButton from '@/components/ui/LoadMoreButton'; 
 import { useTranslations } from 'next-intl';
@@ -34,14 +32,13 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
   const [hasMore, setHasMore] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const [errorStatus, setErrorStatus] = useState<number | null>(null);
-
   useEffect(() => {
     const getComments = async () => {
       const commentsData = await callApiWithCookie(`/api/posts/${postId}/comments`, 'GET');
       if (!commentsData.ok) {
         if (commentsData.status === 401) router.push('/login');
-        if (commentsData.status === 404) setErrorStatus(404);
+        if (commentsData.status === 404) router.push('/404');
+        if (commentsData.status === 400) router.push('/400');
         return;
       }
 
@@ -87,7 +84,8 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
 
     if (!res.ok) {
       if (res.status === 401) router.push('/login');
-      if (res.status === 404 || res.status === 400) setErrorStatus(res.status);
+      if (res.status === 404) router.push('/404');
+      if (res.status === 400) router.push('/400');
       setIsLoading(false);
       return;
     }
@@ -123,8 +121,10 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');
-      } else if (response.status === 404 || response.status === 400) {
-        setErrorStatus(response.status);
+      } else if (response.status === 404) {
+        router.push('/404');
+      } else if (response.status === 400) {
+        router.push('/400');
       }
       setDeletingId(null);
       return;
@@ -146,12 +146,15 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
       if (response.status === 401) {
         router.push('/login');
       } else if (response.status === 404) {
-        setErrorStatus(response.status);
+        router.push('/404');
+      } else if (response.status === 400) {
+        router.push('/400');
       }
       return;
     }
 
     console.log("response.data = ", response.data);
+
     const newComment: CommentItemProps = {
       id: response.data.id,
       createdAt: response.data.createdAt,
@@ -168,9 +171,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
     onAdd?.(clean);
     setText('');
   };
-
-  if (errorStatus === 404) return <NotFound />;
-  if (errorStatus === 400) return <BadRequest />; 
 
   return (
     <section aria-label="Commentaires" className="border-t border-slate-100 p-4">

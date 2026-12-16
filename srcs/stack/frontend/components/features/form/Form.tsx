@@ -6,10 +6,9 @@ import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { FieldProps } from "@/utils/types/FieldProps";
-import { redirect } from "next/navigation";
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
-//import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 
 type ButtonProps = {
@@ -31,33 +30,39 @@ export default function Form({fields, conf, url, toSave}: FormProps)
 {
     const t = useTranslations('Components.Features.Form.Form');
     const tErrors = useTranslations('Errors');
-    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
-        //const router = useRouter();
+    const router = useRouter();
 
+    async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault(); // empeche le reload
 
         const formData = new FormData(event.currentTarget);
-
         const data = Object.fromEntries(formData.entries());
         console.log("Donnees : ", JSON.stringify(data));
 
         const response = await callApiWithCookie(conf.endpoint, conf.call, JSON.stringify(data));
 
         console.log(response);
-        if (response.ok) {
+
+if (response.ok) {
             if (toSave)
                 alert(t('success'));
             if (url) {
-                redirect(url);
+                router.push(url); // 🔧 Remplacé redirect(url)
             }
-        }
-        else {
+        } else {
             alert(translateErrors(response.data?.errors, tErrors));
-            if (!toSave && response.status === 401) // besoin de préciser !toSave?
-                redirect('/login');
-            /*if (response.status === 400 || response.status === 409) {
-                reprendre chaque erreur et afficher dans le front
-            }*/
+            if (!toSave && response.status === 401) {
+                router.push('/login');
+                return;
+            }
+            if (response.status === 404) { 
+                router.push('/404');
+                return;
+            }
+            if (response.status === 400) {
+                router.push('/400');
+                return;
+            }
         }
     };
 

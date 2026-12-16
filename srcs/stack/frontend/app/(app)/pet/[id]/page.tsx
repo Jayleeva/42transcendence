@@ -1,14 +1,12 @@
 // Page de profil d'un pet, avec ses infos et ses posts
 
-import BadRequest from '@/app/bad-request';
-import NotFound from '@/app/not-found';
 import PetCard from '@/components/features/PetCard';
 import PhotoGallery from '@/components/features/PhotoGallery';
 import { requireCurrentUser } from '@/lib/getMe';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getTranslations } from 'next-intl/server';
 import { getImageUrl } from '@/utils/functions/getImageUrl';
-import { redirect } from 'next/navigation';
+import { redirect, notFound } from 'next/navigation';
 import BackButton from '@/components/ui/BackButton';
 
 export async function generateMetadata() {
@@ -31,15 +29,14 @@ export default async function Page({
   
   const me = await requireCurrentUser();
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
-  console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
-if (!petData.ok) {
-    if (petData.status === 401)
-        redirect('/login');
-    if (petData.status === 404)
-        return <NotFound />;
 
-    return <BadRequest />;
-}
+  console.log("recieved petdata for searched pet = " + JSON.stringify(petData));
+
+  if (!petData.ok) {
+    if (petData.status === 401) redirect('/login');
+    if (petData.status === 404) notFound();
+    if (petData.status === 400) redirect('/400');
+  }
 
   const isOwner = petData.data.owner.id === me.id ? true : false;
 

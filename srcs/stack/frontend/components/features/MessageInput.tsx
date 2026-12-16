@@ -1,33 +1,43 @@
-// la ou on tape le gtexte pour envoyer les mess 
+// la ou on tape le texte pour envoyer les messages
+
 'use client';
 
-import NotFound from "@/app/not-found";
 import { callApiWithCookie } from "@/utils/functions/callApiWithCookie";
 import { Send } from "lucide-react";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { translateErrors } from '@/utils/functions/translateErrors';
 
 export default function MessageInput( {convId}: {convId: string}) {
   const t = useTranslations('Components.Features.MessageInput');
   const tErrors = useTranslations('Errors');
+  const router = useRouter();
 
   async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
     const content = formData.get('content');
+
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
-      alert(translateErrors(response.data?.errors, tErrors));
-      if (response.status === 401)
-        redirect('/login');
-      if (response.status === 404)
-        return (NotFound());
+      if (response.status === 401) {
+        router.push('/login');
+        return;
+      }
+      if (response.status === 404) {
+        router.push('/404');
+        return;
+      }
+      if (response.status === 400) {
+        router.push('/400');
+        return;
+      }
       return;
     }
     form.reset();
   }
+
   return (
     <form onSubmit={handleSubmit} className="px-4 pb-4 pt-2">
       <label htmlFor="message" className="sr-only">
@@ -58,17 +68,3 @@ export default function MessageInput( {convId}: {convId: string}) {
 
 // sr-only = screen reader 
 // donc invisible mais juste pour l'accessibilité
-
-{/* 
-  POur l;instant qd on appuie sur le clavier "enter" ca envoie le message
-  check comment faire pour que ca soit activé juste avec le clic du boutton
-  il faut changer la logique  :
-  passer le bouton en type="button"
-  et mettre un onClick={handleSend} sur le bouton
-
-  type="button" sur le bouton. Contrairement à type="submit", 
-  un bouton simple ne réagit pas lorsque vous appuyez sur Entrée dans le champ texte. 
-  Il ne s'active que lorsqu'on clique dessus.
-
-  aussi gerer le saut de ligne ?? later ... 
-*/}

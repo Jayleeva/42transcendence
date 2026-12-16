@@ -8,7 +8,7 @@ import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { redirect } from 'next/navigation';
-import BadRequest from '@/app/bad-request';
+import BadRequest from '@/app/400/page';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';

@@ -3,14 +3,11 @@
 import AddPetCard from "@/components/features/AddPetCard";
 import MiniPetCard from "@/components/features/MiniPetCard";
 import StudentCard from "@/components/features/StudentCard";
-import PostCard, { type Post } from "@/components/features/PostCard/PostCard";
-import { redirect } from 'next/navigation';
+import { redirect, notFound } from 'next/navigation';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
 import { getImageUrl } from "@/utils/functions/getImageUrl";
 import { requireCurrentUser } from "@/lib/getMe";
 import { getTranslations } from 'next-intl/server';
-import NotFound from "@/app/not-found";
-import BadRequest from "@/app/bad-request";
 import BackButton from "@/components/ui/BackButton";
 import PostList from "@/components/features/PostList";
 import { translateErrors } from "@/utils/functions/translateErrors";
@@ -28,20 +25,20 @@ export default async function Page() {
   const t = await getTranslations('App.(App).ProfileStudent.Page');
   const tErrors = await getTranslations('Errors');
   let errorStatus = 200;
+
   const me = await requireCurrentUser();
   const petsData = await callApiWithCookie(`/api/users/me/pets`, 'GET');
   const postsData = await callApiWithCookie(`/api/users/${me.id}/posts`, 'GET');
 
   if (!petsData.ok || !postsData.ok) {
-    if (petsData.status === 401 || postsData.status === 401)
-      redirect('/login');
-    if (postsData.status === 404) errorStatus = 404;
-    return (
-    <p>{translateErrors(postsData.data?.errors, tErrors)}</p>
-    );
-  }
+    if (petsData.status === 401 || postsData.status === 401) redirect('/login');
+    if (petsData.status === 404 || postsData.status === 404) notFound();
+    if (petsData.status === 400 || postsData.status === 400) redirect('/400');
 
-  if (errorStatus === 404) return <NotFound />;
+    // Pour toute autre erreur (ex: 500), affiche le message d'erreur traduit
+    const errors = petsData.data?.errors || postsData.data?.errors;
+    return <p>{translateErrors(errors, tErrors)}</p>;
+  }
   
   return (
     <main className="px-4 pt-4">
