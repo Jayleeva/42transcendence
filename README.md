@@ -118,7 +118,7 @@ Discord server.
 # Database Schema
 The application uses PostgreSQL as a relational database, managed through Prisma ORM.
 The database is structured around several main entities:
-  - Users and authentication: user profiles, OAuth accounts and two-factor authentication.
+  - Users and authentication: user profiles and OAuth accounts.
   - Pets: pet profiles, photos and ownership.
   - Social interactions: friendships, posts, comments and likes.
   - Messaging: conversations, conversation members and private messages.
