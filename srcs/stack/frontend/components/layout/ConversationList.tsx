@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ConversationItem, { ConversationItemProps } from '@/components/features/ConversationItem';
 import { useSocket } from '@/websocket/socketContext';
-import { getTranslations } from 'next-intl/server';
 import { useParams, useRouter } from 'next/navigation';
 import { formatTime } from '@/utils/functions/formatTime';
 
@@ -51,7 +50,7 @@ export default function ConversationList({ initialConversations, myId, locale }:
       map[String(convId)] = String(messageId);
       localStorage.setItem(storageKey, JSON.stringify(map));
     } catch (e) {
-      console.error('Erreur localStorage:', e);
+      return {e};
     }
   };
 
@@ -105,7 +104,6 @@ export default function ConversationList({ initialConversations, myId, locale }:
   }, [initialConversations, myId]);
 
 
-  // 1. Fusion intelligente des données serveur (sans écraser isOnline)
   useEffect(() => {
     if (!params?.id) return;
     const activeId = String(params.id);

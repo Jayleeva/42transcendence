@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ImagePlus, CirclePlus, X } from 'lucide-react';
 import Modal from '@/components/ui/Modal';
 import Avatar from '@/components/ui/Avatar';
 import Textarea from '@/components/ui/Textarea';
 import Button from '@/components/ui/Button';
 import { callApiWithCookie } from '@/utils/functions/callApiWithCookie';
-import { redirect } from 'next/navigation';
-import BadRequest from '@/app/400/page';
 import { UserSummary } from '@/utils/types/UserSummary';
 import { useTranslations } from 'next-intl';
 import { translateErrors } from '@/utils/functions/translateErrors';
@@ -35,7 +33,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
   };
 
   const handleClose = () => {
-    formRef.current?.reset(); // pour vide le textarea
+    formRef.current?.reset(); // pour vider le textarea
     setText('');
     clearPhoto();
     setOpen(false);
@@ -47,7 +45,7 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
     if (preview) URL.revokeObjectURL(preview);
     setFile(selected);
     setPreview(URL.createObjectURL(selected));
-    e.target.value = ''; // permet de re-choisir le même fichier ?
+    e.target.value = ''; // permet de re-choisir le même fichier
   };
 
   const canSubmit = (text.trim() !== '' || file !== null) && !isSubmitting;
@@ -63,10 +61,8 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
     if (file) {
       formData.append('image', file);
     }
-    console.log('Post à créer :', { text: text.trim(), file: file});
 
     const response = await callApiWithCookie("/api/posts", "POST", formData);
-    console.log("response post =", JSON.stringify(response));
     if (!response.ok) {
       setIsSubmitting(false);
       if (response.status === 401) {
