@@ -122,7 +122,7 @@ The database is structured around several main entities:
   - Pets: pet profiles, photos and ownership.
   - Social interactions: friendships, posts, comments and likes.
   - Messaging: conversations, conversation members and private messages.
-  - Notifications and achievements: user notifications and earned achievements.
+  - Notifications: user notifications.
 
 The schema includes one-to-one, one-to-many and many-to-many relationships. UUIDs, primary and foreign keys, unique constraints and cascading deletions are used to ensure data integrity and consistency.
 
