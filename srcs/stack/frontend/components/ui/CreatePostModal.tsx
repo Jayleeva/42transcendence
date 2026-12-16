@@ -64,14 +64,11 @@ export default function CreatePostModal({me} : {me: UserSummary}) {
 
     const response = await callApiWithCookie("/api/posts", "POST", formData);
     if (!response.ok) {
+      // 400 413 ne redirigent pas par choix
+      alert(translateErrors(response.data?.errors, tErrors));
       setIsSubmitting(false);
       if (response.status === 401) {
         router.push('/login');
-        return;
-      }
-      if (response.status === 400) {
-        alert(translateErrors(response.data?.errors, tErrors));
-        return;
       }
       return;
     }

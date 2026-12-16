@@ -9,7 +9,9 @@ import { formatTime } from '@/utils/functions/formatTime';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useSocket } from '@/websocket/socketContext';
 import { useTranslations } from 'next-intl';
+import { translateErrors } from "@/utils/functions/translateErrors";
 import LoadMoreButton from '@/components/ui/LoadMoreButton';
+import notFound from '@/app/not-found';
 
 
 export type Message = {
@@ -42,7 +44,8 @@ export default function MessageList({
   const [cursor, setCursor] = useState<string | null>(initialCursor);
   const [hasMore, setHasMore] = useState<boolean>(initialHasMore);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const t = useTranslations('Components.Ui.LoadMoreButton');
+
+
 
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -96,17 +99,18 @@ export default function MessageList({
   }, [socket, convId]);
 
   async function handleLoadMore() {
+    const tErrors = useTranslations('Errors');
     if (!hasMore || isLoading || !cursor) return;
 
     setIsLoading(true);
-    const res = await callApiWithCookie(
-      `/api/conversations/${convId}/messages?cursor=${cursor}`,
-      'GET'
-    );
-
+    const res = await callApiWithCookie(`/api/conversations/${convId}/messages?cursor=${cursor}`, 'GET');
     if (!res.ok) {
-      if (res.status === 401) router.push('/login');
+      // 403 ne redirige pas par choix
+      alert(translateErrors(res.data.errors, tErrors));
       setIsLoading(false);
+      if (res.status === 401) router.push('/login');
+      if (res.status === 404) notFound();
+      if (res.status === 400) router.push('/400'); 
       return;
     }
 
@@ -149,3 +153,4 @@ export default function MessageList({
     </div>
   );
 }
+

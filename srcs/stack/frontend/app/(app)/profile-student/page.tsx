@@ -30,12 +30,12 @@ export default async function Page() {
   const postsData = await callApiWithCookie(`/api/users/${me.id}/posts`, 'GET');
 
   if (!petsData.ok || !postsData.ok) {
+    const errors = petsData.data?.errors || postsData.data?.errors;
+    alert(translateErrors(errors, tErrors));
     if (petsData.status === 401 || postsData.status === 401) redirect('/login');
     if (petsData.status === 404 || postsData.status === 404) notFound();
-    if (petsData.status === 400 || postsData.status === 400) redirect('/400');
-
-    const errors = petsData.data?.errors || postsData.data?.errors;
-    return <p>{translateErrors(errors, tErrors)}</p>;
+    if (petsData.status === 400 || postsData.status === 400) redirect('/400');    
+    return;
   }
   
   return (

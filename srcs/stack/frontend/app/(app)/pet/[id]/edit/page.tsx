@@ -8,6 +8,8 @@ import { PetProfileFormState } from '@/utils/interfaces/ProfileFormStates';
 import DeleteButton from '@/components/ui/DeleteButton';
 import { getTranslations } from 'next-intl/server';
 import { redirect, notFound } from 'next/navigation';
+import { useTranslations } from "next-intl";
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
     const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
@@ -23,6 +25,7 @@ export default async function Page({
   params: Promise<{ 'id': string }>;
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Edit.Page');
+  const tErrors = useTranslations('Errors');
   const tForm = await getTranslations('Utils.Types.PetForm');
   const tPetTypes = await getTranslations('Lib.PetTypes');
 
@@ -31,13 +34,13 @@ export default async function Page({
   const url = `/pet/${petId}`;
 
   const petData = await callApiWithCookie(endpoint, 'GET');
-  console.log("recieved petdata for searched pet = " + JSON.stringify(petData.data));
 
   if (!petData.ok) {
+    alert(translateErrors(petData.data?.errors, tErrors));
     if (petData.status === 401) redirect('/login');
     if (petData.status === 404) notFound();
     if (petData.status === 400) redirect('/400');
-    
+    return;
   }
 
   return (

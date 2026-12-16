@@ -44,17 +44,15 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const getPhotoList = async () => {
       const photosData = await callApiWithCookie(`/api/pets/${petId}/photos`, "GET");
      if (!photosData.ok) {
+        alert(translateErrors(photosData.data.errors, tErrors));
         if (photosData.status === 401) {
           router.push('/login');
-          return;
         }
         if (photosData.status === 404) {
           router.push('/404');
-          return;
         }
         if (photosData.status === 400) {
           router.push('/400');
-          return;
         }
         return;
       }
@@ -96,9 +94,8 @@ export default function PhotoGallery({petName, petId, isOwner = false, onDeleteP
     const formData = new FormData();
     formData.append("photo", selectedFile);
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/`, "POST", formData);
-
     if (!response.ok) {
-      // 400 et 413 est juste affiche dans l'alerte
+      // 400 et 413 ne redirigent pas par choix
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 404) {
         router.push('/404');
@@ -143,18 +140,16 @@ const handleDeleteClick = async () => {
 
   const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}`, "DELETE");
     if (!response.ok) {
+      // 403 ne redirige pas par choix
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');
-        return;
       }
       if (response.status === 404) {
         router.push('/404');
-        return;
       }
       if (response.status === 400) {
         router.push('/400');
-        return;
       }
       return; 
     }
@@ -176,6 +171,10 @@ const handleDeleteClick = async () => {
     const method = liked ? "DELETE" : "POST"; 
     const response = await callApiWithCookie(`/api/pets/${petId}/photos/${selected.id}/like`, method);
     if (!response.ok) {
+      alert(translateErrors(response.data?.errors, tErrors));
+      if (response.status === 401) {
+        router.push('/login');
+      }
       if (response.status === 404) {
         router.push('/404');
         return;

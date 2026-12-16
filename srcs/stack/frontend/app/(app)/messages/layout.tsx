@@ -22,7 +22,6 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       redirect('/login');
     }
   }
-  console.log("convData = ", convData.data);
 
   const initialConversations: ConversationItemProps[] = (convData.data ?? []).map((conv: any) => {
     const other = conv.members[0].id !== myId ? conv.members[0] : conv.members[1];

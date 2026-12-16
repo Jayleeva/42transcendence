@@ -48,6 +48,7 @@ export default function StudentCard({
     const getFriendshipData = async () => {
       const friendsRes = await callApiWithCookie(`/api/users/${id}/friends`, "GET");
       if (!friendsRes.ok) {
+        alert(translateErrors(friendsRes.data?.errors, tErrors));
         if (friendsRes.status === 401) {
           router.push('/login');
           return;
@@ -130,7 +131,6 @@ export default function StudentCard({
 
   async function newFriendRequest(){
     const request = await callApiWithCookie("/api/friend-requests", "POST", { receiverId: id});
-    console.log("request = ", request);
     if (request.ok) {
       setIsPending(true);
       setRequestId(request.data.id);
@@ -139,6 +139,9 @@ export default function StudentCard({
     else {
       // 400 et 409 ne redirigent pas par choix
       alert(translateErrors(request.data?.errors, tErrors));
+      if (request.status === 401) {
+        router.push('/login');
+      }
       if (request.status === 404) {
         router.push('/404');
       }
@@ -159,6 +162,9 @@ export default function StudentCard({
       else {
         // 409 ne redirige pas par choix
         alert(translateErrors(cancel.data?.errors, tErrors));
+        if (cancel.status === 401) {
+          router.push('/login');
+        }
         if (cancel.status === 403) {
           router.push('/login');
         }
@@ -182,6 +188,9 @@ export default function StudentCard({
     }
     else {
       alert(translateErrors(deleteF.data?.errors, tErrors));
+      if (deleteF.status === 401) {
+          router.push('/login');
+      }
       if (deleteF.status === 404) {
         router.push('/404');
       }
@@ -198,6 +207,9 @@ export default function StudentCard({
     if (!conv.ok) {
       // 400, 403, et 409 ne redirigent pas par choix
       alert(translateErrors(conv.data?.errors, tErrors));
+      if (conv.status === 401) {
+          router.push('/login');
+        }
       if (conv.status === 404) {
         router.push('/404');
         return;
