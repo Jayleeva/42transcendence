@@ -24,7 +24,7 @@ export default async function Page({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  //const tErrors = useTranslations('Errors');
+  const tErrors = await getTranslations('Errors');
   const locale = await getLocale();
   const { id: convId } = await params;
 
@@ -32,22 +32,22 @@ export default async function Page({
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, 'GET');
   if (!convData.ok) {
     // 403 ne redirige pas par choix
-    //alert(translateErrors(convData.data?.errors, tErrors));
+    alert(translateErrors(convData.data?.errors, tErrors));
     if (convData.status === 401) redirect('/login');
     if (convData.status === 404) notFound(); 
     if (convData.status === 400) redirect('/400'); 
-    //return;
+    return;
   }
 
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, 'GET');
   
   if (!messagesData.ok) {
     // 403 ne redirige pas par choix
-    //alert(translateErrors(messagesData.data?.errors, tErrors));
+    alert(translateErrors(messagesData.data?.errors, tErrors));
     if (messagesData.status === 401) redirect('/login');
     if (messagesData.status === 404) notFound();
     if (messagesData.status === 400) redirect('/400');
-    //return ;
+    return ;
   }
 
   const myId = me.id;
