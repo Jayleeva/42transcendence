@@ -61,7 +61,6 @@ export default function CommentSection({ postId, myId, onAdd, onCommentCountChan
     return () => clearTimeout(timer);
   }, [confirmDeleteId]);
 
-  console.log("comments = ", comments);
 
   const handleLoadMore = async () => {
     if (!hasMore || isLoading || !cursor) return;

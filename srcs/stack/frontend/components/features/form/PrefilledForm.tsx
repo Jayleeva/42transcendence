@@ -38,7 +38,6 @@ function buildState<T extends Record<string, any>>(
 ): T {
     const state: Record<string, any> = {};
     fields.forEach((field) => {
-        console.log("field name = ", field.name);
         const tmp = initialData?.[field.name] ?? undefined;
         if (field.type === "date") {
             state[field.name] = tmp?.split('T')[0];
@@ -80,7 +79,6 @@ export default function PrefilledForm<T extends Record<string, any>>({
         if (initialData != null) {
             setSavedData(initialData);
             setFormData(buildState<T>(fields, initialData));
-            console.log("formdata = ", JSON.stringify(formData));
             if (initialData.avatar) setAvatarUrl(getImageUrl(initialData.avatar));
         }
     }, [initialData, fields]);

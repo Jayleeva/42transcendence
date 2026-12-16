@@ -234,7 +234,6 @@ const acceptRequest = async (request: FriendRequest) => {
   };
 
   const refuseRequest = async (request: FriendRequest) => {
-    console.log("Demande d'ami refusée!", request.id);
     const refuseR = await callApiWithCookie(`/api/friend-requests/${request.id}`, 'DELETE');
     if (refuseR.ok) {
       onRemoveRequest(request);

@@ -65,7 +65,6 @@ export default function StudentCard({
       }
 
       const friends: UserSummary[] = friendsRes?.data ?? [];
-      console.log("1. Liste initiale reçue de l'API :", friends);
       setFriendList(friends);
 
       // Si on visite le profil de quelqu'un d'autre, vérifier notre statut avec lui
@@ -103,7 +102,6 @@ export default function StudentCard({
       userId: string;
       isOnline: boolean;
     }) => {
-      console.log("2. Événement Socket reçu :", { userId, isOnline });
       setFriendList((prevFriends) =>
         prevFriends.map((friend) =>
           friend.id === userId ? { ...friend, isOnline } : friend
@@ -293,7 +291,6 @@ export default function StudentCard({
 
 async function getPendingRequest(id: string): Promise<FriendRequest | undefined> {
   const requests = await callApiWithCookie('/api/friend-requests', 'GET');
-  console.log("requests = ", requests);
   if (!requests.ok) {
     if (requests.status === 401) {
       window.location.href = '/login';

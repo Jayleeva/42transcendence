@@ -20,11 +20,9 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const onConnect = () => {
-      console.log("✅ Connecté !");
       setIsConnected(true);
     }
     const onDisconnect = () => {
-      console.log("✅ Deconnecté !");
       setIsConnected(false);
     } 
     const onConnectError = (err: Error) => {
@@ -36,7 +34,6 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
     socket.on('connect_error', onConnectError);
 
     if (!socket.connected) {
-      console.log("Provider monté");
       socket.connect();
     } else {
       setIsConnected(true); // Synchronise si déjà connecté

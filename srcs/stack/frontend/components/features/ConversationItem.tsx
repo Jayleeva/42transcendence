@@ -16,7 +16,6 @@ export type ConversationItemProps = {
 };
 
 export default function ConversationItem({ id, other, isOnline, time, hasUnreadMessages }: ConversationItemProps) {
-  console.log("[conv] ", other.username, " isOnline = ", isOnline);
   return (
     <Link
       href={`/messages/${id}`}
