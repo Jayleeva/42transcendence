@@ -23,7 +23,7 @@ export default function MessageInput( {convId}: {convId: string}) {
     const validationError = validateMessage(content);
     setError(validationError);
 
-    if (validationError || !content.trim()) return;
+    if (validationError) return;
 
     const response = await callApiWithCookie(`/api/conversations/${convId}/messages`, "POST", {content: content});
     if (!response.ok) {
