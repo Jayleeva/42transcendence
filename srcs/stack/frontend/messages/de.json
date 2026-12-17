@@ -722,6 +722,7 @@
         "PET_NAME_REQUIRED": "Name des Haustiers erforderlich",
         "PET_NAME_TOO_LONG": "Der Name des Haustiers darf maximal 30 Zeichen enthalten",
         "SPECIES_INVALID": "Tierart fehlt oder ist ungültig",
+        "SPECIES_REQUIRED": "Die Tierart ist erforderlich.",
         "RACE_TOO_LONG": "Die Rasse darf maximal 50 Zeichen enthalten",
         "PET_NOT_OWNER": "Du bist nicht der Besitzer dieses Haustiers",
 

@@ -722,6 +722,7 @@
         "PET_NAME_REQUIRED": "Pet name is required",
         "PET_NAME_TOO_LONG": "The pet's name must not exceed 30 characters",
         "SPECIES_INVALID": "Species is missing or invalid",
+        "SPECIES_REQUIRED": "The species is required.",
         "RACE_TOO_LONG": "The breed must not exceed 50 characters",
         "PET_NOT_OWNER": "You are not the owner of this pet",
 

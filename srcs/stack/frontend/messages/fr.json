@@ -745,6 +745,7 @@
         "PET_NAME_REQUIRED": "Nom de l'animal obligatoire",
         "PET_NAME_TOO_LONG": "Le nom de l'animal ne doit pas dépasser 30 caractères",
         "SPECIES_INVALID": "Espèce absente ou invalide",
+        "SPECIES_REQUIRED": "L'espèce est obligatoire.",
         "RACE_TOO_LONG": "La race ne doit pas dépasser 50 caractères",
         "PET_NOT_OWNER": "Vous n'êtes pas le propriétaire de cet animal",
         
