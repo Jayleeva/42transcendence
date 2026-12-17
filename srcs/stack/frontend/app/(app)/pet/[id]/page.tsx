@@ -24,14 +24,12 @@ export default async function Page({
   params: Promise<{ 'id': string }>;
   }) {
   const t = await getTranslations('App.(App).Pet.[Id].Page');
-  const tErrors =  await getTranslations('Errors');
   const { 'id': petId } = await params;
   
   const me = await requireCurrentUser();
   const petData = await callApiWithCookie(`/api/pets/${petId}`, 'GET');
 
   if (!petData.ok) {
-    alert(translateErrors(petData.data?.errors, tErrors));
     if (petData.status === 401) redirect('/login');
     if (petData.status === 404) notFound();
     if (petData.status === 400) redirect('/400');

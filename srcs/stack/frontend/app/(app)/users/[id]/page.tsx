@@ -36,7 +36,6 @@ export default async function Page({
   
   if (!userData.ok || !petsData.ok || !postsData.ok) {
     const errors = userData.data?.errors || petsData.data?.errors || postsData.data?.errors;
-    alert(translateErrors(errors, tErrors));
     if (userData.status === 401 || petsData.status === 401 || postsData.status === 401)
       redirect('/login');
     if (userData.status === 404 || petsData.status === 404 || postsData.status === 404)
