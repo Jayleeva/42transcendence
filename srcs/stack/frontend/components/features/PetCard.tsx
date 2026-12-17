@@ -52,7 +52,7 @@ export default function PetCard({
         <p className="font-semibold text-black">{typeLabel}</p>
         {race && <p><span className="font-bold text-black">{t('race')}</span> {race}</p>}
         {birthDate && <p><span className="font-bold text-black">{t('birthDate')}</span> {date}</p>}
-        {bio && <p><span className="font-bold text-black">{t('bio')}</span> {bio}</p>}
+        {bio && <p className="w-full break-words"><span className="font-bold text-black">{t('bio')}</span> {bio}</p>}
         {ownerID && <p><span className="font-bold text-black">{t('ownerProfile')} </span>
           <Link href={ownerProfileLink} className="underline">
             {ownerUsername}
