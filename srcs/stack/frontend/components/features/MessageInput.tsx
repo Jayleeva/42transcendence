@@ -79,6 +79,7 @@ export default function MessageInput({
       if (response.status === 403) {
         setIsFriend(false);
       }
+      // 400 ne redirige pas par choix
       alert(translateErrors(response.data?.errors, tErrors));
       if (response.status === 401) {
         router.push('/login');

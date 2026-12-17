@@ -8,6 +8,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { requireCurrentUser } from '@/lib/getMe';
 import MessageList from '@/components/features/MessageList';
 import Link from 'next/link';
+import { translateErrors } from '@/utils/functions/translateErrors';
 
 export async function generateMetadata() {
   const t = await getTranslations('App.(App).Messages.[Id].Page');
@@ -22,24 +23,29 @@ export default async function Page({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const tErrors = await getTranslations('Errors');
   const locale = await getLocale();
   const { id: convId } = await params;
 
   const me = await requireCurrentUser();
   const convData = await callApiWithCookie(`/api/conversations/${convId}`, 'GET');
   if (!convData.ok) {
+    // 403 ne redirige pas par choix
+    alert(translateErrors(convData.data?.errors, tErrors));
     if (convData.status === 401) redirect('/login');
     if (convData.status === 404) notFound();
     if (convData.status === 400) redirect('/400');
-    return null;
+    return;
   }
 
   const messagesData = await callApiWithCookie(`/api/conversations/${convId}/messages`, 'GET');
   if (!messagesData.ok) {
+    // 403 ne redirige pas par choix
+    alert(translateErrors(messagesData.data?.errors, tErrors));
     if (messagesData.status === 401) redirect('/login');
     if (messagesData.status === 404) notFound();
     if (messagesData.status === 400) redirect('/400');
-    return null;
+    return;
   }
 
   const myId = me.id;
