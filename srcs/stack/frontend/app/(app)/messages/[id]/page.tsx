@@ -43,10 +43,14 @@ export default async function Page({
   }
 
   const myId = me.id;
-  const other =
-    convData.data.members[0].id !== myId
-      ? convData.data.members[0]
-      : convData.data.members[1];
+
+  const other = convData.data.members.find(
+    (member: { id: string }) => member.id !== myId,
+  );
+
+  if (!other) {
+    redirect("/messages");
+  }
 
   // Vérification initiale : est-ce que `other` est toujours dans ma liste d'amis ?
   const friendsRes = await callApiWithCookie(`/api/users/${myId}/friends`, 'GET');

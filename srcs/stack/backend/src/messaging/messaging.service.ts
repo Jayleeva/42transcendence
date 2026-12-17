@@ -206,9 +206,10 @@ export class MessagingService {
     // Retrieve all conversations the user belongs to
     const conversations = await this.prisma.conversation.findMany({
       where: {
-        members: {
-          some: { userId },
-        },
+        AND: [
+          { members: { some: { userId } } },
+          { members: { some: { userId: { not: userId } } } },
+        ],
       },
       select: {
         id: true,
