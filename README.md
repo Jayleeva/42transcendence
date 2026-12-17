@@ -44,6 +44,7 @@ make
 - https://nextjs.org/learn/dashboard-app
 - https://docs.nestjs.com/
 - https://www.typescriptlang.org/docs/
+- https://www.youtube.com/watch?v=PMva3v8K6h4&list=PLs_WqGRq69UiSaXX85NRUX4rkeiNP3K6l
 
 ### Authentication & Security
 - https://expressjs.com/en/resources/middleware/session/
@@ -69,6 +70,10 @@ make
 
 ### HashiCorp Vault
 - https://developer.hashicorp.com/hcp/docs
+
+### WAF (modsecurity)
+- https://www.youtube.com/watch?v=5eRxOYbaIEI
+- https://www.cisco.com/site/ca/fr/learn/topics/security/what-is-web-application-firewall-waf.html
 
 ### Support for multiple languages
 - https://next-intl.dev/docs/getting-started
