@@ -44,16 +44,15 @@ export default function Page() {
         <p>1020 Renens</p>
         <p>{t('country')}</p>
         <br />
-        <br />
-        <div className="mx-auto w-full md:w-1/2 rounded-[20px] overflow-hidden shadow-[10px_10px_0_0_#3e7d9e]">          
-            <iframe 
-              src={t('src')}
-              className="w-full h-96 border-0 map-iframe" 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade" 
-              title={t('mapTitle')}>
-            </iframe>
-        </div>
+        <br />       
+        <a
+        href="https://www.google.com/maps/search/?api=1&query=42+Lausanne+Renens"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-block rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:opacity-80"
+        >
+          {t('openMap')}
+        </a>
       </div>
     </main>
   );
