@@ -22,7 +22,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
   }
 
   const initialConversations: ConversationItemProps[] = (convData.data ?? []).map((conv: any) => {
-     const other = conv.members.find((m: any) => m.id !== myId);
+     const other = conv.members.find((m: any) => m && m.id !== myId);
     if (!other) return null;
     return {
       id: conv.id,
@@ -35,7 +35,7 @@ export default async function MessagesLayout({ children }: { children: React.Rea
       lastMessageId: conv.lastMessage?.id ? String(conv.lastMessage.id) : null,
       lastMessageSenderId: conv.lastMessage?.sender ? String(conv.lastMessage.sender) : null,
     };
-  });
+  }).filter((conv: any): conv is ConversationItemProps => conv !== null);
 
   return (
     <div className="mx-auto grid h-[calc(100dvh-7rem)] w-full max-w-7xl grid-cols-1 gap-6 px-4 py-4 md:grid-cols-3">
