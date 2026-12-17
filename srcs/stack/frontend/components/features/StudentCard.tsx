@@ -239,7 +239,7 @@ export default function StudentCard({
               </button>
       </p>
 
-      <p className="text-sm text-slate-600 break-words whitespace-pre-wrap">
+      <p className="w-full break-words text-sm text-slate-600 break-words whitespace-pre-wrap">
         {bio}
       </p>
 
